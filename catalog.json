@@ -302,6 +302,7 @@
         "split-multi-table-procedure-to-dbt",
         "spreadsheet-calculation-workbook-to-dbt",
         "ssis-package-to-versioned-pipeline",
+        "stored-procedure-to-dbt",
         "telecom-cdr-usage",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
@@ -316,7 +317,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 132,
+      "supported_or_proven_count": 133,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -828,6 +829,7 @@
         "metric-population-and-rollups",
         "event-resource-attribution",
         "dbt-snapshot-history",
+        "scd-procedure-to-dbt-snapshot",
         "accumulating-snapshot-procedure-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "bitemporal-business-history",
@@ -956,6 +958,7 @@
         "sales-forecast-backtesting",
         "sales-lead-opportunity-lifecycle",
         "sales-quote-order-price-reconciliation",
+        "scd-procedure-to-dbt-snapshot",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -964,7 +967,7 @@
         "utilities-meter-to-bill",
         "versioned-data-contract-cutover"
       ],
-      "supported_or_proven_count": 69,
+      "supported_or_proven_count": 70,
       "title": "Build models that answer the right questions",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -9635,7 +9638,7 @@
     },
     {
       "area": "transformation",
-      "description": "Move a hand-written Type 2 history routine into a dbt snapshot with a published history relation, and prove after every replayed batch that versions, effective-from and effective-to dates and the current flag match the approved baseline.",
+      "description": "Move a hand-written Type 2 history routine into a dbt snapshot with a published history relation, and prove after every replayed batch that versions, effective-from and effective-to dates and the current flag match the approved baseline, apart from keys left out as approved.",
       "domain_objects": [
         "history_routine",
         "history_table",
@@ -9643,7 +9646,8 @@
         "published_history",
         "replay_batches",
         "approved_baseline",
-        "parity_report"
+        "parity_report",
+        "follow_up"
       ],
       "evidence": {
         "evals": [],
@@ -9663,18 +9667,28 @@
       "id": "scd-procedure-to-dbt-snapshot",
       "job_category": "re-engineer",
       "path": "recipes/scd-procedure-to-dbt-snapshot/recipe.md",
-      "pitch": "Retire a hand-rolled history routine by proving a dbt snapshot keeps the same versions and dates after every batch.",
+      "pitch": "Prove a dbt snapshot keeps a hand-rolled history routine's versions and dates after every batch, bar keys left out as approved, before any retirement.",
       "qualifiers": [
+        "Needs the tables the routine reads landed in the target; landing them belongs to an ingestion Recipe.",
         "Needs the routine's per-run history or an approved rule baseline; history it never kept is not rebuilt.",
-        "Current-state-only procedures belong to stored-procedure-to-dbt; new history to dbt-snapshot-history."
+        "Current-state-only procedures belong to stored-procedure-to-dbt; new history to dbt-snapshot-history.",
+        "One history table per outcome; its other writers and other tables the routine writes are named, parity unverified.",
+        "Keys with backdated corrections between closed versions are left out only as approved; a snapshot cannot reproduce them.",
+        "A snapshot sees only each run's state; keys with versions made between runs are left out of parity only as approved.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
       "related": [
         "stored-procedure-to-dbt",
         "dbt-snapshot-history",
-        "legacy-sql-to-dbt"
+        "legacy-sql-to-dbt",
+        "consolidate-legacy-table-writers-to-dbt",
+        "split-multi-table-procedure-to-dbt",
+        "accumulating-snapshot-procedure-to-dbt",
+        "legacy-periodic-snapshot-to-dbt",
+        "bitemporal-business-history"
       ],
-      "sha256": "67756beada55cb78b043e49ac5a3c61e3286279ab1b361dd24880b60b8472ce4",
+      "sha256": "84cf66e6e5658467bc9b216a46c0777cfd7966ba9f10488760c8d9c2291b263b",
       "title": "Convert a hand-written history routine into a dbt snapshot and prove history parity",
       "trigger": [
         "A Type 2 dimension is kept by a hand-written MERGE procedure or trigger that nobody wants to maintain.",
@@ -10275,7 +10289,7 @@
     },
     {
       "area": "transformation",
-      "description": "Move a stored procedure that maintains a table run after run into dbt, with each procedural step that shapes the table mapped to a dbt equivalent and parity with the unchanged procedure shown after every compared run, procedure defects reproduced and reported, and retirement only as approved.",
+      "description": "Move a stored procedure that maintains a table run after run into dbt, with each procedural step that shapes the table mapped to a dbt equivalent or an approved listed difference, parity with the unchanged procedure shown after every compared run or stated unproven where the baseline is not its output, defects reproduced where the model can and reported, and retirement only as approved.",
       "domain_objects": [
         "stored_procedure",
         "maintained_table",
@@ -10304,22 +10318,34 @@
       "id": "stored-procedure-to-dbt",
       "job_category": "re-engineer",
       "path": "recipes/stored-procedure-to-dbt/recipe.md",
-      "pitch": "Retire a stored procedure by rebuilding it in dbt and proving the table matches after every compared run, not only at the end.",
+      "pitch": "Retire a stored procedure by rebuilding it in dbt and checking the table after every compared run, proven where the baseline is the procedure's own output.",
       "qualifiers": [
-        "Needs the procedure's table after each compared run, from the unchanged procedure or approved snapshots.",
-        "Views and one-shot scripts that rebuild their whole output each run belong to the legacy-sql-to-dbt Recipe.",
-        "Procedures that keep row history, such as hand-rolled slowly changing dimensions, are out of scope.",
-        "Applies when the maintained table is the required outcome and all relevant behaviour is represented through its state.",
-        "Not yet assessed end to end on fabric_warehouse, redshift or databricks."
+        "Needs the procedure's table after each run from its own runs, approved snapshots or a labelled rule-built baseline.",
+        "Needs the text of the procedure, its called routines, dynamic SQL and table triggers; unreadable parts are named.",
+        "Needs the tables the procedure reads landed in the target; landing them belongs to an ingestion Recipe.",
+        "Views, one-shot scripts and procedures that rebuild their whole output each run belong to legacy-sql-to-dbt.",
+        "A table other routines also write belongs to consolidate-legacy-table-writers-to-dbt.",
+        "A procedure with more than one in-scope consumer table belongs to split-multi-table-procedure-to-dbt.",
+        "A procedure that loops or pages through rows belongs to batched-loop-procedure-to-set-based-dbt.",
+        "Applies when the maintained table, plus any selection state a later run reads, carries all relevant behaviour.",
+        "Row-history procedures use scd-procedure-to-dbt-snapshot; snapshot and key-resolving fact loads have their own Recipes.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
       "related": [
         "legacy-sql-to-dbt",
         "dbt-full-refresh-to-incremental",
-        "prove-dbt-change-safe"
+        "prove-dbt-change-safe",
+        "scd-procedure-to-dbt-snapshot",
+        "consolidate-legacy-table-writers-to-dbt",
+        "split-multi-table-procedure-to-dbt",
+        "batched-loop-procedure-to-set-based-dbt",
+        "accumulating-snapshot-procedure-to-dbt",
+        "legacy-periodic-snapshot-to-dbt",
+        "late-arriving-fact-keys-to-dbt"
       ],
-      "sha256": "98c984a63c11bede9a34a33fea59d721d829ae2291c2c84599dd625fce697602",
-      "title": "Convert a stored procedure into a dbt model and prove parity",
+      "sha256": "2e5b316f625beb1d1e1b8b40e206b68d3eff5f9ad1dab23a1329a8b1271862f2",
+      "title": "Convert a stored procedure into a dbt model and check parity after every compared run",
       "trigger": [
         "A nightly load is a stored procedure nobody fully understands, and it inserts, updates, deletes or merges rows in a table people depend on.",
         "The team wants the procedure's logic in dbt with tests and lineage, but consumers need proof the table ends up the same after every run.",
@@ -10327,6 +10353,7 @@
       ],
       "works_with": {
         "platforms": [
+          "duckdb_local",
           "fabric_warehouse",
           "redshift",
           "databricks"
