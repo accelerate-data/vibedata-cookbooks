@@ -5680,9 +5680,10 @@
     },
     {
       "area": "transformation",
-      "description": "Bring a legacy SQL script or view into dbt as models that publish the same contract, proven against the legacy logic's own output on the same inputs, with legacy defects reproduced and reported as follow-up work.",
+      "description": "Bring a legacy SQL script, view or procedure that rebuilds its whole output each run into dbt as models that publish the same contract, proven against the legacy logic's own output on the same inputs, with legacy defects reproduced and reported as follow-up work.",
       "domain_objects": [
         "legacy_sql",
+        "stored_procedure",
         "dbt_model",
         "consumer_contract",
         "approved_baseline",
@@ -5707,20 +5708,35 @@
       "id": "legacy-sql-to-dbt",
       "job_category": "re-engineer",
       "path": "recipes/legacy-sql-to-dbt/recipe.md",
-      "pitch": "Retire a hand-run SQL script by rebuilding it in dbt and proving the new models return exactly what the old one did.",
+      "pitch": "Retire a legacy SQL script, view or full-rebuild procedure by rebuilding it in dbt and proving the new models return what it did, at the approved precision.",
       "qualifiers": [
+        "Needs the tables the legacy SQL reads landed in the target; landing them belongs to an ingestion Recipe.",
         "Needs the legacy output on the same inputs, from the legacy SQL or its current table.",
+        "Covers SQL that rebuilds its whole output each run; a procedure keeping rows between runs uses stored-procedure-to-dbt.",
+        "Routines that keep row history between runs use scd-procedure-to-dbt-snapshot.",
+        "A procedure that writes several published tables uses split-multi-table-procedure-to-dbt.",
+        "A row-by-row or batched loop uses batched-loop-procedure-to-set-based-dbt.",
+        "Materialized views use materialized-view-to-dbt on the targets it lists.",
+        "Tables other routines also write use consolidate-legacy-table-writers-to-dbt.",
+        "Other writes and side effects of the legacy SQL, such as logging or audit rows, are reported, not reproduced.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
       "related": [
         "prove-dbt-change-safe",
-        "dbt-full-refresh-to-incremental"
+        "dbt-full-refresh-to-incremental",
+        "stored-procedure-to-dbt",
+        "scd-procedure-to-dbt-snapshot",
+        "split-multi-table-procedure-to-dbt",
+        "batched-loop-procedure-to-set-based-dbt",
+        "translate-engine-specific-sql-to-dbt",
+        "materialized-view-to-dbt",
+        "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "8b10eabafa07e870598fe822482f312947eb7c17197969f80a686507d50b571e",
-      "title": "Convert a legacy SQL script or view into a dbt model and prove parity",
+      "sha256": "375ce1c540fbf1fcbe392ee971da4b04f558cf87078acb5dc1d29e84382d002e",
+      "title": "Convert a legacy SQL script, view or full-rebuild procedure into dbt models and prove parity",
       "trigger": [
-        "A report or table is still produced by a hand-run SQL script or a database view outside dbt, with no tests, lineage or review.",
+        "A report or table is still produced by a hand-run SQL script, a database view or a procedure that rebuilds it in full each run, outside dbt, with no tests, lineage or review.",
         "The team wants to retire a legacy script, but its consumers need proof that the dbt version returns exactly the same rows.",
         "Transformation logic written as step-by-step SQL (temp tables, updates, deletes) has to move into the dbt project."
       ],
