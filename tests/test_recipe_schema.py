@@ -58,6 +58,11 @@ def test_proven_with_evals_passes():
     assert errors(meta) == []
 
 
+@pytest.mark.parametrize("job_category", ["fix", "maintain"])
+def test_day_2_job_categories_pass(job_category):
+    assert errors({**VALID_META, "job_category": job_category}) == []
+
+
 @pytest.mark.parametrize(
     ("path", "value"),
     [

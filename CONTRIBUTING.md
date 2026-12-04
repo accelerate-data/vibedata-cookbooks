@@ -82,6 +82,11 @@ Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, 
 
 `works_with.platforms` uses Studio's own values: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`. There is no generic `fabric` value; a Recipe for both Fabric targets lists both.
 
+`job_category` names the job a Recipe does: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
+
+- `fix`: something broke, such as a failed run, a failing test or a wrong number; the Recipe finds the cause and ships the fix, or escalates with evidence.
+- `maintain`: nothing has failed yet; the Recipe keeps a running pipeline, its code, its platform, its semantic model or its data contracts healthy and current.
+
 `readiness` has three values:
 
 - `planned`: at least one required capability is missing today. A `planned` Recipe can be published and is discoverable, but Studio does not offer it as executable. It needs a complete reusable contract, and it needs no execution evidence. The PR names the missing capability. Platforms listed for a `planned` Recipe are intended targets, not a claim that it runs today.

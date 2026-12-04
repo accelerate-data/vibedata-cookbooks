@@ -8,7 +8,7 @@ trigger:
   - A reader that treats the new version as if it had the old grain would quietly get a wrong answer.
 description: Build a breaking change to a relation's grain, column meaning or shape as a new version beside an unchanged old one, with a change record, revised queries for a bounded set of named consumers and observable criteria for retiring the old version.
 pitch: Build a breaking change as a new version beside the old one, with named consumers revised and checked and retirement left as stated criteria.
-job_category: re-engineer
+job_category: maintain
 area: transformation
 readiness: supported
 function:
