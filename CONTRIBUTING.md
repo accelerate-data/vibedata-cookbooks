@@ -84,8 +84,8 @@ Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, 
 
 `job_category` names the one job a Recipe does, chosen by its defining outcome: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
 
-- `fix`: find the cause of a known failure, such as a run that failed, a test that fails or a number reported wrong, and ship the fix or escalate with evidence. Finding the cause without shipping a fix is `explain`.
-- `maintain`: keep a running pipeline, its code, sources, platform, semantic model or data contracts healthy and current, such as adding freshness limits and the gates that enforce them, applying an already-decided correction, versioning a change to what it publishes, or bringing a model back in line with its sources. Adding new governance or a new data product, such as contracts, masking or a new consumer pipeline, is not `maintain`, and neither is a rebuild that must behave as before.
+- `fix`: find the cause of a known failure, such as a run that failed, a test that fails or a number reported wrong, and ship the fix, escalating with evidence only where the fix cannot safely ship. A Recipe whose defining outcome is the explanation, stopping before any fix, is `explain`.
+- `maintain`: keep a running pipeline, its code, sources, platform, semantic model or data contracts healthy and current, such as adding freshness limits and the gates that enforce them on its existing builds, applying an already-decided correction, versioning a change to what it publishes, or bringing a model back in line with its sources. Adding new governance or a new data product, such as contracts, masking or a new consumer pipeline, is not `maintain`, and neither is a rebuild that must behave as before.
 
 `readiness` has three values:
 
