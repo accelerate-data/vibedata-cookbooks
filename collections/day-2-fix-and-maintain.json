@@ -2,7 +2,7 @@
   "id": "day-2-fix-and-maintain",
   "title": "Day 2: fix and maintain",
   "kind": "problem-area",
-  "description": "Recipes for pipelines that already run: find and fix what broke, and keep pipelines, code, platforms, semantic models and data contracts healthy before anything fails.",
+  "description": "Recipes for pipelines that already run: find and fix what broke, and keep their code, sources, platforms, semantic models and data contracts healthy and current.",
   "selector": {
     "job_category": [
       "fix",

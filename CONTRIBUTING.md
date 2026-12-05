@@ -82,10 +82,10 @@ Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, 
 
 `works_with.platforms` uses Studio's own values: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`. There is no generic `fabric` value; a Recipe for both Fabric targets lists both.
 
-`job_category` names the job a Recipe does: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
+`job_category` names the one job a Recipe does, chosen by its defining outcome: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
 
-- `fix`: something broke, such as a failed run, a failing test or a wrong number; the Recipe finds the cause and ships the fix, or escalates with evidence.
-- `maintain`: nothing has failed yet; the Recipe keeps a running pipeline, its code, its platform, its semantic model or its data contracts healthy and current.
+- `fix`: find the cause of a known failure, such as a run that failed, a test that fails or a number reported wrong, and ship the fix or escalate with evidence. Finding the cause without shipping a fix is `explain`.
+- `maintain`: keep a running pipeline, its code, sources, platform, semantic model or data contracts healthy and current, such as adding freshness limits and the gates that enforce them, applying an already-decided correction, versioning a change to what it publishes, or bringing a model back in line with its sources. Adding new governance or a new data product, such as contracts, masking or a new consumer pipeline, is not `maintain`, and neither is a rebuild that must behave as before.
 
 `readiness` has three values:
 
