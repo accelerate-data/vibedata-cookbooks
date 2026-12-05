@@ -86,7 +86,9 @@
             "build",
             "prove",
             "explain",
-            "cross-platform"
+            "cross-platform",
+            "fix",
+            "maintain"
           ]
         },
         "area": {
@@ -312,7 +314,9 @@
                   "build",
                   "prove",
                   "explain",
-                  "cross-platform"
+                  "cross-platform",
+                  "fix",
+                  "maintain"
                 ]
               }
             }
