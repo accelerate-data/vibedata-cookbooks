@@ -1,0 +1,9 @@
+{
+  "readiness": "supported",
+  "platforms": [
+    "fabric_warehouse",
+    "fabric_lakehouse",
+    "redshift",
+    "databricks"
+  ]
+}
