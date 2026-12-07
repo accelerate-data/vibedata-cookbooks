@@ -33,7 +33,7 @@ qualifiers:
   - DuckDB and MotherDuck have no identities or row policies; the Fabric Lakehouse SQL endpoint does not govern OneLake.
   - With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.
   - Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.
-  - Grants name a flat entity; hierarchies, HR upkeep, column security, tag-bound policies, parity and gating are separate.
+  - Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.
   - Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed.
 related:
   - pii-classification-and-masking
@@ -58,7 +58,7 @@ For <secured_relations>, hold a table of who may read which rows (named by <enti
 - A group grant reaches a member only through membership, nested as approved, and removing a member's membership changes no one else.
 - A row whose entity value is blank or unlisted follows the approved disposition, and each identity's reading shows whether it reads such a row.
 - A grant's missing, blank or unrecognised value never stands for all values: all values, including for a grant's unnamed part, need the approved explicit marker; a row's blank value is read only as the approved disposition gives, and an identity that cannot be resolved reads none.
-- The entitlement and membership tables are readable and changeable only as approved; a restricted test identity changes them, the policy or the relation only as approved and never gives itself rows beyond its approved reach, shown by a query as it, else unproven.
+- The entitlement and membership records are readable and changeable only as approved; a restricted test identity cannot change them, the policy or the relation or widen its own reach, shown by a query as it, else unproven, and one approved to change any is a listed bypass.
 - Where writes must be controlled, a restricted identity cannot add, change, delete or move a row outside its rows; where the platform offers no such control, that is reported unmet, never met by a read filter. Where not required, the result states which writes the platform stops and which not.
 - Every view, routine, share and copy the platform's catalog shows reading the secured relation returns only rows the policy allows or is reported as an unfiltered route, routes it cannot show are named, and every identity past the policy is listed as an approved bypass or a finding.
 - Where row filters or policies already exist, each test identity's reading under them and under the new policy is compared, each difference is approved or reported, and each filter retired is named; unqueried readings are unproven.
@@ -83,7 +83,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, when a person holds several grants does each add rows or must a row satisfy them all, may a grant carry end dates or deny rows and how are they judged, and how does a grant naming one part of a two-part entity combine with the other part?
 - If unresolved, who may read every row, how is all values of an entity stated in a grant, how is a grant's value matched to a row's (case, spacing), and is a row with a blank or unlisted entity value read by the all-rows holders only, by holders of a wildcard grant on that part, or by no one?
 - If unresolved, must the policy also stop a person adding or changing a row outside their rows, or is filtering reads enough, are row filters already on the relations, their views or code replaced, kept or retired, and must each identity keep its current reading?
-- If unresolved, who may read or change the entitlement and membership tables, who seeds and maintains them, and may a person read their own grants?
+- If unresolved, who may read or change the entitlement and membership records, including directory groups, who seeds and maintains them, and may a person read their own grants?
 - If unresolved, which identities lie outside the rule (owners, administrators, build and service identities), are they listed as approved bypasses or narrowed, and may a restricted identity own or alter the secured relation or the policy?
 - If unresolved, where is the policy held, does it run with every build that recreates a secured relation (else is that rebuild blocked or reported), and may a re-apply leave rows unfiltered for an interval?
 

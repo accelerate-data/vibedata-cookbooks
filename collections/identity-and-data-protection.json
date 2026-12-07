@@ -5,8 +5,8 @@
   "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
   "members": [
     "identity-golden-record-crosswalk",
-    "row-security-from-entitlement-table",
     "identity-standardize-names-addresses",
-    "pii-classification-and-masking"
+    "pii-classification-and-masking",
+    "row-security-from-entitlement-table"
   ]
 }
