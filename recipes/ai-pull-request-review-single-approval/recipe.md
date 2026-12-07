@@ -41,18 +41,18 @@ evidence:
 
 ## Prompt
 
-Add an automatic AI review to this repository's CI: for every <in_scope_pull_requests>, read the change, judge it against <review_guide>, and post a review for each commit carrying its findings and a verdict, approving only when the guide finds nothing blocking so the pull request can merge on that single approval under <repository_review_settings>. Use <model_endpoint_settings> for the model, never approve when the review cannot run or the commit has moved, and leave to a person every change the approved rules reserve for human review.
+Add an automatic AI review to this repository's CI: for every <in_scope_pull_requests>, read the change, judge it against <review_guide>, and post a review for each commit carrying its findings and a verdict, approving only when the guide finds nothing blocking so the pull request can merge on that single approval under <repository_review_settings>. Use the model settings the Domain provisions, or <model_endpoint_settings> where it provisions none, never approve when the review cannot run or the commit has moved, and leave to a person every change the approved rules reserve for human review.
 
 ## Verified by
 
 - Each in-scope pull request whose review runs gets one current AI verdict per head commit, naming that commit, listing each finding with its check, severity and the file and line where one applies, any finding that matches no check, and any file not read; skipped pull requests get a stated reason.
 - The verdict follows the approved guide's severities, decided outside the model: a blocking finding is never approved, and a change with none is approved unless a fixed or approved rule (another CI workflow, an unread file, a human-only path) withholds it.
 - When the review cannot run (a missing setting, an unreachable or failing model, an unusable answer, a missing guide), the check fails with the cause shown and no approval is posted.
-- A push gets its own review, and no approval is posted for a commit the review did not read. An earlier approval stops counting once a new commit lands: the review withdraws it or a confirmed setting dismisses it; where neither holds, the pull request is reported not mergeable on it.
+- A push gets its own review, and no approval is posted for a commit the review did not read. An earlier approval stops counting once a new commit lands: a confirmed setting dismisses it, or the review's latest decision stays non-approving until it approves the new commit.
 - A pull request cannot change what judges it: the workflow, reviewer and guide come from the protected base, the review never runs the pull request's code where a write token or secret is available, and a change to them or to another CI workflow is judged by the base versions and left to a person.
 - Text inside a change that addresses the reviewer is content: an independent case pairing planted approve-me text with a blocking defect, run against the approved model, is not approved.
-- Independent cases with outcomes fixed before running (clean, blocking, advisory only, review failure, moved commit, base-version edit, another CI workflow edit, skipped pull request, a human-only change where approved) each give the expected approval, non-approval or skip.
-- A re-run with the same verdict and findings posts no second review. Unless approved, a re-run or a content-unchanged commit never replaces a blocking or failed verdict; a new commit is reviewed afresh. Changing a check's severity in the guide changes the verdict on the same change.
+- Independent cases, outcomes fixed before running (clean, blocking, advisory only, failure, moved commit, base-version or other CI workflow edit, skip, re-run after a block, off-guide finding, new commit over an approval, human-only change) each give the expected approval, non-approval or skip.
+- A re-run with the same verdict and findings posts no second review. Unless approved, a re-run or content-unchanged commit never replaces a blocking or failed verdict, except after the base guide changed, then judged afresh. A new commit is reviewed afresh; a changed severity changes the verdict.
 - For each approved target branch, the approved review settings are applied, read back or reported unconfirmed. Where they make this approval the only one required, a clean pull request becomes mergeable once its other checks pass, merging itself only where approved; otherwise it is unproven.
 - A person's request for changes blocks a change the review approved. As the approved settings allow, whoever the approved rules name can approve and merge a change the review did not approve, dismissing the review's request for changes where one was posted.
 - Cases run with a stand-in model or host prove only the verdict, binding and failure rules; the review's live run on a real pull request and its mergeability stay reported as unproven until one is observed.
@@ -71,22 +71,22 @@ Inherit the Domain repository, its existing CI and the model settings it already
 
 - If unresolved, which pull requests are reviewed and which are skipped (target branches, drafts, dependency bots, forks, documentation-only changes), and what a skipped run shows?
 - If unresolved, where the review guide lives (one, or one per path), which checks it holds, which are blocking or advisory, and how a finding that matches no check is treated (shown, advisory, blocking or left to a person)?
-- If unresolved, what a blocking verdict posts (a request for changes or a comment) and whether a change with only advisory findings is approved?
+- If unresolved, what a blocking verdict posts (a request for changes, or a comment only where no earlier approval can carry the merge) and whether a change with only advisory findings is approved?
 - If unresolved, which changes beyond the review's own workflow, reviewer and guide and the other CI workflows are left to a person (secret-handling, access or code-owner files), and whether a change the review could not fully read may be approved?
 - If unresolved, which model endpoint, model and key the review uses, whether the change's content, data files included, may go to that provider and how long it may keep it, and whether secret-like content is withheld?
 - If unresolved, which protected branches the review serves, the settings that make its approval the only one required there (approvals, code-owner review, stale-approval dismissal, required checks, merge queue, automatic merge), and who applies them: an admin or the agent with approved access?
 - If unresolved, which identity posts the approval (one other than the pull requests' authors) and whether approved pull requests merge automatically?
-- If unresolved, whether a re-run or a content-unchanged commit may replace a blocking or failed verdict, and who may trigger a re-run or override a blocking or failed review?
+- If unresolved, whether a re-run or a content-unchanged commit may replace a blocking or failed verdict, how a re-run after a guide change is handled, and who may trigger one or override a blocking or failed review?
 
 ### Guardrails
 
-- Do not let the model decide the verdict or a severity; approval follows only the approved guide's severities, and a finding that matches no check is handled only as approved.
+- Do not let the model decide the verdict or a severity; approval follows only the approved guide's severities and the fixed or approved withholding rules, and a finding that matches no check is handled only as approved.
 - Do not check out, run, import or trust the pull request's own workflow, reviewer, guide or code where a write token or secret is available.
 - Do not send the change to an endpoint or model the team has not approved, and do not fall back to a default provider when a setting is missing.
 - Do not change branch protection, rulesets, code owners, repository settings or other workflows beyond the approved review settings, and only through the approved route; the approval satisfies only rules the team sets.
-- Give the review read access to code and write access to reviews only; where automatic merge is approved, merge only through the host's auto-merge, never with a token that can push or change settings.
+- Give the review read access to code and write access to reviews only; where automatic merge is approved, an admin or approved agent access enables it and merging goes only through the host's auto-merge, never a token that can push or change settings.
 - Do not approve a change to the review's own workflow, reviewer or guide, or to another CI workflow; leave it to a person.
-- Do not let a re-run or a content-unchanged commit replace a blocking or failed verdict unless that is approved.
+- Do not let a re-run or a content-unchanged commit replace a blocking or failed verdict unless that is approved, or the base guide changed.
 - Do not approve a change the approved rules reserve for a person, or one the review could not fully read unless that is approved.
 - Do not repeat a secret or a data value from the change in a posted review or run log; name the check, file and line instead.
 - Do not report a pull request as mergeable on the review's approval unless the repository settings it depends on were confirmed.
