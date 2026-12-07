@@ -6,6 +6,7 @@
   "members": [
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
+    "one-access-rule-across-consumer-channels",
     "pii-classification-and-masking"
   ]
 }
