@@ -102,7 +102,7 @@ Inherit the Intent's repository, platform, Domain, layers, built relations and a
 - Do not write a description, key, null rule or value rule that the data and repository do not support; queue it with the role that should answer.
 - Do not change a published model, schema file, test, value, name or existing contract to make a contract or check pass.
 - Do not report a contract with an open question, a partial measurement, an empty relation or an unrun gate as passing; state it as not judged or unrun.
-- Do not write a contract for a relation that was not built or cannot be read, and do not build one here; set it aside with the failing command and error.
+- Do not write a contract for a relation that was not built or cannot be read, and do not build one here; set it aside or exclude it as approved, with the failing command and error.
 - Do not clear a finding by adding an unapproved exclusion, semantic document or layer declaration; record it with its owner.
 - Do not declare a layer the owner has not approved, or put observed values or customer data in a contract, queue entry or report beyond the approved retention.
 - Do not add dbt enforcement or edit model files here; enforcement belongs to the contract adoption Recipe.
