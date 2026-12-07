@@ -6,6 +6,7 @@
   "members": [
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
+    "access-regression-gate",
     "pii-classification-and-masking"
   ]
 }
