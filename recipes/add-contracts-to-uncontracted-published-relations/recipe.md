@@ -60,7 +60,7 @@ Add a data contract to every published relation in <contract_scope> that has non
 - The uncovered relations are derived, not supplied: each listed name and schema is a built object or marked unbuilt, every other built published relation has a contract declaring that name and schema, rerunning on the same state gives the same list, and each exclusion shows its approved reason.
 - Each uncovered relation in the approved scope ends with exactly one contract whose name and schema match the published relation, or is set aside or excluded as approved with its reason and any failing command and error; no other relation gains or loses a contract.
 - Every contract claim is backed by an observation on the built relation over the approved extent, stated with the contract: grain by a duplicate-key and null count if a key is observed, required and allowed values only as the approved rule form allows, built types; an unobserved claim is not written.
-- Each key, null and allowed-value rule holds, and the contract's columns and types equal the built relation's, when checked by a query independent of the contract tool over the same extent, or the contract is provisional and the difference queued as a finding; no rule is weakened without that record.
+- Each new contract's key, null and allowed-value rules hold, and its columns and types equal the built relation's, by a query independent of the contract tool over the same extent; a claim it contradicts is corrected to what it shows or removed and queued, and recorded as a finding.
 - A business meaning that cannot be read from the data, the model SQL, the repository's design records or its glossary is left undescribed and queued with the role that should answer; no contract states a meaning or rule that the data and repository do not support.
 - Only a contract whose every claim was observed carries the approved judged status; one with an open question, a partial measurement or an empty relation carries the approved provisional status, counts as not judged, never as passing, and the report counts each status.
 - Relations that already hold a contract keep their contract file byte for byte and are listed by schema with whether it still matches the built columns and types; a provisional contract, a drifted one and one naming no built relation are reported and queued where approved, never changed.
@@ -87,7 +87,7 @@ Inherit the Intent's repository, platform, Domain, layers, built relations and a
 
 ### Ask first
 
-- If unresolved, which layers and schemas are in scope, what counts as a published relation (ephemeral models and relations that exist as no object are not), which relations are excluded, and are the rest listed as not yet in scope?
+- If unresolved, which layers and schemas are in scope, what counts as a published relation (ephemeral models are not; a declared model with no built object is listed as unbuilt, never dropped), which relations are excluded, and are the rest listed as not yet in scope?
 - If unresolved, which status marks a contract whose every claim was observed, and which marks one that carries an open question, a partial measurement or an empty relation?
 - If unresolved, who answers each business question in the review queue, by subject area or role, where is the queue kept, and who is the fallback when no role can be named?
 - If unresolved, is a relation that cannot be built or read set aside or excluded, which environment's data is measured, and are large relations measured in full or over a window?
