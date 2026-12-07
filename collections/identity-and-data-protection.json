@@ -2,8 +2,9 @@
   "id": "identity-and-data-protection",
   "title": "Identity and data protection",
   "kind": "problem-area",
-  "description": "Recipes for matching and standardising identities and for classifying and masking personal data.",
+  "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for keeping access entitlements in step with HR.",
   "members": [
+    "entitlement-table-refresh",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
     "pii-classification-and-masking"

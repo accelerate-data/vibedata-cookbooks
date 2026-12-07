@@ -1,0 +1,107 @@
+---
+id: entitlement-table-refresh
+title: Refresh the entitlement table from HR, list every access change, hold mass removals and fail closed when stale
+trigger:
+  - People change role or org unit, or leave, and the table that says who may see what is not updated, so access outlives the job.
+  - Nobody can list who gained or lost access in a refresh, or why, before it takes effect.
+  - The HR feed stopped or came back incomplete and the entitlement table was rebuilt on it anyway, or kept serving old grants as if current.
+description: Rebuild the table that says which entitlement each person holds from the HR extract and the approved rules, list each person's gain or loss with its approved reason, set aside people the extract cannot place, hold a refresh that removes too much, and serve what the approved fail-closed rule says when the extract is stale.
+pitch: Keep who-may-see-what in step with HR, show every access change, hold mass removals and fail closed when the HR feed is stale.
+job_category: maintain
+area: governance-cost
+readiness: supported
+function:
+  - cross-functional
+domain_objects:
+  - entitlement_table
+  - hr_extract
+  - access_change
+  - manual_grant
+  - freshness_gate
+  - held_refresh
+works_with:
+  platforms:
+    - duckdb_local
+    - motherduck
+    - fabric_lakehouse
+    - fabric_warehouse
+    - redshift
+    - databricks
+  tools:
+    - dbt
+qualifiers:
+  - Needs full HR snapshots of the people in scope; a change-only feed must first be landed as a full population.
+  - Needs a person key, a measurable extract time and the attributes entitlements follow.
+  - The attribute-to-entitlement map may be captured as editable data during the run.
+  - Protects only work judged in the same build; how often builds run is outside this Recipe.
+  - Freshness gates for other sources belong to source-freshness-sla; this judges only the extracts feeding the table.
+  - Authoring or enforcing row security from the table is outside this Recipe.
+  - Granting or revoking platform roles, and querying as other users, is outside this Recipe.
+  - Needs an entitlement table already in use; designing a new access model is outside this Recipe.
+  - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
+related:
+  - source-freshness-sla
+evidence:
+  features:
+    - capturing-requirements
+    - designing
+    - generating-dbt-model
+    - dbt-unit-testing
+    - running-dbt-in-sandbox
+    - verifying
+  evals: []
+---
+
+## Prompt
+
+Refresh <entitlement_table>, which says which <entitlement> each person may use, from <hr_extract> and the approved map from HR attributes to entitlements, so it stays right after reorgs, role moves and leavers, and make a stale extract fail closed. Include manual grants from <manual_grants> where there are any and the approved rules allow them. Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Deliver the refreshed table, a change list with one row per table key and change and its approved reason, a verdict on each extract's freshness naming the extract, its age and the limit it was judged against, the people set aside or out of scope with their reason, and a record of each held refresh and any approval that released it, kept as approved.
+
+## Verified by
+
+- After an applied refresh the table equals what is derived independently from the extracts, the approved map, the accepted manual grants and the approved rules, at the approved grain with no duplicate key, and holds no entitlement that neither the map nor an accepted manual grant gives.
+- Every difference between the table before and after a refresh is in the change list as one row per table key, such as person, entitlement and scope, and change, with one reason from the approved set; applied gains and losses reconcile to the before and after tables.
+- In an applied refresh a leaver as the approved rule defines it holds nothing once any approved grace period ends, apart from what the approved manual-grant or set-aside rule keeps, each listed with its reason; a mover holds what the approved rule gives, each change listed.
+- Each extract's age comes from the approved extract time and is judged against the approved fail limit and any warn limit; a missing, future or zoneless time and an age exactly on a limit follow the approved rules; a warning age has its own message; an age that cannot be measured is never fresh.
+- An extract past its fail limit with no approved release fails closed: the table serves what the approved rule says, never the previous grants as if current, work that reads the table stops where a build judges it, and the verdict names the extract, its age, its limit and any release.
+- A stale extract is reported stale, not as a size hold; what releases it follows the approved rule. After a stale run a fresh extract, unless held, restores the table; the change list shows each entitlement regained, and each held before the stale run and not regained, with its reason.
+- A refresh past the approved size limit, on the approved base, is held as approved: the table keeps what the approved hold rule keeps, never previous grants on a stale extract, the change list marks each held change not applied, and only a recorded approval meeting the approved rule releases it.
+- Each manual grant follows the approved rule on owner, expiry, effect and people the extract does not hold; one the rule rejects, such as an expired grant, is listed with its reason, and none is silently granted or dropped.
+- People the approved rules cannot place, such as duplicates, a missing identifier or an unmapped attribute value, and people the approved scope leaves out, are shown or counted with their reason as approved, never given a guessed or broad entitlement; their existing grants follow the approved rule.
+- An extract the approved completeness evidence shows incomplete is handled as approved and never applied as complete, and one with no such evidence is reported unproven complete; a run that fails partway is reported failed and leaves only what the approved fail-closed rule allows.
+- Rerunning on the same extract, manual grants and refresh instant changes nothing; a later instant changes only what approved time rules move, such as age, expiry, grace or effective dates, each listed; one refresh instant judges the run.
+- The result states which builds must run the refresh and the gate and how often, and what the gate would do on the current data before release; where the run definition is in scope those builds judge the extract, otherwise it is a cutover or unverified requirement.
+
+## Agent guidance
+
+### Instructions
+
+Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Read the extracts and the map as landed and note what each carries: person keys, repeated keys, terminations with and without dates, rehires, attribute values the map lacks, and the extract time. Agree the rules the requirements leave open with the user before writing. Keep a copy of what the table held after each run, where and as long as approved, so the next refresh is measured against it, and read one refresh instant for the whole run. Derive the expected table and change list independently of the models, build them, and reconcile the change list to the before and after tables. Exercise a stale extract, a warning-age extract, a refresh that would remove too much and its approved release, a rerun and a recovery after a stale run, and state what each branch left. Run the gate against the current data to report what it would do before release.
+
+### Compose
+
+- capturing-requirements
+- designing
+- generating-dbt-model
+- dbt-unit-testing
+- running-dbt-in-sandbox
+- verifying
+
+### Ask first
+
+- If unresolved, which people and entitlements are in scope, what is the entitlement's grain, which HR attributes map to it, are any entitlements never granted from HR, and which people are left out, such as contractors or service accounts, with what happens to grants they hold?
+- If unresolved, what is the person key, which identity does the table publish to its consumers, such as a login, and how is each HR person linked to it; may one person hold several positions and how do they combine; and is a duplicate the same key, the same login, or both?
+- If unresolved, which extract time defines age, what are the warn and fail limits, is an age exactly on a limit inside it, and how are a missing, future or zoneless time treated? What shows an extract is complete, and is an incomplete one stopped like a stale one or held?
+- If unresolved, what does the table serve when an extract is stale: nothing, a named minimum, or the last good rows marked and blocked, and which work stops? Which builds must run the refresh and gate, how often, and is that run definition part of this work?
+- If unresolved, when is a refresh held for size: removals, gains or both, what share, on which base, and does a hold keep all prior rows or still apply leavers? Who may approve a held refresh, and what must it record? May anyone release a stale extract: who, recording what, for how long?
+- If unresolved, which date makes a hire, move or termination take effect and in which time zone, how are future-dated, backdated and rehired changes treated, and who is a leaver: a date reached, no date or absent? Is there a grace period, and what of a mover's old entitlements?
+- If unresolved, what are the manual grants or exceptions: which record, what owner and expiry, do they add to or replace HR access, and what happens to one for a leaver or for someone the extract does not hold?
+- If unresolved, what happens to people set aside or out of scope: are they listed or only counted, and do they keep or lose prior grants? Which change reasons apply, and where and how long may the change list, set-aside list, held-refresh records and prior-state copy be kept?
+
+### Guardrails
+
+- Do not choose or apply a limit, share, leaver rule, grace period, exception rule, fail-closed behaviour, completeness check or approver without approval; explain the alternatives if asked.
+- Do not serve the previous grants as current after an extract passes its fail limit, treat an extract whose age cannot be measured as fresh, or let anything release a stale extract other than the approved release, if any.
+- Do not guess a person's entitlement from a missing or unmapped field, and do not grant an entitlement the approved rules mark as not grantable.
+- Do not drop a change from the list, report a held, failed or partly applied refresh as applied, or report a run as protecting work its gate did not stop.
+- Do not commit HR data, manual-grant or approval records, the change list, the set-aside list or the prior-state copy naming people to the repository unless approved.
+- Do not extend into authoring row security policies, granting or revoking platform roles, or fixing the HR feed.
