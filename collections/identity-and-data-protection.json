@@ -6,7 +6,7 @@
   "members": [
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
-    "pii-classification-and-masking",
-    "row-security-from-entitlement-table"
+    "row-security-from-entitlement-table",
+    "pii-classification-and-masking"
   ]
 }
