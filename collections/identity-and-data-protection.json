@@ -5,6 +5,7 @@
   "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for reviewing who can access data.",
   "members": [
     "access-review-pack",
+    "governance-tag-driven-access-policies",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
     "pii-classification-and-masking"
