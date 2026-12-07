@@ -55,7 +55,7 @@ Add an automatic AI review to this repository's CI: for every <in_scope_pull_req
 - An identical re-run posts no second review. Unless approved, a re-run or content-unchanged commit never replaces a blocking or failed verdict. A changed commit, or a re-run the approved rules allow, is judged by the current base guide, so a changed severity changes its verdict.
 - For each approved target branch, the approved review settings are applied, read back or reported unconfirmed. Where they make this approval the only one required, a clean pull request becomes mergeable once its other checks pass, merging itself only where approved; otherwise it is unproven.
 - A person's request for changes blocks a change the review approved. As the approved settings allow, whoever the approved rules name can approve and merge a change the review did not approve, dismissing the review's request for changes where one was posted.
-- Only the review running from the protected base can post an approval that counts. An independent case in which a pull request adds a workflow that approves it under the approving identity leaves it unmergeable, and added code cannot obtain that credential.
+- Under the approving identity, only the review running from the protected base can post an approval that counts: an independent case in which a pull request adds a workflow approving it under that identity, with no person approving, leaves it unmergeable, and added code cannot obtain that credential.
 - Cases run with a stand-in model or host prove only the verdict, binding and failure rules; the review's live run on a real pull request and its mergeability stay reported as unproven until one is observed.
 
 ## Agent guidance
