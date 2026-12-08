@@ -55,7 +55,7 @@ For each change to <changed_relations> or to the policies, grants or roles over 
 
 ## Verified by
 
-- Each approved role has, per relation in scope, a reading taken as that role on the change under review once its access changes took effect: the scope of rows it reaches, the columns it can select and whether each is masked; one not taken is recorded unavailable with the platform's reason.
+- Each approved role has, per relation in scope, a reading taken as that role, shown acting as it, on the change under review once its access changes took effect: rows it reaches, columns it can select and masks, or a denial as no access; one not taken is unavailable with the platform's reason.
 - A role or relation that is unavailable or missing from the capture fails the gate naming it, unless an approved exception lists it unproven, which is never read as no change; a truncated, stale or malformed capture fails the gate as unjudgeable, with the reason, and lists no differences.
 - The approved baseline holds each role's reach and columns per relation with the policies, predicates, masks, grants, role members and column types, taken from the platform's answers, and only an approved change edits it; where none may be kept, the gate says it has no comparison and passes nothing.
 - A dropped or disabled row-security policy fails unless approved or the approved rule counts no movement from it, naming the policy and each role whose reach moved, approved and current side by side; a role it never affected is not named.
