@@ -94,7 +94,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - Do not put a person, region or unit in the policy's predicate; an approved bypass is held as a record or a platform role.
 - Do not give a restricted identity access to the entitlement or membership records unless approved.
 - Do not claim what a person reads from the policy text, a derived reading or a stand-in; only a query as that identity shows it, and a read filter is not write control.
-- Do not apply the policy, run grants or alter roles unless applying is approved, and do not leave secured rows unfiltered during a re-apply unless approved.
+- Do not apply the policy, run grants or alter roles unless applying is approved, or leave rows unfiltered during a re-apply unless approved; any change tried as a test identity must not persist: try it only where it is undone, such as in a rolled-back transaction, else leave it unproven.
 - Do not change what an identity reads through an existing filter, view or policy beyond the approved changes, and do not retire one unless approved.
 - Do not take a privileged login's view as a test identity's reading, leave an impersonation or session in effect after a reading, or keep a login's credential in the repository; record who each reading ran as.
 - Do not copy clear row values or queried results into the repository unless approved.
