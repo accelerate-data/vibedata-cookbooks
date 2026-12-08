@@ -62,8 +62,8 @@ Prune <semantic_model>: list every measure with the readers found in <reader_sco
 ## Verified by
 
 - Every measure appears with its readers found, the places searched and one disposition: removed, kept with a reason, unproven, or flagged deprecated with its earliest removal point; measures outside the approved scope are shown or counted with their reason and unchanged.
-- Each removed measure shows that nothing in the approved reader scope reads it, or that its approved replacement returns the same figures on the approved comparison; a measure whose replacement differs is not removed unless the approved rule allows it, and the difference is named.
-- The record shows, per removed measure, the deprecation flag a reader of the model meets, the measure still declared and queryable at the re-check, and the re-check of its readers before the removal; a removal without that sequence fails.
+- Each removed measure shows that nothing in the approved reader scope reads it, that its approved replacement gives the same figures on the approved comparison, or that the approved in-use rule allowed it, each reader named; a differing replacement counts only where approved, its difference named.
+- The record shows, per removed measure, the deprecation flag a reader of the model meets, the measure still declared and queryable at the re-check, the re-check of its readers before the removal, and the removal no earlier than its approved removal point; a removal without that sequence fails.
 - Each kept metric returns the same figures after as before, on the same data state, at the approved grains and precision; an earlier difference from its independent value is sized and named, not fixed here, and a shape the model cannot query keeps its independent value and refusal.
 - Each kept metric's figures are shown beside a value derived independently from the sources and approved definitions; no kept metric's definition, description or binding differs, except a reader the user approved moving, which still resolves and returns the same figures or its approved difference.
 - No mart, contract or seed is edited to clear a removal; a reader left broken by an approved removal, or a check that fails because of it, is named with its cause and reported failing, never muted.
@@ -101,7 +101,7 @@ Inherit the Intent's repository, platform, Domain, marts and approved requiremen
 ### Guardrails
 
 - Do not treat the absence of a usage log as proof that nobody reads a measure; removal on searched-scope evidence alone follows the approved rule and states the limit.
-- Do not remove a measure before it was flagged deprecated and its readers re-checked.
+- Do not remove a measure before it has been flagged deprecated for the approved period and its readers re-checked.
 - Do not count a reader of a different object that shares the measure's name as a reader of the measure unless the reason is listed.
 - Do not change a kept metric, a mart, a contract or a seed, or a reader unless the user approved moving it, to make a removal pass.
 - Do not merge a removed measure into a differently defined successor so a number changes under a surviving name.
