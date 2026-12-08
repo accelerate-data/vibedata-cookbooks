@@ -66,10 +66,10 @@ Change <mart> as requested, <mart_change> such as a renamed column, an added fie
 
 ## Verified by
 
-- The mart change and every artifact that states its shape land as one change, and a search of every approved surface finds no reference to the old shape except one approved as unrelated or left to its owner, or an approved alias equal to the new column on every row and flagged deprecated.
+- The mart and every artifact stating its shape move in one change, and a search of the approved surfaces finds no reference to the old shape except one shown at its location to mean something else or left to its owner, or an approved alias equal to the new column on every row and flagged deprecated.
 - A renamed or added column equals its approved source or derivation on every row under the approved null, zero and invalid-value treatment, each treated row shown, and stored rows that cannot be rebuilt follow the approved backfill, rebuild or null.
-- A changed grain places or sets aside each old row as approved, set-aside rows counted and listed with their reason, additive measures tying to the old total plus the set-aside amount, and row count, key uniqueness and carried measures equal an independent derivation.
-- Each declared metric has figures before the change and after, from one data state and as-of date at approved grains and precision; the before figure is compared with the approved expected values, or reported unproven where none is approved; a moved figure is tied to the change and needs approval.
+- A changed grain places or sets aside each old row as approved, set-aside rows counted and listed with their reason, additive measures plus the set-aside amount tying to the old total, and row count, key uniqueness and carried measures equal an independent derivation.
+- Each declared metric has before and after figures, or the same refusal, from one data state and as-of date at approved grains and precision, else unproven without an unchanged state; before figures are checked against approved expected values or unproven; a move is tied to the change and approved.
 - Each metric the model can compile equals a value derived independently from the source records under the approved definition, and a shape it refuses keeps its independent value and refusal; an earlier difference is sized and named, not fixed here, and fixing it belongs to the audit Recipe.
 - No metric name, definition, population, binding or compile status differs except as approved; a renamed or new metric shows its relation to the old one and its independent value, and a held or owner-pending metric is listed with its reason, before figure and independent value, not served as moved.
 - Each reader of what changed found in the approved search, such as other models, metrics, saved queries, report definitions, tests and contracts, is moved as approved or reported to its owner with its effect, and readers outside the searched scope are stated unseen.
@@ -115,7 +115,7 @@ Inherit the Intent's repository, platform, Domain, marts and approved requiremen
 - Do not rename or remove a column a published contract names without the approved version move and the owner's approval of the breaking change.
 - Do not declare a new governed metric because a new field exists unless the owner approved that published promise.
 - Do not take a passing model validation as proof that a renamed binding still returns figures.
-- Do not capture the before figures after the first change, or from the changed code.
+- Do not take the before figures from the changed code or from a data state the change already touched.
 - Do not hand-edit a generated test or artifact; regenerate it from its source by the repository's own check.
 - Do not count a check that fails at the base as fixed or caused by this change, and do not count it as a pass.
 - Do not drop or weaken a test, constraint or contract rule, or edit a mart row, a seed or a source column, to make the figures or the checks agree.
