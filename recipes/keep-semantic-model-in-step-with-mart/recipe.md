@@ -36,7 +36,7 @@ qualifiers:
   - Metric definitions come from the owner's approved wording; defining new ones is governed-metrics-in-semantic-model.
   - Removing a metric instead of moving it is a metric removal, not this Recipe's change.
   - A second relation or contract version kept beside the old one belongs to versioned-data-contract-cutover.
-  - Drift found after a mart already changed belongs to the audit Recipe.
+  - Drift found after a mart change has shipped belongs to the audit Recipe; an unshipped change is finished here.
   - Code only; deploying to a platform's semantic layer or BI tool is outside this Recipe.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
@@ -67,7 +67,7 @@ Change <mart> as requested, <mart_change> such as a renamed column, an added fie
 ## Verified by
 
 - The mart and every artifact stating its shape move in one change, and a search of the approved surfaces finds no reference to the old shape except one shown at its location to mean something else or left to its owner, or an approved alias equal to the new column on every row and flagged deprecated.
-- A renamed or added column equals its approved source or derivation on every row under the approved null, zero and invalid-value treatment, each treated row shown, and stored rows that cannot be rebuilt follow the approved backfill, rebuild or null.
+- A renamed or added column equals its approved source or derivation on every row under the approved null, zero and invalid-value treatment, each treated row shown, and stored rows that cannot be rebuilt follow the approved backfill, recompute from kept history or null.
 - A changed grain places or sets aside each old row as approved, set-aside rows counted and listed with their reason, additive measures plus the set-aside amount tying to the old total, and row count, key uniqueness and carried measures equal an independent derivation.
 - Each declared metric has before and after figures, or the same refusal, from one data state and as-of date at approved grains and precision, else unproven without an unchanged state; before figures are checked against approved expected values or unproven; a move is tied to the change and approved.
 - Each metric the model can compile equals a value derived independently from the source records under the approved definition, and a shape it refuses keeps its independent value and refusal; an earlier difference is sized and named, not fixed here, and fixing it belongs to the audit Recipe.
@@ -102,18 +102,18 @@ Inherit the Intent's repository, platform, Domain, marts and approved requiremen
 
 - If unresolved, what is the change to the mart, a rename, an added field, a changed grain or a combination, and which semantic model, contracts, report definitions, access declarations and tests state its shape?
 - If unresolved, may a renamed or removed column keep a deprecated alias for a stated period or leave outright, who approves leaving as a breaking change for each published contract that names it, and who removes an alias at its end point?
-- If unresolved, must every metric return identical figures or may one move where intended, who approves it, how it reaches figures already published, which are the expected values, at which grains and precision, on what held-fixed data state and as-of date, and where may captured figures be kept?
-- If unresolved, what is an added field's source or derivation, how are its nulls, zeros and invalid values treated, is it sensitive, who may read it, and is it declared without a metric over it?
+- If unresolved, must every metric return identical figures or may one move where intended, who approves it, which are the expected values, at which grains and precision, on what held-fixed data state and as-of date, and where may captured figures be kept?
+- If unresolved, what is an added field's source or derivation, how are its nulls, zeros and invalid values treated, is it sensitive, and who may read it?
 - If unresolved, how does a changed grain map an old row's measures, place or set aside records that cannot be placed, and read non-additive measures, and is an affected metric renamed, declared new, held or put to the owner?
-- If unresolved, how do stored rows that cannot be rebuilt from sources, such as snapshots, history and incremental tables, take the new shape, by backfill, rebuild or null, and is a full refresh allowed?
+- If unresolved, how do stored rows that cannot be rebuilt from sources, such as snapshots, history and incremental tables, take the new shape, by backfill, recompute from kept history or null, and is a full refresh allowed?
 - If unresolved, which versioning rule moves a touched contract's version, and which changes count as breaking?
 - If unresolved, which places may be searched for readers, such as other models, saved queries, report definitions, tests or a usage log, may a found reader be moved here or only reported to its owner, which platform model definitions follow, and is an unsearched reader accepted as unseen?
 
 ### Guardrails
 
 - Do not change a metric's name, definition or population to keep its figure unchanged, or let a moved figure sit under an unchanged name unless the move is approved and shown as moved.
-- Do not rename or remove a column a published contract names without the approved version move and the owner's approval of the breaking change.
-- Do not declare a new governed metric because a new field exists unless the owner approved that published promise.
+- Do not rename or remove a column a published contract names without the version move the approved rule requires, or retire its old name without the owner's approval of the breaking change.
+- Do not declare a metric over an added field; that new published promise belongs to governed-metrics-in-semantic-model.
 - Do not take a passing model validation as proof that a renamed binding still returns figures.
 - Do not take the before figures from the changed code or from a data state the change already touched.
 - Do not hand-edit a generated test or artifact; regenerate it from its source by the repository's own check.
