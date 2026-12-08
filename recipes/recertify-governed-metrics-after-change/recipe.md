@@ -1,6 +1,6 @@
 ---
 id: recertify-governed-metrics-after-change
-title: Keep governed-metric sign-offs current; lapse one a signalled change reaches, re-check it, and re-sign, flag or hold it
+title: Keep governed-metric sign-offs current; lapse one a counted signalled change reaches; re-check, re-sign, flag or hold it
 trigger:
   - A governed metric was signed off once against the figures the business trusts, then its formula, population, grain or a mart under it changed and nobody re-checked it.
   - Nobody can say which governed metrics are still covered by a sign-off, or what each sign-off was checked against.
@@ -74,7 +74,7 @@ Keep a sign-off record for <governed_metrics> and show readers each metric's sta
 - A re-check compares what the semantic model returns for the metric, on relations built from the revision being checked, with the approved reference figures on the same approved basis and precision, never a stored or earlier answer of its own; a stale build or basis mismatch leaves it unproven.
 - A match signs off a metric the approved scope lets be signed off, marks it matched and awaiting approval, or records it as matched only, as approved; an owner's approval shows the approver, date and result it covers, is recorded only from the approver, and ends at a later lapse or as approved.
 - A difference beyond approved tolerance, not accepted, flags the metric, sizing each differing cell; an accepted difference names its cell, size, owner, approver and date, covers up to that size only and lasts as approved; a metric whose differences are all accepted matches; all shown as permitted.
-- A cell the metric answers that the reference lacks is never signed off: it is listed as not covered or leaves the metric unproven, as approved, unless the approved rule reads that absence as zero; a reference figure the metric leaves blank is a difference unless that rule reads it as zero.
+- A cell the metric answers that the reference lacks is never signed off: it is listed as not covered or leaves the metric unproven, as approved, unless the approved empty-value rule says the pair matches; a reference figure the metric leaves blank is a difference unless that rule says so.
 - A sign-off covers only the approved grains and slices its reference holds and states what it does not cover; the metric stays unproven where the approved rule requires full coverage, and an unreadable metric is unproven with its refusal recorded.
 - Re-checks and sign-off expiry follow the approved cadence; an entry changes only with its status or what it rests on, a due re-check's data state and date included; a failed or stopped run keeps lapses it found, else leaves record and reader status as they were or marks touched entries incomplete.
 - No metric definition, mart's logic or reference figure is altered; the report counts each standing difference and gap with its cause where evident, else as unexplained, and names each kind of counted change no approved signal shows, such as an edit to data a population reads, as not detected.
@@ -83,7 +83,7 @@ Keep a sign-off record for <governed_metrics> and show readers each metric's sta
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain, semantic model, marts and approved requirements, and resolve only the semantics they leave open. Read the metric definitions and the relations beneath them from the compiled project at the revision built on the platform, and work out each metric's footprint from the columns it reads, following lineage to the approved reach; read a derived metric through its operands and treat an empty footprint as leaving the metric unproven. Compare each footprint and approved signal with the record, lapse each metric a counted change reached and name the part, re-check every metric the approved cadence makes due over the approved grains and slices the reference covers, write only entries whose status or what they rest on changed, a due re-check's data state and date included, and write lapses to the record and the status readers see first, then replace the record whole and bring that status in step, so a failed run leaves both as they were but for lapses it found.
+Inherit the Intent's repository, platform, Domain, semantic model, marts and approved requirements, and resolve only the semantics they leave open. Read the metric definitions and the relations beneath them from the compiled project at the revision built on the platform, and work out each metric's footprint from the columns it reads, following lineage to the approved reach; read a derived metric through its operands and treat an empty footprint as leaving the metric unproven. Compare each footprint and approved signal with the record, lapse each metric a signalled counted change reached and name the part, re-check every metric the approved cadence makes due over the approved grains and slices the reference covers, write only entries whose status or what they rest on changed, a due re-check's data state and date included, and write lapses to the record and the status readers see first, then replace the record whole and bring that status in step, so a failed run leaves both as they were but for lapses it found.
 
 ### Compose
 
@@ -109,7 +109,7 @@ Inherit the Intent's repository, platform, Domain, semantic model, marts and app
 ### Guardrails
 
 - Do not change a metric, mart, semantic definition or reference figure to make a number agree, and do not mark a metric signed off except on a matching re-check and, where the approved rule requires it, the approver's own recorded approval.
-- Do not sign off a metric on a figure the reference does not hold, a grain or slice it does not cover, or an earlier stored result; a missing figure is never a match unless the approved rule reads that absence as zero.
+- Do not sign off a metric on a figure the reference does not hold, a grain or slice it does not cover, or an earlier stored result; a missing or blank figure is never a match unless the approved empty-value rule says so.
 - Do not compare a metric with its own earlier output, or let the re-check's own definition stand as the reference.
 - Do not re-check a metric on relations not built from the revision being checked, or record a result for a revision that was not built and checked.
 - Do not withhold, hide or remove a metric without a current sign-off from readers, or show it as signed off; report its status.
