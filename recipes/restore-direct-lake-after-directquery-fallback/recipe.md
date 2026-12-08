@@ -3,7 +3,7 @@ id: restore-direct-lake-after-directquery-fallback
 title: Restore Direct Lake mode on a semantic model that fell back to DirectQuery or failed to refresh
 trigger:
   - Reports on a Direct Lake semantic model have slowed, and nobody can say whether its queries still run in Direct Lake or have fallen back to DirectQuery.
-  - A Direct Lake model has failed to refresh, or its tables are unframed, and reports show stale or missing data.
+  - A Direct Lake model has failed to refresh, or its tables are unframed, and its queries no longer run in Direct Lake or fail.
   - A gold table was swapped for a view, or row-level or object-level security was added at the SQL endpoint, and the model got slower afterwards.
   - Data growth pushed a table past a capacity limit and the model now reads through DirectQuery.
 description: Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with values unchanged.
@@ -52,7 +52,7 @@ Restore Direct Lake mode on <semantic_model> in <workspace>, which has fallen ba
 
 ## Verified by
 
-- Each affected table or query has one named cause, backed by the platform's own evidence for it, such as the query mode it was served in, the failure message or the measured size against the limit; a cause that no evidence shows is listed as unconfirmed, never assumed.
+- Each affected table or query has each of its causes named, backed by the platform's own evidence for it, such as the query mode it was served in, the failure message or the measured size against the limit; a cause that no evidence shows is listed as unconfirmed, never assumed.
 - Before anything changes, a baseline records for each acceptance query the mode it ran in, its returned values and its timing, so that the fix is compared with what ran before and not with a recollection.
 - Where deploying and refreshing the fixed model is approved, each acceptance query is shown running in Direct Lake on the deployed model; otherwise each is reported unproven and the model is not reported restored.
 - Each query the platform still serves in DirectQuery, or that fails, after the fix is listed with its remaining cause and owner; a query shown only to run faster is not shown to run in Direct Lake.
