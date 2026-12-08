@@ -10,6 +10,7 @@
     "governed-metrics-in-semantic-model",
     "trace-governed-metric-to-sql-and-sources",
     "fabric-direct-lake-semantic-model",
-    "audit-semantic-model-against-sql-and-warehouse"
+    "audit-semantic-model-against-sql-and-warehouse",
+    "restore-direct-lake-after-directquery-fallback"
   ]
 }
