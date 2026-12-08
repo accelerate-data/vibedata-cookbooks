@@ -1,13 +1,13 @@
 ---
 id: recertify-governed-metrics-after-change
-title: Keep a governed-metric sign-off record that lapses when a counted change reaches the metric
+title: Keep governed-metric sign-offs current, lapsing one a counted change reaches, then re-checking it to re-sign or flag it
 trigger:
   - A governed metric was signed off once against the figures the business trusts, then its formula, population, grain or a mart under it changed and nobody re-checked it.
   - Nobody can say which governed metrics are still covered by a sign-off, or what each sign-off was checked against.
-  - A mart column changed upstream and it is unclear which governed metrics it reaches.
-  - A metric's definition or inputs changed and its sign-off was not re-checked, so it still says the metric matches the figures it was signed off against.
-description: Keep a record of which governed metrics are signed off and what each rests on. On each run, lapse the sign-off of a metric reached by a change the approved rule counts, re-check every metric not signed off against the approved reference figures, and re-sign it as the approved rule says, with its evidence, or flag it with the size of each difference.
-pitch: Keep a record of which governed metrics are signed off, lapse a sign-off a counted change reached, and re-check it.
+  - A mart column changed upstream and nobody can say which signed-off metrics it put out of date.
+  - Readers cannot tell whether a governed metric they use is still signed off.
+description: Keep a record of which governed metrics are signed off and what each rests on, and show readers each metric's status. On each run, lapse the sign-off of a metric a change the approved rule counts reaches, re-check each metric due against the approved reference figures, and re-sign it as approved, with its evidence, flag it with each difference sized as permitted, or leave it unproven.
+pitch: Keep a record of which governed metrics are signed off, show readers their status, lapse a sign-off a counted change reached, and re-check the metric.
 job_category: maintain
 area: semantic-layer
 readiness: planned
@@ -15,8 +15,9 @@ function:
   - cross-functional
 domain_objects:
   - governed_metric
+  - semantic_model
   - metric_signoff
-  - metric_footprint
+  - data_lineage
   - reference_figure
   - metric_reconciliation
 works_with:
@@ -32,17 +33,20 @@ works_with:
     - ossie
 qualifiers:
   - Needs governed metrics in a semantic model over built marts, and owner-named reference figures.
-  - Creates the record on the first run where none exists.
-  - Planned until the semantic model holds metric certification readers see; here the sign-off is a record beside it.
+  - Needs the owner's sign-off practice; the first run records the sign-offs it holds or approves.
+  - Planned until the semantic model can show readers a metric's sign-off status; the evidence record sits beside it.
   - Defining a metric belongs to governed-metrics-in-semantic-model.
   - A one-time model audit belongs to audit-semantic-model-against-sql-and-warehouse.
   - Tracing one metric's lineage belongs to trace-governed-metric-to-sql-and-sources.
-  - It reports lapses only; fixing a metric or mart, and withholding readers' access, are outside it.
-  - Intended on all six platforms; checked against duckdb_local only, the other five unassessed.
+  - Explaining why a flagged metric differs belongs to explain-report-number-differences.
+  - It records, re-checks and reports; fixing a metric or mart, and withholding readers' access, are outside it.
+  - The record-beside path assessed on duckdb_local only; no listed platform runs the complete outcome yet.
 related:
   - governed-metrics-in-semantic-model
   - audit-semantic-model-against-sql-and-warehouse
   - trace-governed-metric-to-sql-and-sources
+  - explain-report-number-differences
+  - prove-dbt-change-safe
   - bi-calculations-to-governed-metrics
 evidence:
   features:
@@ -50,6 +54,7 @@ evidence:
     - running-dbt-in-sandbox
     - capturing-requirements
     - designing
+    - planning
     - executing-the-plan
     - verifying
   evals: []
@@ -57,28 +62,28 @@ evidence:
 
 ## Prompt
 
-Keep a sign-off record for <governed_metrics> and, on each run, lapse the sign-off of any metric a change the approved rule counts has reached, then re-check every metric not signed off against <reference_figures> and re-sign, hold or flag it as approved. Inherit the Intent's context and approved requirements; resolve only what they leave open. Deliver one entry per in-scope governed metric stating its status, what it rests on (definition, population, grain, the relations and columns it reads down to the sources, its reference figures and their scope, the result and its date, as far as the approved rule lets them be recorded) and the change that reached it. A re-check matching the approved reference within approved tolerance, basis and precision re-signs the metric or marks it matched and awaiting approval, as approved; a difference beyond tolerance that is not an accepted one leaves it flagged or unproven, with sizes and causes found. A signed-off metric that no counted change, approved re-check or approved expiry reaches keeps its entry untouched, and a run with nothing changed writes nothing the approved rule does not require. Change no metric, mart or reference figure.
+Keep a sign-off record for <governed_metrics> and show readers each metric's status; on each run, lapse the sign-off of any metric a change the approved rule counts has reached, then re-check every metric due against <reference_figures> and re-sign, hold or flag it as approved. Deliver a run report and one entry per in-scope governed metric stating its status, what it rests on (definition, population, grain, the relations and columns it reads toward the sources, the revision and data state checked, its reference figures and their scope, the result and its date, as far as the approved rule lets them be shown) and the change that reached it. A re-check matching the reference within approved tolerance, basis and precision signs off a metric the approved scope lets be signed off, or marks it matched and awaiting approval, as approved; a difference beyond tolerance that is not accepted leaves it flagged, with sizes and causes found as permitted. A signed-off metric no counted change, approved re-check or expiry reaches keeps its entry untouched, and a run with nothing changed writes nothing. Change no metric definition, mart or reference figure.
 
 ## Verified by
 
 - The record has one entry per in-scope governed metric with status, scope and basis; an excluded metric is listed with its reason, one in only the model or only the record is reported, and a rename or retirement keeps or drops the sign-off as the approved identity rule says.
-- Each entry names its definition, population, grain, the relations and columns it reads to the sources, its result and date, with figures, values, sizes and cell identities shown as approved; each named item exists in the built project; reading nothing is a fault.
-- A change the approved rule counts and a signal shows lapses the metric it reaches, also through a relation beneath it, found by following what it reads, not its text, and names the changed part; a change the rule does not count lapses nothing.
-- A metric built on another lapses naming the operand that lapsed it, as approved; a metric no counted change reached keeps its entry; a change the rule counts but no signal shows, or a footprint ending before the sources, is recorded with where and why and stated as not detected.
-- A re-check compares recomputed values with the approved reference figures on the same approved basis and precision, never with a figure stored in the record; a basis mismatch is reported as one, and the verdict never depends on a stored result.
-- A match re-signs the metric or marks it matched and awaiting approval, as approved; an approval shows approver, date and the result it covers, and ends at a later lapse.
-- A difference beyond approved tolerance, not an accepted one, leaves the metric flagged with its size at each differing cell as permitted; an accepted difference names its cell, size, owner, approver and date and covers only that size; a metric with only accepted differences shows signed off, listed.
-- A cell the metric answers that the reference lacks is never signed off: it is listed as not covered or leaves the metric unproven, as approved; an unreadable metric is unproven with its refusal recorded; a reference figure where the metric answers nothing is a difference unless approved as zero.
-- A sign-off covers only the approved grains and slices its reference holds and states what it does not cover, and the metric stays unproven where the approved rule requires full coverage.
-- A metric not signed off is re-checked every run unless approved otherwise; a sign-off the rule expires or re-checks on schedule changes as it says, and no other entry is rewritten unless its outcome changes, so an unchanged run writes nothing else.
-- No metric, mart, semantic definition or reference figure is altered and the only artifact written is the record; where a copy is approved to show detection it is discarded and the platform's relations remain as built, and where none is approved detection is reported unproven.
-- The report counts each standing difference and gap with its cause and states each kind of change it does not detect, such as an edit to data a population reads, or drift in a signed-off metric's data, unless the approved rule has them re-checked.
+- Each current in-scope entry names its definition, population, grain, the relations and columns it reads to the approved reach, the revision and data state checked, and its result and date, each shown as approved; each named item exists in the built project; reading nothing is a fault.
+- Readers see each in-scope metric's current status where they read it, as approved and in step with the record; a lapsed, flagged or unproven metric stays readable with that status and never shows as signed off.
+- A change the approved rule counts and a signal shows lapses the metric it reaches, also through a relation beneath it, found by lineage, and names the changed part; a change the rule does not count lapses nothing.
+- A metric built on another lapses naming the operand that lapsed it, as approved; a kind of counted change no approved signal shows is stated as not detected; a footprint stopping short of the approved reach is recorded with where and why and keeps or loses the sign-off as approved.
+- A re-check compares values recomputed on relations built from the recorded revision with the approved reference figures on the same approved basis and precision, never with a stored figure or result; a stale build or a basis mismatch leaves the metric unproven, reported as such.
+- A match signs off a metric the approved scope lets be signed off, or marks it matched and awaiting approval, as approved; an owner's approval shows the approver, date and result it covers, is recorded only from the approver, and ends at a later lapse.
+- A difference beyond approved tolerance, not accepted, flags the metric, sizing each differing cell; an accepted difference names its cell, size, owner, approver and date, covers only that size and lasts as approved; a metric with only accepted differences counts as a match; all shown as permitted.
+- A cell the metric answers that the reference lacks is never signed off: it is listed as not covered or leaves the metric unproven, as approved, unless the approved rule reads that absence as zero; a reference figure the metric leaves blank is a difference unless that rule reads it as zero.
+- A sign-off covers only the approved grains and slices its reference holds and states what it does not cover; the metric stays unproven where the approved rule requires full coverage, and an unreadable metric is unproven with its refusal recorded.
+- Each metric is re-checked, and a sign-off expires, as the approved cadence says; no other entry is rewritten unless its outcome changes; a failed or stopped run leaves the record as it was or marks each entry it touched incomplete.
+- No metric definition, mart or reference figure is altered and any copy used to show detection is discarded; the report counts each standing difference and gap with its cause where found, else as unexplained, and names each counted kind of change shown detected and each not detected.
 
 ## Agent guidance
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain, semantic model, marts and approved requirements, and resolve only the semantics they leave open. Read the metric definitions and the relations beneath them from the compiled project, and work out each metric's footprint from the columns it reads, following lineage to the sources; read a ratio through its operands and treat an empty footprint as a fault. Compare each footprint with the record, lapse what changed and name the part, re-check every metric not signed off over the grains the reference covers, and write only entries whose outcome changed. Where a copy is approved, run detection in a discarded copy of the project, data and record, changing each kind of counted change the model can exercise, and confirm that the metrics the approved rule says it reaches lapse and no others, the live record is unchanged and a rerun on the repository's own build writes nothing; a kind it cannot exercise is stated as not demonstrated.
+Inherit the Intent's repository, platform, Domain, semantic model, marts and approved requirements, and resolve only the semantics they leave open. Read the metric definitions and the relations beneath them from the compiled project at the revision built on the platform, and work out each metric's footprint from the columns it reads, following lineage to the approved reach; read a ratio through its operands and treat an empty footprint as a fault. Compare each footprint with the record, lapse what changed and name the part, re-check every metric the approved cadence makes due over the grains the reference covers, write only entries whose outcome changed, replacing the record whole so a failed run leaves it as it was, and bring the status readers see in step. When the record is set up, or the approved rule, its signals or the checker change, show detection where a copy is approved: in a discarded copy of the project, data and record, make each kind of counted change the model can exercise and confirm that only the metrics it reaches lapse and the live record is unchanged; state a kind it cannot exercise as not demonstrated.
 
 ### Compose
 
@@ -93,21 +98,21 @@ Inherit the Intent's repository, platform, Domain, semantic model, marts and app
 ### Ask first
 
 - If unresolved, which governed metrics are in scope (is a metric never signed off listed, signed off for the first time or left out), which are excluded and why, how is a rename recognised (stable id or name), does it inherit the sign-off, and is a retired metric kept as history or removed?
-- If unresolved, which reference figures and window does each metric answer to, who owns them, to what precision and tolerance and on what basis (as-of date, unit, currency or rate, entity), and what does an empty or zero-denominator value show on either side?
-- If unresolved, may an accepted difference stand beside a sign-off, listed with its owner, and who approves it?
-- If unresolved, what counts as a change reaching a metric (its formula, population or grain, a column it reads to the sources, a relation's rows, filter, join or grain, an amended reference, an operand) and by what signal; does a rename, description or edit to data a population reads count?
-- If unresolved, where is the record kept, who reads it, may figures, differing values, sizes or cell identities appear in it and for how long, how long is retired history kept, and which environment may be built to show detection and for how long, or is detection reported unproven?
-- If unresolved, does a matching re-check re-sign a metric on its own or wait for an owner's approval, who may give it, and who is told of a lapse, flag or unproven metric: the record only, or named people?
-- If unresolved, is a signed-off metric re-checked every run, only when a counted change reaches it, or on a schedule, does a sign-off expire, and what does the record show for a standing difference: reference amended, metric changed by its owner, or left flagged?
-- If unresolved, which grains and slices must a sign-off cover, is a metric signed off over those its reference holds with the rest not covered, or does it stay unproven without full coverage?
+- If unresolved, which reference figures and window does each metric answer to, who owns them, to what precision and tolerance and on what basis (as-of date, calendar and time zone, unit, currency or rate, entity), and what does an empty, absent or zero-denominator value show on either side?
+- If unresolved, may an accepted difference stand beside a sign-off, listed with its owner, who approves it, and does it survive a later lapse or expire?
+- If unresolved, what counts as a change reaching a metric (its formula, population or grain, a column it reads, a relation's rows, filter, join or grain, an operand, an amended reference or approved rule) and by what signal; do a description or an edit to data a population reads count?
+- If unresolved, where may the record and any copy of the reference figures live, who reads them, may figures, sizes, cell identities or restricted names appear, how long is each kept, retired history included, and which environment and data state may be built to re-check or show detection?
+- If unresolved, does a matching re-check sign a metric off on its own or wait for an owner's approval, who may give it, and how do readers see a metric's status where they read it?
+- If unresolved, how often is a metric re-checked, signed off or not (every run, only when a counted change reaches it, or on a schedule), does a sign-off expire, and is a standing difference left flagged or marked awaiting an owner's amended reference or metric?
+- If unresolved, which grains and slices must a sign-off cover, with the rest not covered or the metric unproven, how far toward the sources must a footprint reach, and may a metric whose footprint stops short keep its sign-off with the gap stated?
 
 ### Guardrails
 
-- Do not change a metric, mart, semantic definition or reference figure to make a number agree, and do not edit a record entry by hand to sign a metric off.
-- Do not sign off a metric on a figure the reference does not hold, a grain or slice it does not cover, or an earlier stored result; a missing figure is never a match.
+- Do not change a metric, mart, semantic definition or reference figure to make a number agree, and do not mark a metric signed off except on a matching re-check and, where the approved rule requires it, the approver's own recorded approval.
+- Do not sign off a metric on a figure the reference does not hold, a grain or slice it does not cover, or an earlier stored result; a missing figure is never a match unless the approved rule reads that absence as zero.
 - Do not compare a metric with its own earlier output, or let the checker's own definition stand as the reference.
-- Do not accept a green check without confirming what it examined; a check that cannot fail proves nothing.
-- Do not withhold, hide or remove a lapsed metric from readers; report the lapse.
+- Do not re-check a metric on relations not built from the revision its entry records, or record a result for a revision that was not built and checked.
+- Do not withhold, hide or remove a lapsed, flagged or unproven metric from readers, or show it as signed off; report its status.
 - Do not claim to detect a change it cannot see, such as an edit to master data a population reads that the approved rule leaves out; state the limit.
 - Do not change the repository's own files or the platform to show detection; make a demonstration change only in an approved discarded copy, and leave the platform's relations as built.
-- Do not write the record, a compared figure or a cell identity anywhere but the approved location, or keep one beyond the approved retention.
+- Do not write the record, a copy of the reference figures, a compared figure or a cell identity anywhere but the approved location, or keep one beyond the approved retention.
