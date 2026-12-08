@@ -5,8 +5,8 @@ trigger:
   - A semantic model has collected measures over several changes, nobody can say which ones anything still reads, and nobody dares delete them.
   - A newer governed metric was meant to replace an older measure, and the old one is still declared next to it.
   - Someone must remove a published measure and needs to show who reads it, what replaces it, and that the remaining metrics still return the same figures.
-description: List every measure of a semantic model with the readers found, flag the ones the approved rules allow deprecated, re-check and remove them once the approved period has passed, keep and explain the rest, and prove each kept metric unchanged; code only, unseen readers are stated.
-pitch: Remove the semantic-model measures nothing in the searched scope reads, after flagging them, and prove every kept metric unchanged.
+description: List every measure of a semantic model with the readers found, flag deprecated the ones the approved rules allow removing and, once the approved period has passed, re-check and remove them, keep and explain the rest, and prove each kept metric unchanged; code only, unseen readers are stated.
+pitch: Remove semantic-model measures nothing in the searched scope reads or a governed metric replaces, after flagging them, and prove every kept metric unchanged.
 job_category: build
 area: semantic-layer
 readiness: supported
@@ -67,7 +67,7 @@ Prune <semantic_model>: list every measure with the readers found in <reader_sco
 - Each kept metric returns the same figures after as before, on the same data state, at the approved grains and precision; an earlier difference from its independent value is sized and named, not fixed here, and a shape the model cannot query keeps its independent value and refusal.
 - Each kept metric's figures are shown beside a value derived independently from the sources and approved definitions; no kept metric's definition, description or binding differs, except a reader the user approved moving, which still resolves and returns the same figures or its approved difference.
 - No mart, contract or seed is edited to clear a removal, and no measure a published contract names is removed; a reader left broken by an approved removal, or a check that fails because of it, is named with its cause and reported failing, never muted.
-- A measure that a metric, test, saved query or contract reads by name has that reader named and follows the approved rule for a measure in use; a same-name hit not counted as a reader is listed with its reason, and one the evidence cannot separate counts as a reader unless approved otherwise.
+- A measure a metric, test, saved query or contract reads by name has that reader named; it is kept where a published contract names it, else follows the approved in-use rule; a same-name hit not counted as a reader is listed with its reason, and an inseparable one counts unless approved otherwise.
 - The reader search is shown able to find a known reader of a kept measure in the same scope; a search that found nothing over a scope it cannot read is reported unproven.
 - Where no usage log exists, or its window or users are partial, the outcome says readers outside the approved scope are unseen, and no removal is described as safe for them.
 - A removal the evidence or the approved rule does not allow is left in place and reported with its reason.
@@ -92,7 +92,7 @@ Inherit the Intent's repository, platform, Domain, marts and approved requiremen
 
 - If unresolved, which semantic model is in scope, which of its measures may be considered, and which places may be searched for readers, such as other metrics, tests, saved queries, report definitions, contracts, open branches, other repositories or a usage log?
 - If unresolved, is there a usage log, and what window and users does it cover, or is a measure with no reader in the searched scope kept, removed or left unproven, and may individual readers be named or only counted?
-- If unresolved, how is a measure flagged deprecated where the model has no field for it, how long must it stay flagged and queryable, who must be told, and is the removed definition archived?
+- If unresolved, how is a measure flagged deprecated where the model has no field for it, how long must it stay flagged and queryable after readers can first meet the flag, who must be told, and is the removed definition archived?
 - If unresolved, where a newer metric replaces an older measure, must the replacement return the same figures on a stated comparison, or may a difference be accepted and listed, and is a replacement from a different population or numerator a replacement at all?
 - If unresolved, what happens to a measure a reader other than a published contract still uses: is the reader moved, is the measure kept, or is it removed with the reader named?
 - If unresolved, may a measure that other measures or time-based metrics are built from be removed together with them, or is it kept?
