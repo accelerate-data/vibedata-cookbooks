@@ -6,6 +6,7 @@
   "members": [
     "map-keys-to-business-objects-in-ontology",
     "bi-calculations-to-governed-metrics",
+    "prune-unused-measures-from-semantic-model",
     "reverse-engineer-semantic-model-from-dbt-marts",
     "governed-metrics-in-semantic-model",
     "trace-governed-metric-to-sql-and-sources",
