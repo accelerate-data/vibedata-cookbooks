@@ -100,6 +100,7 @@
         "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
@@ -170,6 +171,7 @@
         "entitlement-table-refresh",
         "fix-failed-dbt-run",
         "keep-semantic-model-in-step-with-mart",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retire-superseded-contract-version",
         "source-freshness-sla",
@@ -327,6 +329,7 @@
         "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
+        "recertify-governed-metrics-after-change",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -828,6 +831,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -1176,6 +1180,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -1361,16 +1366,17 @@
       "id": "semantic-layers",
       "kind": "problem-area",
       "members": [
-        "map-keys-to-business-objects-in-ontology",
-        "bi-calculations-to-governed-metrics",
-        "prune-unused-measures-from-semantic-model",
-        "reverse-engineer-semantic-model-from-dbt-marts",
-        "governed-metrics-in-semantic-model",
-        "trace-governed-metric-to-sql-and-sources",
-        "keep-semantic-model-in-step-with-mart",
-        "fabric-direct-lake-semantic-model",
         "audit-semantic-model-against-sql-and-warehouse",
-        "restore-direct-lake-after-directquery-fallback"
+        "bi-calculations-to-governed-metrics",
+        "fabric-direct-lake-semantic-model",
+        "governed-metrics-in-semantic-model",
+        "keep-semantic-model-in-step-with-mart",
+        "map-keys-to-business-objects-in-ontology",
+        "prune-unused-measures-from-semantic-model",
+        "recertify-governed-metrics-after-change",
+        "restore-direct-lake-after-directquery-fallback",
+        "reverse-engineer-semantic-model-from-dbt-marts",
+        "trace-governed-metric-to-sql-and-sources"
       ],
       "resolved_members": [
         "audit-semantic-model-against-sql-and-warehouse",
@@ -1380,6 +1386,7 @@
         "keep-semantic-model-in-step-with-mart",
         "map-keys-to-business-objects-in-ontology",
         "prune-unused-measures-from-semantic-model",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
@@ -9418,6 +9425,79 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Record which governed metrics are signed off and what each rests on, and show readers each metric's status. On each run, lapse the sign-off of a metric a signalled change the approved rule counts reaches, re-check each metric due against the approved reference figures, and re-sign it, hold it for approval or record it matched, flag it with each difference sized as permitted, or leave it unproven.",
+      "domain_objects": [
+        "governed_metric",
+        "semantic_model",
+        "metric_signoff",
+        "data_lineage",
+        "reference_output",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "querying-semantic-model",
+          "running-dbt-in-sandbox",
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "recertify-governed-metrics-after-change",
+      "job_category": "maintain",
+      "path": "recipes/recertify-governed-metrics-after-change/recipe.md",
+      "pitch": "Keep a record of which governed metrics are signed off, show readers their status, lapse a sign-off a signalled counted change reached, and re-check the metric.",
+      "qualifiers": [
+        "Needs governed metrics in a semantic model over built marts, and owner-named reference figures.",
+        "Needs the owner's sign-off practice; the first run records an existing or new sign-off only on a matching re-check.",
+        "Planned until the semantic model can show readers a metric's sign-off status; the evidence record sits beside it.",
+        "Defining a metric belongs to governed-metrics-in-semantic-model.",
+        "A one-time model audit belongs to audit-semantic-model-against-sql-and-warehouse.",
+        "Tracing one metric's lineage belongs to trace-governed-metric-to-sql-and-sources.",
+        "Explaining why a flagged metric differs belongs to explain-report-number-differences.",
+        "It records, re-checks and reports; fixing a metric or mart, and withholding readers' access, are outside it.",
+        "The record-beside path assessed on duckdb_local only; no listed platform runs the complete outcome yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "trace-governed-metric-to-sql-and-sources",
+        "explain-report-number-differences",
+        "prove-dbt-change-safe",
+        "bi-calculations-to-governed-metrics"
+      ],
+      "sha256": "6fe54a6edf1c9124abcbda64d7ab1e888f71693bafe16fd1f7e843d610906734",
+      "title": "Keep governed-metric sign-offs current; lapse one a counted signalled change reaches; re-check, re-sign, flag or hold it",
+      "trigger": [
+        "A governed metric was signed off once against the figures the business trusts, then its formula, population, grain or a mart under it changed and nobody re-checked it.",
+        "Nobody can say which governed metrics are still covered by a sign-off, or what each sign-off was checked against.",
+        "A mart column changed upstream and nobody can say which signed-off metrics it put out of date.",
+        "Readers cannot tell whether a governed metric they use is still signed off."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt",
+          "ossie"
         ]
       }
     },
