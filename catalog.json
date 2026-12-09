@@ -25,10 +25,15 @@
       "id": "cross-functional",
       "kind": "function",
       "resolved_members": [
+        "access-regression-gate",
+        "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -38,6 +43,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cross-platform-dbt-macro",
@@ -51,11 +57,13 @@
         "dbt-refactor-output-identical",
         "dbt-snapshot-history",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-readmission-cohort",
@@ -64,6 +72,7 @@
         "identity-standardize-names-addresses",
         "incremental-dbt-model-with-contract",
         "inventory-legacy-database-over-mcp",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -77,6 +86,7 @@
         "motherduck-flight-scheduling",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "pii-classification-and-masking",
         "plan-legacy-procedure-package-intents",
@@ -86,9 +96,13 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "restore-direct-lake-after-directquery-fallback",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
+        "row-security-from-entitlement-table",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
@@ -111,7 +125,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 73,
+      "supported_or_proven_count": 78,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -144,6 +158,34 @@
       "website_visible": true
     },
     {
+      "description": "Recipes for pipelines that already run: find and fix what broke, and keep their code, sources, platforms, semantic models and data contracts healthy and current.",
+      "id": "day-2-fix-and-maintain",
+      "kind": "problem-area",
+      "resolved_members": [
+        "access-regression-gate",
+        "assess-consumer-impact-before-relation-change",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "bounded-partition-backfill",
+        "entitlement-table-refresh",
+        "fix-failed-dbt-run",
+        "keep-semantic-model-in-step-with-mart",
+        "restore-direct-lake-after-directquery-fallback",
+        "retire-superseded-contract-version",
+        "source-freshness-sla",
+        "versioned-data-contract-cutover"
+      ],
+      "selector": {
+        "job_category": [
+          "fix",
+          "maintain"
+        ]
+      },
+      "supported_or_proven_count": 7,
+      "title": "Day 2: fix and maintain",
+      "website_publication_threshold": 1,
+      "website_visible": true
+    },
+    {
       "description": "Recipes for improving dbt performance and maintainability while preserving required behaviour.",
       "id": "dbt-performance-and-maintainability",
       "kind": "curated",
@@ -172,9 +214,12 @@
       "kind": "platform",
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -204,6 +249,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -219,6 +265,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -231,6 +278,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -274,6 +322,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "retail-consignment-stock-liability",
@@ -281,6 +330,7 @@
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -317,7 +367,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 133,
+      "supported_or_proven_count": 138,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -400,20 +450,32 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for matching and standardising identities and for classifying and masking personal data.",
+      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
       "id": "identity-and-data-protection",
       "kind": "problem-area",
       "members": [
+        "access-regression-gate",
+        "access-review-pack",
+        "column-and-object-security-by-audience",
+        "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "pii-classification-and-masking"
+        "one-access-rule-across-consumer-channels",
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
       "resolved_members": [
+        "access-regression-gate",
+        "access-review-pack",
+        "column-and-object-security-by-audience",
+        "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "pii-classification-and-masking"
+        "one-access-rule-across-consumer-channels",
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
-      "supported_or_proven_count": 3,
+      "supported_or_proven_count": 4,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -640,10 +702,15 @@
       "id": "microsoft-fabric",
       "kind": "platform",
       "resolved_members": [
+        "access-regression-gate",
+        "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -654,6 +721,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -673,6 +741,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
@@ -690,6 +759,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -702,6 +772,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -726,6 +797,7 @@
         "metric-population-and-rollups",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "ops-inventory-reconciliation",
         "ops-otif",
@@ -747,17 +819,21 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "restore-direct-lake-after-directquery-fallback",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
         "revops-quota-commission",
+        "row-security-from-entitlement-table",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -814,7 +890,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 136,
+      "supported_or_proven_count": 141,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -878,6 +954,7 @@
         "cost-attribution-by-model-job",
         "versioned-data-contract-cutover",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "add-contracts-to-uncontracted-published-relations",
         "order-return-contribution-margin",
         "retail-pos-till-settlement",
         "procurement-savings-realization",
@@ -897,6 +974,7 @@
       ],
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "banking-aml-features",
         "banking-delinquency-vintages",
@@ -967,7 +1045,7 @@
         "utilities-meter-to-bill",
         "versioned-data-contract-cutover"
       ],
-      "supported_or_proven_count": 70,
+      "supported_or_proven_count": 71,
       "title": "Build models that answer the right questions",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -978,9 +1056,12 @@
       "kind": "platform",
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -1011,6 +1092,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -1026,6 +1108,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -1038,6 +1121,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -1082,6 +1166,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
@@ -1090,6 +1175,7 @@
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1125,7 +1211,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 135,
+      "supported_or_proven_count": 140,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1136,6 +1222,7 @@
       "kind": "problem-area",
       "members": [
         "readiness-gated-orchestration",
+        "fix-failed-dbt-run",
         "cross-platform-scheduled-job",
         "validation-procedure-to-dbt-tests",
         "fabric-data-pipeline-as-code",
@@ -1145,12 +1232,13 @@
       "resolved_members": [
         "cross-platform-scheduled-job",
         "fabric-data-pipeline-as-code",
+        "fix-failed-dbt-run",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
         "source-freshness-sla",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 6,
+      "supported_or_proven_count": 7,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1269,22 +1357,28 @@
       "members": [
         "map-keys-to-business-objects-in-ontology",
         "bi-calculations-to-governed-metrics",
+        "prune-unused-measures-from-semantic-model",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "governed-metrics-in-semantic-model",
         "trace-governed-metric-to-sql-and-sources",
+        "keep-semantic-model-in-step-with-mart",
         "fabric-direct-lake-semantic-model",
-        "audit-semantic-model-against-sql-and-warehouse"
+        "audit-semantic-model-against-sql-and-warehouse",
+        "restore-direct-lake-after-directquery-fallback"
       ],
       "resolved_members": [
         "audit-semantic-model-against-sql-and-warehouse",
         "bi-calculations-to-governed-metrics",
         "fabric-direct-lake-semantic-model",
         "governed-metrics-in-semantic-model",
+        "keep-semantic-model-in-step-with-mart",
         "map-keys-to-business-objects-in-ontology",
+        "prune-unused-measures-from-semantic-model",
+        "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "supported_or_proven_count": 7,
+      "supported_or_proven_count": 9,
       "title": "Semantic layers",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1348,6 +1442,127 @@
   ],
   "recipes": [
     {
+      "area": "governance-cost",
+      "description": "Capture what each approved test role reads from the approved scope of relations, the changed ones and what reads them or an approved list, as the platform answers for that role, with the policies, grants and role memberships behind it; compare it with the approved reading and fail the change when anything the approved rule counts moves without approval; access is left unchanged.",
+      "domain_objects": [
+        "access_regression_gate",
+        "access_role",
+        "audience_reading",
+        "access_baseline",
+        "row_security_policy",
+        "access_difference"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-regression-gate",
+      "job_category": "maintain",
+      "path": "recipes/access-regression-gate/recipe.md",
+      "pitch": "Fail a change that changes what a role can see without approval, before a reviewer has to spot it.",
+      "qualifiers": [
+        "Needs a way to read as each test role, such as impersonating it or signing in as a test principal.",
+        "Needs the platform's access catalog readable, including policies, predicates, masks, grants, role members, columns.",
+        "Needs row security or an equivalent already in place; the gate checks access and never creates it.",
+        "Drift against declared access, and one access rule across channels, are separate outcomes.",
+        "Listing who can see what, and why, is a separate access-review Recipe; this one compares readings.",
+        "Correcting access that the gate finds is outside this Recipe.",
+        "On Fabric only SQL connection reads are covered; OneLake, shortcut and Spark reads are not.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Planned until Studio can read as each test role on a listed platform end to end.",
+        "No listed platform is assessed end to end yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "4ce8e3203326f7a381e4877ff138c2857899e180f11df80c7cd8275a4c12962e",
+      "title": "Gate each change on what every test role can see, failing it when what a role reads moves without approval",
+      "trigger": [
+        "A rebuild, rename or new join could drop a row-security policy or widen a role's view while every existing test still passes.",
+        "A change to a model, policy, grant or role needs proof that each audience still reads what was last approved.",
+        "Reviewers approve changes to a secured table but have no check that shows what each role actually reads before and after."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "For each approved data product, produce a pack a reviewer can sign showing which rows and columns each audience can see, the role, grant, policy, ownership or workspace role behind each, and its approved reason or an undeclared mark, with everyone who gets past row security, as approved, listed apart and the limits of the evidence stated; access is left unchanged.",
+      "domain_objects": [
+        "access_review_pack",
+        "access_path",
+        "access_role",
+        "row_security_policy",
+        "row_security_bypass",
+        "access_finding"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-review-pack",
+      "job_category": "prove",
+      "path": "recipes/access-review-pack/recipe.md",
+      "pitch": "Show reviewers who can see which rows and columns, why, and who gets past row security, in a pack they can sign.",
+      "qualifiers": [
+        "Needs read access to the platform's access catalog, such as principals, grants, row-security policies and owners.",
+        "Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.",
+        "Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.",
+        "Names the people inside directory groups only where a membership export is supplied.",
+        "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
+        "Correcting grants, policies or declarations the review finds is outside this Recipe.",
+        "Testing access by querying as each user or role is outside this Recipe.",
+        "Planned until Studio is shown reading a listed platform's grants, row-security policies and owners end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "0f6198993bbc54cf89e84bbb12e44e6f3f0d1f3a40dd5ce67576b14d1fdabcd2",
+      "title": "Produce a signable pack of who sees which rows and columns, who gets past row security and what is undeclared",
+      "trigger": [
+        "Auditors ask the data team to recertify who can see which rows and columns of each data product, and to sign it off.",
+        "Nobody can say why a principal holds a grant, or whether the access in the warehouse still matches what the repository declares.",
+        "Row security is in place, but nobody has listed who gets past it, such as workspace administrators, owners or principals that ignore the policy."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Move a legacy accumulating snapshot load into dbt, with later milestone dates filled in place, and prove after every run that process rows, milestone dates, statuses and duration measures match the approved baseline.",
       "domain_objects": [
@@ -1398,6 +1613,70 @@
         "A fact table holds one row per order, claim or case, filled in place as each milestone date arrives, by a procedure nobody wants to maintain.",
         "The team is moving that load into dbt, but consumers need proof every row and milestone date still matches after each run, not only today.",
         "A migration must keep the legacy fill, cancel and correction behaviour exactly before anyone improves it."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "On each run, find the published relations that have no contract by their published name, draft one contract per uncovered relation in the approved scope from its data, queue each business meaning neither the data nor the repository shows with its owner, and report what was left alone.",
+      "domain_objects": [
+        "boundary_relation",
+        "uncovered_relation",
+        "data_contract",
+        "review_queue_item",
+        "layer_declaration"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "data-contract",
+          "validating-data-contract",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "add-contracts-to-uncontracted-published-relations",
+      "job_category": "build",
+      "path": "recipes/add-contracts-to-uncontracted-published-relations/recipe.md",
+      "pitch": "Keep contract coverage current as a project grows, with open business questions queued for their owners instead of guessed.",
+      "qualifiers": [
+        "Needs a compiled dbt project and contracts kept as files; relations that are not built get no contract.",
+        "Finishing a skeleton contract, adding dbt enforcement and a CI diff gate belong to the contract adoption Recipe.",
+        "A breaking change to a contracted relation belongs to the contract cutover Recipe.",
+        "Repeating the run on a schedule belongs to orchestration; this Recipe delivers one re-runnable pass.",
+        "Semantic model and ontology authoring are outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "versioned-data-contract-cutover",
+        "publish-boundary-contracts-on-re-engineered-gold"
+      ],
+      "sha256": "6f17297dc4a20f1b9f6efc79c7ca8df8170bd4065e3cd68ce8d5e581bc1b4bb2",
+      "title": "Add data contracts to published relations that have none, with open business questions queued for their owners",
+      "trigger": [
+        "New relations keep being published, some have a contract, and nobody can say which published relations have none.",
+        "Matching contracts to relations by model file name gives wrong answers where a relation is published under a different name.",
+        "A contract tool can draft a contract from the data, but a business meaning it cannot read must be asked of someone, not guessed.",
+        "Readers of a newly published relation have no stated grain, key, nullability or allowed values until a contract is written."
       ],
       "works_with": {
         "platforms": [
@@ -1542,6 +1821,58 @@
       }
     },
     {
+      "area": "data-quality",
+      "description": "Add a CI review to a Domain repository that judges each pull request against the team's review guide, posts a review for each commit with findings and a verdict, and approves only clean changes, so they can merge on that single approval where the approved settings make it the only one required.",
+      "domain_objects": [
+        "pull_request",
+        "review_guide",
+        "review_decision"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "ai-pull-request-review-single-approval",
+      "job_category": "build",
+      "path": "recipes/ai-pull-request-review-single-approval/recipe.md",
+      "pitch": "Review each in-scope pull request against your own guide and let a clean change merge on one automatic approval.",
+      "qualifiers": [
+        "Needs a team-approved model endpoint and key that the repository's CI runners can reach.",
+        "Needs a repository admin to apply the approved review settings, unless the agent is given approved access.",
+        "Judges the code change only; proving a dbt change's business answers belongs to prove-dbt-change-safe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "planned",
+      "related": [
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "9cd9f87408dd55f1960288b99d72a1a22e9141be850a469f82a778bf19ac5f7d",
+      "title": "Add an AI pull-request review to CI that can approve clean changes as the single required approval",
+      "trigger": [
+        "Pull requests in a Domain repository wait on a second human reviewer even when the change is routine.",
+        "A team wants every change reviewed against its own written review guide before it merges.",
+        "A repository should merge on one approval, given by an automatic review, while people can still block a change."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "github-actions"
+        ]
+      }
+    },
+    {
       "area": "ingestion",
       "description": "Build a dlt pipeline that lands a SaaS or REST API into bronze incrementally under an approved cursor, enforces an approved schema contract for new fields and changed types, keeps refused records visible, and accounts for each load's records by outcome and by extraction, completely where the API offers an independent, enumerable view of what it holds.",
       "domain_objects": [
@@ -1598,6 +1929,63 @@
         ],
         "tools": [
           "dlt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Before a change to a published relation or governed metric is made, list every reader of it the project can show, classify each change as breaking or non-breaking and each reader as loud, silent, harmless or not checked, say what the project's own checks would report, and recommend a safe path, changing nothing in the project.",
+      "domain_objects": [
+        "published_relation",
+        "proposed_change",
+        "reader_inventory",
+        "impact_classification",
+        "safe_path"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "validating-data-contract"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "assess-consumer-impact-before-relation-change",
+      "job_category": "maintain",
+      "path": "recipes/assess-consumer-impact-before-relation-change/recipe.md",
+      "pitch": "Know which readers in the project a change to a published relation reaches, how it breaks them and the safe path, before it is made.",
+      "qualifiers": [
+        "Needs the project's readers in the repository; readers elsewhere are reported as not checked, never as absent.",
+        "Studio lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.",
+        "Making the change belongs to versioned-data-contract-cutover; this Recipe changes nothing in the project.",
+        "Assessing a change that already exists belongs to prove-dbt-change-safe."
+      ],
+      "readiness": "planned",
+      "related": [
+        "versioned-data-contract-cutover",
+        "prove-dbt-change-safe",
+        "trace-governed-metric-to-sql-and-sources"
+      ],
+      "sha256": "1e8df3f5c7a67455bf1a57c5c8bd1a073d932b46fe7cd79100a0ce2c8c10cfed",
+      "title": "Classify a change to a published relation or metric as breaking or not, with who it reaches and the safe path",
+      "trigger": [
+        "Someone proposes to change the grain, meaning, name or shape of a published relation or governed metric and nobody has listed who reads it.",
+        "A change leaves every figure the same, so a reader that only sums would never notice it.",
+        "Reviewers need to know whether a change is breaking before deciding how to ship it.",
+        "A new name for a column or metric may already mean something else in the project."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
         ]
       }
     },
@@ -1684,7 +2072,7 @@
         "cross-functional"
       ],
       "id": "audit-semantic-model-against-sql-and-warehouse",
-      "job_category": "build",
+      "job_category": "maintain",
       "path": "recipes/audit-semantic-model-against-sql-and-warehouse/recipe.md",
       "pitch": "Find where a semantic model no longer matches its marts, warehouse and contracts, fix what the evidence settles, and put the rest to the owner.",
       "qualifiers": [
@@ -1704,7 +2092,7 @@
         "versioned-data-contract-cutover",
         "explain-report-number-differences"
       ],
-      "sha256": "96b22ec120a04e1172d11799faff48775a0829add8ab28847e303eaea29a246e",
+      "sha256": "2e56c0bbaf85191abf21bdf558bb4c9c893d0fcdec8f50c8b53e187a67b04699",
       "title": "Audit a semantic model against its SQL and warehouse, fix the drift the evidence settles, and report the rest",
       "trigger": [
         "A semantic model was written once, the marts behind it have moved on, and nobody can say which declared fields, bindings, metric definitions and contracts still match.",
@@ -2149,7 +2537,7 @@
         "cross-functional"
       ],
       "id": "bounded-partition-backfill",
-      "job_category": "re-engineer",
+      "job_category": "maintain",
       "path": "recipes/bounded-partition-backfill/recipe.md",
       "pitch": "Restate one date range after a logic change, and prove nothing else moved because of it.",
       "qualifiers": [
@@ -2162,7 +2550,7 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "540a5cbd6bb9362c47487ac9bfd240314a1b265665b9dd58480fba82e4b61b65",
+      "sha256": "6351e95e2e44480913c703272b63fa6592ce48dd980d8cec712f2156e913c2dc",
       "title": "Backfill a bounded date range after a logic change without a full refresh",
       "trigger": [
         "A business rule in an incremental model was corrected, and only a known date range of published history should be restated.",
@@ -2228,6 +2616,61 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold an approved matrix of what each audience reads for every governed column and object (visible, a changed form or hidden), write the platform's access policy to match it as reviewable code and, where applying is approved, show per test identity what each audience reads.",
+      "domain_objects": [
+        "audience",
+        "access_role",
+        "visibility_matrix",
+        "masked_column",
+        "hidden_object",
+        "test_identity"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "column-and-object-security-by-audience",
+      "job_category": "build",
+      "path": "recipes/column-and-object-security-by-audience/recipe.md",
+      "pitch": "Decide per audience what is visible, masked or hidden, write the access policy as code and, where applying is approved, show what each reads.",
+      "qualifiers": [
+        "Needs roles or groups, object grants, and column grants, masks or views; DuckDB and MotherDuck have no roles or grants.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "Planned because Studio cannot yet apply column and object permissions or query as each test identity on these platforms.",
+        "Fabric Lakehouse is excluded because its SQL endpoint permissions do not govern OneLake or Spark reads.",
+        "Assumes no audience has a storage-level read path that bypasses the warehouse permissions.",
+        "Masking one audience by kind of personal data, and finding personal-data columns, is pii-classification-and-masking.",
+        "Row filters, tag-bound policies, encryption, erasure and access auditing are outside this Recipe.",
+        "Not yet assessed end to end on fabric_warehouse, redshift or databricks."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "745d2497dba72e189b5dc77b2f84b9399767b68b2c6776d7eb09cc5a7a8b688a",
+      "title": "Set columns and objects clear, masked or hidden per audience, write the policy and, where applied, show what each reads",
+      "trigger": [
+        "Some audiences must not see some columns or whole tables at all, and others may see a changed form of them.",
+        "A masked column is still filterable or joinable, and nobody has decided which sensitive columns must be hidden instead.",
+        "A reviewer asks, for each audience, which columns and objects it reads clear, changed or not at all, and what that was checked against."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
         ]
       }
     },
@@ -3518,6 +3961,73 @@
       }
     },
     {
+      "area": "governance-cost",
+      "description": "Rebuild the table that says which entitlement each person holds from the HR extract and the approved rules, list each person's gain or loss with its approved reason, set aside people the extract cannot place, hold a refresh that changes too much, and serve what the approved fail-closed rule says when the extract is stale.",
+      "domain_objects": [
+        "entitlement_table",
+        "hr_extract",
+        "access_change",
+        "leaver",
+        "org_unit",
+        "manual_grant",
+        "freshness_gate",
+        "held_refresh"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "entitlement-table-refresh",
+      "job_category": "maintain",
+      "path": "recipes/entitlement-table-refresh/recipe.md",
+      "pitch": "Keep who-may-see-what in step with HR, show every access change, hold oversized refreshes and fail closed when the HR feed is stale.",
+      "qualifiers": [
+        "Needs an entitlement table already in use; designing a new access model is outside this Recipe.",
+        "Needs full HR snapshots of the people in scope; a change-only feed must first be landed as a full population.",
+        "Needs a person key, a measurable extract time and the attributes entitlements follow.",
+        "The attribute-to-entitlement map may be captured as editable data during the run.",
+        "Protects only work judged in the same build; scheduling the builds is outside this Recipe.",
+        "Freshness gates for other sources belong to source-freshness-sla; this judges only the extracts feeding the table.",
+        "Authoring or enforcing row security from the table is outside this Recipe.",
+        "Granting or revoking platform roles, and querying as other users, is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "source-freshness-sla"
+      ],
+      "sha256": "de7c63e75da98717f6b5ffaa7fa48d701056edec1489385a130ff067bc14e322",
+      "title": "Refresh the entitlement table from HR, list every access change, hold oversized refreshes and fail closed when stale",
+      "trigger": [
+        "People change role or org unit, or leave, and the table that says who may see what is not updated, so access outlives the job.",
+        "Nobody can list who gained or lost access in a refresh, or why, before it takes effect.",
+        "The HR feed stopped or came back incomplete and the entitlement table was rebuilt on it anyway, or kept serving old grants as if current."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Build event-to-resource relationships with source provenance, approved cardinality and temporal rules, visible unresolved cases, and count and amount reconciliation for observed assignments or approved allocations.",
       "domain_objects": [
@@ -4611,6 +5121,74 @@
       }
     },
     {
+      "area": "orchestration",
+      "description": "Trace a failed dbt run from its failure evidence to each cause, classed as code, data, environment or upstream; open a fix pull request whose rerun on the fixed revision passes, or whose remaining failures and unrun nodes are each named and allowed as approved; and escalate to its owner, with the evidence, each cause the repository may not fix.",
+      "domain_objects": [
+        "dbt_model",
+        "failed_run",
+        "root_cause",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "designing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-failed-dbt-run",
+      "job_category": "fix",
+      "path": "recipes/fix-failed-dbt-run/recipe.md",
+      "pitch": "Trace a failed dbt run to its cause and open a fix pull request for review, or hand the cause to its owner with the evidence.",
+      "qualifiers": [
+        "Starts from failure evidence the user provides, such as an error log, run results or an Issue.",
+        "Stops at a fix pull request for a person to land, or an escalation; the next scheduled run is outside it.",
+        "A data test rightly flagging source records is a data cause; the records follow the approved disposition.",
+        "A failed dlt load is outside this Recipe.",
+        "Stale data with no failed run is outside this Recipe; source-freshness-sla makes staleness fail early.",
+        "Restating a date range after the fix lands belongs to the bounded-partition-backfill Recipe.",
+        "Ships fixes only for a failing test, late data or a model not updated for a column or type change; others escalate.",
+        "A fix past its approved reach, changing a contract or recorded decision, or merging differing rows on a key, escalates.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "prove-dbt-change-safe",
+        "source-freshness-sla",
+        "bounded-partition-backfill",
+        "explain-report-number-differences",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "781fa49f8d1f96e0592df87157cf989e53be4f561f97964060efd4de82c138b6",
+      "title": "Find why a dbt run failed and ship the fix, or escalate the cause with evidence",
+      "trigger": [
+        "A scheduled or manual dbt run failed and someone has the error, the run results or an Issue, but not the cause.",
+        "A model stopped building after an upstream column or type change, and everything built on it was skipped.",
+        "A run fails for a reason that may sit outside the project, such as a credential, the platform or an upstream system."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "semantic-layer",
       "description": "Define the approved metrics once in a governed Ossie semantic model over a gold fact mart, prove that what the model returns for each metric it can compile equals an independent computation of the approved definition, keep a refused shape as an independent value, and reconcile to the agreed reference figures, every difference named and sized; code only.",
       "domain_objects": [
@@ -5387,6 +5965,81 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Change a mart and bring the Ossie semantic model, the contracts, the access declarations, the report definitions in the repository and the tests that state its shape into line in the same change, then prove each metric returns its agreed figures or, where the change moves one, that the move is named, sized and approved; code only.",
+      "domain_objects": [
+        "semantic_model",
+        "governed_metric",
+        "data_contract",
+        "mart_change",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "generating-dbt-model",
+          "semantic-model",
+          "validating-semantic-model",
+          "data-contract",
+          "validating-data-contract",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "keep-semantic-model-in-step-with-mart",
+      "job_category": "maintain",
+      "path": "recipes/keep-semantic-model-in-step-with-mart/recipe.md",
+      "pitch": "Make the mart change and the semantic model change as one change, and prove each metric returns its agreed figures or that each move is approved.",
+      "qualifiers": [
+        "Needs an existing semantic model and the mart it reads; authoring either from nothing is outside this Recipe.",
+        "A figure that moves is approved as intended or the change stops; none sits unflagged under an unchanged name.",
+        "Metric wording comes from the owner; a metric replacing none here belongs to governed-metrics-in-semantic-model.",
+        "Removing a metric instead of moving it is a metric removal, not this Recipe's change.",
+        "A second relation or contract version kept beside the old one belongs to versioned-data-contract-cutover.",
+        "Drift after a mart change has shipped is audit-semantic-model-against-sql-and-warehouse; before that, it is here.",
+        "Code only; deploying to a platform's semantic layer or BI tool is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "versioned-data-contract-cutover",
+        "fabric-direct-lake-semantic-model",
+        "trace-governed-metric-to-sql-and-sources",
+        "reverse-engineer-semantic-model-from-dbt-marts",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "1e54a5a90da1d33d3af1e8275a87e5ffadda71dacbf4c43c3313eaadeade450c",
+      "title": "Change a mart with its semantic model, contracts and readers, and prove every metric's figures are unchanged or approved",
+      "trigger": [
+        "A mart is about to change by a rename, an added field or a changed grain, and the model, its contracts and report definitions must move with it.",
+        "A mart change is under review and the model, contracts, report definitions and readers have not yet moved with it.",
+        "A mart change must ship with the model change in one reviewable change, with proof that each metric still returns the agreed figures."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt",
+          "ossie",
+          "odcs"
         ]
       }
     },
@@ -7030,6 +7683,66 @@
       }
     },
     {
+      "area": "governance-cost",
+      "description": "Declare once, per role, which rows and columns it may see; render each consuming channel's rule from it, such as the views an application and an agent read and the semantic model's roles; read the warehouse and each channel that can be read as a role, and fail naming the channel and role when one differs from the declaration.",
+      "domain_objects": [
+        "access_declaration",
+        "access_channel",
+        "access_role",
+        "row_security_policy",
+        "audience_reading"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "one-access-rule-across-consumer-channels",
+      "job_category": "build",
+      "path": "recipes/one-access-rule-across-consumer-channels/recipe.md",
+      "pitch": "Write the access rule once and fail any readable channel that shows a role different rows or columns.",
+      "qualifiers": [
+        "Needs a way to read each channel as each role, such as impersonating the role or a test sign-in per consumer.",
+        "Needs row security already on the warehouse table; it is compared with the declaration, changed only if approved.",
+        "Needs the entitlements the rule rests on to exist; keeping them current is a separate Recipe.",
+        "A semantic model is read as a role where a test sign-in exists; else it is written and reported as approved.",
+        "Access listing, past-reading gates, tag-bound policies, column policy by audience and PII masking are separate Recipes.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Only reads through a channel's own query path as a role are covered; OneLake, Spark, datashare and file reads are not.",
+        "Planned until Studio can read as a role and deploy semantic-model roles; no listed platform is assessed yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "ad05bbaf0c5b5f340eab02cdea5994381904a0d8b06781ba507cba086eddfc67",
+      "title": "Declare one access rule, render it to each consumer channel and fail any readable channel that departs from it",
+      "trigger": [
+        "The same people read one data product through a report, an application and an agent, and each channel's access is set up separately.",
+        "A change to one channel, or to the warehouse table's row security, leaves another channel showing rows or columns the rule withholds.",
+        "A reviewer asks for one place that says who sees what, and proof that every channel obeys it."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Build evidence-backed state and location intervals, split them across agreed reporting boundaries, and reconcile durations with explicit unknown periods, missing closes and source lineage.",
       "domain_objects": [
@@ -8390,6 +9103,74 @@
       }
     },
     {
+      "area": "semantic-layer",
+      "description": "List every measure of a semantic model with the readers found, flag deprecated the ones the approved rules allow removing and, once the approved period has passed, re-check and remove them, keep and explain the rest, and prove each kept metric unchanged; code only, unseen readers are stated.",
+      "domain_objects": [
+        "semantic_model",
+        "governed_metric",
+        "metric_consumer",
+        "metric_deprecation",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "semantic-model",
+          "validating-semantic-model",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "prune-unused-measures-from-semantic-model",
+      "job_category": "build",
+      "path": "recipes/prune-unused-measures-from-semantic-model/recipe.md",
+      "pitch": "Remove semantic-model measures nothing in the searched scope reads or a governed metric replaces, after flagging them, and prove every kept metric unchanged.",
+      "qualifiers": [
+        "Needs an existing semantic model, its marts and the places that may read its metrics.",
+        "Readers are sought only where the approved scope and any usage log reach; others are unseen.",
+        "Defining or fixing a metric belongs to governed-metrics-in-semantic-model and the audit Recipe.",
+        "Marts, contracts and seeds are never changed to make a removal pass; a reader moves only if approved.",
+        "Code only; withdrawing a metric from a deployed semantic-layer service or BI tool is outside this Recipe.",
+        "A removal that breaks a published contract belongs to versioned-data-contract-cutover.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "trace-governed-metric-to-sql-and-sources",
+        "bi-calculations-to-governed-metrics",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "4c835422705761585f3ecd11252edfa4cef56da2c211e0d76c324405e44ce081",
+      "title": "Prune unread or replaced measures from a semantic model, with evidence for each removal and proof the rest is unchanged",
+      "trigger": [
+        "A semantic model has collected measures over several changes, nobody can say which ones anything still reads, and nobody dares delete them.",
+        "A newer governed metric was meant to replace an older measure, and the old one is still declared next to it.",
+        "Someone must remove a published measure and needs to show who reads it, what replaces it, and that the remaining metrics still return the same figures."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt",
+          "ossie"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "For the approved awards, categories and periods, publish authorized, obligated, expended and drawn amounts with unobligated balance, unliquidated obligations and cash position, dated changes applied as approved, exceptions flagged beside the figures, and every source line counted, de-obligated or set aside with a reason.",
       "domain_objects": [
@@ -8566,6 +9347,65 @@
       "works_with": {
         "platforms": [
           "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with independently checked values.",
+      "domain_objects": [
+        "semantic_model",
+        "gold_table",
+        "serving_table",
+        "fallback_cause",
+        "guardrail_limit",
+        "acceptance_query"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "profiling-source-data",
+          "semantic-model",
+          "validating-semantic-model",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "restore-direct-lake-after-directquery-fallback",
+      "job_category": "fix",
+      "path": "recipes/restore-direct-lake-after-directquery-fallback/recipe.md",
+      "pitch": "Name why a Direct Lake model fell back to DirectQuery, fix it, and show its queries running in Direct Lake again with independently checked values.",
+      "qualifiers": [
+        "Studio reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.",
+        "Running queries against a deployed model as a reader needs a Fabric workspace Studio cannot reach.",
+        "Capacity and workspace settings belong to the platform owner; moving security needs its owner's approval.",
+        "Building the model belongs to fabric-direct-lake-semantic-model.",
+        "Not assessed on fabric_lakehouse or fabric_warehouse."
+      ],
+      "readiness": "planned",
+      "related": [
+        "fabric-direct-lake-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "governed-metrics-in-semantic-model"
+      ],
+      "sha256": "b45bd6dfcc9a2cb13ad6d2df10cdad41211078b529be964a0fb25d690d1e7543",
+      "title": "Restore Direct Lake mode on a semantic model that fell back to DirectQuery or failed to refresh",
+      "trigger": [
+        "Reports on a Direct Lake semantic model have slowed, and nobody can say whether its queries still run in Direct Lake or have fallen back to DirectQuery.",
+        "A Direct Lake model has failed to refresh, or its tables are unframed, and its queries no longer run in Direct Lake or fail.",
+        "A gold table was swapped for a view, or row-level or object-level security was added at the SQL endpoint, and the model got slower afterwards.",
+        "Data growth pushed a table past a capacity limit and the model now reads through DirectQuery."
+      ],
+      "works_with": {
+        "platforms": [
           "fabric_lakehouse",
           "fabric_warehouse"
         ],
@@ -8941,6 +9781,65 @@
       }
     },
     {
+      "area": "transformation",
+      "description": "Show that each named consumer reads and returns its expected results on the new version, mark the old version deprecated in its contract, list every other reference to it as unknown, and remove it only when the contract keeps that state and a check finds nothing that still names it.",
+      "domain_objects": [
+        "previous_version",
+        "new_version",
+        "named_consumer",
+        "reference_inventory",
+        "removal_condition",
+        "retirement_criteria"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "evaluating-dbt-project",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "retire-superseded-contract-version",
+      "job_category": "maintain",
+      "path": "recipes/retire-superseded-contract-version/recipe.md",
+      "pitch": "Retire the old version of a contract only when each named consumer is shown on the new one and nothing is left that still reads the old one.",
+      "qualifiers": [
+        "Removal needs a contract that carries and keeps a deprecated state, which Studio does not write or keep today.",
+        "Consumers are the bounded set the owner names; every other reference is reported as unknown.",
+        "Building the new version and moving consumers belong to versioned-data-contract-cutover."
+      ],
+      "readiness": "planned",
+      "related": [
+        "versioned-data-contract-cutover",
+        "prove-dbt-change-safe",
+        "dbt-refactor-output-identical"
+      ],
+      "sha256": "29edb71cf2deb9bb7cc4a3df9da6d653c19f0d37ecaf37dfdf8d582d6d1a6c54",
+      "title": "Retire the old version of a published relation once every named consumer has moved to the new one",
+      "trigger": [
+        "A breaking new version of a published relation has run beside the old one, and the named consumers say they have moved.",
+        "Someone has to say the old version is safe to remove, and nobody can show that every reader has left it.",
+        "The old version is still built, granted, scheduled and tested, and readers cannot tell which version to trust.",
+        "A removal that breaks a forgotten reader would show up as a wrong or missing number in a report, not as a failed build."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "semantic-layer",
       "description": "Describe the approved existing dbt marts as a governed Ossie semantic model, with each table's row grain and how its numbers roll up. Prove each aggregate described as a rollup matches its SQL and the detail and each field matches the warehouse, and name every mart that cannot honestly be described, with the reason. No mart is changed.",
       "domain_objects": [
@@ -9195,6 +10094,64 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold a table of who may read which rows of a secured relation, write the platform's own row policy to read it as reviewable code and, where applying is approved, show per test identity the rows read and not read, with a person holding no entitlement or approved bypass reading nothing.",
+      "domain_objects": [
+        "entitlement_table",
+        "group_membership",
+        "row_security_policy",
+        "secured_relation",
+        "test_identity",
+        "access_role"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "row-security-from-entitlement-table",
+      "job_category": "build",
+      "path": "recipes/row-security-from-entitlement-table/recipe.md",
+      "pitch": "Drive row-level security from an entitlement table, write the policy as code and, where applying is approved, show what each test person reads.",
+      "qualifiers": [
+        "Needs a secured relation with an entity column, such as region or business unit, that grants can name.",
+        "Needs identities the platform can tell apart, groups it can resolve, and a way to read as each test identity.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "DuckDB and MotherDuck have no identities or row policies; the Fabric Lakehouse SQL endpoint does not govern OneLake.",
+        "With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.",
+        "Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.",
+        "Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.",
+        "Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "34ba4165ed1cdf562a32ce98a95c9bd509a4065e42e15e0e8ba096a87f006258",
+      "title": "Build row-level security from an entitlement table, write the policy as code and check each test person's rows",
+      "trigger": [
+        "A table must show each person or team only its own rows, such as by region or business unit, and no table says who may see what.",
+        "Row filters are written against a person's name or email, with the rules spread across the code.",
+        "A reviewer asks, for each test person, which rows the rule lets them read and which it keeps from them, and whether someone not listed reads nothing."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
         ]
       }
     },
@@ -10000,7 +10957,7 @@
         "cross-functional"
       ],
       "id": "source-freshness-sla",
-      "job_category": "build",
+      "job_category": "maintain",
       "path": "recipes/source-freshness-sla/recipe.md",
       "pitch": "Give every source a freshness limit and stop stale data before downstream models rebuild on it.",
       "qualifiers": [
@@ -10010,7 +10967,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "863c354b2005b2949cac97a424e22c4b93d93a5dec933dbecb9b6e1162242a78",
+      "sha256": "74144dc2e974551aa2b6490e41ba0d19270dfc834c9b563c3522f0abb9265e77",
       "title": "Declare source freshness SLAs and make stale data fail before downstream work",
       "trigger": [
         "A load stopped and nothing failed; downstream models rebuilt on old data and the reports still looked current.",
@@ -10813,7 +11770,7 @@
         "cross-functional"
       ],
       "id": "versioned-data-contract-cutover",
-      "job_category": "re-engineer",
+      "job_category": "maintain",
       "path": "recipes/versioned-data-contract-cutover/recipe.md",
       "pitch": "Build a breaking change as a new version beside the old one, with named consumers revised and checked and retirement left as stated criteria.",
       "qualifiers": [
@@ -10826,7 +11783,7 @@
         "incremental-dbt-model-with-contract",
         "prove-dbt-change-safe"
       ],
-      "sha256": "26073fa158651c7fd0990c7e55590d9f9feb57bfa5d3daeb39523ef03825c3d7",
+      "sha256": "ad7869fc518e1552247498aed82dfa05ccad3b9594d3e8a5f55d245deb0f8a58",
       "title": "Add a breaking data contract change as a new version beside the old one and revise its named consumers",
       "trigger": [
         "A required change to a published relation's grain, column meaning or shape cannot keep the old interface.",

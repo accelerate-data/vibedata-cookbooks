@@ -2,10 +2,17 @@
   "id": "identity-and-data-protection",
   "title": "Identity and data protection",
   "kind": "problem-area",
-  "description": "Recipes for matching and standardising identities and for classifying and masking personal data.",
+  "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
   "members": [
+    "access-regression-gate",
+    "access-review-pack",
+    "column-and-object-security-by-audience",
+    "entitlement-table-refresh",
+    "hierarchy-security-bridge",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
-    "pii-classification-and-masking"
+    "one-access-rule-across-consumer-channels",
+    "pii-classification-and-masking",
+    "row-security-from-entitlement-table"
   ]
 }
