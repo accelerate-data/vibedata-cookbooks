@@ -27,11 +27,13 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
 qualifiers:
   - Needs the notebook's code, the tables it landed, and read access to the files it reads.
   - Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.
+  - On Snowflake dlt runs inside Snowflake and cannot read a local file; a remote one needs an external access integration.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
 related:
   - managed-connector-to-dlt

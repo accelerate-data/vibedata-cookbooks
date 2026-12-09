@@ -26,11 +26,13 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
 qualifiers:
   - Needs a per-record cursor on each resource, such as an update or creation time; a resource without one is out of scope.
   - Studio's rest_api connector is a stub; the API needs another dlt route.
+  - On Snowflake an API needs an external access integration; one needing a credential loads only as a task graph SPCS step.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
 related:
   - managed-connector-to-dlt

@@ -25,12 +25,14 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs a source position that orders events within a table, and a signal of transaction completeness.
   - Finite exported batches only; a live streaming connector is out of scope.
+  - On Snowflake dlt runs inside Snowflake and cannot read a local file; a remote one needs an external access integration.
   - Reading the source tables belongs to database-tables-to-bronze; delivering the files belongs to file-drop-to-bronze.
   - Keeping every event as a fact, or history of row versions, belongs to business-event-fact and dbt-snapshot-history.
 related:

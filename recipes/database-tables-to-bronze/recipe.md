@@ -25,11 +25,13 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
 qualifiers:
   - Needs read access to the source database, a key per merged table, and a change signal per incremental table.
   - Studio's source setup cannot register a sql_database connection; it is declared with approval.
+  - On Snowflake a source that needs a credential loads only as a task graph SPCS step, using Snowflake secrets.
   - Replacing an existing managed connector belongs to managed-connector-to-dlt.
   - Log-based CDC replication is out of scope; each run reads the source tables.
   - Without direct database access, loading exported files belongs to file-drop-to-bronze.

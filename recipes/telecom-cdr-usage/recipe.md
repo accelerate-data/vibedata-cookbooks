@@ -30,11 +30,13 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
+  - On Snowflake dlt runs inside Snowflake and cannot read a local file; a remote one needs an external access integration.
   - Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.
   - Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.
   - Covers delimited text batches such as CSV; other layouts are out of scope.

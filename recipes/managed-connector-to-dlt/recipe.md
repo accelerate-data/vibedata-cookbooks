@@ -27,12 +27,14 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs read access to the connector's landed tables and to the source the connector reads.
   - Database sources need a dlt route Studio supports; its sql_database route is not supported today.
+  - On Snowflake a source that needs a credential loads only as a task graph SPCS step, using Snowflake secrets.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
   - api-to-bronze-incremental-contract

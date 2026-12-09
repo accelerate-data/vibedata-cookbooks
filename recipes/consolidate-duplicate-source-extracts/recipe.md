@@ -28,12 +28,14 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs read access to the source table, a stable key, and a change signal or an approved full read.
   - Studio's source setup cannot register a sql_database connection; it is declared with approval.
+  - On Snowflake a source that needs a credential loads only as a task graph SPCS step, using Snowflake secrets.
   - Stops at the feed, projections, proof and a written plan; switching off or repointing extracts is out of scope.
   - Replacing a managed connector belongs to managed-connector-to-dlt.
   - Landing a table with no team extracts to reproduce belongs to database-tables-to-bronze.
