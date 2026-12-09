@@ -6,10 +6,11 @@
   "members": [
     "access-regression-gate",
     "access-review-pack",
+    "column-and-object-security-by-audience",
     "entitlement-table-refresh",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
-    "row-security-from-entitlement-table",
-    "pii-classification-and-masking"
+    "pii-classification-and-masking",
+    "row-security-from-entitlement-table"
   ]
 }
