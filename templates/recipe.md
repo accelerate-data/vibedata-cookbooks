@@ -6,7 +6,7 @@ trigger:
   - <situation_that_calls_for_this_recipe>
 description: <one_line_outcome_and_scope>
 pitch: <one_sentence_for_the_hero_card>
-job_category: build  # get-running, re-engineer, build, prove, explain or cross-platform
+job_category: build  # get-running, re-engineer, build, prove, explain, cross-platform, fix or maintain
 area: transformation  # kebab-case, for example ingestion, transformation, orchestration
 readiness: supported  # proven, supported or planned; proven needs at least one evidence.evals entry
 function:  # who consumes the outcome; use cross-functional when no single domain does

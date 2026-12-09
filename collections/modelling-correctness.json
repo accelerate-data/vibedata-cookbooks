@@ -58,6 +58,7 @@
     "cost-attribution-by-model-job",
     "versioned-data-contract-cutover",
     "adopt-boundary-data-contracts-on-existing-dbt-repo",
+    "add-contracts-to-uncontracted-published-relations",
     "order-return-contribution-margin",
     "retail-pos-till-settlement",
     "procurement-savings-realization",
