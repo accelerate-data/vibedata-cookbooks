@@ -4,6 +4,9 @@
   "kind": "problem-area",
   "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
   "members": [
+    "access-regression-gate",
+    "access-review-pack",
+    "entitlement-table-refresh",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
     "row-security-from-entitlement-table",

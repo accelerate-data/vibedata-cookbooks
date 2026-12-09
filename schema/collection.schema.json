@@ -30,7 +30,7 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["get-running", "re-engineer", "build", "prove", "explain", "cross-platform"] }
+          "items": { "enum": ["get-running", "re-engineer", "build", "prove", "explain", "cross-platform", "fix", "maintain"] }
         }
       }
     },

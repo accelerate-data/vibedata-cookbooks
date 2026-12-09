@@ -5,6 +5,7 @@
   "description": "Recipes for scheduling, gating and monitoring pipelines so runs start when their inputs are ready and failures are visible.",
   "members": [
     "readiness-gated-orchestration",
+    "fix-failed-dbt-run",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
     "fabric-data-pipeline-as-code",
