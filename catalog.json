@@ -25,6 +25,7 @@
       "id": "cross-functional",
       "kind": "function",
       "resolved_members": [
+        "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
@@ -424,15 +425,17 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for matching and standardising identities and for classifying and masking personal data.",
+      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for reviewing who can access data.",
       "id": "identity-and-data-protection",
       "kind": "problem-area",
       "members": [
+        "access-review-pack",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "pii-classification-and-masking"
       ],
       "resolved_members": [
+        "access-review-pack",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "pii-classification-and-masking"
@@ -664,6 +667,7 @@
       "id": "microsoft-fabric",
       "kind": "platform",
       "resolved_members": [
+        "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
@@ -1375,6 +1379,65 @@
     }
   ],
   "recipes": [
+    {
+      "area": "governance-cost",
+      "description": "For each approved data product, produce a pack a reviewer can sign showing which rows and columns each audience can see, the role, grant, policy, ownership or workspace role behind each, and its approved reason or an undeclared mark, with everyone who gets past row security, as approved, listed apart and the limits of the evidence stated; access is left unchanged.",
+      "domain_objects": [
+        "access_review_pack",
+        "access_path",
+        "access_role",
+        "row_security_policy",
+        "row_security_bypass",
+        "access_finding"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-review-pack",
+      "job_category": "prove",
+      "path": "recipes/access-review-pack/recipe.md",
+      "pitch": "Show reviewers who can see which rows and columns, why, and who gets past row security, in a pack they can sign.",
+      "qualifiers": [
+        "Needs read access to the platform's access catalog, such as principals, grants, row-security policies and owners.",
+        "Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.",
+        "Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.",
+        "Names the people inside directory groups only where a membership export is supplied.",
+        "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
+        "Correcting grants, policies or declarations the review finds is outside this Recipe.",
+        "Testing access by querying as each user or role is outside this Recipe.",
+        "Planned until Studio is shown reading a listed platform's grants, row-security policies and owners end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "0f6198993bbc54cf89e84bbb12e44e6f3f0d1f3a40dd5ce67576b14d1fdabcd2",
+      "title": "Produce a signable pack of who sees which rows and columns, who gets past row security and what is undeclared",
+      "trigger": [
+        "Auditors ask the data team to recertify who can see which rows and columns of each data product, and to sign it off.",
+        "Nobody can say why a principal holds a grant, or whether the access in the warehouse still matches what the repository declares.",
+        "Row security is in place, but nobody has listed who gets past it, such as workspace administrators, owners or principals that ignore the policy."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
     {
       "area": "transformation",
       "description": "Move a legacy accumulating snapshot load into dbt, with later milestone dates filled in place, and prove after every run that process rows, milestone dates, statuses and duration measures match the approved baseline.",
