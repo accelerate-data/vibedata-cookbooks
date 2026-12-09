@@ -32,6 +32,7 @@ works_with:
     - motherduck
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

@@ -27,12 +27,14 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs read access to the connector's landed tables and to the source the connector reads.
   - Database sources need a dlt route Studio supports; its sql_database route is not supported today.
+  - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
   - api-to-bronze-incremental-contract
@@ -86,7 +88,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 
 ### Ask first
 
-- If unresolved, which of the connector's tables are in scope, and which consumers read each one?
+- If unresolved, which of the connector's tables are in scope, and which consumers read each one; on Snowflake, what cadence does the task graph run on when the source needs a credential?
 - If unresolved, must consumers see exactly the connector's table names, columns, order and types, or may dlt land its own shape behind a compatibility layer, and which of the connector's metadata columns, such as sync time or a deleted flag, must be filled, and how?
 - If unresolved, how does a delete reach the source (a flag or timestamp, or the record erased outright), how should the landing show it, and must records erased outright be detected?
 - If unresolved by the source's evidence, which write disposition and key each table uses, whether loads are incremental and on which change marker and starting point, and how existing records get the values of a newly added column?
