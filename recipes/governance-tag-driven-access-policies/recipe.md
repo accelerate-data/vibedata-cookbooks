@@ -36,6 +36,7 @@ qualifiers:
   - Clones need an identity every applicable policy excepts, and a tag change can take minutes to take effect.
   - Not yet assessed end to end on databricks.
 related:
+  - access-review-pack
   - pii-classification-and-masking
 evidence:
   features:
@@ -56,20 +57,20 @@ Deliver for <governed_relations> the column tags from <tag_vocabulary> and the a
 - Each policy attached directly to a column is listed apart from tag-bound ones and handled as approved: kept, migrated to a tag or reported; a table or column where two distinct masks or filters resolve for one person is reported as a conflict naming them.
 - The approved tags and tag-bound policies are authored where a reviewer can change them, and no new policy is bound to a single column.
 - Where applying is approved, a later column tagged with an approved value in the approved scope, queried once the tag takes effect, reads the existing policy's treatment with no policy changed; a person reading otherwise is reported failed naming the column, and unqueried coverage unproven.
-- Where applying is approved, each test person's treatment of each column and governed relation's rows (clear, masked, filtered or blocked) is read by querying as that person, a group's stand-in member proving only itself; one other than approved is reported failed, an unqueried one unproven.
+- Where applying is approved, queried as each test person, each value equals the approved treatment applied independently to its source, nulls and blanks included, and rows equal as a set those the approved condition selects without the policy; a difference fails naming person, relation and column.
 - A tag value outside the vocabulary, a tag no longer governed, a recorded tag the column no longer carries and a baseline entry whose column is gone are reported as approved, naming column and values; the last two judged against the approved baseline alone.
 - A column with no tag is reported for classification and never read as safe, and it fails or warns as approved when its name or type looks personal.
 - A personal-data column that no policy applying to a lower-privilege audience reaches is reported as approved naming the column, an unreached tag that is not personal data is handled as approved, and a value no condition covers is stated uncovered.
 - After a rebuild of a governed relation, or a column added to one, each column's tags and any policy attached to the relation are those recorded or approved, or the mismatch is reported as approved and the relation is withheld from each lower-privilege audience where approved.
 - Exceptions of the privileged audience and each build, pipeline or share identity are listed per policy and changed as approved; a relation a masked identity wrote, an untagged copy an excepted identity built from a governed column, and a share or index serving governed data unmasked are reported.
-- The record states what it cannot show: a row filter's effect on rows unless queried as a person, tag or group-membership changes made between builds, and policy history where the catalog keeps none, a definition capture before and after tagging being labelled as such.
+- The record states what it cannot show: the treatment and rows of a person nobody was queried as, which stay unproven, a group beyond its queried stand-in, tag or group-membership changes between builds, and policy history where the catalog keeps none, a before-and-after capture labelled as such.
 - Where the policies are not applied, each person's access is reported unproven and the unapplied policies as blockers to granting a lower-privilege audience access; where they are applied, each known workload they cut off is reported.
 
 ## Agent guidance
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Author the approved column tags and the policies bound to tag names, or names and values, and read the catalog's tags, vocabulary, policies and group membership to resolve for each governed column which policies reach it, which audience each applies to and which group each excepts. Hold the record and the approved tag baseline in the approved location, and make the checks run on every build with no check skipped when another fails. Where applying is approved, show the newly tagged column against the unchanged policies and query as each test person. On every build, handle existing column-attached policies, rebuilt relations and untagged, out-of-vocabulary, edited-away and unreached tags as the approved policy says, state every limit the catalog cannot settle, and report access unproven wherever the policies are not applied and queried as each test person.
+Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Author the approved column tags and the policies bound to tag names, or names and values, and read the catalog's tags, vocabulary, policies and group membership to resolve for each governed column which policies reach it, which audience each applies to and which group each excepts. Hold the record and the approved tag baseline in the approved location, and make the checks run on every build with no check skipped when another fails. Where applying is approved, show the newly tagged column against the unchanged policies, query as each test person and compare each value and relation's rows with an expected result derived from the approved treatment and condition without the policy function. On every build, handle existing column-attached policies, rebuilt relations and untagged, out-of-vocabulary, edited-away and unreached tags as the approved policy says, state every limit the catalog cannot settle, and report access unproven wherever the policies are not applied and queried as each test person.
 
 ### Compose
 
@@ -81,7 +82,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 ### Ask first
 
 - If unresolved, which relations are governed, including views, materialised views, clones, derived copies, relations added later and other environments, which tag names and values the organisation recognises, and which tag value each column carries?
-- If unresolved, which tag name, or name and values, does each policy match, what does it mask or filter to, for which audience, with which excepted group, at which catalog, schema or relation scope, and may a table or schema tag decide which relations a policy reaches (masks need column tags)?
+- If unresolved, which tag name, or name and values, does each policy match, what does it mask, nulls and blanks too, or filter to, for which audience and excepted group, at which catalog, schema or relation scope, and may a table or schema tag pick a policy's relations (masks need column tags)?
 - If unresolved, which identities are the test people for each audience, including service principals and nested groups, are owners and administrators subject to the policies, and which build, pipeline-owner, clone or share identities are excepted?
 - If unresolved, is applying the tags and policies approved, which workloads on older compute, clones or shares must keep access and how, where may the test column live, and where may queried results, the record and any copied group membership be kept and for how long?
 - If unresolved, does a column with no tag fail or warn, which name terms or data types make it look personal, and what happens to a tag outside the vocabulary or no longer governed, a removed or changed recorded tag and a baseline entry whose column is gone?
