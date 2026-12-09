@@ -25,6 +25,7 @@ works_with:
     - fabric_lakehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

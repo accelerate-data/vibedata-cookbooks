@@ -28,6 +28,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - sql_server
     - oracle
