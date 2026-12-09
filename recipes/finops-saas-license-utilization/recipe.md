@@ -43,7 +43,7 @@ qualifiers:
   - Other plan models (usage-based, unlimited, pooled) need an approved treatment before they count as seats.
   - Past periods need assignment history of an approved form; a current-only export leaves them unproven.
   - Restricting the person-level lists needs roles and grants; without them the restriction is a label only.
-  - On fabric_lakehouse, SQL grants do not govern OneLake reads, so restriction cannot be assured there.
+  - Restriction is not assured on fabric_lakehouse (OneLake ignores SQL grants) or proven on Snowflake (all roles active).
   - Hiding small groups alone does not make a figure safe to release; totals and sibling cells can reveal one.
   - Unless issued periods are kept as retained copies, a late or backdated event restates the periods it affects.
   - Vendor activity feeds differ; unless approved otherwise, no feed or a declared gap reads unknown, not inactive.

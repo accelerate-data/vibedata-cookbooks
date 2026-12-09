@@ -31,7 +31,8 @@ works_with:
     - dbt
 qualifiers:
   - Needs a source position that orders events within a table, and a signal of transaction completeness.
-  - On Snowflake dlt reads no local file; a remote one needs external access, and with a credential a scheduled SPCS graph.
+  - On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.
+  - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Finite exported batches only; a live streaming connector is out of scope.
   - Reading the source tables belongs to database-tables-to-bronze; delivering the files belongs to file-drop-to-bronze.
   - Keeping every event as a fact, or history of row versions, belongs to business-event-fact and dbt-snapshot-history.
@@ -83,7 +84,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 ### Ask first
 
 - If unresolved, what is the export's format, which fields carry position, transaction, operation and row images, what does it guarantee about ordering (wraps, transactions spanning files) and markers, and how are events at one position ordered?
-- If unresolved, which sources, schemas and tables are in scope, what key identifies a row in each, which audit columns should current state carry, and what happens to events outside the scope?
+- If unresolved, which sources, schemas and tables are in scope, what key identifies a row in each, which audit columns should current state carry, and what happens to events outside the scope; on Snowflake, what cadence does the task graph run on when the source needs a credential?
 - If unresolved, is the bootstrap boundary per table or export-wide, what happens to events at or below it, and what happens when a later snapshot arrives for a table that already has state?
 - If unresolved, how is a transaction known to be complete, which tables does an incomplete one block, and what should a blocked table publish: freeze at the last complete point, skip the transaction, or nothing?
 - If unresolved, how is each operation type handled (insert, update, delete, key-changing update, truncate or table-level, tombstone, schema change), and is a change to a key that is not live invalid?

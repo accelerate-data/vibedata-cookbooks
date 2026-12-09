@@ -38,7 +38,8 @@ qualifiers:
   - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
   - Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.
   - Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.
-  - On Snowflake dlt reads no local file; a remote one needs external access, and with a credential a scheduled SPCS graph.
+  - On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.
+  - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Covers delimited text batches such as CSV; other layouts are out of scope.
   - Stops at subscriber-day usage; rating, billing, churn, ARPU, fraud and network quality are separate work.
   - Landing controls for layout, rescans and part-way failure follow file-drop-to-bronze.
@@ -99,7 +100,7 @@ Inherit the Intent's repository, platform, Domain and sources. Inspect the deliv
 - What makes two records the same, which instance counts, and how are differing repeats, reversals and partial records of one call treated?
 - Which records are unusable or excluded (no subscriber, test, unknown, unreadable time, non-positive duration), in what order, what is a known subscriber, and who owns a ported or reused number on a date?
 - When is a day fully backed, which subscribers and days appear when there is no usage, and how is an unbacked day with no records shown?
-- How does a late batch change a reported day (restate or adjust later), how is it shown, where is prior state kept, and what does a failed run publish?
+- How does a late batch change a reported day (restate or adjust later), how is it shown, where is prior state kept, and what does a failed run publish; on Snowflake, what cadence does the task graph run on when the source needs a credential?
 
 ### Guardrails
 

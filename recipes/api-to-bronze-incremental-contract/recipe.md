@@ -32,7 +32,8 @@ works_with:
 qualifiers:
   - Needs a per-record cursor on each resource, such as an update or creation time; a resource without one is out of scope.
   - Studio's rest_api connector is a stub; the API needs another dlt route.
-  - On Snowflake an API needs an external access integration and, with a credential, a scheduled SPCS task graph.
+  - On Snowflake an API needs an external access integration for its hosts.
+  - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
 related:
   - managed-connector-to-dlt
@@ -86,7 +87,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 
 ### Ask first
 
-- If unresolved, which API resources are in scope, and are child resources needed?
+- If unresolved, which API resources are in scope, and are child resources needed; on Snowflake, what cadence does the task graph run on when the source needs a credential?
 - If unresolved by the API's evidence, which write disposition, business key, cursor field and starting point each resource uses?
 - If unresolved, how a record that arrives with a cursor at or behind what was already loaded is handled: picked up within a bounded lookback (how wide) or missed and reported?
 - If unresolved, how the API shows a deleted record, how bronze should show it, and whether records deleted outright must be detected?

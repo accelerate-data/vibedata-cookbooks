@@ -102,7 +102,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, what shared cursor and lookback cover the widest team rule, and where a narrower team lookback would have kept an older value, is that staleness preserved or corrected with that team's acceptance?
 - If unresolved, how does each team treat deleted rows (flagged, removed, erased), what basis marks a delete, and how is a row erased without a trace treated, and must a legal erasure also leave the feed?
 - If unresolved, how are rows with a missing or duplicate key or an invalid value, a change the cursor cannot pick up, and a source schema or type change treated (set aside, re-read, evolve or fail), and how are inherited quirks and unknown behaviours classed?
-- If unresolved, what freshness does each team expect, in which time zone and how measured, and must the feed's cadence satisfy the tightest team?
+- If unresolved, what freshness does each team expect, in which time zone and how measured, and must the feed's cadence, on Snowflake a scheduled task graph's, satisfy the tightest team?
 - If unresolved, after a run fails part-way, is it resumed or discarded and re-read, and how is data restored (re-land, snapshot or retained outputs) when the feed or a projection is wrong?
 - If unresolved, which reads count toward the saving (rows, key-level reads, calls), and what cutover window, switch order and rollback applies to each team?
 

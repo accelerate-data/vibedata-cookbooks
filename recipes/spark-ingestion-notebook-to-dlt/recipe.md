@@ -33,7 +33,8 @@ works_with:
 qualifiers:
   - Needs the notebook's code, the tables it landed, and read access to the files it reads.
   - Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.
-  - On Snowflake dlt reads no local file; a remote one needs external access, and with a credential a scheduled SPCS graph.
+  - On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.
+  - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
 related:
   - managed-connector-to-dlt
@@ -91,7 +92,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 
 ### Ask first
 
-- If unresolved, which of the notebook's landed tables are in scope, and which consumers read each one?
+- If unresolved, which of the notebook's landed tables are in scope, and which consumers read each one; on Snowflake, what cadence does the task graph run on when the source needs a credential?
 - If unresolved, for each notebook step (parsing, renames, flattening, casts, filters, deduplication, metadata columns), does it move into the dlt load, become follow-up work for a downstream model, or get dropped?
 - If unresolved, must consumers see exactly the notebook's table names, columns, order and types, or may dlt land its own shape behind a compatibility layer, and how are the notebook's metadata columns, such as source file or load time, filled?
 - If unresolved, what happens to a record the notebook's reader drops or nulls as malformed: is it dropped, kept with nulls, or set aside with its file, position and reason?

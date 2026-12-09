@@ -26,13 +26,11 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
-    - snowflake
   tools:
     - dlt
 qualifiers:
   - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
   - Needs each delivery to state its own completeness, such as a control file.
-  - On Snowflake only a remote drop needing no credential loads here, through an external access integration.
   - Covers delimited text files such as CSV; JSON, Parquet and Excel are out of scope.
   - Reading an API or a database belongs to api-to-bronze-incremental-contract or database-tables-to-bronze.
   - A hand-maintained sheet re-exported whole belongs to governed-spreadsheet-table.
