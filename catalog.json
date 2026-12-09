@@ -86,6 +86,7 @@
         "motherduck-flight-scheduling",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "pii-classification-and-masking",
         "plan-legacy-procedure-package-intents",
@@ -459,6 +460,7 @@
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "row-security-from-entitlement-table"
       ],
@@ -469,6 +471,7 @@
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "row-security-from-entitlement-table"
       ],
@@ -794,6 +797,7 @@
         "metric-population-and-rollups",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "ops-inventory-reconciliation",
         "ops-otif",
@@ -7675,6 +7679,66 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Declare once, per role, which rows and columns it may see; render each consuming channel's rule from it, such as the views an application and an agent read and the semantic model's roles; read the warehouse and each channel that can be read as a role, and fail naming the channel and role when one differs from the declaration.",
+      "domain_objects": [
+        "access_declaration",
+        "access_channel",
+        "access_role",
+        "row_security_policy",
+        "audience_reading"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "one-access-rule-across-consumer-channels",
+      "job_category": "build",
+      "path": "recipes/one-access-rule-across-consumer-channels/recipe.md",
+      "pitch": "Write the access rule once and fail any readable channel that shows a role different rows or columns.",
+      "qualifiers": [
+        "Needs a way to read each channel as each role, such as impersonating the role or a test sign-in per consumer.",
+        "Needs row security already on the warehouse table; it is compared with the declaration, changed only if approved.",
+        "Needs the entitlements the rule rests on to exist; keeping them current is a separate Recipe.",
+        "A semantic model is read as a role where a test sign-in exists; else it is written and reported as approved.",
+        "Access listing, past-reading gates, tag-bound policies, column policy by audience and PII masking are separate Recipes.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Only reads through a channel's own query path as a role are covered; OneLake, Spark, datashare and file reads are not.",
+        "Planned until Studio can read as a role and deploy semantic-model roles; no listed platform is assessed yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "ad05bbaf0c5b5f340eab02cdea5994381904a0d8b06781ba507cba086eddfc67",
+      "title": "Declare one access rule, render it to each consumer channel and fail any readable channel that departs from it",
+      "trigger": [
+        "The same people read one data product through a report, an application and an agent, and each channel's access is set up separately.",
+        "A change to one channel, or to the warehouse table's row security, leaves another channel showing rows or columns the rule withholds.",
+        "A reviewer asks for one place that says who sees what, and proof that every channel obeys it."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
         ]
       }
     },
