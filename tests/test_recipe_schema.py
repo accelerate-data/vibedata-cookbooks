@@ -63,6 +63,23 @@ def test_day_2_job_categories_pass(job_category):
     assert errors({**VALID_META, "job_category": job_category}) == []
 
 
+STUDIO_PLATFORMS = ["duckdb_local", "motherduck", "fabric_lakehouse", "fabric_warehouse", "redshift", "databricks", "snowflake"]
+
+
+def test_platform_enum_is_the_adopted_studio_values():
+    assert SCHEMA["$defs"]["platform"]["enum"] == STUDIO_PLATFORMS
+
+
+@pytest.mark.parametrize("platform", STUDIO_PLATFORMS)
+def test_each_adopted_platform_passes(platform):
+    assert errors(mutated(("works_with", "platforms"), [platform])) == []
+
+
+@pytest.mark.parametrize("platform", ["bigquery", "azure_sql"])
+def test_studio_platform_not_adopted_is_rejected(platform):
+    assert errors(mutated(("works_with", "platforms"), [platform]))
+
+
 @pytest.mark.parametrize(
     ("path", "value"),
     [
