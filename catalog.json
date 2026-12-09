@@ -93,6 +93,7 @@
         "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
@@ -156,6 +157,7 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
         "fix-failed-dbt-run",
+        "restore-direct-lake-after-directquery-fallback",
         "source-freshness-sla",
         "versioned-data-contract-cutover"
       ],
@@ -788,6 +790,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "restore-direct-lake-after-directquery-fallback",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
@@ -1320,7 +1323,8 @@
         "governed-metrics-in-semantic-model",
         "trace-governed-metric-to-sql-and-sources",
         "fabric-direct-lake-semantic-model",
-        "audit-semantic-model-against-sql-and-warehouse"
+        "audit-semantic-model-against-sql-and-warehouse",
+        "restore-direct-lake-after-directquery-fallback"
       ],
       "resolved_members": [
         "audit-semantic-model-against-sql-and-warehouse",
@@ -1329,6 +1333,7 @@
         "governed-metrics-in-semantic-model",
         "map-keys-to-business-objects-in-ontology",
         "prune-unused-measures-from-semantic-model",
+        "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
       ],
@@ -8925,6 +8930,65 @@
       "works_with": {
         "platforms": [
           "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with independently checked values.",
+      "domain_objects": [
+        "semantic_model",
+        "gold_table",
+        "serving_table",
+        "fallback_cause",
+        "guardrail_limit",
+        "acceptance_query"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "profiling-source-data",
+          "semantic-model",
+          "validating-semantic-model",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "restore-direct-lake-after-directquery-fallback",
+      "job_category": "fix",
+      "path": "recipes/restore-direct-lake-after-directquery-fallback/recipe.md",
+      "pitch": "Name why a Direct Lake model fell back to DirectQuery, fix it, and show its queries running in Direct Lake again with independently checked values.",
+      "qualifiers": [
+        "Studio reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.",
+        "Running queries against a deployed model as a reader needs a Fabric workspace Studio cannot reach.",
+        "Capacity and workspace settings belong to the platform owner; moving security needs its owner's approval.",
+        "Building the model belongs to fabric-direct-lake-semantic-model.",
+        "Not assessed on fabric_lakehouse or fabric_warehouse."
+      ],
+      "readiness": "planned",
+      "related": [
+        "fabric-direct-lake-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "governed-metrics-in-semantic-model"
+      ],
+      "sha256": "b45bd6dfcc9a2cb13ad6d2df10cdad41211078b529be964a0fb25d690d1e7543",
+      "title": "Restore Direct Lake mode on a semantic model that fell back to DirectQuery or failed to refresh",
+      "trigger": [
+        "Reports on a Direct Lake semantic model have slowed, and nobody can say whether its queries still run in Direct Lake or have fallen back to DirectQuery.",
+        "A Direct Lake model has failed to refresh, or its tables are unframed, and its queries no longer run in Direct Lake or fail.",
+        "A gold table was swapped for a view, or row-level or object-level security was added at the SQL endpoint, and the model got slower afterwards.",
+        "Data growth pushed a table past a capacity limit and the model now reads through DirectQuery."
+      ],
+      "works_with": {
+        "platforms": [
           "fabric_lakehouse",
           "fabric_warehouse"
         ],
