@@ -36,9 +36,9 @@ works_with:
     - dbt
 qualifiers:
   - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
-  - On Snowflake dlt runs inside Snowflake and cannot read a local file; a remote one needs an external access integration.
   - Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.
   - Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.
+  - On Snowflake dlt reads no local file; a remote one needs external access, and with a credential a scheduled SPCS graph.
   - Covers delimited text batches such as CSV; other layouts are out of scope.
   - Stops at subscriber-day usage; rating, billing, churn, ARPU, fraud and network quality are separate work.
   - Landing controls for layout, rescans and part-way failure follow file-drop-to-bronze.

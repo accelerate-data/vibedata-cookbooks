@@ -33,7 +33,7 @@ works_with:
 qualifiers:
   - Needs the notebook's code, the tables it landed, and read access to the files it reads.
   - Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.
-  - On Snowflake dlt runs inside Snowflake and cannot read a local file; a remote one needs an external access integration.
+  - On Snowflake dlt reads no local file; a remote one needs external access, and with a credential a scheduled SPCS graph.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
 related:
   - managed-connector-to-dlt

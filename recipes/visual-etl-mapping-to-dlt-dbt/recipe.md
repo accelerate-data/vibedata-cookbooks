@@ -38,7 +38,7 @@ qualifiers:
   - Needs a readable export of the mapping, its resolved parameters and read access to its sources.
   - Needs the mapping's own output on the agreed slice, or an approved reference built from its declared semantics.
   - Studio has no connection to the visual ETL tool; the mapping is read from its export and never run or edited.
-  - On Snowflake a credentialed source loads only as a task graph SPCS step, and dlt cannot reach a local file.
+  - On Snowflake only remote sources needing no credential load here, through an external access integration.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
   - adf-mapping-data-flow-to-dlt-dbt
