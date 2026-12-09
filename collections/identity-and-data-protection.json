@@ -6,6 +6,7 @@
   "members": [
     "access-regression-gate",
     "access-review-pack",
+    "entitlement-table-refresh",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
     "pii-classification-and-masking"
