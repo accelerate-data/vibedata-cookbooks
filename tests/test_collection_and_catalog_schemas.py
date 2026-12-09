@@ -162,6 +162,14 @@ def test_valid_catalog_passes():
     assert errors(CATALOG, VALID_CATALOG) == []
 
 
+def test_snowflake_selector_and_catalog_entry_pass():
+    collection = {**{k: v for k, v in VALID_COLLECTION.items() if k != "members"}, "selector": {"platforms_any": ["snowflake"]}}
+    assert errors(COLLECTION, collection) == []
+    catalog = copy.deepcopy(VALID_CATALOG)
+    catalog["recipes"][0]["works_with"] = {"platforms": ["snowflake"]}
+    assert errors(CATALOG, catalog) == []
+
+
 def catalog_with(mutate) -> dict[str, Any]:
     catalog = copy.deepcopy(VALID_CATALOG)
     mutate(catalog)
