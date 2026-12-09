@@ -7,7 +7,7 @@ trigger:
   - A stale source must stop the work that depends on it before it rebuilds, and say which source is late, by how much and against what limit.
 description: Give every source table a dbt project declares a freshness limit, or a recorded exemption, and gate the builds that run the check so a source past its fail limit holds back the work the approved failure policy names before it rebuilds, with a report of each table's age, its limit and the work held back.
 pitch: Give every source a freshness limit and stop stale data before downstream models rebuild on it.
-job_category: build
+job_category: maintain
 area: data-quality
 readiness: supported
 function:

@@ -7,7 +7,7 @@ trigger:
   - A normal incremental run only loads new data, so it cannot reprocess a date range already loaded.
 description: Apply a corrected rule to one approved date range of an incrementally loaded model and carry its effect through everything built from it, prove the range matches the new rule and nothing moved except by that effect, and keep normal loads working afterwards.
 pitch: Restate one date range after a logic change, and prove nothing else moved because of it.
-job_category: re-engineer
+job_category: maintain
 area: transformation
 readiness: supported
 function:
