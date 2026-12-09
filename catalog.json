@@ -100,6 +100,7 @@
         "restore-direct-lake-after-directquery-fallback",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
+        "row-security-from-entitlement-table",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
@@ -456,6 +457,7 @@
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "row-security-from-entitlement-table",
         "pii-classification-and-masking"
       ],
       "resolved_members": [
@@ -464,7 +466,8 @@
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "pii-classification-and-masking"
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
       "supported_or_proven_count": 4,
       "title": "Identity and data protection",
@@ -822,6 +825,7 @@
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
         "revops-quota-commission",
+        "row-security-from-entitlement-table",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -9967,6 +9971,64 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold a table of who may read which rows of a secured relation, write the platform's own row policy to read it as reviewable code and, where applying is approved, show per test identity the rows read and not read, with a person holding no entitlement or approved bypass reading nothing.",
+      "domain_objects": [
+        "entitlement_table",
+        "group_membership",
+        "row_security_policy",
+        "secured_relation",
+        "test_identity",
+        "access_role"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "row-security-from-entitlement-table",
+      "job_category": "build",
+      "path": "recipes/row-security-from-entitlement-table/recipe.md",
+      "pitch": "Drive row-level security from an entitlement table, write the policy as code and, where applying is approved, show what each test person reads.",
+      "qualifiers": [
+        "Needs a secured relation with an entity column, such as region or business unit, that grants can name.",
+        "Needs identities the platform can tell apart, groups it can resolve, and a way to read as each test identity.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "DuckDB and MotherDuck have no identities or row policies; the Fabric Lakehouse SQL endpoint does not govern OneLake.",
+        "With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.",
+        "Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.",
+        "Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.",
+        "Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "34ba4165ed1cdf562a32ce98a95c9bd509a4065e42e15e0e8ba096a87f006258",
+      "title": "Build row-level security from an entitlement table, write the policy as code and check each test person's rows",
+      "trigger": [
+        "A table must show each person or team only its own rows, such as by region or business unit, and no table says who may see what.",
+        "Row filters are written against a person's name or email, with the rules spread across the code.",
+        "A reviewer asks, for each test person, which rows the rule lets them read and which it keeps from them, and whether someone not listed reads nothing."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
         ]
       }
     },
