@@ -38,7 +38,7 @@ qualifiers:
   - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
   - Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.
   - Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.
-  - On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.
+  - On Snowflake HTTPS gives no listing, so an unexpected or unpaired file is reported unseen unless a listing route exists.
   - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Covers delimited text batches such as CSV; other layouts are out of scope.
   - Stops at subscriber-day usage; rating, billing, churn, ARPU, fraud and network quality are separate work.
