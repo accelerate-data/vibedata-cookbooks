@@ -1,0 +1,7 @@
+{
+  "readiness": "planned",
+  "platforms": [
+    "fabric_lakehouse",
+    "fabric_warehouse"
+  ]
+}
