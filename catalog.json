@@ -144,6 +144,27 @@
       "website_visible": true
     },
     {
+      "description": "Recipes for pipelines that already run: find and fix what broke, and keep their code, sources, platforms, semantic models and data contracts healthy and current.",
+      "id": "day-2-fix-and-maintain",
+      "kind": "problem-area",
+      "resolved_members": [
+        "audit-semantic-model-against-sql-and-warehouse",
+        "bounded-partition-backfill",
+        "source-freshness-sla",
+        "versioned-data-contract-cutover"
+      ],
+      "selector": {
+        "job_category": [
+          "fix",
+          "maintain"
+        ]
+      },
+      "supported_or_proven_count": 4,
+      "title": "Day 2: fix and maintain",
+      "website_publication_threshold": 1,
+      "website_visible": true
+    },
+    {
       "description": "Recipes for improving dbt performance and maintainability while preserving required behaviour.",
       "id": "dbt-performance-and-maintainability",
       "kind": "curated",
@@ -1684,7 +1705,7 @@
         "cross-functional"
       ],
       "id": "audit-semantic-model-against-sql-and-warehouse",
-      "job_category": "build",
+      "job_category": "maintain",
       "path": "recipes/audit-semantic-model-against-sql-and-warehouse/recipe.md",
       "pitch": "Find where a semantic model no longer matches its marts, warehouse and contracts, fix what the evidence settles, and put the rest to the owner.",
       "qualifiers": [
@@ -1704,7 +1725,7 @@
         "versioned-data-contract-cutover",
         "explain-report-number-differences"
       ],
-      "sha256": "96b22ec120a04e1172d11799faff48775a0829add8ab28847e303eaea29a246e",
+      "sha256": "2e56c0bbaf85191abf21bdf558bb4c9c893d0fcdec8f50c8b53e187a67b04699",
       "title": "Audit a semantic model against its SQL and warehouse, fix the drift the evidence settles, and report the rest",
       "trigger": [
         "A semantic model was written once, the marts behind it have moved on, and nobody can say which declared fields, bindings, metric definitions and contracts still match.",
@@ -2149,7 +2170,7 @@
         "cross-functional"
       ],
       "id": "bounded-partition-backfill",
-      "job_category": "re-engineer",
+      "job_category": "maintain",
       "path": "recipes/bounded-partition-backfill/recipe.md",
       "pitch": "Restate one date range after a logic change, and prove nothing else moved because of it.",
       "qualifiers": [
@@ -2162,7 +2183,7 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "540a5cbd6bb9362c47487ac9bfd240314a1b265665b9dd58480fba82e4b61b65",
+      "sha256": "6351e95e2e44480913c703272b63fa6592ce48dd980d8cec712f2156e913c2dc",
       "title": "Backfill a bounded date range after a logic change without a full refresh",
       "trigger": [
         "A business rule in an incremental model was corrected, and only a known date range of published history should be restated.",
@@ -10000,7 +10021,7 @@
         "cross-functional"
       ],
       "id": "source-freshness-sla",
-      "job_category": "build",
+      "job_category": "maintain",
       "path": "recipes/source-freshness-sla/recipe.md",
       "pitch": "Give every source a freshness limit and stop stale data before downstream models rebuild on it.",
       "qualifiers": [
@@ -10010,7 +10031,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "863c354b2005b2949cac97a424e22c4b93d93a5dec933dbecb9b6e1162242a78",
+      "sha256": "74144dc2e974551aa2b6490e41ba0d19270dfc834c9b563c3522f0abb9265e77",
       "title": "Declare source freshness SLAs and make stale data fail before downstream work",
       "trigger": [
         "A load stopped and nothing failed; downstream models rebuilt on old data and the reports still looked current.",
@@ -10813,7 +10834,7 @@
         "cross-functional"
       ],
       "id": "versioned-data-contract-cutover",
-      "job_category": "re-engineer",
+      "job_category": "maintain",
       "path": "recipes/versioned-data-contract-cutover/recipe.md",
       "pitch": "Build a breaking change as a new version beside the old one, with named consumers revised and checked and retirement left as stated criteria.",
       "qualifiers": [
@@ -10826,7 +10847,7 @@
         "incremental-dbt-model-with-contract",
         "prove-dbt-change-safe"
       ],
-      "sha256": "26073fa158651c7fd0990c7e55590d9f9feb57bfa5d3daeb39523ef03825c3d7",
+      "sha256": "ad7869fc518e1552247498aed82dfa05ccad3b9594d3e8a5f55d245deb0f8a58",
       "title": "Add a breaking data contract change as a new version beside the old one and revise its named consumers",
       "trigger": [
         "A required change to a published relation's grain, column meaning or shape cannot keep the old interface.",
