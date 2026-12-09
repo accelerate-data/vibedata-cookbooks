@@ -25,6 +25,7 @@
       "id": "cross-functional",
       "kind": "function",
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "add-contracts-to-uncontracted-published-relations",
@@ -55,6 +56,7 @@
         "dbt-refactor-output-identical",
         "dbt-snapshot-history",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
@@ -120,7 +122,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 77,
+      "supported_or_proven_count": 78,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -157,9 +159,11 @@
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "resolved_members": [
+        "access-regression-gate",
         "assess-consumer-impact-before-relation-change",
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
+        "entitlement-table-refresh",
         "fix-failed-dbt-run",
         "keep-semantic-model-in-step-with-mart",
         "restore-direct-lake-after-directquery-fallback",
@@ -173,7 +177,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 6,
+      "supported_or_proven_count": 7,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -242,6 +246,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -359,7 +364,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 137,
+      "supported_or_proven_count": 138,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -442,22 +447,26 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for reviewing who can access data.",
+      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
       "id": "identity-and-data-protection",
       "kind": "problem-area",
       "members": [
+        "access-regression-gate",
         "access-review-pack",
+        "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "pii-classification-and-masking"
       ],
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
+        "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "pii-classification-and-masking"
       ],
-      "supported_or_proven_count": 3,
+      "supported_or_proven_count": 4,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -684,6 +693,7 @@
       "id": "microsoft-fabric",
       "kind": "platform",
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "add-contracts-to-uncontracted-published-relations",
@@ -721,6 +731,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
@@ -867,7 +878,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 140,
+      "supported_or_proven_count": 141,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1069,6 +1080,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -1187,7 +1199,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 139,
+      "supported_or_proven_count": 140,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1417,6 +1429,68 @@
     }
   ],
   "recipes": [
+    {
+      "area": "governance-cost",
+      "description": "Capture what each approved test role reads from the approved scope of relations, the changed ones and what reads them or an approved list, as the platform answers for that role, with the policies, grants and role memberships behind it; compare it with the approved reading and fail the change when anything the approved rule counts moves without approval; access is left unchanged.",
+      "domain_objects": [
+        "access_regression_gate",
+        "access_role",
+        "audience_reading",
+        "access_baseline",
+        "row_security_policy",
+        "access_difference"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-regression-gate",
+      "job_category": "maintain",
+      "path": "recipes/access-regression-gate/recipe.md",
+      "pitch": "Fail a change that changes what a role can see without approval, before a reviewer has to spot it.",
+      "qualifiers": [
+        "Needs a way to read as each test role, such as impersonating it or signing in as a test principal.",
+        "Needs the platform's access catalog readable, including policies, predicates, masks, grants, role members, columns.",
+        "Needs row security or an equivalent already in place; the gate checks access and never creates it.",
+        "Drift against declared access, and one access rule across channels, are separate outcomes.",
+        "Listing who can see what, and why, is a separate access-review Recipe; this one compares readings.",
+        "Correcting access that the gate finds is outside this Recipe.",
+        "On Fabric only SQL connection reads are covered; OneLake, shortcut and Spark reads are not.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Planned until Studio can read as each test role on a listed platform end to end.",
+        "No listed platform is assessed end to end yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "4ce8e3203326f7a381e4877ff138c2857899e180f11df80c7cd8275a4c12962e",
+      "title": "Gate each change on what every test role can see, failing it when what a role reads moves without approval",
+      "trigger": [
+        "A rebuild, rename or new join could drop a row-security policy or widen a role's view while every existing test still passes.",
+        "A change to a model, policy, grant or role needs proof that each audience still reads what was last approved.",
+        "Reviewers approve changes to a secured table but have no check that shows what each role actually reads before and after."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
     {
       "area": "governance-cost",
       "description": "For each approved data product, produce a pack a reviewer can sign showing which rows and columns each audience can see, the role, grant, policy, ownership or workspace role behind each, and its approved reason or an undeclared mark, with everyone who gets past row security, as approved, listed apart and the limits of the evidence stated; access is left unchanged.",
@@ -3804,6 +3878,73 @@
         "Historical fees or surcharges change when a current rate is applied to past events.",
         "Fleet tariffs or fare components vary by resource, customer or service date and need traceable historical calculations.",
         "Overlapping rate versions or retroactive corrections make historical amounts ambiguous."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Rebuild the table that says which entitlement each person holds from the HR extract and the approved rules, list each person's gain or loss with its approved reason, set aside people the extract cannot place, hold a refresh that changes too much, and serve what the approved fail-closed rule says when the extract is stale.",
+      "domain_objects": [
+        "entitlement_table",
+        "hr_extract",
+        "access_change",
+        "leaver",
+        "org_unit",
+        "manual_grant",
+        "freshness_gate",
+        "held_refresh"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "entitlement-table-refresh",
+      "job_category": "maintain",
+      "path": "recipes/entitlement-table-refresh/recipe.md",
+      "pitch": "Keep who-may-see-what in step with HR, show every access change, hold oversized refreshes and fail closed when the HR feed is stale.",
+      "qualifiers": [
+        "Needs an entitlement table already in use; designing a new access model is outside this Recipe.",
+        "Needs full HR snapshots of the people in scope; a change-only feed must first be landed as a full population.",
+        "Needs a person key, a measurable extract time and the attributes entitlements follow.",
+        "The attribute-to-entitlement map may be captured as editable data during the run.",
+        "Protects only work judged in the same build; scheduling the builds is outside this Recipe.",
+        "Freshness gates for other sources belong to source-freshness-sla; this judges only the extracts feeding the table.",
+        "Authoring or enforcing row security from the table is outside this Recipe.",
+        "Granting or revoking platform roles, and querying as other users, is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "source-freshness-sla"
+      ],
+      "sha256": "de7c63e75da98717f6b5ffaa7fa48d701056edec1489385a130ff067bc14e322",
+      "title": "Refresh the entitlement table from HR, list every access change, hold oversized refreshes and fail closed when stale",
+      "trigger": [
+        "People change role or org unit, or leave, and the table that says who may see what is not updated, so access outlives the job.",
+        "Nobody can list who gained or lost access in a refresh, or why, before it takes effect.",
+        "The HR feed stopped or came back incomplete and the entitlement table was rebuilt on it anyway, or kept serving old grants as if current."
       ],
       "works_with": {
         "platforms": [
