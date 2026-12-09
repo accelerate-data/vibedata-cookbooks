@@ -84,6 +84,11 @@ def test_valid_collection_passes():
     assert errors(COLLECTION, selector_collection) == []
 
 
+def test_day_2_job_category_selector_passes():
+    collection = {**{k: v for k, v in VALID_COLLECTION.items() if k != "members"}, "selector": {"job_category": ["fix", "maintain"]}}
+    assert errors(COLLECTION, collection) == []
+
+
 @pytest.mark.parametrize(
     "collection",
     [
