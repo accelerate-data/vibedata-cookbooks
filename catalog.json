@@ -67,6 +67,7 @@
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -125,7 +126,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 78,
+      "supported_or_proven_count": 79,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -270,6 +271,7 @@
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -367,7 +369,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 138,
+      "supported_or_proven_count": 139,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -458,6 +460,7 @@
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
+        "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "one-access-rule-across-consumer-channels",
@@ -469,13 +472,14 @@
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
+        "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "row-security-from-entitlement-table"
       ],
-      "supported_or_proven_count": 4,
+      "supported_or_proven_count": 5,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -764,6 +768,7 @@
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -890,7 +895,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 141,
+      "supported_or_proven_count": 142,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1113,6 +1118,7 @@
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -1211,7 +1217,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 140,
+      "supported_or_proven_count": 141,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -5433,6 +5439,66 @@
         "The quality team rebuilds a readmission rate from a spreadsheet each quarter, and nobody can say who was left out of the rate or why.",
         "Readmissions come from a self-join, so a patient with several returns is counted twice, a planned return counts against the hospital or a return to another facility is missed.",
         "Deaths, transfers, discharges against medical advice and discharges too recent to have had a full follow-up window sit in the rate, or vanish from it without a trace."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Flatten an approved parent-child hierarchy into a bridge from each person to the scoped units the approved rules give them from their subtree, serve the facts through it for a given person, account for every fact row no one is served, prove with an independent derivation that every level sees exactly its approved scope, and fail the build on a loop, a node with two parents or an id type mismatch.",
+      "domain_objects": [
+        "hierarchy_node",
+        "security_bridge",
+        "person_scope",
+        "scoped_fact",
+        "hierarchy_exception"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "generating-dbt-model",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "hierarchy-security-bridge",
+      "job_category": "build",
+      "path": "recipes/hierarchy-security-bridge/recipe.md",
+      "pitch": "Show every manager their whole subtree within the approved rules, proven level by level, with a loop, a double parent or mismatched ids stopping the build.",
+      "qualifiers": [
+        "Needs the facts landed as tables; the tree and person list may be captured as editable data during the run.",
+        "Needs an approved parent-child tree and the node leads it has; the tree is an input, not decided here.",
+        "Proves which rows each person is served; platform-enforced access and grants are outside this Recipe.",
+        "Single-parent trees only; matrix or dotted-line reporting is out of scope.",
+        "Uses the current tree unless dated tree history exists and the user approves it.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "master-b2b-account-hierarchy",
+        "pii-classification-and-masking",
+        "people-headcount-rollforward"
+      ],
+      "sha256": "ba75cce8fa1ce169916db9a30c3416f244d382c6be23cc7fe24d7edd723e888d",
+      "title": "Flatten a management hierarchy into a person-to-scope security bridge and prove each person sees their approved subtree",
+      "trigger": [
+        "Access to facts follows a reporting or territory tree, and who may see what is maintained by hand or breaks silently when the tree changes.",
+        "A manager should see what the approved rules give them from their branch and nothing else, and nobody can show that each level sees exactly that.",
+        "A tree with a loop, a node with two parents or mismatched ids has quietly given someone too much or too little access."
       ],
       "works_with": {
         "platforms": [
