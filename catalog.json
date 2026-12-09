@@ -56,6 +56,7 @@
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-readmission-cohort",
@@ -111,7 +112,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 73,
+      "supported_or_proven_count": 74,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -150,6 +151,7 @@
       "resolved_members": [
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
+        "fix-failed-dbt-run",
         "source-freshness-sla",
         "versioned-data-contract-cutover"
       ],
@@ -159,7 +161,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 4,
+      "supported_or_proven_count": 5,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -240,6 +242,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -338,7 +341,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 133,
+      "supported_or_proven_count": 134,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -711,6 +714,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -835,7 +839,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 136,
+      "supported_or_proven_count": 137,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1047,6 +1051,7 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-failed-dbt-run",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -1146,7 +1151,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 135,
+      "supported_or_proven_count": 136,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1157,6 +1162,7 @@
       "kind": "problem-area",
       "members": [
         "readiness-gated-orchestration",
+        "fix-failed-dbt-run",
         "cross-platform-scheduled-job",
         "validation-procedure-to-dbt-tests",
         "fabric-data-pipeline-as-code",
@@ -1166,12 +1172,13 @@
       "resolved_members": [
         "cross-platform-scheduled-job",
         "fabric-data-pipeline-as-code",
+        "fix-failed-dbt-run",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
         "source-freshness-sla",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 6,
+      "supported_or_proven_count": 7,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -4616,6 +4623,74 @@
         "A SaaS renewal is due and nobody can say how many of the paid seats are actually used.",
         "The vendor console, the contract and the invoice show different seat counts for the same application.",
         "Finance is asked what the unused seats cost and which applications are shelfware before the renewal date."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "Trace a failed dbt run from its failure evidence to each cause, classed as code, data, environment or upstream; open a fix pull request whose rerun on the fixed revision passes, or whose remaining failures and unrun nodes are each named and allowed as approved; and escalate to its owner, with the evidence, each cause the repository may not fix.",
+      "domain_objects": [
+        "dbt_model",
+        "failed_run",
+        "root_cause",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "designing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-failed-dbt-run",
+      "job_category": "fix",
+      "path": "recipes/fix-failed-dbt-run/recipe.md",
+      "pitch": "Trace a failed dbt run to its cause and open a fix pull request for review, or hand the cause to its owner with the evidence.",
+      "qualifiers": [
+        "Starts from failure evidence the user provides, such as an error log, run results or an Issue.",
+        "Stops at a fix pull request for a person to land, or an escalation; the next scheduled run is outside it.",
+        "A data test rightly flagging source records is a data cause; the records follow the approved disposition.",
+        "A failed dlt load is outside this Recipe.",
+        "Stale data with no failed run is outside this Recipe; source-freshness-sla makes staleness fail early.",
+        "Restating a date range after the fix lands belongs to the bounded-partition-backfill Recipe.",
+        "Ships fixes only for a failing test, late data or a model not updated for a column or type change; others escalate.",
+        "A fix past its approved reach, changing a contract or recorded decision, or merging differing rows on a key, escalates.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "prove-dbt-change-safe",
+        "source-freshness-sla",
+        "bounded-partition-backfill",
+        "explain-report-number-differences",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "781fa49f8d1f96e0592df87157cf989e53be4f561f97964060efd4de82c138b6",
+      "title": "Find why a dbt run failed and ship the fix, or escalate the cause with evidence",
+      "trigger": [
+        "A scheduled or manual dbt run failed and someone has the error, the run results or an Issue, but not the cause.",
+        "A model stopped building after an upstream column or type change, and everything built on it was skipped.",
+        "A run fails for a reason that may sit outside the project, such as a credential, the platform or an upstream system."
       ],
       "works_with": {
         "platforms": [
