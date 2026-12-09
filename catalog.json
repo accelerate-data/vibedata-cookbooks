@@ -68,6 +68,7 @@
         "identity-standardize-names-addresses",
         "incremental-dbt-model-with-contract",
         "inventory-legacy-database-over-mcp",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -117,7 +118,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 76,
+      "supported_or_proven_count": 77,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -157,6 +158,7 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
         "fix-failed-dbt-run",
+        "keep-semantic-model-in-step-with-mart",
         "restore-direct-lake-after-directquery-fallback",
         "source-freshness-sla",
         "versioned-data-contract-cutover"
@@ -167,7 +169,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 5,
+      "supported_or_proven_count": 6,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -263,6 +265,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -350,7 +353,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 136,
+      "supported_or_proven_count": 137,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -741,6 +744,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -855,7 +859,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 139,
+      "supported_or_proven_count": 140,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1084,6 +1088,7 @@
         "inventory-legacy-database-over-mcp",
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
+        "keep-semantic-model-in-step-with-mart",
         "late-arriving-fact-keys-to-dbt",
         "legacy-periodic-snapshot-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -1172,7 +1177,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 138,
+      "supported_or_proven_count": 139,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1322,6 +1327,7 @@
         "reverse-engineer-semantic-model-from-dbt-marts",
         "governed-metrics-in-semantic-model",
         "trace-governed-metric-to-sql-and-sources",
+        "keep-semantic-model-in-step-with-mart",
         "fabric-direct-lake-semantic-model",
         "audit-semantic-model-against-sql-and-warehouse",
         "restore-direct-lake-after-directquery-fallback"
@@ -1331,13 +1337,14 @@
         "bi-calculations-to-governed-metrics",
         "fabric-direct-lake-semantic-model",
         "governed-metrics-in-semantic-model",
+        "keep-semantic-model-in-step-with-mart",
         "map-keys-to-business-objects-in-ontology",
         "prune-unused-measures-from-semantic-model",
         "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "supported_or_proven_count": 8,
+      "supported_or_proven_count": 9,
       "title": "Semantic layers",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -5683,6 +5690,81 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Change a mart and bring the Ossie semantic model, the contracts, the access declarations, the report definitions in the repository and the tests that state its shape into line in the same change, then prove each metric returns its agreed figures or, where the change moves one, that the move is named, sized and approved; code only.",
+      "domain_objects": [
+        "semantic_model",
+        "governed_metric",
+        "data_contract",
+        "mart_change",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "generating-dbt-model",
+          "semantic-model",
+          "validating-semantic-model",
+          "data-contract",
+          "validating-data-contract",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "keep-semantic-model-in-step-with-mart",
+      "job_category": "maintain",
+      "path": "recipes/keep-semantic-model-in-step-with-mart/recipe.md",
+      "pitch": "Make the mart change and the semantic model change as one change, and prove each metric returns its agreed figures or that each move is approved.",
+      "qualifiers": [
+        "Needs an existing semantic model and the mart it reads; authoring either from nothing is outside this Recipe.",
+        "A figure that moves is approved as intended or the change stops; none sits unflagged under an unchanged name.",
+        "Metric wording comes from the owner; a metric replacing none here belongs to governed-metrics-in-semantic-model.",
+        "Removing a metric instead of moving it is a metric removal, not this Recipe's change.",
+        "A second relation or contract version kept beside the old one belongs to versioned-data-contract-cutover.",
+        "Drift after a mart change has shipped is audit-semantic-model-against-sql-and-warehouse; before that, it is here.",
+        "Code only; deploying to a platform's semantic layer or BI tool is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "versioned-data-contract-cutover",
+        "fabric-direct-lake-semantic-model",
+        "trace-governed-metric-to-sql-and-sources",
+        "reverse-engineer-semantic-model-from-dbt-marts",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "1e54a5a90da1d33d3af1e8275a87e5ffadda71dacbf4c43c3313eaadeade450c",
+      "title": "Change a mart with its semantic model, contracts and readers, and prove every metric's figures are unchanged or approved",
+      "trigger": [
+        "A mart is about to change by a rename, an added field or a changed grain, and the model, its contracts and report definitions must move with it.",
+        "A mart change is under review and the model, contracts, report definitions and readers have not yet moved with it.",
+        "A mart change must ship with the model change in one reviewable change, with proof that each metric still returns the agreed figures."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt",
+          "ossie",
+          "odcs"
         ]
       }
     },
