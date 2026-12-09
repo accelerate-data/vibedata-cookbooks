@@ -33,7 +33,7 @@ qualifiers:
   - Assumes the lower-privilege audience has no storage-level read path that bypasses database grants.
   - Finds personal data inside free text only as far as the approved discovery rules reach.
   - Row-level security, sensitivity labels, encryption, erasure and access auditing are outside this Recipe.
-  - Not yet assessed end to end on fabric_warehouse, redshift or databricks.
+  - Not yet assessed end to end on fabric_warehouse, redshift, databricks or snowflake.
 related:
   - identity-standardize-names-addresses
   - identity-golden-record-crosswalk
