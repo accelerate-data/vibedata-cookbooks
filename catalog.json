@@ -27,8 +27,10 @@
       "resolved_members": [
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
@@ -88,6 +90,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "reverse-engineer-semantic-model-from-dbt-marts",
@@ -113,7 +116,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 74,
+      "supported_or_proven_count": 76,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -196,8 +199,10 @@
       "kind": "platform",
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
@@ -299,6 +304,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "retail-consignment-stock-liability",
@@ -342,7 +348,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 134,
+      "supported_or_proven_count": 136,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -669,8 +675,10 @@
       "resolved_members": [
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
@@ -776,6 +784,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
@@ -843,7 +852,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 137,
+      "supported_or_proven_count": 139,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -907,6 +916,7 @@
         "cost-attribution-by-model-job",
         "versioned-data-contract-cutover",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "add-contracts-to-uncontracted-published-relations",
         "order-return-contribution-margin",
         "retail-pos-till-settlement",
         "procurement-savings-realization",
@@ -926,6 +936,7 @@
       ],
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "banking-aml-features",
         "banking-delinquency-vintages",
@@ -996,7 +1007,7 @@
         "utilities-meter-to-bill",
         "versioned-data-contract-cutover"
       ],
-      "supported_or_proven_count": 70,
+      "supported_or_proven_count": 71,
       "title": "Build models that answer the right questions",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1007,8 +1018,10 @@
       "kind": "platform",
       "resolved_members": [
         "accumulating-snapshot-procedure-to-dbt",
+        "add-contracts-to-uncontracted-published-relations",
         "adf-mapping-data-flow-to-dlt-dbt",
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
@@ -1112,6 +1125,7 @@
         "product-sessionization-funnels",
         "profile-api-source-from-docs",
         "prove-dbt-change-safe",
+        "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
@@ -1155,7 +1169,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 136,
+      "supported_or_proven_count": 138,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1301,6 +1315,7 @@
       "members": [
         "map-keys-to-business-objects-in-ontology",
         "bi-calculations-to-governed-metrics",
+        "prune-unused-measures-from-semantic-model",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "governed-metrics-in-semantic-model",
         "trace-governed-metric-to-sql-and-sources",
@@ -1313,10 +1328,11 @@
         "fabric-direct-lake-semantic-model",
         "governed-metrics-in-semantic-model",
         "map-keys-to-business-objects-in-ontology",
+        "prune-unused-measures-from-semantic-model",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "supported_or_proven_count": 7,
+      "supported_or_proven_count": 8,
       "title": "Semantic layers",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1505,6 +1521,70 @@
       }
     },
     {
+      "area": "data-quality",
+      "description": "On each run, find the published relations that have no contract by their published name, draft one contract per uncovered relation in the approved scope from its data, queue each business meaning neither the data nor the repository shows with its owner, and report what was left alone.",
+      "domain_objects": [
+        "boundary_relation",
+        "uncovered_relation",
+        "data_contract",
+        "review_queue_item",
+        "layer_declaration"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "data-contract",
+          "validating-data-contract",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "add-contracts-to-uncontracted-published-relations",
+      "job_category": "build",
+      "path": "recipes/add-contracts-to-uncontracted-published-relations/recipe.md",
+      "pitch": "Keep contract coverage current as a project grows, with open business questions queued for their owners instead of guessed.",
+      "qualifiers": [
+        "Needs a compiled dbt project and contracts kept as files; relations that are not built get no contract.",
+        "Finishing a skeleton contract, adding dbt enforcement and a CI diff gate belong to the contract adoption Recipe.",
+        "A breaking change to a contracted relation belongs to the contract cutover Recipe.",
+        "Repeating the run on a schedule belongs to orchestration; this Recipe delivers one re-runnable pass.",
+        "Semantic model and ontology authoring are outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "versioned-data-contract-cutover",
+        "publish-boundary-contracts-on-re-engineered-gold"
+      ],
+      "sha256": "6f17297dc4a20f1b9f6efc79c7ca8df8170bd4065e3cd68ce8d5e581bc1b4bb2",
+      "title": "Add data contracts to published relations that have none, with open business questions queued for their owners",
+      "trigger": [
+        "New relations keep being published, some have a contract, and nobody can say which published relations have none.",
+        "Matching contracts to relations by model file name gives wrong answers where a relation is published under a different name.",
+        "A contract tool can draft a contract from the data, but a business meaning it cannot read must be asked of someone, not guessed.",
+        "Readers of a newly published relation have no stated grain, key, nullability or allowed values until a contract is written."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Convert one exported ADF mapping data flow into a dlt pipeline for its external source reads and dbt models for its transformation graph, with a verdict for every step and each sink proven against the flow's approved reference output on an agreed slice.",
       "domain_objects": [
@@ -1629,6 +1709,58 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Add a CI review to a Domain repository that judges each pull request against the team's review guide, posts a review for each commit with findings and a verdict, and approves only clean changes, so they can merge on that single approval where the approved settings make it the only one required.",
+      "domain_objects": [
+        "pull_request",
+        "review_guide",
+        "review_decision"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "ai-pull-request-review-single-approval",
+      "job_category": "build",
+      "path": "recipes/ai-pull-request-review-single-approval/recipe.md",
+      "pitch": "Review each in-scope pull request against your own guide and let a clean change merge on one automatic approval.",
+      "qualifiers": [
+        "Needs a team-approved model endpoint and key that the repository's CI runners can reach.",
+        "Needs a repository admin to apply the approved review settings, unless the agent is given approved access.",
+        "Judges the code change only; proving a dbt change's business answers belongs to prove-dbt-change-safe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "planned",
+      "related": [
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "9cd9f87408dd55f1960288b99d72a1a22e9141be850a469f82a778bf19ac5f7d",
+      "title": "Add an AI pull-request review to CI that can approve clean changes as the single required approval",
+      "trigger": [
+        "Pull requests in a Domain repository wait on a second human reviewer even when the change is routine.",
+        "A team wants every change reviewed against its own written review guide before it merges.",
+        "A repository should merge on one approval, given by an automatic review, while people can still block a change."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "github-actions"
         ]
       }
     },
@@ -8545,6 +8677,74 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "List every measure of a semantic model with the readers found, flag deprecated the ones the approved rules allow removing and, once the approved period has passed, re-check and remove them, keep and explain the rest, and prove each kept metric unchanged; code only, unseen readers are stated.",
+      "domain_objects": [
+        "semantic_model",
+        "governed_metric",
+        "metric_consumer",
+        "metric_deprecation",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "semantic-model",
+          "validating-semantic-model",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "prune-unused-measures-from-semantic-model",
+      "job_category": "build",
+      "path": "recipes/prune-unused-measures-from-semantic-model/recipe.md",
+      "pitch": "Remove semantic-model measures nothing in the searched scope reads or a governed metric replaces, after flagging them, and prove every kept metric unchanged.",
+      "qualifiers": [
+        "Needs an existing semantic model, its marts and the places that may read its metrics.",
+        "Readers are sought only where the approved scope and any usage log reach; others are unseen.",
+        "Defining or fixing a metric belongs to governed-metrics-in-semantic-model and the audit Recipe.",
+        "Marts, contracts and seeds are never changed to make a removal pass; a reader moves only if approved.",
+        "Code only; withdrawing a metric from a deployed semantic-layer service or BI tool is outside this Recipe.",
+        "A removal that breaks a published contract belongs to versioned-data-contract-cutover.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "trace-governed-metric-to-sql-and-sources",
+        "bi-calculations-to-governed-metrics",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "4c835422705761585f3ecd11252edfa4cef56da2c211e0d76c324405e44ce081",
+      "title": "Prune unread or replaced measures from a semantic model, with evidence for each removal and proof the rest is unchanged",
+      "trigger": [
+        "A semantic model has collected measures over several changes, nobody can say which ones anything still reads, and nobody dares delete them.",
+        "A newer governed metric was meant to replace an older measure, and the old one is still declared next to it.",
+        "Someone must remove a published measure and needs to show who reads it, what replaces it, and that the remaining metrics still return the same figures."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt",
+          "ossie"
         ]
       }
     },
