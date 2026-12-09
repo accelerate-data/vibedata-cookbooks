@@ -32,6 +32,7 @@
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -95,6 +96,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "restore-direct-lake-after-directquery-fallback",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
@@ -155,11 +157,13 @@
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "resolved_members": [
+        "assess-consumer-impact-before-relation-change",
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
         "fix-failed-dbt-run",
         "keep-semantic-model-in-step-with-mart",
         "restore-direct-lake-after-directquery-fallback",
+        "retire-superseded-contract-version",
         "source-freshness-sla",
         "versioned-data-contract-cutover"
       ],
@@ -208,6 +212,7 @@
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -317,6 +322,7 @@
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -685,6 +691,7 @@
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -799,6 +806,7 @@
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1030,6 +1038,7 @@
         "adopt-boundary-data-contracts-on-existing-dbt-repo",
         "ai-pull-request-review-single-approval",
         "api-to-bronze-incremental-contract",
+        "assess-consumer-impact-before-relation-change",
         "assess-synapse-ssis-for-fabric",
         "audit-semantic-model-against-sql-and-warehouse",
         "banking-aml-features",
@@ -1142,6 +1151,7 @@
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1833,6 +1843,63 @@
         ],
         "tools": [
           "dlt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Before a change to a published relation or governed metric is made, list every reader of it the project can show, classify each change as breaking or non-breaking and each reader as loud, silent, harmless or not checked, say what the project's own checks would report, and recommend a safe path, changing nothing in the project.",
+      "domain_objects": [
+        "published_relation",
+        "proposed_change",
+        "reader_inventory",
+        "impact_classification",
+        "safe_path"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "validating-data-contract"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "assess-consumer-impact-before-relation-change",
+      "job_category": "maintain",
+      "path": "recipes/assess-consumer-impact-before-relation-change/recipe.md",
+      "pitch": "Know which readers in the project a change to a published relation reaches, how it breaks them and the safe path, before it is made.",
+      "qualifiers": [
+        "Needs the project's readers in the repository; readers elsewhere are reported as not checked, never as absent.",
+        "Studio lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.",
+        "Making the change belongs to versioned-data-contract-cutover; this Recipe changes nothing in the project.",
+        "Assessing a change that already exists belongs to prove-dbt-change-safe."
+      ],
+      "readiness": "planned",
+      "related": [
+        "versioned-data-contract-cutover",
+        "prove-dbt-change-safe",
+        "trace-governed-metric-to-sql-and-sources"
+      ],
+      "sha256": "1e8df3f5c7a67455bf1a57c5c8bd1a073d932b46fe7cd79100a0ce2c8c10cfed",
+      "title": "Classify a change to a published relation or metric as breaking or not, with who it reaches and the safe path",
+      "trigger": [
+        "Someone proposes to change the grain, meaning, name or shape of a published relation or governed metric and nobody has listed who reads it.",
+        "A change leaves every figure the same, so a reader that only sums would never notice it.",
+        "Reviewers need to know whether a change is breaking before deciding how to ship it.",
+        "A new name for a column or metric may already mean something else in the project."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
         ]
       }
     },
@@ -9430,6 +9497,65 @@
         "A SKU that was empty for several days looks like a slow seller, because zero sales on an empty shelf is read as weak demand instead of lost sales.",
         "Store, planning and merchandising reports disagree about what was out of stock because returns, voided sales, case-pack sales and items a store does not range are each treated differently.",
         "Stock counts are missing, negative, duplicated or conflicting, and nobody can say whether a shelf was empty or the count was wrong."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Show that each named consumer reads and returns its expected results on the new version, mark the old version deprecated in its contract, list every other reference to it as unknown, and remove it only when the contract keeps that state and a check finds nothing that still names it.",
+      "domain_objects": [
+        "previous_version",
+        "new_version",
+        "named_consumer",
+        "reference_inventory",
+        "removal_condition",
+        "retirement_criteria"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "evaluating-dbt-project",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "retire-superseded-contract-version",
+      "job_category": "maintain",
+      "path": "recipes/retire-superseded-contract-version/recipe.md",
+      "pitch": "Retire the old version of a contract only when each named consumer is shown on the new one and nothing is left that still reads the old one.",
+      "qualifiers": [
+        "Removal needs a contract that carries and keeps a deprecated state, which Studio does not write or keep today.",
+        "Consumers are the bounded set the owner names; every other reference is reported as unknown.",
+        "Building the new version and moving consumers belong to versioned-data-contract-cutover."
+      ],
+      "readiness": "planned",
+      "related": [
+        "versioned-data-contract-cutover",
+        "prove-dbt-change-safe",
+        "dbt-refactor-output-identical"
+      ],
+      "sha256": "29edb71cf2deb9bb7cc4a3df9da6d653c19f0d37ecaf37dfdf8d582d6d1a6c54",
+      "title": "Retire the old version of a published relation once every named consumer has moved to the new one",
+      "trigger": [
+        "A breaking new version of a published relation has run beside the old one, and the named consumers say they have moved.",
+        "Someone has to say the old version is safe to remove, and nobody can show that every reader has left it.",
+        "The old version is still built, granted, scheduled and tested, and readers cannot tell which version to trust.",
+        "A removal that breaks a forgotten reader would show up as a wrong or missing number in a report, not as a failed build."
       ],
       "works_with": {
         "platforms": [
