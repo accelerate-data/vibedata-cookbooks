@@ -43,6 +43,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cross-platform-dbt-macro",
@@ -454,15 +455,17 @@
       "members": [
         "access-regression-gate",
         "access-review-pack",
+        "column-and-object-security-by-audience",
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "row-security-from-entitlement-table",
-        "pii-classification-and-masking"
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
       "resolved_members": [
         "access-regression-gate",
         "access-review-pack",
+        "column-and-object-security-by-audience",
         "entitlement-table-refresh",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -715,6 +718,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -2608,6 +2612,61 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold an approved matrix of what each audience reads for every governed column and object (visible, a changed form or hidden), write the platform's access policy to match it as reviewable code and, where applying is approved, show per test identity what each audience reads.",
+      "domain_objects": [
+        "audience",
+        "access_role",
+        "visibility_matrix",
+        "masked_column",
+        "hidden_object",
+        "test_identity"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "column-and-object-security-by-audience",
+      "job_category": "build",
+      "path": "recipes/column-and-object-security-by-audience/recipe.md",
+      "pitch": "Decide per audience what is visible, masked or hidden, write the access policy as code and, where applying is approved, show what each reads.",
+      "qualifiers": [
+        "Needs roles or groups, object grants, and column grants, masks or views; DuckDB and MotherDuck have no roles or grants.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "Planned because Studio cannot yet apply column and object permissions or query as each test identity on these platforms.",
+        "Fabric Lakehouse is excluded because its SQL endpoint permissions do not govern OneLake or Spark reads.",
+        "Assumes no audience has a storage-level read path that bypasses the warehouse permissions.",
+        "Masking one audience by kind of personal data, and finding personal-data columns, is pii-classification-and-masking.",
+        "Row filters, tag-bound policies, encryption, erasure and access auditing are outside this Recipe.",
+        "Not yet assessed end to end on fabric_warehouse, redshift or databricks."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "745d2497dba72e189b5dc77b2f84b9399767b68b2c6776d7eb09cc5a7a8b688a",
+      "title": "Set columns and objects clear, masked or hidden per audience, write the policy and, where applied, show what each reads",
+      "trigger": [
+        "Some audiences must not see some columns or whole tables at all, and others may see a changed form of them.",
+        "A masked column is still filterable or joinable, and nobody has decided which sensitive columns must be hidden instead.",
+        "A reviewer asks, for each audience, which columns and objects it reads clear, changed or not at all, and what that was checked against."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
         ]
       }
     },
