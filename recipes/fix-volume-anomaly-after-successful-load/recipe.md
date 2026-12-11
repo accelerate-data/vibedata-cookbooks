@@ -50,7 +50,6 @@ evidence:
     - diagnosing
     - generating-dbt-model
     - verifying
-    - shipping
   evals: []
 ---
 
