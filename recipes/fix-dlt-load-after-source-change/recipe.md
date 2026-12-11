@@ -1,12 +1,12 @@
 ---
 id: fix-dlt-load-after-source-change
-title: Fix a dlt load after a source structure change, prove recovery and consumers off production, flag the next change
+title: Fix a dlt API load after a source structure change, prove recovery and consumers off production, flag the next change
 trigger:
   - A dlt load of an API failed, or finished green, after the API added, removed, renamed or retyped a field.
   - Records are refused or columns went null after an API changed shape, and reports built on the load no longer match the source.
   - The source's owner announced a new API version or response shape that the source now serves, and the load has to take it.
-description: Name each structural change a source made to what a dlt load reads, change the load to take it as approved, prove in an approved non-production run that the records it refused, missed or landed wrongly are recovered within scope and the relations built on it return the right rows, hand over the recovery step for a person to run, and leave a per-run check that reports the next change.
-pitch: Find what the source changed, fix the dlt load, prove in a non-production run the reports are right again and get warned when it changes next.
+description: Name each structural change an API made to what a dlt load reads, change the load to take it as approved, prove in an approved non-production run that the records it refused, missed or landed wrongly are recovered within scope and the approved relations built on it return the right rows, hand over the recovery step for a person to run, and leave a per-run check that reports the next change.
+pitch: Find what the source changed, fix the dlt load, prove in an approved non-production run the approved reports are right again and get warned next time.
 job_category: fix
 area: ingestion
 readiness: supported
@@ -30,13 +30,13 @@ works_with:
   tools:
     - dlt
 qualifiers:
-  - Needs the existing dlt load and the source's current structure, such as a sample, a schema or a listing from its owner.
+  - Needs the existing dlt load, the source's current structure (sample, schema or live read) and a non-production target.
   - Needs the relations built on the load's tables, so their rows can be checked.
   - Stops at a fix pull request and a recovery step for a person to run; production is not rerun.
   - Building a new load or its schema contract belongs to api-to-bronze-incremental-contract and its source-type siblings.
   - A failed dbt run with no load change belongs to fix-failed-dbt-run.
   - A breaking change to a published relation, planned or forced by the source, belongs to versioned-data-contract-cutover.
-  - Covers a dlt API load; a changed file or table layout belongs to file-drop-to-bronze or database-tables-to-bronze.
+  - Covers a dlt load of an API; repairing a file or database load after its layout changed is outside this Recipe.
   - Reports changes from the records the load reads; a field the source never returns cannot be shown absent.
   - A change of meaning or unit with the same name and type is outside what the check can show.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
@@ -49,6 +49,7 @@ related:
 evidence:
   features:
     - diagnosing
+    - generating-dlt-pipeline
     - verifying
     - shipping
   evals: []
@@ -56,7 +57,7 @@ evidence:
 
 ## Prompt
 
-Find what changed in the structure of <source_name> and fix the dlt load <load_name> that broke on it or quietly landed something different, starting from <failure_evidence> such as a failed run, refused records or a report that no longer matches the source. Compare what the source serves now with what the load last landed and name each change by resource and field path as added, removed, renamed or retyped, with the evidence. Change the load so each change is absorbed as approved, keeping the published columns of <downstream_relations> unless a change to them is approved. Recover, within the approved scope, each record the load refused, missed or landed wrongly since the change without losing or duplicating any, and show that <downstream_relations> return the rows the source now justifies. Add a per-run check that reports the next structural change even when the load stays green. Open a pull request with each change, its evidence, the recovery for a person to run and what remains unproven. Report a change that cannot be established as inconclusive and escalate one the repository may not absorb, with the evidence. Do not land the fix or rerun production.
+Find what changed in the structure of <source_name> and fix the dlt load <load_name> that broke on it or quietly landed different data, starting from <failure_evidence>, such as a failed run, refused records or a mismatching report. Compare what the source serves now with what the load last landed and name each change by resource and field path as added, removed, renamed or retyped, with the evidence. Change the load so each change is absorbed as approved, keeping the published columns of <downstream_relations> unless a change is approved. Recover, within the approved scope, each record the load refused, missed or landed wrongly since the change without losing or duplicating any, and show that <downstream_relations> return the rows the source and approved rules justify. Add a per-run check that reports the next structural change while the load stays green. Open a pull request, where approved, with each change, its evidence, the recovery for a person to run and what is unproven. Report a change that cannot be established as inconclusive and raise one the repository may not absorb, with the evidence, in the approved channel or ready to send. Do not land the fix or rerun production.
 
 ## Verified by
 
@@ -64,14 +65,14 @@ Find what changed in the structure of <source_name> and fix the dlt load <load_n
 - A rename is reported as one only on the approved evidence, such as values agreeing on shared keys after any approved conversion, or the source owner's documentation; otherwise it is a removal plus an addition, and no mapping is applied unless approved.
 - Each change follows the approved rule: an added field lands, waits or is refused; a removed field follows its approved disposition (null and flagged, stop, or a labelled carry-forward), never an invented value; a value that cannot be converted stays visible, never silently nulled or coerced.
 - Where a removed field is nulled, that null can be told from a null the source sent, by a record of the field, the first run that lacked it and the evidence.
-- In the approved run, each in-scope record the load refused, missed or landed wrongly since the change ends landed correctly, held as approved or unrecoverable, with its reason; none is lost or duplicated bar an approved labelled version; out-of-scope ones are counted; the rest is unproven.
+- In the approved run, each in-scope record the load refused, missed or landed wrongly since the change ends landed correctly, held as approved or shown unrecoverable, with its reason; none is lost or duplicated bar an approved version; others are counted with reason; the rest is unproven.
 - In that run, rerunning the fixed load with no new source records and no structural change leaves landed rows and refused records as they were and adds no new change entry; a change not yet absorbed shows as still open, not new.
 - Where the source still serves it, the fixed load reads the previous structure unless its removal is approved, and the outcome states which structures it reads.
-- Downstream relations keep published columns, types and grain unless a compatible change is approved and recorded; in the approved non-production run their rows equal values derived independently from the source and approved rules, not the fixed load; excluded records are counted with reasons.
+- In the approved non-production run, the approved relations on the load keep published columns, types and grain bar an approved compatible change, and their rows equal values derived from the source and approved rules, not the fixed load, exclusions counted by reason; others are named unverified.
 - A change that only hides the symptom is not a fix: dropping or renaming a published column, relaxing a published relation's contract or a test, or leaving records out of a report fails unless that exact compatible change is approved; a breaking one goes to versioned-data-contract-cutover.
-- A structural change that leaves the load green is reported by the per-run check with its field and run, and the load follows the approved rule, report only or stop; a reported change is not new again; an escalated or inconclusive one stays open until established or approved; no change reports none.
-- Each change the approved boundary does not let the repository absorb gets no workaround; it is escalated to its approved owner with the evidence, and the outcome says where.
-- The pull request states each change, its evidence, the fix, the recovery step for a person to run, the results on downstream relations and what remains unproven; production is neither rerun nor changed.
+- A structural change in the records a run reads that leaves the load green is reported by the per-run check with its field and run, and the load reports only or stops as approved; a reported change is not new again; an escalated or inconclusive one stays open until settled; no change reports none.
+- Each change the approved boundary does not let the repository absorb gets no workaround; its escalation, with the evidence, is raised in the approved channel where the agent can use it, or prepared for a person to send, and the outcome says which.
+- Where approved, the pull request states each change, its evidence, the fix, the recovery step for a person to run, the downstream results and what remains unproven; otherwise the escalation carries the same. Production is neither rerun nor changed.
 
 ## Agent guidance
 
