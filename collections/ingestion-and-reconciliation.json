@@ -14,6 +14,7 @@
     "database-tables-to-bronze",
     "explain-report-number-differences",
     "file-drop-to-bronze",
+    "fix-dlt-load-after-source-change",
     "governed-spreadsheet-table",
     "legacy-reference-table-to-dbt-seed",
     "managed-connector-to-dlt",
