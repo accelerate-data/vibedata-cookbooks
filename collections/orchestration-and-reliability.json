@@ -6,6 +6,7 @@
   "members": [
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
+    "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
     "fabric-data-pipeline-as-code",
