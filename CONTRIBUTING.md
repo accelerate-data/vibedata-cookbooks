@@ -1,6 +1,6 @@
 # Contributing a Recipe
 
-A Recipe is one requirement-sized data-engineering outcome a data engineer adopts into a Studio Intent. This guide covers what belongs here, the Recipe file, and the checks every change must pass. The contract itself is recorded in [ADR 0001](docs/adr/0001-cookbook-recipe-contract.md).
+A Recipe is one requirement-sized data-engineering outcome a data engineer adopts into a Vibedata Intent. This guide covers what belongs here, the Recipe file, and the checks every change must pass. The contract itself is recorded in [ADR 0001](docs/adr/0001-cookbook-recipe-contract.md).
 
 ## Feature or Recipe
 
@@ -13,7 +13,7 @@ A candidate is a **Recipe** when it is one recognizable engineering requirement 
 - **Title:** the literal deliverable, the thing the engineer ends up with, not a slogan.
 - **Trigger:** one or more situations, written separately from the title, in which an engineer would reach for the Recipe.
 - **Description and pitch:** the bounded outcome in one line, and an optional one-sentence pitch for hero cards.
-- **Prompt:** the paste-and-adapt task. Values the engineer adapts are `<lower_snake_case>` placeholders. Never ask for context Studio already knows, such as the platform, the repository or the Domain.
+- **Prompt:** the paste-and-adapt task. Values the engineer adapts are `<lower_snake_case>` placeholders. Never ask for context Vibedata already knows, such as the platform, the repository or the Domain.
 - **Agent guidance:** instructions, composed skills, genuinely open questions and guardrails. The agent reads it; the invocation surface does not show it as the prompt.
 
 ## Evidence for a Recipe
@@ -32,7 +32,7 @@ Run the checks below, then review your own change against the PR template's auth
 
 1. The Recipe is one bounded outcome with its own acceptance behaviour, not a Feature, a Skill (knowledge the agent applies about tools, platforms and techniques), a Guarantee (cross-cutting Vibedata behaviour that Recipes inherit), a Collection or a duplicate of an existing Recipe. The [Cookbook ontology](https://github.com/accelerate-data/vibedata-gtm/blob/main/docs/gtm/plan/04-demand-inbound/cookbook/README.md) defines these terms.
 2. Each `Verified by` bullet states an observable property of a correct result, and defining business logic has an independent expected result.
-3. `Ask first` lists the policy decisions the agent must not settle alone, and the Recipe inherits context that Studio already knows.
+3. `Ask first` lists the policy decisions the agent must not settle alone, and the Recipe inherits context that Vibedata already knows.
 4. `Guardrails` cover the real risks of this outcome and nothing generic.
 5. The `readiness` value and the platform list match what the PR evidence shows.
 
@@ -72,7 +72,7 @@ Every new Recipe that an Accelerate Data employee writes has this archive step.
 1. Export the Domain you used to build the Recipe as a Domain Bundle: Domain Settings, General, **Export Domain**. Keep the Intents and their conversations selected. This step is compulsory.
 2. Upload the bundle ZIP to the [Cookbooks Drive folder](https://drive.google.com/drive/folders/1CSXifZ4fH5GeNce-mpEeTtpENBSHpdP_), in a subfolder whose name is the Recipe `id`: `Cookbooks/<id>/`.
 3. Optionally, add other artifacts you used to build the Recipe, such as notes, sample data or screenshots, to the same subfolder.
-4. Upload before you open the pull request. Studio deletes a Domain Bundle 48 hours after the export.
+4. Upload before you open the pull request. Vibedata deletes a Domain Bundle 48 hours after the export.
 
 The Drive folder is open to Accelerate Data accounts only.
 
@@ -80,7 +80,7 @@ The Drive folder is open to Accelerate Data accounts only.
 
 Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, `readiness`, `function`, `works_with.platforms`. Optional keys: `pitch`, `industry`, `domain_objects`, `works_with.tools`, `qualifiers`, `related`, `evidence.features`, `evidence.evals`. Every string is one line. [`schema/recipe.schema.json`](schema/recipe.schema.json) holds the exact rules and length caps, and [`templates/recipe.md`](templates/recipe.md) is the starting file.
 
-`works_with.platforms` uses Studio's own values: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`, `snowflake`. There is no generic `fabric` value; a Recipe for both Fabric targets lists both.
+`works_with.platforms` uses Vibedata's own values: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`, `snowflake`. There is no generic `fabric` value; a Recipe for both Fabric targets lists both.
 
 `job_category` names the one job a Recipe does, chosen by its defining outcome: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
 
@@ -89,7 +89,7 @@ Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, 
 
 `readiness` has three values:
 
-- `planned`: at least one required capability is missing today. A `planned` Recipe can be published and is discoverable, but Studio does not offer it as executable. It needs a complete reusable contract, and it needs no execution evidence. The PR names the missing capability. Platforms listed for a `planned` Recipe are intended targets, not a claim that it runs today.
+- `planned`: at least one required capability is missing today. A `planned` Recipe can be published and is discoverable, but Vibedata does not offer it as executable. It needs a complete reusable contract, and it needs no execution evidence. The PR names the missing capability. Platforms listed for a `planned` Recipe are intended targets, not a claim that it runs today.
 - `supported`: current capabilities can execute it end to end. The PR shows one end-to-end execution of the defining outcome, with representative verification.
 - `proven`: `supported` evidence plus a dedicated, repeatable Recipe-level eval or journey, named in `evidence.evals`. The schema rejects `proven` without one.
 

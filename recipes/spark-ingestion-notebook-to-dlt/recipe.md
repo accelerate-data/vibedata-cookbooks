@@ -32,7 +32,7 @@ works_with:
     - dlt
 qualifiers:
   - Needs the notebook's code, the tables it landed, and read access to the files it reads.
-  - Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.
+  - Needs a Vibedata route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.
   - On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.
   - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.
@@ -77,7 +77,7 @@ Convert the <notebook_name> Spark notebook that lands <source_files> into <noteb
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain, sources and approved requirements. Read the notebook cell by cell first: its reader options and declared schemas, how it treats malformed records, renames, flattening, casts, filters, deduplication, the metadata columns it adds, and what its write does to the existing table on each run. Then read its landed tables and which consumers use each. Confirm the dlt pipeline can read the same files through a route Studio supports; if another route is needed, say what it changes. List each notebook step with where it goes, and note behaviour in the notebook that the approved rules treat as a defect. Choose the write disposition, keys and file selection from source evidence and the approved requirements, and state what the choice relies on and what it would miss. Land where both loads can exist at once, prepare the landing in the approved consumer shape beside what consumers read today, run both loads over the approved runs, and reconcile each run table by table, accounting for every source record. Investigate every difference to its cause and report switch-over readiness and what the reconciliation cannot prove.
+Inherit the Intent's repository, platform, Domain, sources and approved requirements. Read the notebook cell by cell first: its reader options and declared schemas, how it treats malformed records, renames, flattening, casts, filters, deduplication, the metadata columns it adds, and what its write does to the existing table on each run. Then read its landed tables and which consumers use each. Confirm the dlt pipeline can read the same files through a route Vibedata supports; if another route is needed, say what it changes. List each notebook step with where it goes, and note behaviour in the notebook that the approved rules treat as a defect. Choose the write disposition, keys and file selection from source evidence and the approved requirements, and state what the choice relies on and what it would miss. Land where both loads can exist at once, prepare the landing in the approved consumer shape beside what consumers read today, run both loads over the approved runs, and reconcile each run table by table, accounting for every source record. Investigate every difference to its cause and report switch-over readiness and what the reconciliation cannot prove.
 
 ### Compose
 

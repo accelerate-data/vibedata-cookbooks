@@ -35,7 +35,7 @@ works_with:
     - dlt
     - dbt
 qualifiers:
-  - Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
+  - Needs a Vibedata route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.
   - Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.
   - Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.
   - On Snowflake HTTPS gives no listing, so an unexpected or unpaired file is reported unseen unless a listing route exists.

@@ -27,7 +27,7 @@ works_with:
 qualifiers:
   - Applying tags and policies and querying as each test person need a live Databricks and approval to change access.
   - Needs governed tags, serverless or Runtime 16.4+ (dedicated with fine-grained filtering; views 19+ and a preview).
-  - Planned because Studio cannot yet query as each test person or apply governed tags and tag-bound policies on Databricks.
+  - Planned as Vibedata cannot yet query as each test person or apply governed tags and tag-bound policies on Databricks.
   - DuckDB and MotherDuck have no access policies; Fabric and Redshift bind masks and row filters to objects, not tags.
   - A policy reaches a column by the governed tag name, or name and values, it lists; an uncovered value is reported.
   - Per-relation masked views and grants by kind of personal data are pii-classification-and-masking, not this Recipe.
