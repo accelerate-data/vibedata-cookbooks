@@ -26,11 +26,13 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
 qualifiers:
   - Needs a Studio route for dlt to read the file; cloud buckets (ADLS, S3) have none today.
+  - On Snowflake only a file at an HTTPS URL needing no credential loads here, through an external access integration.
   - A recurring feed of delivered files that state their own completeness is file-drop-to-bronze.
   - Each export must be a full copy of the sheet; a partial extract or change feed is out of scope.
   - Covers a delimited text export such as CSV; reading a workbook directly is out of scope.

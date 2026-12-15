@@ -23,6 +23,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
@@ -32,7 +33,9 @@ qualifiers:
   - Assumes the lower-privilege audience has no storage-level read path that bypasses database grants.
   - Finds personal data inside free text only as far as the approved discovery rules reach.
   - Row-level security, sensitivity labels, encryption, erasure and access auditing are outside this Recipe.
-  - Not yet assessed end to end on fabric_warehouse, redshift or databricks.
+  - On Snowflake a table rebuild drops masking and row access policies; such a build waits for an approved way to keep them.
+  - On Snowflake a session holds all of the user's roles, so access as each reader role is reported unproven.
+  - Not yet assessed end to end on fabric_warehouse, redshift, databricks or snowflake.
 related:
   - identity-standardize-names-addresses
   - identity-golden-record-crosswalk

@@ -28,6 +28,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
 qualifiers:
   - Stops at the explanation, so changing a report or restating a figure belongs to its owner.
   - Proving the same data across two live systems for cutover belongs to cross-platform-live-reconciliation.
