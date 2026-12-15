@@ -15,6 +15,7 @@
     "database-tables-to-bronze",
     "explain-report-number-differences",
     "file-drop-to-bronze",
+    "catch-up-missing-or-late-file-drop",
     "fix-dlt-load-after-source-change",
     "restore-source-access-and-backfill-cursor-gap",
     "governed-spreadsheet-table",
