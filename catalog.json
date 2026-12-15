@@ -1511,7 +1511,7 @@
         "Correcting access that the gate finds is outside this Recipe.",
         "On Fabric only SQL connection reads are covered; OneLake, shortcut and Spark reads are not.",
         "DuckDB and MotherDuck have no row security, so they are excluded.",
-        "Planned until Studio can read as each test role on a listed platform end to end.",
+        "Planned until Vibedata can read as each test role on a listed platform end to end.",
         "No listed platform is assessed end to end yet."
       ],
       "readiness": "planned",
@@ -1519,7 +1519,7 @@
         "pii-classification-and-masking",
         "prove-dbt-change-safe"
       ],
-      "sha256": "4ce8e3203326f7a381e4877ff138c2857899e180f11df80c7cd8275a4c12962e",
+      "sha256": "540953420240f68bfdb9b80ccff680b925b0861ff5dea8515d00dacb65d958f5",
       "title": "Gate each change on what every test role can see, failing it when what a role reads moves without approval",
       "trigger": [
         "A rebuild, rename or new join could drop a row-security policy or widen a role's view while every existing test still passes.",
@@ -1572,13 +1572,13 @@
         "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
         "Correcting grants, policies or declarations the review finds is outside this Recipe.",
         "Testing access by querying as each user or role is outside this Recipe.",
-        "Planned until Studio is shown reading a listed platform's grants, row-security policies and owners end to end."
+        "Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end."
       ],
       "readiness": "planned",
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "0f6198993bbc54cf89e84bbb12e44e6f3f0d1f3a40dd5ce67576b14d1fdabcd2",
+      "sha256": "115e130ffd532cc868df0f8b17bb1739e16242c5f91ffde97c03cee022ac505c",
       "title": "Produce a signable pack of who sees which rows and columns, who gets past row security and what is undeclared",
       "trigger": [
         "Auditors ask the data team to recertify who can see which rows and columns of each data product, and to sign it off.",
@@ -1766,7 +1766,7 @@
       "qualifiers": [
         "Needs the exported data flow definition and read access to the sources its reads and sinks name.",
         "Needs the flow's own output on the agreed slice, or an approved reference built from its declared semantics.",
-        "Studio has no ADF connection; the flow is read from its exported definition and never run or edited.",
+        "Vibedata has no ADF connection; the flow is read from its exported definition and never run or edited.",
         "On Snowflake only remote sources needing no credential load here, through an external access integration.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
@@ -1778,7 +1778,7 @@
         "stored-procedure-to-dbt",
         "managed-connector-to-dlt"
       ],
-      "sha256": "fb32aabc41a90c83f63a0f06aeb3634c2314fe548094408a6b9b3b80833d412a",
+      "sha256": "e3a8518e6cef4dd33e5e96f3ac109f06ffea9b407ff0a81c991d9482a60c9951",
       "title": "Convert an ADF mapping data flow into dlt and dbt and prove parity",
       "trigger": [
         "Order or customer reporting still comes from an Azure Data Factory mapping data flow whose logic lives only on the ADF canvas, with no tests or review.",
@@ -1945,7 +1945,7 @@
       "pitch": "Land an API into bronze incrementally, with a schema contract for changed fields and an account of every record it can see.",
       "qualifiers": [
         "Needs a per-record cursor on each resource, such as an update or creation time; a resource without one is out of scope.",
-        "Studio's rest_api connector is a stub; the API needs another dlt route.",
+        "Vibedata's rest_api connector is a stub; the API needs another dlt route.",
         "On Snowflake an API needs an external access integration for its hosts.",
         "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
@@ -1954,7 +1954,7 @@
       "related": [
         "managed-connector-to-dlt"
       ],
-      "sha256": "19491aa64aa4a15b6ad71af28a8c5f9ea3847144aafb96646b398117a19ffa7b",
+      "sha256": "55ac96856c4927d34a6678078efd66563d8fda94be05865dae5ca594c5e977d2",
       "title": "Land a SaaS or REST API into bronze with an incremental cursor and a schema contract",
       "trigger": [
         "An API source has to load into bronze incrementally instead of reloading everything on every run.",
@@ -2001,7 +2001,7 @@
       "pitch": "Know which readers in the project a change to a published relation reaches, how it breaks them and the safe path, before it is made.",
       "qualifiers": [
         "Needs the project's readers in the repository; readers elsewhere are reported as not checked, never as absent.",
-        "Studio lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.",
+        "Vibedata lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.",
         "Making the change belongs to versioned-data-contract-cutover; this Recipe changes nothing in the project.",
         "Assessing a change that already exists belongs to prove-dbt-change-safe."
       ],
@@ -2011,7 +2011,7 @@
         "prove-dbt-change-safe",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "sha256": "309313dcacf0b844a760da9476d143a4c4f6ababfa8bd7299b45a9989feee977",
+      "sha256": "05a778b28c94ccd86a937215eef596d5cab11901cf57bbb3da6e813457a1bb6c",
       "title": "Classify a change to a published relation or metric as breaking or not, with who it reaches and the safe path",
       "trigger": [
         "Someone proposes to change the grain, meaning, name or shape of a published relation or governed metric and nobody has listed who reads it.",
@@ -2706,7 +2706,7 @@
       "qualifiers": [
         "Needs roles or groups, object grants, and column grants, masks or views; DuckDB and MotherDuck have no roles or grants.",
         "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
-        "Planned because Studio cannot yet apply column and object permissions or query as each test identity on these platforms.",
+        "Planned as Vibedata cannot yet apply column and object permissions or query as each test identity on these platforms.",
         "Fabric Lakehouse is excluded because its SQL endpoint permissions do not govern OneLake or Spark reads.",
         "Assumes no audience has a storage-level read path that bypasses the warehouse permissions.",
         "Masking one audience by kind of personal data, and finding personal-data columns, is pii-classification-and-masking.",
@@ -2717,7 +2717,7 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "745d2497dba72e189b5dc77b2f84b9399767b68b2c6776d7eb09cc5a7a8b688a",
+      "sha256": "b04ded915bc5fc8563e36eb5aa80f39d24df0e930c91a37c2c9225ba65bf3065",
       "title": "Set columns and objects clear, masked or hidden per audience, write the policy and, where applied, show what each reads",
       "trigger": [
         "Some audiences must not see some columns or whole tables at all, and others may see a changed form of them.",
@@ -2764,7 +2764,7 @@
       "pitch": "Consolidate overlapping extracts into one shared feed and per-team projections that match each baseline, with reads counted and cutover planned.",
       "qualifiers": [
         "Needs read access to the source table, a stable key, and a change signal or an approved full read.",
-        "Studio's source setup cannot register a sql_database connection; it is declared with approval.",
+        "Vibedata's source setup cannot register a sql_database connection; it is declared with approval.",
         "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Stops at the feed, projections, proof and a written plan; switching off or repointing extracts is out of scope.",
         "Replacing a managed connector belongs to managed-connector-to-dlt.",
@@ -2782,7 +2782,7 @@
         "cross-platform-live-reconciliation",
         "batch-cdc-current-state"
       ],
-      "sha256": "c839fb67242c52ae79531171fd941d0d1814dc2f804caf4a32bfbb7b0aaa7cf8",
+      "sha256": "354cb35fc46ddccc83b855ab7f942eafba9df51572f8bc5939bf1950c5a72f9a",
       "title": "Consolidate overlapping extracts of one source table into a shared feed and per-team projections",
       "trigger": [
         "Several downstream teams each pull their own extract of the same source table, each with its own filter, cursor, delete handling and cutoff, so the source is read repeatedly.",
@@ -3717,7 +3717,7 @@
       "pitch": "Land a database's tables into bronze, each the way it changes, and reconcile each approved run against the source with a cause for every difference found.",
       "qualifiers": [
         "Needs read access to the source database, a key per merged table, and a change signal per incremental table.",
-        "Studio's source setup cannot register a sql_database connection; it is declared with approval.",
+        "Vibedata's source setup cannot register a sql_database connection; it is declared with approval.",
         "Replacing an existing managed connector belongs to managed-connector-to-dlt.",
         "Log-based CDC replication is out of scope; each run reads the source tables.",
         "Without direct database access, loading exported files belongs to file-drop-to-bronze.",
@@ -3728,7 +3728,7 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "2862bccde8dd160d8e4aecfcee7235fac4c91e650510550a94c6523f72d2a63f",
+      "sha256": "0f023c0af39f54b5f48b7fde6a7f88dcd45f23e6fe0fdf27bebb4816f4647847",
       "title": "Load a database table set into bronze with a bounded incremental strategy and landed-data proof",
       "trigger": [
         "An operational database's tables have to land in bronze, and reloading every table in full on each run is too slow or too heavy on the source.",
@@ -4239,7 +4239,7 @@
       "path": "recipes/fabric-data-pipeline-as-code/recipe.md",
       "pitch": "Turn a clicked-together Fabric pipeline into committed code whose order, failure rules and schedule are proven against its definition.",
       "qualifiers": [
-        "Needs a Studio route for dlt to read source files; cloud buckets (ADLS, S3) have none today.",
+        "Needs a Vibedata route for dlt to read source files; cloud buckets (ADLS, S3) have none today.",
         "Sequences existing loads and dbt models; it authors only the pipeline, its schedule and the items that invoke them.",
         "Outside a Fabric Domain only the committed definition can be proven; running it needs a Fabric workspace.",
         "Scheduling on MotherDuck belongs to motherduck-flight-scheduling.",
@@ -4250,7 +4250,7 @@
         "motherduck-flight-scheduling",
         "source-freshness-sla"
       ],
-      "sha256": "99b5dc310ecab222b29ed9e20b7ff00f9ce35f301ed6d5f4dc86bb0d1bf94055",
+      "sha256": "9571fc2b7af6d4b4f1d1829c91a6bfcea579b7ff610c7c90e29143ca08cfeede",
       "title": "Author a Fabric Data Pipeline that sequences ingestion, dbt, and downstream refresh as committed code",
       "trigger": [
         "The nightly loads, the dbt build and the report refresh are run by hand or live only as a pipeline clicked together in the workspace.",
@@ -4300,8 +4300,8 @@
       "pitch": "Author one Direct Lake model as code over governed gold, each approved KPI defined once with independently computed expected values.",
       "qualifiers": [
         "Needs the gold layer in a Fabric lakehouse or warehouse that Direct Lake can read through OneLake.",
-        "Studio authors the model offline; deploying it and running its acceptance queries need a Fabric workspace.",
-        "Proving the model loads needs the platform's semantic-model parser; Studio's managed runtime does not include it today.",
+        "Vibedata authors the model offline; deploying it and running its acceptance queries need a Fabric workspace.",
+        "Proving the model loads needs the platform's semantic-model parser; Vibedata's managed runtime lacks it today.",
         "An Ossie semantic model of the same metrics belongs to governed-metrics-in-semantic-model.",
         "Reports and security roles are outside this Recipe.",
         "Not yet assessed end to end on fabric_lakehouse or fabric_warehouse."
@@ -4310,7 +4310,7 @@
       "related": [
         "metric-population-and-rollups"
       ],
-      "sha256": "7fc05a8c0aaebd26171af95ee98bd27f2dc1d0e4c5621d9600161e255bf5f9ba",
+      "sha256": "aa275717a6148089f49c42f207a03ec6ac5e6a0c977e25d3b4e3f0841aeab83f",
       "title": "Author a Direct Lake semantic model as code over governed gold tables",
       "trigger": [
         "The gold marts exist and the Power BI team is about to rebuild the star schema by hand in every report.",
@@ -4358,7 +4358,7 @@
       "path": "recipes/file-drop-to-bronze/recipe.md",
       "pitch": "Land a recurring file drop into bronze so a rerun duplicates nothing, with completeness checks, a schema contract and a status for each expected delivery.",
       "qualifiers": [
-        "Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.",
+        "Needs a Vibedata route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.",
         "Needs each delivery to state its own completeness, such as a control file.",
         "Covers delimited text files such as CSV; JSON, Parquet and Excel are out of scope.",
         "Reading an API or a database belongs to api-to-bronze-incremental-contract or database-tables-to-bronze.",
@@ -4370,7 +4370,7 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "65896671f9fb73380a7d9d719ee2ab4722f4aed2fe715a138d87e8e32e1c85fc",
+      "sha256": "8302d296b931f387d74d05dafdf0d0ddacafb974fe6267f6e23028dc90d19e3a",
       "title": "Load a recurring file drop into bronze with file-completeness and schema controls",
       "trigger": [
         "A partner or vendor drops files into a folder on a schedule, and bronze has to pick up each delivery without a rerun loading it twice.",
@@ -5445,7 +5445,7 @@
       "qualifiers": [
         "Applying tags and policies and querying as each test person need a live Databricks and approval to change access.",
         "Needs governed tags, serverless or Runtime 16.4+ (dedicated with fine-grained filtering; views 19+ and a preview).",
-        "Planned because Studio cannot yet query as each test person or apply governed tags and tag-bound policies on Databricks.",
+        "Planned as Vibedata cannot yet query as each test person or apply governed tags and tag-bound policies on Databricks.",
         "DuckDB and MotherDuck have no access policies; Fabric and Redshift bind masks and row filters to objects, not tags.",
         "A policy reaches a column by the governed tag name, or name and values, it lists; an uncovered value is reported.",
         "Per-relation masked views and grants by kind of personal data are pii-classification-and-masking, not this Recipe.",
@@ -5459,7 +5459,7 @@
         "access-review-pack",
         "pii-classification-and-masking"
       ],
-      "sha256": "8529b75cbd2d388a04b83e393061e3487512a8907002c1ede6519172e5d99723",
+      "sha256": "8a2afab44686f65009780040f2c8d440290e01f3059b58b535e09f037d2890df",
       "title": "Tag columns, bind access policies to the tags, check tag defects and, where approved, show a new column covered",
       "trigger": [
         "Access policies are attached column by column, so each new sensitive column needs a new policy and a missed one is exposed.",
@@ -5575,7 +5575,7 @@
       "path": "recipes/governed-spreadsheet-table/recipe.md",
       "pitch": "Turn the spreadsheet everyone depends on into a governed table that fails loudly when its structure breaks.",
       "qualifiers": [
-        "Needs a Studio route for dlt to read the file; cloud buckets (ADLS, S3) have none today.",
+        "Needs a Vibedata route for dlt to read the file; cloud buckets (ADLS, S3) have none today.",
         "On Snowflake only a file at an HTTPS URL needing no credential loads here, through an external access integration.",
         "A recurring feed of delivered files that state their own completeness is file-drop-to-bronze.",
         "Each export must be a full copy of the sheet; a partial extract or change feed is out of scope.",
@@ -5584,7 +5584,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "6e69657fe3c411458779e4bec58380d2ae8f5db27afa44c8dc6e1ad8de5c036e",
+      "sha256": "ccea9d3cc5f12da0d26a2211c49e35d1dde09daca943cf4fe2b598ad24d07339",
       "title": "Promote a spreadsheet or CSV to a governed, tested table",
       "trigger": [
         "A spreadsheet that reports and models depend on is edited by hand, and a moved, renamed or retyped column keeps breaking them quietly.",
@@ -6998,7 +6998,7 @@
       "pitch": "Swap a Fivetran or Airbyte connector for a dlt pipeline you own, and prove table by table that it lands what the connector did before you cut over.",
       "qualifiers": [
         "Needs read access to the connector's landed tables and to the source the connector reads.",
-        "Database sources need a dlt route Studio supports; its sql_database route is not supported today.",
+        "Database sources need a dlt route Vibedata supports; its sql_database route is not supported today.",
         "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
@@ -7008,7 +7008,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "f6cc25e7625f8c88cf7cacbee05e0fc4266b151b7dcfa828baf760cce4b9d993",
+      "sha256": "b77b5c13b039e8020f28aee6e7c7daab7c83c825d2d468e1809c1ab2a818e844",
       "title": "Replace a Fivetran or Airbyte connector with a dlt pipeline and reconcile the result",
       "trigger": [
         "A managed connector's bill changed shape, or it broke and the vendor fix has been pending for weeks, and the team wants the load in code it owns.",
@@ -7816,7 +7816,7 @@
       "path": "recipes/materialized-view-to-dbt/recipe.md",
       "pitch": "Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's.",
       "qualifiers": [
-        "Needs the view's definition (Studio can't yet read it on these targets), refresh rule and output at refresh points.",
+        "Needs the view's definition (Vibedata can't yet read it on these targets), refresh rule and output at refresh points.",
         "Not yet assessed end to end on fabric_lakehouse, redshift, databricks or snowflake."
       ],
       "readiness": "supported",
@@ -7825,7 +7825,7 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "4d060a67b9026e9f584b84fa8bd24ad4afca6e853512dc38704d89bbdaac9ce4",
+      "sha256": "cfdb567cd6efa64a5fcfce69d81c0c56a658cae0a32036f2fcfa0bc5f5c56b51",
       "title": "Convert a materialized view into a dbt model and preserve its required refresh semantics",
       "trigger": [
         "Warehouse logic lives in a materialized view that nobody can test, review or trace, and the team wants it in the dbt project.",
@@ -8104,13 +8104,13 @@
         "Access listing, past-reading gates, tag-bound policies, column policy by audience and PII masking are separate Recipes.",
         "DuckDB and MotherDuck have no row security, so they are excluded.",
         "Only reads through a channel's own query path as a role are covered; OneLake, Spark, datashare and file reads are not.",
-        "Planned until Studio can read as a role and deploy semantic-model roles; no listed platform is assessed yet."
+        "Planned until Vibedata can read as a role and deploy semantic-model roles; no listed platform is assessed yet."
       ],
       "readiness": "planned",
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "ad05bbaf0c5b5f340eab02cdea5994381904a0d8b06781ba507cba086eddfc67",
+      "sha256": "00ec540abe6b2b1beae0a6b455e2a516c26efef501da3b8215a39073f6553fc9",
       "title": "Declare one access rule, render it to each consumer channel and fail any readable channel that departs from it",
       "trigger": [
         "The same people read one data product through a report, an application and an agent, and each channel's access is set up separately.",
@@ -9036,7 +9036,7 @@
       "qualifiers": [
         "Needs the exported M of the selected queries, the parameter values they run with and the project locale.",
         "Needs the queries' own refresh output on the agreed window, or an approved reference built from their semantics.",
-        "Reads landed source tables; Studio has no Power Query engine, so the queries are read from their export.",
+        "Reads landed source tables; Vibedata has no Power Query engine, so the queries are read from their export.",
         "Incremental-refresh partitions, fuzzy merges and privacy-level behaviour are out of scope and reported as not converted.",
         "Assessed on duckdb_local only; date, number and type handling on other platforms is unassessed."
       ],
@@ -9048,7 +9048,7 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "192c8cbb8c2cf25e1aac2453aa6aaf8fb3f3cd743c537e58bdc14a7929304ac7",
+      "sha256": "29fb2dba1efb63bd2c22917c08465ae3a6b038265cfe2dbed722663f7045719b",
       "title": "Move a Power Query data preparation into tested dbt models and prove parity",
       "trigger": [
         "A workbook or report prepares its data in Power Query, and the M code is the only place that logic lives, with no tests and nobody able to review it.",
@@ -9376,7 +9376,7 @@
         "Consumes an approved identity map; person resolution across systems belongs to identity-golden-record-crosswalk.",
         "Event identity beyond delivered copies belongs to business-event-fact.",
         "Edge handling needs each batch's covered range; without it, export-edge completeness is unproven.",
-        "Complete outcome assessed for duckdb_local only; the other Studio targets remain unassessed."
+        "Complete outcome assessed for duckdb_local only; the other Vibedata targets remain unassessed."
       ],
       "readiness": "supported",
       "related": [
@@ -9384,7 +9384,7 @@
         "business-event-fact",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "b5619b192c019de4fd959cbdcea6dcd2fa3c20beb5ec7fdce9b64dbecbe95963",
+      "sha256": "8d2ac8432fc08e60e4da1e89eab7a4332a2a9c3077d9e1c270a9d9858183b2a4",
       "title": "Sessionize event streams and build reproducible funnels from batch exports",
       "trigger": [
         "Product analytics numbers cannot be reproduced outside the vendor's screen, and nobody can say why two conversion figures differ.",
@@ -9743,7 +9743,7 @@
       "qualifiers": [
         "Needs each required upstream feed to expose an approved readiness signal per period.",
         "Needs an orchestrator that can wait for readiness, check it and fail a run.",
-        "Studio's orchestration templates do not yet include a readiness gate for every listed target.",
+        "Vibedata's orchestration templates do not yet include a readiness gate for every listed target.",
         "Checks readiness by polling within an approved window; event-triggered starts are out of scope.",
         "Not yet assessed end to end on any listed target."
       ],
@@ -9752,7 +9752,7 @@
         "source-freshness-sla",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "1a764ddd0c03e5a25abac0e14d5040d0f5afdd8cdd5395d13ea1f43faf9f61ad",
+      "sha256": "9fdc08658223489e0f0f19b0c186fc2a3c656e7a7b82de4fbfb4a7ab4ad789f2",
       "title": "Gate a consumer pipeline on upstream data readiness instead of a clock",
       "trigger": [
         "A consumer build runs at a fixed time and, on runs where an upstream load is late, builds on partial data without anyone noticing.",
@@ -9873,8 +9873,8 @@
       "path": "recipes/restore-direct-lake-after-directquery-fallback/recipe.md",
       "pitch": "Name why a Direct Lake model fell back to DirectQuery, fix it, and show its queries running in Direct Lake again with independently checked values.",
       "qualifiers": [
-        "Studio reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.",
-        "Running queries against a deployed model as a reader needs a Fabric workspace Studio cannot reach.",
+        "Vibedata reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.",
+        "Running queries against a deployed model as a reader needs a Fabric workspace Vibedata cannot reach.",
         "Capacity and workspace settings belong to the platform owner; moving security needs its owner's approval.",
         "Building the model belongs to fabric-direct-lake-semantic-model.",
         "Not assessed on fabric_lakehouse or fabric_warehouse."
@@ -9885,7 +9885,7 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "governed-metrics-in-semantic-model"
       ],
-      "sha256": "b45bd6dfcc9a2cb13ad6d2df10cdad41211078b529be964a0fb25d690d1e7543",
+      "sha256": "e48ce4bf3210c3881a8563d858078eb3bed7608f7401b1b18032f8b3f9414ccc",
       "title": "Restore Direct Lake mode on a semantic model that fell back to DirectQuery or failed to refresh",
       "trigger": [
         "Reports on a Direct Lake semantic model have slowed, and nobody can say whether its queries still run in Direct Lake or have fallen back to DirectQuery.",
@@ -10301,7 +10301,7 @@
       "path": "recipes/retire-superseded-contract-version/recipe.md",
       "pitch": "Retire the old version of a contract only when each named consumer is shown on the new one and nothing is left that still reads the old one.",
       "qualifiers": [
-        "Removal needs a contract that carries and keeps a deprecated state, which Studio does not write or keep today.",
+        "Removal needs a contract that carries and keeps a deprecated state, which Vibedata does not write or keep today.",
         "Consumers are the bounded set the owner names; every other reference is reported as unknown.",
         "Building the new version and moving consumers belong to versioned-data-contract-cutover."
       ],
@@ -10311,7 +10311,7 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "142ea474eaf05b7eb84407fd7ed40399d8ddec1bfd6734a6e8d4c1c1a3961c5a",
+      "sha256": "becff674b5555eefef2376fe7e5e6e3c7d46bf1560db19407fa9512804c49030",
       "title": "Retire the old version of a published relation once every named consumer has moved to the new one",
       "trigger": [
         "A breaking new version of a published relation has run beside the old one, and the named consumers say they have moved.",
@@ -10630,13 +10630,13 @@
         "With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.",
         "Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.",
         "Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.",
-        "Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed."
+        "Planned, as Vibedata cannot yet write or apply row policies or query as each identity; no listed platform is assessed."
       ],
       "readiness": "planned",
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "34ba4165ed1cdf562a32ce98a95c9bd509a4065e42e15e0e8ba096a87f006258",
+      "sha256": "320eb783b842be945a7a18daadb464e8ebb924730c8643d087c03946de1a2e84",
       "title": "Build row-level security from an entitlement table, write the policy as code and check each test person's rows",
       "trigger": [
         "A table must show each person or team only its own rows, such as by region or business unit, and no table says who may see what.",
@@ -11533,7 +11533,7 @@
       "pitch": "Turn a Spark ingestion notebook into a dlt pipeline you own, and prove table by table what it lands and why any row differs.",
       "qualifiers": [
         "Needs the notebook's code, the tables it landed, and read access to the files it reads.",
-        "Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.",
+        "Needs a Vibedata route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.",
         "On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.",
         "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
@@ -11546,7 +11546,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "9270836ef05dbe40ad21970c36ae1e46ad223f695a891530408972a107a89b88",
+      "sha256": "919b6e75776847c82d3d9bd21c571d4f5dfdf9aa2a40616c9bd238f8b788a09a",
       "title": "Convert a Spark ingestion notebook into a dlt pipeline and reconcile what it lands",
       "trigger": [
         "A Spark notebook lands raw files into bronze, and the team wants that load as tested pipeline code without keeping a cluster for it.",
@@ -11744,7 +11744,7 @@
         "Needs the exported package, its parameter values and connection references, and read access to its sources.",
         "Needs the package's own output on the agreed window, or an approved reference built from its declared semantics.",
         "On databricks the grouped publish needs catalog-commit managed tables, written by DML with no DDL in the transaction.",
-        "Studio has no SSIS runtime; the package is read from its export and never run, edited or retired.",
+        "Vibedata has no SSIS runtime; the package is read from its export and never run, edited or retired.",
         "A task body or setting the export lacks stays visible as blocked or not in the package, never guessed.",
         "Assessed end to end on duckdb_local only; motherduck, redshift and databricks are unassessed."
       ],
@@ -11757,7 +11757,7 @@
         "legacy-sql-to-dbt",
         "cross-platform-scheduled-job"
       ],
-      "sha256": "1df6c4a93ff5982ee246e0c6231df65cf1c68450dd113d27649e37d4d8d8cc68",
+      "sha256": "f8253da0212fa4368309c96186bd94d74d1f5ca36d83bded98b55e520a98c155",
       "title": "Rebuild an SSIS package as dlt, dbt and restartable control-flow code and prove parity and recovery",
       "trigger": [
         "A nightly load still runs as an SSIS package whose data flow, precedence constraints and restart behaviour live only in a .dtsx file, with no tests, and the person who understood it has left.",
@@ -11886,7 +11886,7 @@
       "path": "recipes/telecom-cdr-usage/recipe.md",
       "pitch": "Land call-detail batches and publish subscriber-day usage with batch completeness, day backing and visible restatement of late batches.",
       "qualifiers": [
-        "Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.",
+        "Needs a Vibedata route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.",
         "Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.",
         "Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.",
         "On Snowflake HTTPS gives no listing, so an unexpected or unpaired file is reported unseen unless a listing route exists.",
@@ -11903,7 +11903,7 @@
         "business-event-fact",
         "customer-retention-churn-features"
       ],
-      "sha256": "4820cf2f89bf400e324a1b16c75898e5a2e80474be1e15515fdb1be4abd0cc3f",
+      "sha256": "ec137d55d2fa8b5ab7fdda097179acca1f32706e4232c0581a95300738f7f316",
       "title": "Land call-detail batches and aggregate them into subscriber-day usage with manifest completeness",
       "trigger": [
         "Monthly subscriber usage differs by who ran it, because nobody can say which call-detail batches had landed or whether each arrived complete.",
@@ -12436,7 +12436,7 @@
       "qualifiers": [
         "Needs a readable export of the mapping, its resolved parameters and read access to its sources.",
         "Needs the mapping's own output on the agreed slice, or an approved reference built from its declared semantics.",
-        "Studio has no connection to the visual ETL tool; the mapping is read from its export and never run or edited.",
+        "Vibedata has no connection to the visual ETL tool; the mapping is read from its export and never run or edited.",
         "On Snowflake only remote sources needing no credential load here, through an external access integration.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
@@ -12448,7 +12448,7 @@
         "notebook-transformation-to-dbt",
         "spark-ingestion-notebook-to-dlt"
       ],
-      "sha256": "6d44060b38f0b753df8b90f0749aa626ca1605ccba8b0a695acea3a77ac5466f",
+      "sha256": "18e775ea646ae6592d8fc6b17f196f0ff0a1f1fa7b64946185bcbaafe71367f8",
       "title": "Rebuild an exported visual ETL mapping as dlt and dbt and prove parity",
       "trigger": [
         "A load into a fact or reporting table still runs from a mapping built in a visual ETL tool, and its lookups, filters, routing and insert-update-delete rules are visible only on the tool's canvas.",
