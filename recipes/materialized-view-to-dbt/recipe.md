@@ -29,7 +29,7 @@ works_with:
   tools:
     - dbt
 qualifiers:
-  - Needs the view's definition (Studio can't yet read it on these targets), refresh rule and output at refresh points.
+  - Needs the view's definition (Vibedata can't yet read it on these targets), refresh rule and output at refresh points.
   - Not yet assessed end to end on fabric_lakehouse, redshift, databricks or snowflake.
 related:
   - legacy-sql-to-dbt

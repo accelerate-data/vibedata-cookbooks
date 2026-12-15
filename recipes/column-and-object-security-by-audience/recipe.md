@@ -27,7 +27,7 @@ works_with:
 qualifiers:
   - Needs roles or groups, object grants, and column grants, masks or views; DuckDB and MotherDuck have no roles or grants.
   - Applying the policy and querying as each test identity need a live warehouse and approval to change access.
-  - Planned because Studio cannot yet apply column and object permissions or query as each test identity on these platforms.
+  - Planned as Vibedata cannot yet apply column and object permissions or query as each test identity on these platforms.
   - Fabric Lakehouse is excluded because its SQL endpoint permissions do not govern OneLake or Spark reads.
   - Assumes no audience has a storage-level read path that bypasses the warehouse permissions.
   - Masking one audience by kind of personal data, and finding personal-data columns, is pii-classification-and-masking.

@@ -34,7 +34,7 @@ qualifiers:
   - With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.
   - Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.
   - Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.
-  - Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed.
+  - Planned, as Vibedata cannot yet write or apply row policies or query as each identity; no listed platform is assessed.
 related:
   - pii-classification-and-masking
 evidence:

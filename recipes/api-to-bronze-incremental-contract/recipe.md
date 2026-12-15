@@ -31,7 +31,7 @@ works_with:
     - dlt
 qualifiers:
   - Needs a per-record cursor on each resource, such as an update or creation time; a resource without one is out of scope.
-  - Studio's rest_api connector is a stub; the API needs another dlt route.
+  - Vibedata's rest_api connector is a stub; the API needs another dlt route.
   - On Snowflake an API needs an external access integration for its hosts.
   - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed.

@@ -35,7 +35,7 @@ qualifiers:
   - DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.
   - Correcting grants, policies or declarations the review finds is outside this Recipe.
   - Testing access by querying as each user or role is outside this Recipe.
-  - Planned until Studio is shown reading a listed platform's grants, row-security policies and owners end to end.
+  - Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end.
 related:
   - pii-classification-and-masking
 evidence:

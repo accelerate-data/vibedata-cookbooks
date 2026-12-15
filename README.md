@@ -9,17 +9,17 @@ A Recipe is one requirement-sized data-engineering outcome that a data engineer 
 - **Linear Cookbook project**: canonical backlog and lifecycle for Recipe candidates: <https://linear.app/acceleratedata/project/cookbook-fb2483d9868a/overview>
 - **This repository**: canonical definition of Recipes and Collections once they are materialized.
 
-The Vibedata website and Studio consume the materialized catalog from this repository. They do not own separate Recipe registries. The served identity of a Recipe is the Git commit a reader fetched; the catalog carries no revision of its own.
+The Vibedata website and the product consume the materialized catalog from this repository. They do not own separate Recipe registries. The served identity of a Recipe is the Git commit a reader fetched; the catalog carries no revision of its own.
 
 ## Execution model
 
-A Recipe executes inside an existing Studio Intent.
+A Recipe executes inside an existing Vibedata Intent.
 
 ```text
 Recipe definition + current Intent context = execution
 ```
 
-The Recipe does not require the engineer to restate environment, repository, Domain, platform, or source context that Studio already knows. `works_with.platforms` is used for discovery and compatibility; it is not a set of invocation arguments.
+The Recipe does not require the engineer to restate environment, repository, Domain, platform, or source context that Vibedata already knows. `works_with.platforms` is used for discovery and compatibility; it is not a set of invocation arguments.
 
 ## Three prompt concepts
 
@@ -58,7 +58,7 @@ Pull requests do not edit `catalog.json`. The `Catalog` workflow (`.github/workf
 
 ## Platforms
 
-Exact execution-target values, shared with Studio: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`, `snowflake`. There is no generic `fabric` value; the website may group the two Fabric targets under one Microsoft Fabric Collection with All, Lakehouse and Warehouse views.
+Exact execution-target values, shared with Vibedata: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`, `snowflake`. There is no generic `fabric` value; the website may group the two Fabric targets under one Microsoft Fabric Collection with All, Lakehouse and Warehouse views.
 
 ## Readiness
 

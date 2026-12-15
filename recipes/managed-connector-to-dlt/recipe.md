@@ -33,7 +33,7 @@ works_with:
     - dbt
 qualifiers:
   - Needs read access to the connector's landed tables and to the source the connector reads.
-  - Database sources need a dlt route Studio supports; its sql_database route is not supported today.
+  - Database sources need a dlt route Vibedata supports; its sql_database route is not supported today.
   - On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
