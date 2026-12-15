@@ -25,6 +25,7 @@
       "id": "cross-functional",
       "kind": "function",
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "add-contracts-to-uncontracted-published-relations",
@@ -42,6 +43,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cross-platform-dbt-macro",
@@ -55,15 +57,19 @@
         "dbt-refactor-output-identical",
         "dbt-snapshot-history",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
+        "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -83,6 +89,7 @@
         "motherduck-flight-scheduling",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "pii-classification-and-masking",
         "plan-legacy-procedure-package-intents",
@@ -95,9 +102,11 @@
         "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
+        "row-security-from-entitlement-table",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
@@ -111,6 +120,7 @@
         "telecom-cdr-usage",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
+        "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests",
         "versioned-data-contract-cutover",
         "visual-etl-mapping-to-dlt-dbt"
@@ -120,7 +130,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 77,
+      "supported_or_proven_count": 82,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -157,14 +167,20 @@
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "resolved_members": [
+        "access-regression-gate",
         "assess-consumer-impact-before-relation-change",
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
+        "entitlement-table-refresh",
+        "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-volume-anomaly-after-successful-load",
         "keep-semantic-model-in-step-with-mart",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retire-superseded-contract-version",
         "source-freshness-sla",
+        "triage-failing-dbt-test",
         "versioned-data-contract-cutover"
       ],
       "selector": {
@@ -173,7 +189,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 6,
+      "supported_or_proven_count": 10,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -242,6 +258,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -257,11 +274,14 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -317,6 +337,7 @@
         "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
+        "recertify-governed-metrics-after-change",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -348,6 +369,7 @@
         "telecom-cdr-usage",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
+        "triage-failing-dbt-test",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -359,7 +381,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 137,
+      "supported_or_proven_count": 142,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -442,22 +464,34 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for reviewing who can access data.",
+      "description": "Recipes for matching and standardising identities, for classifying and masking personal data, and for controlling, reviewing and gating who can access data.",
       "id": "identity-and-data-protection",
       "kind": "problem-area",
       "members": [
+        "access-regression-gate",
         "access-review-pack",
+        "column-and-object-security-by-audience",
+        "entitlement-table-refresh",
+        "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "pii-classification-and-masking"
+        "one-access-rule-across-consumer-channels",
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
+        "column-and-object-security-by-audience",
+        "entitlement-table-refresh",
+        "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
-        "pii-classification-and-masking"
+        "one-access-rule-across-consumer-channels",
+        "pii-classification-and-masking",
+        "row-security-from-entitlement-table"
       ],
-      "supported_or_proven_count": 3,
+      "supported_or_proven_count": 5,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -477,6 +511,7 @@
         "database-tables-to-bronze",
         "explain-report-number-differences",
         "file-drop-to-bronze",
+        "fix-dlt-load-after-source-change",
         "governed-spreadsheet-table",
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
@@ -494,6 +529,7 @@
         "database-tables-to-bronze",
         "explain-report-number-differences",
         "file-drop-to-bronze",
+        "fix-dlt-load-after-source-change",
         "governed-spreadsheet-table",
         "late-arriving-fact-keys-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -504,7 +540,7 @@
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 17,
+      "supported_or_proven_count": 18,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -684,6 +720,7 @@
       "id": "microsoft-fabric",
       "kind": "platform",
       "resolved_members": [
+        "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
         "add-contracts-to-uncontracted-published-relations",
@@ -702,6 +739,7 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -721,6 +759,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "fabric-data-pipeline-as-code",
@@ -738,11 +777,14 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -776,6 +818,7 @@
         "metric-population-and-rollups",
         "move-dbt-project-destination",
         "notebook-transformation-to-dbt",
+        "one-access-rule-across-consumer-channels",
         "operational-state-duration",
         "ops-inventory-reconciliation",
         "ops-otif",
@@ -801,6 +844,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -811,6 +855,7 @@
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
         "revops-quota-commission",
+        "row-security-from-entitlement-table",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -831,6 +876,7 @@
         "telecom-cdr-usage",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
+        "triage-failing-dbt-test",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -867,7 +913,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 140,
+      "supported_or_proven_count": 145,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1069,6 +1115,7 @@
         "dbt-snapshot-history",
         "effective-dated-bom-requirements",
         "effective-dated-business-rules",
+        "entitlement-table-refresh",
         "event-resource-attribution",
         "explain-report-number-differences",
         "file-drop-to-bronze",
@@ -1084,11 +1131,14 @@
         "finance-trial-balance-close",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
+        "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
         "healthcare-readmission-cohort",
+        "hierarchy-security-bridge",
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -1146,6 +1196,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
+        "recertify-governed-metrics-after-change",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -1176,6 +1227,7 @@
         "telecom-cdr-usage",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
+        "triage-failing-dbt-test",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -1187,7 +1239,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 139,
+      "supported_or_proven_count": 144,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1199,6 +1251,7 @@
       "members": [
         "readiness-gated-orchestration",
         "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
         "cross-platform-scheduled-job",
         "validation-procedure-to-dbt-tests",
         "fabric-data-pipeline-as-code",
@@ -1212,9 +1265,10 @@
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
         "source-freshness-sla",
+        "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 7,
+      "supported_or_proven_count": 8,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1331,16 +1385,17 @@
       "id": "semantic-layers",
       "kind": "problem-area",
       "members": [
-        "map-keys-to-business-objects-in-ontology",
-        "bi-calculations-to-governed-metrics",
-        "prune-unused-measures-from-semantic-model",
-        "reverse-engineer-semantic-model-from-dbt-marts",
-        "governed-metrics-in-semantic-model",
-        "trace-governed-metric-to-sql-and-sources",
-        "keep-semantic-model-in-step-with-mart",
-        "fabric-direct-lake-semantic-model",
         "audit-semantic-model-against-sql-and-warehouse",
-        "restore-direct-lake-after-directquery-fallback"
+        "bi-calculations-to-governed-metrics",
+        "fabric-direct-lake-semantic-model",
+        "governed-metrics-in-semantic-model",
+        "keep-semantic-model-in-step-with-mart",
+        "map-keys-to-business-objects-in-ontology",
+        "prune-unused-measures-from-semantic-model",
+        "recertify-governed-metrics-after-change",
+        "restore-direct-lake-after-directquery-fallback",
+        "reverse-engineer-semantic-model-from-dbt-marts",
+        "trace-governed-metric-to-sql-and-sources"
       ],
       "resolved_members": [
         "audit-semantic-model-against-sql-and-warehouse",
@@ -1350,6 +1405,7 @@
         "keep-semantic-model-in-step-with-mart",
         "map-keys-to-business-objects-in-ontology",
         "prune-unused-measures-from-semantic-model",
+        "recertify-governed-metrics-after-change",
         "restore-direct-lake-after-directquery-fallback",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
@@ -1417,6 +1473,68 @@
     }
   ],
   "recipes": [
+    {
+      "area": "governance-cost",
+      "description": "Capture what each approved test role reads from the approved scope of relations, the changed ones and what reads them or an approved list, as the platform answers for that role, with the policies, grants and role memberships behind it; compare it with the approved reading and fail the change when anything the approved rule counts moves without approval; access is left unchanged.",
+      "domain_objects": [
+        "access_regression_gate",
+        "access_role",
+        "audience_reading",
+        "access_baseline",
+        "row_security_policy",
+        "access_difference"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-regression-gate",
+      "job_category": "maintain",
+      "path": "recipes/access-regression-gate/recipe.md",
+      "pitch": "Fail a change that changes what a role can see without approval, before a reviewer has to spot it.",
+      "qualifiers": [
+        "Needs a way to read as each test role, such as impersonating it or signing in as a test principal.",
+        "Needs the platform's access catalog readable, including policies, predicates, masks, grants, role members, columns.",
+        "Needs row security or an equivalent already in place; the gate checks access and never creates it.",
+        "Drift against declared access, and one access rule across channels, are separate outcomes.",
+        "Listing who can see what, and why, is a separate access-review Recipe; this one compares readings.",
+        "Correcting access that the gate finds is outside this Recipe.",
+        "On Fabric only SQL connection reads are covered; OneLake, shortcut and Spark reads are not.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Planned until Studio can read as each test role on a listed platform end to end.",
+        "No listed platform is assessed end to end yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "4ce8e3203326f7a381e4877ff138c2857899e180f11df80c7cd8275a4c12962e",
+      "title": "Gate each change on what every test role can see, failing it when what a role reads moves without approval",
+      "trigger": [
+        "A rebuild, rename or new join could drop a row-security policy or widen a role's view while every existing test still passes.",
+        "A change to a model, policy, grant or role needs proof that each audience still reads what was last approved.",
+        "Reviewers approve changes to a secured table but have no check that shows what each role actually reads before and after."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
     {
       "area": "governance-cost",
       "description": "For each approved data product, produce a pack a reviewer can sign showing which rows and columns each audience can see, the role, grant, policy, ownership or workspace role behind each, and its approved reason or an undeclared mark, with everyone who gets past row security, as approved, listed apart and the limits of the evidence stated; access is left unchanged.",
@@ -1521,7 +1639,7 @@
         "batched-loop-procedure-to-set-based-dbt",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "dce972904e937f417c69acf189f13d97631f613b5e02425e44823fbfc621c61a",
+      "sha256": "09477b70ae7175b5312996fa174d4bc3684f5efa5fc4b3e4e6ae02cb37f9621e",
       "title": "Convert a legacy accumulating snapshot load into dbt and prove milestone parity",
       "trigger": [
         "A fact table holds one row per order, claim or case, filled in place as each milestone date arrives, by a procedure nobody wants to maintain.",
@@ -1535,7 +1653,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -1584,7 +1703,7 @@
         "versioned-data-contract-cutover",
         "publish-boundary-contracts-on-re-engineered-gold"
       ],
-      "sha256": "6f17297dc4a20f1b9f6efc79c7ca8df8170bd4065e3cd68ce8d5e581bc1b4bb2",
+      "sha256": "ae93b65d0ea3eab2927ff18bbe0a7639893c34e659b0b2436a8239f80cb2743a",
       "title": "Add data contracts to published relations that have none, with open business questions queued for their owners",
       "trigger": [
         "New relations keep being published, some have a contract, and nobody can say which published relations have none.",
@@ -1599,7 +1718,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -1644,6 +1764,7 @@
         "Needs the exported data flow definition and read access to the sources its reads and sinks name.",
         "Needs the flow's own output on the agreed slice, or an approved reference built from its declared semantics.",
         "Studio has no ADF connection; the flow is read from its exported definition and never run or edited.",
+        "On Snowflake only remote sources needing no credential load here, through an external access integration.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
@@ -1654,7 +1775,7 @@
         "stored-procedure-to-dbt",
         "managed-connector-to-dlt"
       ],
-      "sha256": "e2c063b7b035d160ee37ebb52c4c01cee82ff9c1d6d286023d97f9e6484fc378",
+      "sha256": "fb32aabc41a90c83f63a0f06aeb3634c2314fe548094408a6b9b3b80833d412a",
       "title": "Convert an ADF mapping data flow into dlt and dbt and prove parity",
       "trigger": [
         "Order or customer reporting still comes from an Azure Data Factory mapping data flow whose logic lives only on the ADF canvas, with no tests or review.",
@@ -1668,7 +1789,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -1713,7 +1835,7 @@
         "incremental-dbt-model-with-contract",
         "consolidate-duplicate-source-extracts"
       ],
-      "sha256": "1c67d5e00a004390a08b76ac717e854fd4a47366fab5cd89af6d4609a1d1a92a",
+      "sha256": "b61fc785fc99a0c003192579a3740c1d199ecc919b8b60449c1225fcba1740b3",
       "title": "Adopt boundary data contracts on an existing dbt repo with a review queue and a CI diff gate",
       "trigger": [
         "A dbt repo publishes relations to readers, and loader landings feed them, but nothing states each relation's grain, nulls, allowed values or links to other relations.",
@@ -1727,7 +1849,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -1765,7 +1888,7 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "9cd9f87408dd55f1960288b99d72a1a22e9141be850a469f82a778bf19ac5f7d",
+      "sha256": "8461b21348d62fcf15be884ff54d1c119992e5b8eefd36692131d9c050f458ed",
       "title": "Add an AI pull-request review to CI that can approve clean changes as the single required approval",
       "trigger": [
         "Pull requests in a Domain repository wait on a second human reviewer even when the change is routine.",
@@ -1779,7 +1902,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "github-actions"
@@ -1819,13 +1943,15 @@
       "qualifiers": [
         "Needs a per-record cursor on each resource, such as an update or creation time; a resource without one is out of scope.",
         "Studio's rest_api connector is a stub; the API needs another dlt route.",
+        "On Snowflake an API needs an external access integration for its hosts.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
       "related": [
         "managed-connector-to-dlt"
       ],
-      "sha256": "78a59809b6aaf018809c0b9338386be47d4b2d5aabb8d40b2e0958589d69b0ed",
+      "sha256": "19491aa64aa4a15b6ad71af28a8c5f9ea3847144aafb96646b398117a19ffa7b",
       "title": "Land a SaaS or REST API into bronze with an incremental cursor and a schema contract",
       "trigger": [
         "An API source has to load into bronze incrementally instead of reloading everything on every run.",
@@ -1839,7 +1965,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt"
@@ -1881,7 +2008,7 @@
         "prove-dbt-change-safe",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "sha256": "1e8df3f5c7a67455bf1a57c5c8bd1a073d932b46fe7cd79100a0ce2c8c10cfed",
+      "sha256": "309313dcacf0b844a760da9476d143a4c4f6ababfa8bd7299b45a9989feee977",
       "title": "Classify a change to a published relation or metric as breaking or not, with who it reaches and the safe path",
       "trigger": [
         "Someone proposes to change the grain, meaning, name or shape of a published relation or governed metric and nobody has listed who reads it.",
@@ -1896,7 +2023,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -1939,7 +2067,7 @@
         "stored-procedure-to-dbt",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "7e485ee5426118a1c0386507459e3f77d02f3fde460b2ca4db9668d6db5e5e21",
+      "sha256": "561e4b74aa9565b2647bcc2aa8bee7d5d75e67605d7bfeb38980a94543d1fc67",
       "title": "Assess a Synapse dedicated pool or SSIS estate for a Fabric rebuild and recommend whether to go",
       "trigger": [
         "A Synapse dedicated SQL pool or a set of SSIS packages is due to move to Fabric, and nobody can say what is in it, what each piece would take or what stops it.",
@@ -1954,7 +2082,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ]
       }
     },
@@ -2006,7 +2135,7 @@
         "versioned-data-contract-cutover",
         "explain-report-number-differences"
       ],
-      "sha256": "2e56c0bbaf85191abf21bdf558bb4c9c893d0fcdec8f50c8b53e187a67b04699",
+      "sha256": "08811d060eb7fb2f265657c7d729d863eb3f1272f59424084d28da2f251caa7a",
       "title": "Audit a semantic model against its SQL and warehouse, fix the drift the evidence settles, and report the rest",
       "trigger": [
         "A semantic model was written once, the marts behind it have moved on, and nobody can say which declared fields, bindings, metric definitions and contracts still match.",
@@ -2020,7 +2149,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -2066,6 +2196,7 @@
         "Account grain only; customer or network roll-ups need entity resolution first.",
         "Where a risk-list feature is approved, the list is needed with its effective dates.",
         "Reader restriction needs platform roles; DuckDB and MotherDuck have none, so access there is reported unproven.",
+        "On Snowflake a session holds all of the user's roles, so access as each reader role is reported unproven.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
@@ -2076,7 +2207,7 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "c95c5ac185e08c064c9e8e96b58f7d7ab6fd3d6c2980b87384ef0340326d7a4c",
+      "sha256": "e536c96137a410f580165c924a745f9a625e7f2f26ee4ad4ae22b7ed024f247c",
       "title": "Build AML monitoring features at account-day grain",
       "trigger": [
         "A transaction-monitoring model is fed hand-built features nobody can reproduce, so two runs on the same data disagree.",
@@ -2090,7 +2221,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2143,7 +2275,7 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "0b00bd3026e1721c4bda94f64c77e9b98a8996c23777456d27ab0c36833d089a",
+      "sha256": "060cff3634a14191625b4f8778d4e96202e069ca7d02f1d9a77e50707c8ae2e5",
       "title": "Build loan delinquency roll rates and vintage curves from loan, schedule, payment and event records",
       "trigger": [
         "Credit risk reads delinquency off a servicer status field that each system refreshes on its own day, so bucket counts and roll rates differ from report to report.",
@@ -2158,7 +2290,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2192,6 +2325,8 @@
       "pitch": "Rebuild current state from exported change events by source position, with every gap and unusable event listed and affected tables blocked as approved.",
       "qualifiers": [
         "Needs a source position that orders events within a table, and a signal of transaction completeness.",
+        "On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Finite exported batches only; a live streaming connector is out of scope.",
         "Reading the source tables belongs to database-tables-to-bronze; delivering the files belongs to file-drop-to-bronze.",
         "Keeping every event as a fact, or history of row versions, belongs to business-event-fact and dbt-snapshot-history."
@@ -2203,7 +2338,7 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "6e5d6a5fa7b41046b2b0eb5d43d1d42076f366c2eea67bd3aa835fb2dac622db",
+      "sha256": "a25f887bb6273ee1744c56d4a8557ba016966044e03c89b513a343166146550c",
       "title": "Build current-state tables from exported database change events",
       "trigger": [
         "A batch export of database change events is available and the current state of its tables has to be rebuilt without reading the source database again.",
@@ -2217,7 +2352,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -2277,7 +2413,7 @@
         "plan-legacy-procedure-package-intents",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "18ecdde70a84a51b29355b183de1cfee4b8be959e2f0cb91835bc0216cab0aec",
+      "sha256": "d74eb5509f2d1d5dfe93627cee08800bdfc8d57e8e9f1f32aeecbf52ee4f6a6d",
       "title": "Replace a batched row-loop procedure with one set-based dbt model and prove parity",
       "trigger": [
         "A nightly or historical load is a procedure that pages through its rows in a loop, with a batch size, a size threshold or a commit after every page, and nobody trusts replacing it.",
@@ -2291,7 +2427,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -2345,7 +2482,7 @@
         "metric-population-and-rollups",
         "file-drop-to-bronze"
       ],
-      "sha256": "03ae537fcaf07b1382158321c87dbf5cb51fcd8dd26547c5c7bd5409db50d5f0",
+      "sha256": "d19cfa19ca4fb944718d081531e8031390f5a2c8e64a30656ab0c444e00d6968",
       "title": "Rebuild selected BI calculations as governed metrics in the canonical semantic model",
       "trigger": [
         "Key numbers live as measures inside BI reports, so each report page defines the same number its own way and nobody can review it.",
@@ -2360,7 +2497,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -2406,7 +2544,7 @@
         "scd-procedure-to-dbt-snapshot",
         "effective-dated-business-rules"
       ],
-      "sha256": "0f8d56597bab3ed312ba586575fdeea36d6a3f3a0b68d7970af0005179283f94",
+      "sha256": "bced30df54c884a3231963d4a2ba65b6436f1fc374747762b1c86f6dff2e2572",
       "title": "Preserve business-effective history and what was known at each reporting cutoff",
       "trigger": [
         "A backdated correction must change today's reading of the past, yet a report issued earlier has to stay reproducible as it was published.",
@@ -2420,7 +2558,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2464,7 +2603,7 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "6351e95e2e44480913c703272b63fa6592ce48dd980d8cec712f2156e913c2dc",
+      "sha256": "ae46f5ac4db8e9951d456ab85b05c8caa0811fde2055586172c38928a1e57fe3",
       "title": "Backfill a bounded date range after a logic change without a full refresh",
       "trigger": [
         "A business rule in an incremental model was corrected, and only a known date range of published history should be restated.",
@@ -2478,7 +2617,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2512,7 +2652,7 @@
       "path": "recipes/business-event-fact/recipe.md",
       "pitch": "Count business events with a defensible identity rule and an audit trail for every source row.",
       "readiness": "supported",
-      "sha256": "cbe9b3a4ad1ecb952fab325ef1027fa2fa34cf57fc97c10cbbcccf7415fdd03e",
+      "sha256": "fec147adabf88e1bcc6ddaf732cc27e4f77997004d39ae18aef4aef08b53c6c4",
       "title": "Build a business-event fact with auditable duplicate handling",
       "trigger": [
         "Transaction feeds overlap, and source deliveries may be counted as separate business events.",
@@ -2526,10 +2666,66 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold an approved matrix of what each audience reads for every governed column and object (visible, a changed form or hidden), write the platform's access policy to match it as reviewable code and, where applying is approved, show per test identity what each audience reads.",
+      "domain_objects": [
+        "audience",
+        "access_role",
+        "visibility_matrix",
+        "masked_column",
+        "hidden_object",
+        "test_identity"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "column-and-object-security-by-audience",
+      "job_category": "build",
+      "path": "recipes/column-and-object-security-by-audience/recipe.md",
+      "pitch": "Decide per audience what is visible, masked or hidden, write the access policy as code and, where applying is approved, show what each reads.",
+      "qualifiers": [
+        "Needs roles or groups, object grants, and column grants, masks or views; DuckDB and MotherDuck have no roles or grants.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "Planned because Studio cannot yet apply column and object permissions or query as each test identity on these platforms.",
+        "Fabric Lakehouse is excluded because its SQL endpoint permissions do not govern OneLake or Spark reads.",
+        "Assumes no audience has a storage-level read path that bypasses the warehouse permissions.",
+        "Masking one audience by kind of personal data, and finding personal-data columns, is pii-classification-and-masking.",
+        "Row filters, tag-bound policies, encryption, erasure and access auditing are outside this Recipe.",
+        "Not yet assessed end to end on fabric_warehouse, redshift or databricks."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "745d2497dba72e189b5dc77b2f84b9399767b68b2c6776d7eb09cc5a7a8b688a",
+      "title": "Set columns and objects clear, masked or hidden per audience, write the policy and, where applied, show what each reads",
+      "trigger": [
+        "Some audiences must not see some columns or whole tables at all, and others may see a changed form of them.",
+        "A masked column is still filterable or joinable, and nobody has decided which sensitive columns must be hidden instead.",
+        "A reviewer asks, for each audience, which columns and objects it reads clear, changed or not at all, and what that was checked against."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
         ]
       }
     },
@@ -2566,6 +2762,7 @@
       "qualifiers": [
         "Needs read access to the source table, a stable key, and a change signal or an approved full read.",
         "Studio's source setup cannot register a sql_database connection; it is declared with approval.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Stops at the feed, projections, proof and a written plan; switching off or repointing extracts is out of scope.",
         "Replacing a managed connector belongs to managed-connector-to-dlt.",
         "Landing a table with no team extracts to reproduce belongs to database-tables-to-bronze.",
@@ -2582,7 +2779,7 @@
         "cross-platform-live-reconciliation",
         "batch-cdc-current-state"
       ],
-      "sha256": "2c067a6fa29e18ebf35291528a19dfca9a368b4d9deb1f86f9b04e5f9130680b",
+      "sha256": "c839fb67242c52ae79531171fd941d0d1814dc2f804caf4a32bfbb7b0aaa7cf8",
       "title": "Consolidate overlapping extracts of one source table into a shared feed and per-team projections",
       "trigger": [
         "Several downstream teams each pull their own extract of the same source table, each with its own filter, cursor, delete handling and cutoff, so the source is read repeatedly.",
@@ -2596,7 +2793,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -2651,7 +2849,7 @@
         "scd-procedure-to-dbt-snapshot",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "fbe2753d61a50f8164b3f4a97f2279ea400cda3c6206bd3a441a551968dda99a",
+      "sha256": "34c7961f073d8a374c344045caf813a112032dda1cf601fe87a6f1a9948a42ed",
       "title": "Consolidate a table's legacy writers into one incremental dbt model and prove parity per load mode",
       "trigger": [
         "One legacy table is written by more than one stored procedure or job, and the team wants one dbt model to replace them all.",
@@ -2665,7 +2863,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -2720,7 +2919,7 @@
         "file-drop-to-bronze",
         "database-tables-to-bronze"
       ],
-      "sha256": "6ec2ca505fefa3d179ef56d7ae20e99081c5c2307f072c083bf0de87ce1484c8",
+      "sha256": "c907cfb83e785f37b1d2adab3eb3c5a21a6efab8c44b60c1cea14bdb42f65db6",
       "title": "Attribute warehouse spend to the models and job runs behind it, keeping idle and untied cost visible",
       "trigger": [
         "The warehouse bill keeps growing and nobody can say which models or jobs are behind it.",
@@ -2735,7 +2934,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2792,7 +2992,7 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "19af1ec0cad1749bd4386c4636ac48273962142c51bf915a93b08a6eba7b5b82",
+      "sha256": "682962d984b71ee170742249214486b184656d03037982ff7f5b651785c6756c",
       "title": "Reconcile sell-in, sell-out and channel stock in a distributor ledger and a market view labelled by feed coverage",
       "trigger": [
         "Sales ops, demand planning and channel finance each report a different sell-in, sell-out and channel stock figure, because distributors report in different units, codes and cutoffs.",
@@ -2807,7 +3007,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2867,7 +3068,7 @@
         "finance-ar-aging-dso",
         "file-drop-to-bronze"
       ],
-      "sha256": "17049ce5d87acf09973b903ae2b2a0673b6c7a7b1798ef96ca5a7da1406605ff",
+      "sha256": "50250e944f908926ff60bab2205704f8a13e05e5d37a17a2c260308386063a72",
       "title": "Build manufacturer gross-to-net revenue with trade accruals and settlements",
       "trigger": [
         "Revenue accounting closes the month by working gross to net in spreadsheets, nobody can audit them, and the trade accrual never ties to what customers claim.",
@@ -2882,7 +3083,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -2934,7 +3136,7 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "35a84dd8a8c87f8983534a7ebcdf1aa04567fea3a8fb2513e419c2ee28467f0a",
+      "sha256": "f8754386d5262b48a7681e9d735f2c6c05815842b6cc4ca39e148a1c1425587f",
       "title": "Measure trade-promotion lift and the post-promotion dip against an explicit baseline",
       "trigger": [
         "Trade marketing reports promotion results with whatever comparison each analyst chose, and nobody can say what \"without the promotion\" meant for a given event.",
@@ -2950,7 +3152,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3010,7 +3213,7 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "d6ff66622f019083527dfbcd39303cfb541474003408e205e0014df809bb78e3",
+      "sha256": "5bc933252e96d4171d69601d05045c2c1c67ed2583e2433e59445fee9c491c8f",
       "title": "Shelf-life exposure and first-expiry allocation eligibility by lot, location and open order line",
       "trigger": [
         "Planners cannot see which lots are close to expiry, how much of each is still usable, or how much will go unallocated, so stock is written off that a customer could have taken.",
@@ -3024,7 +3227,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3074,7 +3278,7 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "31468bb538e68fb2a62fa1b13512e55a01f5c50009dcbdfd7e1eb7577b651a49",
+      "sha256": "32de0151334b04fb2ad285b44ea96c3b3ecfbae2d30070ea98abaefee63e5f11",
       "title": "Port a dbt macro to each approved warehouse without changing its callers",
       "trigger": [
         "Part of a dbt project is moving to another warehouse, and a macro its models call only compiles, or only returns correct values, on the old one.",
@@ -3088,7 +3292,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3127,7 +3332,7 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "78ec03376872f105ea65bb8e4b4f98f603c45e502d7f88c762590f2d8a805c25",
+      "sha256": "e6a2c217769fcbe032d4eebd6b06ec39d576633bb7fb419c39e9ca15aaccc2a5",
       "title": "Reconcile equivalent data across two live systems before cutover",
       "trigger": [
         "A table or model has been rebuilt on another platform or database while the original is still running, and the owner needs evidence the two hold the same data before cutting over.",
@@ -3139,7 +3344,8 @@
           "duckdb_local",
           "motherduck",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ]
       }
     },
@@ -3251,7 +3457,7 @@
         "source-freshness-sla",
         "file-drop-to-bronze"
       ],
-      "sha256": "a38bc1c82c21a9e268513d6660d9081e74f76d1132810984b57ceabd61235181",
+      "sha256": "52565fa8b5c945edffde31888a3b163316a6886a5dfb83c718fb37b9132679c6",
       "title": "Unify consent and communication preferences with auditable latest-wins logic",
       "trigger": [
         "A customer who opted out in one system still gets messages from another, because each source says something different and whichever job ran last wins.",
@@ -3265,7 +3471,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3319,7 +3526,7 @@
         "identity-golden-record-crosswalk",
         "finance-revenue-recognition"
       ],
-      "sha256": "8a60e5bfcf4652b6cabb18b87b262b6d60547496c017f1bae8ee81b32d12f39a",
+      "sha256": "7912445ab34a875182e52122ff9c6619eca6fbf70203beee4a59d3d9166cd68b",
       "title": "Compute historical customer lifetime value with margin",
       "trigger": [
         "The payback conversation uses a customer value from a spreadsheet nobody can reproduce, and it counts order revenue only, with no refunds and no cost of serving the orders.",
@@ -3333,7 +3540,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3389,7 +3597,7 @@
         "customer-rfm-segmentation",
         "customer-historical-ltv"
       ],
-      "sha256": "caa88f6a0b9fd005dfc3d978719e21c7f40e2d24953b0404fb47dfc599aab028",
+      "sha256": "99b633fcfef93441d540260a474ce0b182e3599332785062f4906ed749356d5c",
       "title": "Build retention cohorts and a churn feature table",
       "trigger": [
         "Marketing, finance and product each quote a different churn rate because each defines an active and a lost customer differently.",
@@ -3403,7 +3611,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3453,7 +3662,7 @@
         "dbt-full-refresh-to-incremental",
         "revops-pipeline-snapshots"
       ],
-      "sha256": "b5ef501a8b9172470b539cb54ff949409e4b9d95bf67dabb880cdb089d11dbe0",
+      "sha256": "836939b933f915da3866cf8c2e9469cc34c881999a5837feb3939e1c4c4154a9",
       "title": "Score customers with RFM, maintain segments incrementally and explain every move",
       "trigger": [
         "Marketing segment lists come from a spreadsheet or BI export nobody can reproduce, and the same customer lands in different segments depending on who pulled the list.",
@@ -3467,7 +3676,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3573,7 +3783,7 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "3637a5e0f8bb0aad602980f5d0c05033fa8b845dac91a898ef846e365e6f4160",
+      "sha256": "220d8b01fbda9ef60c7193d7fc7b936b5ec5d79dabc8d67bb13c49cee713a519",
       "title": "Convert a full-refresh dbt model to incremental and show the runtime delta",
       "trigger": [
         "A dbt model is correct but a full refresh is too slow or too expensive to run routinely, and gets slower as history grows.",
@@ -3587,7 +3797,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3629,7 +3840,7 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "eca5a6986b94e94d1391c67d9ad7dc26c8069ccd74153af36cd9d094b31f10ae",
+      "sha256": "72da115bc72a33e356836530c1fad98ee20e30e4069f3b6049d28f204363db6a",
       "title": "Refactor dbt models without changing consumer output",
       "trigger": [
         "A model has grown into one long query with logic packed inline, and nobody dares change it because dashboards and reports depend on its output.",
@@ -3644,7 +3855,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3682,7 +3894,7 @@
         "Complete snapshot outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
-      "sha256": "03da4fae0497bbe76860818ebb7b64a0b55df2c503bc07f0f56eb5402f30ba35",
+      "sha256": "7895d81d63044ca54b469c059ec8b70ebabd584642f35f5eed7679d207fd2a1a",
       "title": "Add dimension history with verified historical fact classification",
       "trigger": [
         "Customer, asset or vendor attributes change, but past events need a defensible historical classification.",
@@ -3696,7 +3908,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3748,7 +3961,7 @@
         "effective-dated-business-rules",
         "ops-inventory-reconciliation"
       ],
-      "sha256": "132bd1fa87fcede3823e9b44dd822906cd8775602c3972df95cb5991fbdd91b9",
+      "sha256": "940a2a0a3ba464a7e91ed7d83111f868d4d5705c7fb794e0478f78b7a37a81c3",
       "title": "Explode an effective-dated bill of materials into component requirements",
       "trigger": [
         "Component demand for an approved quantity of finished goods is worked out by hand or in a spreadsheet, and nobody can show which BOM revision, unit conversion or scrap rate produced a figure.",
@@ -3763,7 +3976,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3798,7 +4012,7 @@
       "path": "recipes/effective-dated-business-rules/recipe.md",
       "pitch": "Calculate historical amounts from the rules that apply to each event, with visible exceptions and independent amount checks.",
       "readiness": "supported",
-      "sha256": "795f11972106b56ac380b45379fd49763946058e13d38ed15c995f4e6173bc11",
+      "sha256": "2cdca04551b696155a887b9528c8106751e436496cf7a15d208ba2caf865fa97",
       "title": "Build historical event amounts from effective-dated business rules",
       "trigger": [
         "Historical fees or surcharges change when a current rate is applied to past events.",
@@ -3812,7 +4026,76 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Rebuild the table that says which entitlement each person holds from the HR extract and the approved rules, list each person's gain or loss with its approved reason, set aside people the extract cannot place, hold a refresh that changes too much, and serve what the approved fail-closed rule says when the extract is stale.",
+      "domain_objects": [
+        "entitlement_table",
+        "hr_extract",
+        "access_change",
+        "leaver",
+        "org_unit",
+        "manual_grant",
+        "freshness_gate",
+        "held_refresh"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "entitlement-table-refresh",
+      "job_category": "maintain",
+      "path": "recipes/entitlement-table-refresh/recipe.md",
+      "pitch": "Keep who-may-see-what in step with HR, show every access change, hold oversized refreshes and fail closed when the HR feed is stale.",
+      "qualifiers": [
+        "Needs an entitlement table already in use; designing a new access model is outside this Recipe.",
+        "Needs full HR snapshots of the people in scope; a change-only feed must first be landed as a full population.",
+        "Needs a person key, a measurable extract time and the attributes entitlements follow.",
+        "The attribute-to-entitlement map may be captured as editable data during the run.",
+        "Protects only work judged in the same build; scheduling the builds is outside this Recipe.",
+        "Freshness gates for other sources belong to source-freshness-sla; this judges only the extracts feeding the table.",
+        "Authoring or enforcing row security from the table is outside this Recipe.",
+        "Granting or revoking platform roles, and querying as other users, is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "source-freshness-sla"
+      ],
+      "sha256": "92d5280e33033aeb179c8171582f9ed2525a15d231fb337c4eecf4d7b592dbf3",
+      "title": "Refresh the entitlement table from HR, list every access change, hold oversized refreshes and fail closed when stale",
+      "trigger": [
+        "People change role or org unit, or leave, and the table that says who may see what is not updated, so access outlives the job.",
+        "Nobody can list who gained or lost access in a refresh, or why, before it takes effect.",
+        "The HR feed stopped or came back incomplete and the entitlement table was rebuilt on it anyway, or kept serving old grants as if current."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3847,7 +4130,7 @@
       "path": "recipes/event-resource-attribution/recipe.md",
       "pitch": "Explain who or what is responsible for each event, with evidence and totals that survive attribution joins.",
       "readiness": "supported",
-      "sha256": "a8ca0e7c4cdc02a1c1fbc44511f618193e4dc7a65123802ffb6b1f42ec5310c7",
+      "sha256": "9b37f912c5c2595dfa1311f8bd21870d122fcdda1b0a08b813045b0644687614",
       "title": "Build auditable event-to-resource attribution",
       "trigger": [
         "Revenue or productivity must be reported by employee, asset or team, but responsibility for each event is unclear.",
@@ -3861,7 +4144,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -3906,7 +4190,7 @@
         "bi-calculations-to-governed-metrics",
         "metric-population-and-rollups"
       ],
-      "sha256": "e5961be2662e38982d962ac89a9c694f7c2532003fca1bf6ce97030096916432",
+      "sha256": "39a60c4b18f29fd6dd9b3c86056797c08dbde41ad884d1c83e2ad1df9ef2cfb9",
       "title": "Explain why two reports differ on one measure, with each cause measured and closed to the gap",
       "trigger": [
         "Two reports that should show the same measure disagree, and nobody can say which table, filter, grain or definition accounts for the gap.",
@@ -3921,7 +4205,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ]
       }
     },
@@ -4148,7 +4433,7 @@
         "finance-gl-subledger-tieout",
         "dbt-snapshot-history"
       ],
-      "sha256": "bb70e36b3c8bceaeacfbc836c376636d0c4ac7c043c871192a82c2cf913262e0",
+      "sha256": "fb944f1fed75689bbf7daec75c57bb5acd3067ec489daaae74bf8f27be0d3dff",
       "title": "Age payables from open items as of any chosen date and reconcile the total",
       "trigger": [
         "Finance needs the aged payables for a past month or quarter end, but the payables system only shows what is owed today.",
@@ -4162,7 +4447,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4211,7 +4497,7 @@
       "related": [
         "dbt-snapshot-history"
       ],
-      "sha256": "3e841e1b05bc44a3c72959e5e71399980af6c00f039419814c66a9a7f4a73d96",
+      "sha256": "b441d0f8a22070ae5ceaebef7752824e4adfaaab064fe70996b18a0178874e14",
       "title": "Age receivables and compute DSO from open invoices as of any chosen date",
       "trigger": [
         "Finance needs the aged receivables report and DSO for a past month or quarter end, but the receivables system only shows what is open today.",
@@ -4225,7 +4511,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4280,7 +4567,7 @@
         "metric-population-and-rollups",
         "dbt-snapshot-history"
       ],
-      "sha256": "a77bb5ce07310ff3dff9e0c5ffdd6e294cc9b0c4699605dc51ff424b3e5ea408",
+      "sha256": "ead25705d310945018b10a813dda29a88be1f6852fc6e348a3d7077a3e153df2",
       "title": "Compare budget and forecast to actuals at cost-center grain",
       "trigger": [
         "Budget-versus-actual is a monthly copy-paste from the general ledger into the budget spreadsheet, and the variances change depending on who built them.",
@@ -4294,7 +4581,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4347,7 +4635,7 @@
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses"
       ],
-      "sha256": "ca99fd814ed25487c7959f02b70279e1e08df28c3ebe6b272b81b0e12e720f13",
+      "sha256": "9511f4955989d806f2de8d2a41428adae08c09502262b5c3643819f365886195",
       "title": "Detect duplicate invoice candidates from explicit matching rules before payment",
       "trigger": [
         "Accounts payable paid the same supplier invoice twice and only found out when the supplier returned the money.",
@@ -4361,7 +4649,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4411,7 +4700,7 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "a2f165225d506028d18f22496a0f32785d8fe533a411ab14b1c3642fca80a1dc",
+      "sha256": "00bdb50fe90bbf7c3d0a15e8bd6ea637a8cea6e65075d6d8b3ede015aed34d6c",
       "title": "Build a fixed-asset register and reconcile its net-book-value roll-forward",
       "trigger": [
         "Every month someone rebuilds the fixed-asset register and depreciation schedule in a spreadsheet to prove that opening value plus additions less depreciation and disposals equals closing value.",
@@ -4425,7 +4714,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4473,7 +4763,7 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "5b045ecedac09a6e523e0bfb78225ff9717aa6ff354f580664c74bf263faa850",
+      "sha256": "0fe60b7bde442664ca0396e1714035f75c21db02e03faa42a7861811f7512112",
       "title": "Tie the general ledger to its subledgers and classify every break",
       "trigger": [
         "Month-end close stalls because control accounts do not agree with their subledgers and the difference is worked out by hand in a spreadsheet.",
@@ -4487,7 +4777,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4544,7 +4835,7 @@
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion"
       ],
-      "sha256": "3ae84e6d4e73277bdfd7ecbedae44fce2fb30745a1b5d9eb07ba9ac7f7f43c11",
+      "sha256": "fa8e20e66f3585bbadb9aaf96eea22aa455030202c19d40f564ddeb709719a56",
       "title": "Explain gross-margin change with a reconciled price, volume, mix, and cost bridge",
       "trigger": [
         "Finance subtracts one period's gross margin from another and writes the explanation by hand, and the story changes with whoever builds it.",
@@ -4558,7 +4849,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4611,7 +4903,7 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "36ed9d6ec34e608dbbf60aab0c7c992f408e106af6b287f2e4693a1d8d60bf42",
+      "sha256": "9043fbe50c42b0278259772f78badf2b77c33bac59a4d29ba5fb7593dec57bad",
       "title": "Generate the revenue-recognition schedule and deferred-revenue roll-forward from contracts",
       "trigger": [
         "Revenue is spread across months by hand in a spreadsheet and never agrees with the deferred revenue balance or with what was invoiced.",
@@ -4625,7 +4917,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4682,7 +4975,7 @@
         "finance-duplicate-invoice-detection",
         "revops-bookings-billings-cash"
       ],
-      "sha256": "6f8168ec20c041f90cca0faa76f8af4c6d21fc2523cb1aae71f19935dbb0c313",
+      "sha256": "fc5b8bfcabb986fb30365969a7f2ec0bf201e57430392d95c172ae3e6a30d22e",
       "title": "Build a thirteen-week cash plan with traceable scenario assumptions",
       "trigger": [
         "The weekly cash view is a spreadsheet rebuilt by hand each week, and nobody can say which receipt, payment or assumption moved a week's balance.",
@@ -4696,7 +4989,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4745,7 +5039,7 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "6ed57fe61dc2e61a7ec4902741f839436c7896745d2e47347e7da2ada8938095",
+      "sha256": "fda3ccff422dfe5ee5c59f1098349722876e6c5be60d096931faa0a165e6a8c3",
       "title": "Produce the trial balance and close pack as code",
       "trigger": [
         "The close pack is rebuilt by hand every period and last quarter's trial balance cannot be reproduced as it was when the period closed.",
@@ -4759,7 +5053,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4811,7 +5106,7 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "91f415098c7ddfb363e4b661e114511a3c3ff9c1fc6d995d14e0960153fa2725",
+      "sha256": "24bc5a44d7e5c78a02fd1d3540b4eccfed6e5b983aa678703077c604ca31f73d",
       "title": "Allocate cloud and platform spend to teams and flag untagged cost and daily spikes",
       "trigger": [
         "The cloud bill grew and nobody can say which team or product drove the increase.",
@@ -4826,7 +5121,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -4874,7 +5170,7 @@
         "Other plan models (usage-based, unlimited, pooled) need an approved treatment before they count as seats.",
         "Past periods need assignment history of an approved form; a current-only export leaves them unproven.",
         "Restricting the person-level lists needs roles and grants; without them the restriction is a label only.",
-        "On fabric_lakehouse, SQL grants do not govern OneLake reads, so restriction cannot be assured there.",
+        "Restriction is not assured on fabric_lakehouse (OneLake ignores SQL grants) or proven on Snowflake (all roles active).",
         "Hiding small groups alone does not make a figure safe to release; totals and sibling cells can reveal one.",
         "Unless issued periods are kept as retained copies, a late or backdated event restates the periods it affects.",
         "Vendor activity feeds differ; unless approved otherwise, no feed or a declared gap reads unknown, not inactive.",
@@ -4891,7 +5187,7 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "53863f511b78ce499a0b9c8c29ffb2b2baba8b532d73d7bee918bf38c36ca832",
+      "sha256": "ce16bc6039a41052c6a2b365e85e12c2acf30e604dc05f8f8b29bb91c63096a1",
       "title": "Measure SaaS licence utilisation and shelfware against contracts and invoices",
       "trigger": [
         "A SaaS renewal is due and nobody can say how many of the paid seats are actually used.",
@@ -4905,10 +5201,79 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "ingestion",
+      "description": "Name each structural change an API made to what a dlt load reads, change the load to take it as approved, prove in an approved non-production run that the records it refused, missed or landed wrongly are recovered within scope and the approved relations built on it return the right rows, hand over the recovery step for a person to run, and leave a per-run check that reports the next change.",
+      "domain_objects": [
+        "dlt_pipeline",
+        "dlt_resource",
+        "bronze_table",
+        "rejected_records",
+        "schema_change",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dlt-pipeline",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-dlt-load-after-source-change",
+      "job_category": "fix",
+      "path": "recipes/fix-dlt-load-after-source-change/recipe.md",
+      "pitch": "Find what the source changed, fix the dlt load, prove in an approved non-production run the approved reports are right again and get warned next time.",
+      "qualifiers": [
+        "Needs the existing dlt load, the source's current structure (sample, schema or live read) and a non-production target.",
+        "Needs the relations built on the load's tables, so their rows can be checked.",
+        "Stops at a fix pull request and a recovery step for a person to run; production is not rerun.",
+        "Building a new load or its schema contract belongs to api-to-bronze-incremental-contract and its source-type siblings.",
+        "A failed dbt run with no load change belongs to fix-failed-dbt-run.",
+        "A breaking change to a published relation, planned or forced by the source, belongs to versioned-data-contract-cutover.",
+        "Covers a dlt load of an API; repairing a file or database load after its layout changed is outside this Recipe.",
+        "Reports changes from the records the load reads; a field the source never returns cannot be shown absent.",
+        "A change of meaning or unit with the same name and type is outside what the check can show.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "api-to-bronze-incremental-contract",
+        "file-drop-to-bronze",
+        "database-tables-to-bronze",
+        "fix-failed-dbt-run",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "5e8fa3a71d389c2dcf3b152a558ae10cdef3c67dbb33233f9769facd125b7a12",
+      "title": "Fix a dlt API load after a source structure change, prove recovery and consumers off production, flag the next change",
+      "trigger": [
+        "A dlt load of an API failed, or finished green, after the API added, removed, renamed or retyped a field.",
+        "Records are refused or columns went null after an API changed shape, and reports built on the load no longer match the source.",
+        "The source's owner announced a new API version or response shape that the source now serves, and the load has to take it."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dlt"
         ]
       }
     },
@@ -4959,12 +5324,79 @@
         "explain-report-number-differences",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "781fa49f8d1f96e0592df87157cf989e53be4f561f97964060efd4de82c138b6",
+      "sha256": "733bf1f860792d986ded4b2f09ad779b7f4a0c47cb82bff03f35c43b9c933937",
       "title": "Find why a dbt run failed and ship the fix, or escalate the cause with evidence",
       "trigger": [
         "A scheduled or manual dbt run failed and someone has the error, the run results or an Issue, but not the cause.",
         "A model stopped building after an upstream column or type change, and everything built on it was skipped.",
         "A run fails for a reason that may sit outside the project, such as a credential, the platform or an upstream system."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Attribute each movement of a published table's counts and named totals to named causes such as a source, filter, join fan-out, duplicate load, late arrival or real business change, reconcile it from each approved before figure, open a fix pull request where the approved boundary lets a fix ship, and escalate the rest with evidence.",
+      "domain_objects": [
+        "volume_movement",
+        "root_cause",
+        "reconciliation_bridge",
+        "set_aside_record"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-volume-anomaly-after-successful-load",
+      "job_category": "fix",
+      "path": "recipes/fix-volume-anomaly-after-successful-load/recipe.md",
+      "pitch": "Trace a count or total that moved after green loads to its cause where evidence allows, reconcile it, and open a fix or hand it to its owner.",
+      "qualifiers": [
+        "Needs readable load history, prior published figures, a snapshot or a baseline; otherwise the before figure is unproven.",
+        "Needs the tables landed and read by the dbt project; landing them belongs to an ingestion Recipe.",
+        "Compares against an approved usual range; it sets up no monitor or alert.",
+        "A failed run is outside this Recipe; fix-failed-dbt-run owns it.",
+        "Stale data with no new load belongs to source-freshness-sla.",
+        "Two reports that disagree belong to explain-report-number-differences.",
+        "A column whose unit, code set or meaning changed is outside this Recipe.",
+        "Consolidating overlapping extracts as a standing model belongs to consolidate-duplicate-source-extracts.",
+        "Stops at a fix pull request or an escalation; restating history after it lands is bounded-partition-backfill.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "source-freshness-sla",
+        "bounded-partition-backfill",
+        "explain-report-number-differences",
+        "cross-platform-live-reconciliation",
+        "consolidate-duplicate-source-extracts"
+      ],
+      "sha256": "ac8d6c20be3edb20659fc869772f5dd7df124a8ecde69c831810b2ae00eb4443",
+      "title": "Find why a count or total moved after loads that succeeded, reconcile it, then open a fix pull request or escalate",
+      "trigger": [
+        "Every load and test is green, yet a table's row count or a key total jumped or dropped against its usual range.",
+        "A figure moved on some dates and nobody can say whether the source, a filter, a join or a repeated load caused it.",
+        "The movement must be reconciled, with before and after counts that add up where a before figure is readable, and fixed where the cause is in the project."
       ],
       "works_with": {
         "platforms": [
@@ -5023,7 +5455,7 @@
         "bi-calculations-to-governed-metrics",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "eff9eff76385c841ba96fe265b6c2f5dedac6a3b5fa4b6c0784ca322004cafac",
+      "sha256": "f701cb340d0fd8006ead30c0e3724f9cf4950a527193f2dee512fbf17e326935",
       "title": "Define governed metrics once in the Domain's semantic model over a gold fact and prove their values",
       "trigger": [
         "Revenue or average order value means different things in different marts and dashboards, and nobody can say which number is right.",
@@ -5038,7 +5470,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -5080,6 +5513,7 @@
       "pitch": "Turn the spreadsheet everyone depends on into a governed table that fails loudly when its structure breaks.",
       "qualifiers": [
         "Needs a Studio route for dlt to read the file; cloud buckets (ADLS, S3) have none today.",
+        "On Snowflake only a file at an HTTPS URL needing no credential loads here, through an external access integration.",
         "A recurring feed of delivered files that state their own completeness is file-drop-to-bronze.",
         "Each export must be a full copy of the sheet; a partial extract or change feed is out of scope.",
         "Covers a delimited text export such as CSV; reading a workbook directly is out of scope.",
@@ -5087,7 +5521,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "07f38baf49a4af0900dca238b22e606b741f377bb1afb7005ae30f131548a623",
+      "sha256": "6e69657fe3c411458779e4bec58380d2ae8f5db27afa44c8dc6e1ad8de5c036e",
       "title": "Promote a spreadsheet or CSV to a governed, tested table",
       "trigger": [
         "A spreadsheet that reports and models depend on is edited by hand, and a moved, renamed or retyped column keeps breaking them quietly.",
@@ -5101,7 +5535,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -5155,7 +5590,7 @@
         "finance-duplicate-invoice-detection",
         "finance-ar-aging-dso"
       ],
-      "sha256": "23d5ed1c6f24c863540df83e3681234125aaa8af0c6c659e11278f2892f06fbe",
+      "sha256": "cee09a278367ea3e1551f8b53879dd2c0d3e505405b5ebd6476357d8cdb6db54",
       "title": "Reconcile billed claims to payer remittances, denials and batch payments by payer",
       "trigger": [
         "The revenue cycle team matches payer remittances to billed claims by hand, and nobody can say, payer by payer, how much of what was billed was paid, adjusted, denied or is still open.",
@@ -5169,7 +5604,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5219,7 +5655,7 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "1dcb547154205f8f506c7960f2d50269a5ae49edb798dc97eb8c5252791bc07a",
+      "sha256": "0735a80b13b3fafb270c63eb167b0b46baf4b1368132866db6cf7045c7382afd",
       "title": "Build a thirty-day readmission cohort with explicit exclusions",
       "trigger": [
         "The quality team rebuilds a readmission rate from a spreadsheet each quarter, and nobody can say who was left out of the rate or why.",
@@ -5233,7 +5669,69 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Flatten an approved parent-child hierarchy into a bridge from each person to the scoped units the approved rules give them from their subtree, serve the facts through it for a given person, account for every fact row no one is served, prove with an independent derivation that every level sees exactly its approved scope, and fail the build on a loop, a node with two parents or an id type mismatch.",
+      "domain_objects": [
+        "hierarchy_node",
+        "security_bridge",
+        "person_scope",
+        "scoped_fact",
+        "hierarchy_exception"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "generating-dbt-model",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "hierarchy-security-bridge",
+      "job_category": "build",
+      "path": "recipes/hierarchy-security-bridge/recipe.md",
+      "pitch": "Show every manager their whole subtree within the approved rules, proven level by level, with a loop, a double parent or mismatched ids stopping the build.",
+      "qualifiers": [
+        "Needs the facts landed as tables; the tree and person list may be captured as editable data during the run.",
+        "Needs an approved parent-child tree and the node leads it has; the tree is an input, not decided here.",
+        "Proves which rows each person is served; platform-enforced access and grants are outside this Recipe.",
+        "Single-parent trees only; matrix or dotted-line reporting is out of scope.",
+        "Uses the current tree unless dated tree history exists and the user approves it.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "master-b2b-account-hierarchy",
+        "pii-classification-and-masking",
+        "people-headcount-rollforward"
+      ],
+      "sha256": "1d8231ea81fba9a96966b87497386e0d9e18d6c03f5c13ad8025148e4ed3c21c",
+      "title": "Flatten a management hierarchy into a person-to-scope security bridge and prove each person sees their approved subtree",
+      "trigger": [
+        "Access to facts follows a reporting or territory tree, and who may see what is maintained by hand or breaks silently when the tree changes.",
+        "A manager should see what the approved rules give them from their branch and nothing else, and nobody can show that each level sees exactly that.",
+        "A tree with a loop, a node with two parents or mismatched ids has quietly given someone too much or too little access."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5290,7 +5788,7 @@
         "governed-metrics-in-semantic-model",
         "shared-fx-conversion"
       ],
-      "sha256": "01e8a27ce903a6a45ee6ea4cea59070f2c3cf8445ec3c78a1d52a3f99f20f4f9",
+      "sha256": "ad8be28304896a0eb0216ec4ebe2be5d9f8a6c4a67f2718c22a39cd2239ccf13",
       "title": "Build nightly occupancy, ADR and RevPAR by property with closed-night restatements",
       "trigger": [
         "Occupancy, ADR and RevPAR differ between reports because each one counts stays, comps, out-of-order rooms and cancellations its own way.",
@@ -5304,7 +5802,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5354,7 +5853,7 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "b392f0a302edb8659102f482da377bd65f22f371730e041e596585fffba6e584",
+      "sha256": "382253aa5dbbaae4f113401c8b37be9a3d710e9cfc2c7bc7f58fa2b21f754c31",
       "title": "Deduplicate customers into a golden record with a source crosswalk",
       "trigger": [
         "The same customer exists in several systems under different ids, so customer counts and per-customer revenue are inflated.",
@@ -5369,7 +5868,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5411,7 +5911,7 @@
       "related": [
         "business-event-fact"
       ],
-      "sha256": "53b55438bf7807c8345d89d294942edf861d4f6b75dadc69f1435140bf437d6f",
+      "sha256": "d14ef515c0802637b0a0e750092398a0b04cfa514dbce10e5b7f2c4f173b1e9d",
       "title": "Standardize names and addresses and mint deterministic match keys",
       "trigger": [
         "The same customer is written differently across CRM, billing and support, so joins on name or address miss.",
@@ -5426,7 +5926,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5466,7 +5967,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "0def98acc19c64b40a9af695ff83ca09f979069ea4225e69a250009bf8d60122",
+      "sha256": "bdd38d32dc8350ecf840bb36cfba43c74ea551a530d6b72dad107a5293a1db27",
       "title": "Author an incremental dbt model with its contract and prove idempotency",
       "trigger": [
         "A new dbt model must be brought up to date incrementally on each run, and nobody can show that a rerun or a re-delivery of records already applied leaves it unchanged.",
@@ -5480,7 +5981,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5535,7 +6037,7 @@
         "business-event-fact",
         "metric-population-and-rollups"
       ],
-      "sha256": "7f245938ee1687f09099c73455bb97dacd91013c3fe55b6d1d66d216dd46a91c",
+      "sha256": "a952e6b122e24c8794a01d4aa084d0987d4eb3836ab6dca2a6976a87921e0b72",
       "title": "Build paid and incurred claims loss triangles by accident and development period",
       "trigger": [
         "Reserving analysts rebuild loss triangles by hand in spreadsheets, and a late payment or reserve change pushes back into cells that were already reported.",
@@ -5549,7 +6051,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5600,7 +6103,7 @@
         "assess-synapse-ssis-for-fabric",
         "database-tables-to-bronze"
       ],
-      "sha256": "d071999d396041e8cd71a45e7fbcdc15b40bf224d0f33b38f6ad58d2d46fd61b",
+      "sha256": "a149ea0d81e4c10582ddf3f25fa067d24dd85adb1021cdc925f022f01a07d4c9",
       "title": "Inventory a legacy SQL Server, Oracle or PostgreSQL database over MCP and plan its migration",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL database is due to be re-engineered and nobody can say which routines call which, or which objects write each table.",
@@ -5614,7 +6117,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "sql_server",
@@ -5667,7 +6171,7 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "07a90f27842b18b027be4b3a00ee0816770fa88423e49699dfef2c736a43a9e7",
+      "sha256": "c40f8cb8e5dfb2e5142aa3e4e8bc2471a9513f1b2f9f037400df4bdb5b57049b",
       "title": "Trace a recalled input lot to affected shipments and flag unreconciled runs and lineage that cannot be traced",
       "trigger": [
         "A raw material lot is recalled and nobody can say which finished lots and which customer shipments contain it, or how much of it each holds.",
@@ -5681,7 +6185,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5739,7 +6244,7 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "fd0afa8f5250c7dea5c648e4ac1dc47091bc5209480adb8eefd9785c3b127960",
+      "sha256": "22eca58402952b7960c72199fad454b909c6288fd35d980e0079e755e7f1f8b0",
       "title": "Value inventory movements, closing stock and cost of goods sold under an approved costing policy",
       "trigger": [
         "Finance cannot say what closing inventory is worth or how much cost of goods sold a month carries because receipts, issues, returns and adjustments are costed by hand.",
@@ -5753,7 +6258,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -5812,7 +6318,7 @@
         "reverse-engineer-semantic-model-from-dbt-marts",
         "prove-dbt-change-safe"
       ],
-      "sha256": "1e54a5a90da1d33d3af1e8275a87e5ffadda71dacbf4c43c3313eaadeade450c",
+      "sha256": "0b80ac54211b971d11e664f21b63480d5af7611fbe1f51a684173d8f5f3c26b4",
       "title": "Change a mart with its semantic model, contracts and readers, and prove every metric's figures are unchanged or approved",
       "trigger": [
         "A mart is about to change by a rename, an added field or a changed grain, and the model, its contracts and report definitions must move with it.",
@@ -5826,7 +6332,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -5888,7 +6395,7 @@
         "inventory-legacy-database-over-mcp",
         "plan-legacy-procedure-package-intents"
       ],
-      "sha256": "2bbc6ff8084f5cea4634f769dbb8218f2fa8e9c8836bf6ea3cd0ac25f7b6b9d4",
+      "sha256": "200aa4db90833a2a4095f31687e9fafaa24a8ec8caf952910fed6940ae2866f7",
       "title": "Resolve late-arriving facts and unseen dimension members in a dbt fact and list every line it cannot place",
       "trigger": [
         "A legacy fact load looks up dimension keys, and a line that arrives late or names a member never seen lands on a key nobody can explain, or vanishes.",
@@ -5902,7 +6409,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -5965,7 +6473,7 @@
         "inventory-valuation-cogs",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "0b77de638299cb9228f1870a29643fc251af2f4cb3e2ec161185ea0a67c80fcd",
+      "sha256": "0b7e0a06010516e1fb488c576e2f07a1a605593ba8c46a452bab1346be2417ef",
       "title": "Convert a legacy periodic snapshot load into dbt and prove parity period by period",
       "trigger": [
         "A scheduled job publishes one row per entity per period, such as stock on hand at each month-end, and the team wants it in dbt.",
@@ -5979,7 +6487,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6034,7 +6543,7 @@
         "prove-dbt-change-safe",
         "dbt-snapshot-history"
       ],
-      "sha256": "7f9503248bc332b46b5ab4e0a540a958d75d0d4dbab8f796327274ad89866732",
+      "sha256": "c599ead46cb5b756e5014b07e2afa649e3792becd6b122fd4452d823034bdbe5",
       "title": "Move an approved legacy reference table into a dbt seed and prove downstream parity",
       "trigger": [
         "A small, static lookup or code list that dbt models read lives in a legacy database, and its owner wants the dbt project to own it.",
@@ -6049,7 +6558,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6100,7 +6610,7 @@
         "legacy-sql-to-dbt",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "1233df3b685f08348d4668a4e8551e05438ff31d1739971a70127dd74c6ac635",
+      "sha256": "a631d6cfdfce27aaeafef2d6227c0b07b25582fdb8bb747b7fc7438c3d74c56b",
       "title": "Index a legacy SQL repository's objects and dependencies for migration planning",
       "trigger": [
         "A legacy warehouse's SQL, or a DDL snapshot, is committed to a repository and nobody can say what objects exist or what depends on what before migration scope is chosen.",
@@ -6114,7 +6624,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "sql_server",
@@ -6178,7 +6689,7 @@
         "materialized-view-to-dbt",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "375ce1c540fbf1fcbe392ee971da4b04f558cf87078acb5dc1d29e84382d002e",
+      "sha256": "7603aa33826b1bbaf399b0ea69ade3a3af644d542d395c8ff48a6cef909f0229",
       "title": "Convert a legacy SQL script, view or full-rebuild procedure into dbt models and prove parity",
       "trigger": [
         "A report or table is still produced by a hand-run SQL script, a database view or a procedure that rebuilds it in full each run, outside dbt, with no tests, lineage or review.",
@@ -6192,7 +6703,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6246,7 +6758,7 @@
         "operational-state-duration",
         "healthcare-readmission-cohort"
       ],
-      "sha256": "541daa870962eefe082bb2b6861c0a4a8907718820087e17708aea5c27615407",
+      "sha256": "5e6226a8a1f9f320471358bc9d013de45be93fac12d36d8896c017f729ba634c",
       "title": "Build clinical-trial enrollment and site-performance models with every screened subject accounted for",
       "trigger": [
         "Clinical operations rebuilds enrollment and site performance in a spreadsheet each month, and nobody can say who was left out of the enrolled count or why a site looks slow.",
@@ -6261,7 +6773,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6300,7 +6813,7 @@
       "path": "recipes/logistics-fleet-utilization/recipe.md",
       "pitch": "Measure fleet use against defensible available asset time while keeping missing observations and maintenance evidence visible.",
       "readiness": "supported",
-      "sha256": "3325b4d7e9cdc2e4e9fed7b7a50028310d872d75b203f75d770eab96063a7e16",
+      "sha256": "279b9b365b3a71578d216cf42c12b7d2efdf9dd6adb486b64c3987a3e55f50e6",
       "title": "Build fleet utilisation against explicit asset availability",
       "trigger": [
         "A fleet dashboard labels observed vehicle occupancy as utilisation without an authoritative available-time denominator.",
@@ -6314,7 +6827,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6365,7 +6879,7 @@
         "business-event-fact",
         "effective-dated-business-rules"
       ],
-      "sha256": "7b2089406855a87a8644c6211d6f3a2321e4aea75c4e3a3de4103213507dbe8d",
+      "sha256": "50c5b96dce4a05b35fb755ba098e1d6ff2d9e40529fc3f00c6391b9254d97f5a",
       "title": "Build lane-day on-time transport performance with open trips and exceptions shown as approved",
       "trigger": [
         "A TMS dashboard reports on-time performance by lane, but nobody can inspect how it is calculated or reproduce its figure.",
@@ -6380,7 +6894,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6421,6 +6936,7 @@
       "qualifiers": [
         "Needs read access to the connector's landed tables and to the source the connector reads.",
         "Database sources need a dlt route Studio supports; its sql_database route is not supported today.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
@@ -6429,7 +6945,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "ee21055d84dd55599d411f14a11990c7b383c3ae441949749dcbe7697d678014",
+      "sha256": "f6cc25e7625f8c88cf7cacbee05e0fc4266b151b7dcfa828baf760cce4b9d993",
       "title": "Replace a Fivetran or Airbyte connector with a dlt pipeline and reconcile the result",
       "trigger": [
         "A managed connector's bill changed shape, or it broke and the vendor fix has been pending for weeks, and the team wants the load in code it owns.",
@@ -6443,7 +6959,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -6495,7 +7012,7 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "ee09bd7f16dbcd86dd737a54c773232f98fd392ef506529729b2b9f9d57962b6",
+      "sha256": "afb9cf20b00aa3c8762969506d0b975ba0d54a60c179a0c516238b5cd9ff2bb0",
       "title": "Build overall equipment effectiveness and a downtime Pareto",
       "trigger": [
         "Plant OEE comes from a hand-built spreadsheet and nobody can say whether stops, slow running or scrap cost a line its points.",
@@ -6509,7 +7026,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6570,7 +7088,7 @@
         "ops-inventory-reconciliation",
         "file-drop-to-bronze"
       ],
-      "sha256": "bdfd265202a0e6438dffd470a3b1a4885d388179981dcd33197ed82a46becf88",
+      "sha256": "0cff408a0bb2f6f0a6e8ce8e5210d302f5f7c6e34357261fec44ff864e88356d",
       "title": "Reconcile production-order movements into work in progress by operation, first-pass and final yield, and exceptions",
       "trigger": [
         "Yield and work in progress come from a spreadsheet that counts a reworked unit as a second unit produced and cannot keep first-pass yield apart from final yield.",
@@ -6584,7 +7102,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6646,7 +7165,7 @@
         "manufacturing-oee-downtime",
         "file-drop-to-bronze"
       ],
-      "sha256": "f8f0dbd618699273b28205a659a9a448b122410bac72f64b81cb158a3053d69c",
+      "sha256": "44574f30f4573b3258a184fc7ec2a306cc781a7de9ed612217e32b1e26f01859",
       "title": "Reconcile production-order standard cost to actual by element, with variance effects, overhead absorption and exceptions",
       "trigger": [
         "Production-order variances are worked out in a spreadsheet nobody can audit, and nobody can say which standard version each variance was measured against.",
@@ -6660,7 +7179,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6720,7 +7240,7 @@
         "effective-dated-bom-requirements",
         "file-drop-to-bronze"
       ],
-      "sha256": "63b6fd4f3299e41457996758eab84ed462f9d2ddb8aef5d96968682178c0316a",
+      "sha256": "dacb62d9696310737d069010f293e1f755acb71569a524f619ac050320af15fb",
       "title": "Reconcile components held at a subcontractor and processing charges to delivered work, with exceptions and coverage",
       "trigger": [
         "Nobody can say how much of the company's material is sitting at a subcontractor, because transfers, returns, scrap reports and finished receipts live in different places and are never netted.",
@@ -6734,7 +7254,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6782,7 +7303,7 @@
         "governed-metrics-in-semantic-model",
         "bi-calculations-to-governed-metrics"
       ],
-      "sha256": "8c9234dfd2658a803915308929c96c5b2c11ae1319128f77da767beee0a84f7e",
+      "sha256": "ad8210b83527740d97d9d39fdb48cb1c845bdb28a1ef13764067af758f3111bb",
       "title": "Map each key to the business object it identifies across a Domain and find datasets keyed by an unmapped object",
       "trigger": [
         "Several datasets carry customer, product or order keys, and nobody can say which business object a key identifies or whether two keys name the same one.",
@@ -6796,7 +7317,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "ossie"
@@ -6850,7 +7372,7 @@
         "identity-golden-record-crosswalk",
         "shared-fx-conversion"
       ],
-      "sha256": "e53c85900ff97a953d7a7fa64772b6581e28616c4c00d373cf67eb91ecdf040b",
+      "sha256": "d404cbf7ef9e3193215c809b93d49a04de4f7218bbaf9e7b51697b060acd3dc9",
       "title": "Build fully loaded acquisition cost and contribution payback by customer cohort",
       "trigger": [
         "Marketing says a channel pays back quickly and Finance says it never does, and nobody can show the sum from the spend and contribution records.",
@@ -6864,7 +7386,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6913,7 +7436,7 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "01f27741adc47291a0b5f7259ce8443ca6b6cfdfc044966ee3b9211cd7b9ec68",
+      "sha256": "8de10b6602a0591da1141368a88ba2e1f2765307c6d398c6b272099ceb73613a",
       "title": "Attribute conversions to touchpoints under several models side by side",
       "trigger": [
         "Marketing and Sales each have a spreadsheet crediting their channel with the same revenue, and together they claim more than was booked.",
@@ -6927,7 +7450,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -6981,7 +7505,7 @@
         "marketing-attribution-models",
         "marketing-acquisition-cost-payback"
       ],
-      "sha256": "6e1c1772b8e0d02ec0b55e2444a0fee4530ee7a2bb1f677ed280f4620d610d2d",
+      "sha256": "2101f94e6b63485dd107b7ca729a7186ceda3f6653143a898f2dd62fe45811fe",
       "title": "Build a campaign-day budget pacing ledger against versioned flight plans",
       "trigger": [
         "Campaign owners ask whether a campaign is on pace and the answer changes with which budget version and which cost number someone used.",
@@ -6995,7 +7519,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7046,7 +7571,7 @@
         "source-freshness-sla",
         "pii-classification-and-masking"
       ],
-      "sha256": "3bb1c6d945e4eed078a85ce84a50aa07bbfd5997a01ab0343cd2c3a7ff48778e",
+      "sha256": "fb3b68ee3523e0e9d64b90cf32632c9bf1b12352274a9118ff599ebc5954e6eb",
       "title": "Build cross-channel contact-pressure and send-eligibility decisions for planned contacts",
       "trigger": [
         "The same person is emailed, texted and pushed by several tools in one week, and nobody can say whether the next planned contact is allowed.",
@@ -7061,7 +7586,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7108,7 +7634,7 @@
         "dbt-snapshot-history",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "a14c577cb6137167d2a522ec57d0c136e68db5fde73e2f5bb5b8076ab3122124",
+      "sha256": "c93e89085bd0fcbc1022fbd2e023910af24284dfa353cbe6369f8e59989c10eb",
       "title": "Resolve B2B account hierarchies and roll measures to the ultimate parent",
       "trigger": [
         "Sales and finance cannot see total revenue or pipeline for a whole corporate family because subsidiaries sit as separate accounts.",
@@ -7123,7 +7649,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7172,7 +7699,7 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "583fe1a2517a5852e514115ab0a8459fa79997397645d0c156e98cde3af3eaff",
+      "sha256": "7d00d2c2b83273d3783360856d4edfa21f51f4cda96fae704d0ee4c14c63f26f",
       "title": "Conform product and SKU hierarchies across systems",
       "trigger": [
         "The same product carries different SKUs and category trees in the ERP, the web shop and the point of sale, so sales by category disagree between reports.",
@@ -7186,7 +7713,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7226,7 +7754,7 @@
       "pitch": "Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's.",
       "qualifiers": [
         "Needs the view's definition (Studio can't yet read it on these targets), refresh rule and output at refresh points.",
-        "Not yet assessed end to end on fabric_lakehouse, redshift or databricks."
+        "Not yet assessed end to end on fabric_lakehouse, redshift, databricks or snowflake."
       ],
       "readiness": "supported",
       "related": [
@@ -7234,7 +7762,7 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "617ba47bf81e1bc3b717ea391d5f6ac6e166c8ace20b1d72052ce4c52fbec3f7",
+      "sha256": "4d060a67b9026e9f584b84fa8bd24ad4afca6e853512dc38704d89bbdaac9ce4",
       "title": "Convert a materialized view into a dbt model and preserve its required refresh semantics",
       "trigger": [
         "Warehouse logic lives in a materialized view that nobody can test, review or trace, and the team wants it in the dbt project.",
@@ -7245,7 +7773,8 @@
         "platforms": [
           "fabric_lakehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7279,7 +7808,7 @@
       "path": "recipes/metric-population-and-rollups/recipe.md",
       "pitch": "Make the metric's population and components explicit so its values and supported totals can be checked.",
       "readiness": "supported",
-      "sha256": "8eb1a6b39f17ed14eab9914aadf6fd12b6a767c3d7e4367016d332d8dc9b6bb9",
+      "sha256": "10a11de367f0c331ed1d687306945aae92dc868b7bece6ea52dfa274be2f65e8",
       "title": "Build a metric with explicit eligibility and reconcilable rollups",
       "trigger": [
         "A new percentage, rate or average needs a defensible eligible population and missing-value policy.",
@@ -7293,7 +7822,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7392,7 +7922,7 @@
         "prove-dbt-change-safe",
         "database-tables-to-bronze"
       ],
-      "sha256": "60a44cd3fed247e39dc1529fd33eb7917a0443d6b390471e1128b1711f5c8f0e",
+      "sha256": "f55ac5c052cda984b502b4fab9c12b6b550eb3bd17160c3f5ebd4e1b389b761c",
       "title": "Move a dbt project to a new destination and check parity before cutover",
       "trigger": [
         "A dbt project has to run on a different warehouse or lakehouse, and the dashboards and reports that read it cannot show a different number afterwards.",
@@ -7407,7 +7937,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7453,7 +7984,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "3ef62807257417887fd7b03c959dad987f5ca8c004806510f6272538f36ce01a",
+      "sha256": "3a19864a52bcc1f6c1742c4245b89eefe224ec20f37a2815b1ab15268239db6a",
       "title": "Convert a notebook transformation into a dbt model and prove parity",
       "trigger": [
         "A table or report is still produced by running a notebook by hand, pulling warehouse data into dataframes, with no tests, lineage or review.",
@@ -7467,10 +7998,71 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Declare once, per role, which rows and columns it may see; render each consuming channel's rule from it, such as the views an application and an agent read and the semantic model's roles; read the warehouse and each channel that can be read as a role, and fail naming the channel and role when one differs from the declaration.",
+      "domain_objects": [
+        "access_declaration",
+        "access_channel",
+        "access_role",
+        "row_security_policy",
+        "audience_reading"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "one-access-rule-across-consumer-channels",
+      "job_category": "build",
+      "path": "recipes/one-access-rule-across-consumer-channels/recipe.md",
+      "pitch": "Write the access rule once and fail any readable channel that shows a role different rows or columns.",
+      "qualifiers": [
+        "Needs a way to read each channel as each role, such as impersonating the role or a test sign-in per consumer.",
+        "Needs row security already on the warehouse table; it is compared with the declaration, changed only if approved.",
+        "Needs the entitlements the rule rests on to exist; keeping them current is a separate Recipe.",
+        "A semantic model is read as a role where a test sign-in exists; else it is written and reported as approved.",
+        "Access listing, past-reading gates, tag-bound policies, column policy by audience and PII masking are separate Recipes.",
+        "DuckDB and MotherDuck have no row security, so they are excluded.",
+        "Only reads through a channel's own query path as a role are covered; OneLake, Spark, datashare and file reads are not.",
+        "Planned until Studio can read as a role and deploy semantic-model roles; no listed platform is assessed yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "ad05bbaf0c5b5f340eab02cdea5994381904a0d8b06781ba507cba086eddfc67",
+      "title": "Declare one access rule, render it to each consumer channel and fail any readable channel that departs from it",
+      "trigger": [
+        "The same people read one data product through a report, an application and an agent, and each channel's access is set up separately.",
+        "A change to one channel, or to the warehouse table's row security, leaves another channel showing rows or columns the rule withholds.",
+        "A reviewer asks for one place that says who sees what, and proof that every channel obeys it."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "fabric_lakehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
         ]
       }
     },
@@ -7503,7 +8095,7 @@
       "path": "recipes/operational-state-duration/recipe.md",
       "pitch": "Explain how long each entity spent in a state and where, without inventing locations or filling unknown time with activity.",
       "readiness": "supported",
-      "sha256": "f26f1e2d31042011c68de39908ba31cfaf806b29f742ad3f08c99c5fef624c54",
+      "sha256": "0e75335471ad47fc6f38ae90bb112ed76efbed857f3a5599ce6cd48a240c99fd",
       "title": "Build state durations by entity, location and reporting period",
       "trigger": [
         "Waiting, idle, available or busy time must be measured by site or zone and hour from operational event histories.",
@@ -7517,7 +8109,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7570,7 +8163,7 @@
         "file-drop-to-bronze",
         "governed-spreadsheet-table"
       ],
-      "sha256": "6dc275a1531506168d4560de3bc5f1c6e942700bcd19fa1a0bb5c1c959e105cf",
+      "sha256": "e12d3f5b7a3d33eb8e6a1ad25e4dacb8a2f6a3a773710f60dfe637b5de65c8d7",
       "title": "Reconcile inventory positions across warehouse, ERP and physical counts and give every difference a reason",
       "trigger": [
         "The warehouse system, the ERP and the last stock count report different quantities for the same item and nobody can say which is right or why.",
@@ -7584,7 +8177,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7635,7 +8229,7 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "fed348014643ef5f22fd4b9b193fd11a6c78909e08ab6d6bbe2a06f2fb38862b",
+      "sha256": "507683ad0fdf8dd06e1ac2e1fbc98c0a7c0b8eaa90bf4b4130fd60e344db9c8d",
       "title": "Measure on-time-in-full delivery by customer, carrier and plant",
       "trigger": [
         "Customers report late deliveries, and Sales, Supply Chain and the carriers each quote a different on-time-in-full figure because each applies its own promise date, tolerance and partial-shipment rule.",
@@ -7650,7 +8244,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7705,7 +8300,7 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "75e2a1041a8fe1d0d64b63d0d0c5fb3a10f49bc65ba990a48dfa62ca058995a2",
+      "sha256": "a437dc557d8c5e045f80140fe7d856421a26d2bf7632846eda79cf581dd31e40",
       "title": "Build the procurement spend cube and flag invoice lines on or off contract",
       "trigger": [
         "Procurement, Finance and the business units each quote a different spend total, and nobody can say how much was bought outside a contract.",
@@ -7719,7 +8314,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7770,7 +8366,7 @@
         "customer-historical-ltv",
         "retail-sell-through-stockout"
       ],
-      "sha256": "9a3ac60b0d0566333bd62001ca3f5a184c65635ef4c253180898283c60d12fa3",
+      "sha256": "e02f0c19469a5c1d31f606f391a98fa3697a4e3016b3c38d5b31a52ee7b43139",
       "title": "Build order-line contribution margin with order and period rollups after refunds and returns",
       "trigger": [
         "Gross sales minus original item cost overstates order margin because refunds and returns arrive after the order.",
@@ -7784,7 +8380,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7838,7 +8435,7 @@
         "pii-classification-and-masking",
         "dbt-snapshot-history"
       ],
-      "sha256": "c9ac4a0a4bc8fa521a129488c9d98caefefa169c4a6d4c38613fa23c00dae260",
+      "sha256": "f5547c4f0b7c770f8d544738d7ef466f6f090dc9986bcce6c5a7b38b143dd0ca",
       "title": "Measure attrition, tenure and hire-cohort retention from the headcount outputs",
       "trigger": [
         "Leadership asks whether attrition is rising and where, and nobody can answer from one consistent set of figures.",
@@ -7852,7 +8449,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7907,7 +8505,7 @@
         "metric-population-and-rollups",
         "master-b2b-account-hierarchy"
       ],
-      "sha256": "21b00653c683cd2be2f8c8bf9d5f08d1b662006d6afa7503a49634d5a67ccf0b",
+      "sha256": "ada8bba2654f969d3f5c5a94d542746630b2f371db226cdcb64a0532306daf93",
       "title": "Build period-end headcount and FTE by org and a roll-forward that ties every period",
       "trigger": [
         "HR, finance and the board deck each report a different headcount for the same month-end, and nobody can say why.",
@@ -7921,7 +8519,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -7966,6 +8565,7 @@
         "Statutory report formats and statistical significance are separate outcomes.",
         "Hiding small groups alone does not make a figure safe to release; totals and other releases can reveal one.",
         "Unless issued reports are frozen, a later correction restates them; frozen ones need kept snapshots.",
+        "On Snowflake a session holds all of the user's roles, so access as each reader role is reported unproven.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
@@ -7976,7 +8576,7 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "01dd5921d531ba55898f8080d36926a568246a6ccf006ba1fd6afb0b6662b9c4",
+      "sha256": "3a70268591d0d3f809a0fb501576de70fd2019d407e3e78de0079f2fcf8d9db5",
       "title": "Check pay against salary bands and report pay gaps at an aggregate grain",
       "trigger": [
         "A pay-equity review is due and worker-level compensation cannot be shared widely.",
@@ -7990,7 +8590,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8043,7 +8644,7 @@
         "finance-gl-subledger-tieout",
         "effective-dated-business-rules"
       ],
-      "sha256": "78fae7f410545315c0cc199102687f9f841cc1c76285071efbdb4c939fac485f",
+      "sha256": "41f8160767f504a3725fd5bb3dd0b92d0fc587828283c863d56bd8a0a88c18d8",
       "title": "Tie payroll to the general ledger at every cut-off and classify every break",
       "trigger": [
         "Payroll expense in the general ledger does not match the payroll register at close, and the gap is worked out by hand.",
@@ -8057,7 +8658,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8099,14 +8701,16 @@
         "Assumes the lower-privilege audience has no storage-level read path that bypasses database grants.",
         "Finds personal data inside free text only as far as the approved discovery rules reach.",
         "Row-level security, sensitivity labels, encryption, erasure and access auditing are outside this Recipe.",
-        "Not yet assessed end to end on fabric_warehouse, redshift or databricks."
+        "On Snowflake a table rebuild drops masking and row access policies; such a build waits for an approved way to keep them.",
+        "On Snowflake a session holds all of the user's roles, so access as each reader role is reported unproven.",
+        "Not yet assessed end to end on fabric_warehouse, redshift, databricks or snowflake."
       ],
       "readiness": "supported",
       "related": [
         "identity-standardize-names-addresses",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "9853e1caa59dcfd6e39f59c9148f998f8882fcb9ca782f53da97735836242adc",
+      "sha256": "c802485def9302d6c5fbb0d8ed4c46308860079d6684814721a4891162b21480",
       "title": "Tag personal-data columns, mask them by kind for a lower-privilege audience and prove the masked outputs",
       "trigger": [
         "Analysts need tables that carry names, addresses, emails, phone numbers or ID numbers they must not see.",
@@ -8117,7 +8721,8 @@
         "platforms": [
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8167,7 +8772,7 @@
         "scalar-sql-function-to-dbt-macro",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "b10a7fcf635f03b2ec0a96a538cdada0b72748436ec27a767530a8af446b7df9",
+      "sha256": "ea9a55d5d89217d738bb4e1f14e7274132a746a2544bc0744d3af2a258fb1c89",
       "title": "Plan a legacy procedure package and open one requirements-only Intent per object",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL warehouse is moving to dbt, and its loads run as packages of procedures that one routine calls in order.",
@@ -8181,7 +8786,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -8239,7 +8845,7 @@
         "scd-procedure-to-dbt-snapshot",
         "materialized-view-to-dbt"
       ],
-      "sha256": "b94702aca6e3891d03adc9b5dd0d594db24db9a57477972ecb15ebdfd28fe997",
+      "sha256": "7b850a290724903e46d0641dc825bc5543adeece640303eed5f97b0edc474225",
       "title": "Plan a legacy warehouse layer by layer through its reports and open a requirements-only Intent per unit",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL warehouse is moving to dbt from a landed layer up through dimensions, facts and reports, and nobody holds one plan for the whole chain.",
@@ -8253,7 +8859,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -8309,7 +8916,7 @@
         "effective-dated-business-rules",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "2571a6337ce08152bcd93c61dc1c77bdb6650fb8a4363b86262e93f80c640186",
+      "sha256": "a6c75a9616750ecb3e38bfb057d463b4fa520c333e5c0fb31bf859140cfc6663",
       "title": "Build a training dataset that uses only information available at prediction time",
       "trigger": [
         "A model scores well in training but worse in production because training rows used facts, corrections or labels a real prediction could not have seen.",
@@ -8323,7 +8930,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8377,7 +8985,7 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "90ddbe44e65da09c0e6d4b3b45ce808217665b0ef16c741fca0f84b24d155e2b",
+      "sha256": "192c8cbb8c2cf25e1aac2453aa6aaf8fb3f3cd743c537e58bdc14a7929304ac7",
       "title": "Move a Power Query data preparation into tested dbt models and prove parity",
       "trigger": [
         "A workbook or report prepares its data in Power Query, and the M code is the only place that logic lives, with no tests and nobody able to review it.",
@@ -8391,7 +8999,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8444,7 +9053,7 @@
         "effective-dated-business-rules",
         "shared-fx-conversion"
       ],
-      "sha256": "c6193379c617e90208f82a0d130fe33552773823657a4a2da0dfaafb3bbe0642",
+      "sha256": "8dc032018f11a72d9437edd990625cef72f2510ceca0667e3425fd1d36f725a0",
       "title": "Build the open purchase commitment balance and a roll-forward that explains every cutoff",
       "trigger": [
         "Procurement and finance are asked what is still owed to suppliers on open orders at a month-end, and each answer comes from a different spreadsheet.",
@@ -8458,7 +9067,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8509,7 +9119,7 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "697f4404bc1e8f910fa8c6e0212e452ca2b099bc755904ed2efe139d7032a80a",
+      "sha256": "c138689707f5d70a0fb340b9d60a48b55abd845e482a7dca7a95dc0aaf45413e",
       "title": "Reconcile negotiated procurement savings to realized invoice prices in a traceable savings ledger",
       "trigger": [
         "Procurement reports savings from negotiated agreements and Finance cannot trace them to the prices actually paid.",
@@ -8523,7 +9133,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8577,7 +9188,7 @@
         "finance-duplicate-invoice-detection",
         "effective-dated-business-rules"
       ],
-      "sha256": "8e3a8ee8a731d66645d89fed35247e4874baad5c435cc0b0054d5bca7f0676d6",
+      "sha256": "da99d93c9dcac46564bbc6d8a4d89c05e3fddf7e6e1611e8be8aa1fb5f44cb84",
       "title": "Accrue supplier rebates from purchasing contracts and reconcile settlements",
       "trigger": [
         "Procurement cannot say how much supplier rebate has been earned under each purchasing agreement this period, or how much of it suppliers have already credited.",
@@ -8591,7 +9202,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8644,7 +9256,7 @@
         "finance-ap-aging",
         "effective-dated-business-rules"
       ],
-      "sha256": "fc232533c69be9bb3168bb69278c7ce3f8df1e5f3a3f7c85f2b56bfff424c56a",
+      "sha256": "7f08624e12ab847d9508afd68fdd804c9a7f43f6d5a08e68fadf9e25737d2ee5",
       "title": "Match purchase orders, receipts and invoices line by line with an exception ledger",
       "trigger": [
         "Accounts payable is asked to release payment and cannot say how much of an invoice is covered by the goods actually received.",
@@ -8658,7 +9270,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8708,7 +9321,7 @@
         "business-event-fact",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "cdac694b1105b84ee9626a6bba309da41cdefd1fc4d733682042395c48fa2eb6",
+      "sha256": "b5619b192c019de4fd959cbdcea6dcd2fa3c20beb5ec7fdce9b64dbecbe95963",
       "title": "Sessionize event streams and build reproducible funnels from batch exports",
       "trigger": [
         "Product analytics numbers cannot be reproduced outside the vendor's screen, and nobody can say why two conversion figures differ.",
@@ -8722,7 +9335,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8757,6 +9371,7 @@
       "pitch": "Read a new API's docs, sample it and profile the sample before you build on it.",
       "qualifiers": [
         "Needs the API's documentation in Context7 or supplied by the user; unreadable docs stop the run.",
+        "On Snowflake only an API needing no credential loads here, through an external access integration.",
         "Stops at a profiled sample; loading, cursors and schema contracts belong to the API ingestion Recipe.",
         "An API with no mounted connector is declared by hand; add-or-update-source cannot configure it.",
         "A sample shows only its own slice; behaviour outside it stays unproven.",
@@ -8766,7 +9381,7 @@
       "related": [
         "api-to-bronze-incremental-contract"
       ],
-      "sha256": "671bb31b6a4a46a9455a8a4ce1f595381d1ef14c561fde911e8d7dd46a43d54d",
+      "sha256": "66be737d5d289cb7080bf1e9c39f0a7ac0997b338355602380f29c06e442be74",
       "title": "Read a new API's docs, add it as a source and profile a sample before you build on it",
       "trigger": [
         "A new API source is being considered and the team has to understand it before building a pipeline on it.",
@@ -8780,7 +9395,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt"
@@ -8813,7 +9429,7 @@
       "path": "recipes/prove-dbt-change-safe/recipe.md",
       "pitch": "Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged.",
       "readiness": "supported",
-      "sha256": "5380ef2f516bf2547e7bc6fb8a47205ac04b5be17625b9749f9a0400514c82f6",
+      "sha256": "f65e24449607469c79710b79cb207bea10296ab352500d76c1cd5ea9c902e909",
       "title": "Assess an existing dbt change for safe merge without modifying it",
       "trigger": [
         "An existing dbt change builds successfully but reviewers still need evidence that its business answers remain valid.",
@@ -8827,7 +9443,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -8880,7 +9497,7 @@
         "bi-calculations-to-governed-metrics",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "4c835422705761585f3ecd11252edfa4cef56da2c211e0d76c324405e44ce081",
+      "sha256": "1833e7a857851567a57cb5b811c14df8f8b96ba31da4c72f23094fabd88c199c",
       "title": "Prune unread or replaced measures from a semantic model, with evidence for each removal and proof the rest is unchanged",
       "trigger": [
         "A semantic model has collected measures over several changes, nobody can say which ones anything still reads, and nobody dares delete them.",
@@ -8894,7 +9511,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -8950,7 +9568,7 @@
         "ops-procurement-spend",
         "file-drop-to-bronze"
       ],
-      "sha256": "ad1a5596365e1f45c662cff12fe9caff81247819c2dfa4e23e4b31924ad3ac2f",
+      "sha256": "e59bfd7fda113f3d757601fe10d51a1b1826fb82371f8576fe4bdc42fcc0b575",
       "title": "Track grant funds per award from authorization to drawdown and flag exceptions",
       "trigger": [
         "Grants accountants cannot say per award how much is authorized, obligated, spent and drawn, and each report gives a different answer.",
@@ -8964,7 +9582,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9012,7 +9631,7 @@
         "versioned-data-contract-cutover",
         "incremental-dbt-model-with-contract"
       ],
-      "sha256": "82706784a56a9cc197252ad4a01faa97c3fa60b90dfd1127a806581a4d3b9df5",
+      "sha256": "836489db13440e68ab0fc3dbeafd26fd043a757d692cf51cff02377ce47058d1",
       "title": "Publish boundary data contracts on re-engineered gold tables and queue what the legacy output leaves open",
       "trigger": [
         "A legacy warehouse is re-engineered into dbt and consumers read its gold tables, but nothing states their grain, nulls or allowed values, or how they differ from the legacy reports.",
@@ -9026,7 +9645,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9084,6 +9704,80 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "semantic-layer",
+      "description": "Record which governed metrics are signed off and what each rests on, and show readers each metric's status. On each run, lapse the sign-off of a metric a signalled change the approved rule counts reaches, re-check each metric due against the approved reference figures, and re-sign it, hold it for approval or record it matched, flag it with each difference sized as permitted, or leave it unproven.",
+      "domain_objects": [
+        "governed_metric",
+        "semantic_model",
+        "metric_signoff",
+        "data_lineage",
+        "reference_output",
+        "metric_reconciliation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "querying-semantic-model",
+          "running-dbt-in-sandbox",
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "recertify-governed-metrics-after-change",
+      "job_category": "maintain",
+      "path": "recipes/recertify-governed-metrics-after-change/recipe.md",
+      "pitch": "Keep a record of which governed metrics are signed off, show readers their status, lapse a sign-off a signalled counted change reached, and re-check the metric.",
+      "qualifiers": [
+        "Needs governed metrics in a semantic model over built marts, and owner-named reference figures.",
+        "Needs the owner's sign-off practice; the first run records an existing or new sign-off only on a matching re-check.",
+        "Planned until the semantic model can show readers a metric's sign-off status; the evidence record sits beside it.",
+        "Defining a metric belongs to governed-metrics-in-semantic-model.",
+        "A one-time model audit belongs to audit-semantic-model-against-sql-and-warehouse.",
+        "Tracing one metric's lineage belongs to trace-governed-metric-to-sql-and-sources.",
+        "Explaining why a flagged metric differs belongs to explain-report-number-differences.",
+        "It records, re-checks and reports; fixing a metric or mart, and withholding readers' access, are outside it.",
+        "The record-beside path assessed on duckdb_local only; no listed platform runs the complete outcome yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "governed-metrics-in-semantic-model",
+        "audit-semantic-model-against-sql-and-warehouse",
+        "trace-governed-metric-to-sql-and-sources",
+        "explain-report-number-differences",
+        "prove-dbt-change-safe",
+        "bi-calculations-to-governed-metrics"
+      ],
+      "sha256": "37fcd75adc27616f896c06c824a14cc038046f996c1563c2599f4dab657b7a6f",
+      "title": "Keep governed-metric sign-offs current; lapse one a counted signalled change reaches; re-check, re-sign, flag or hold it",
+      "trigger": [
+        "A governed metric was signed off once against the figures the business trusts, then its formula, population, grain or a mart under it changed and nobody re-checked it.",
+        "Nobody can say which governed metrics are still covered by a sign-off, or what each sign-off was checked against.",
+        "A mart column changed upstream and nobody can say which signed-off metrics it put out of date.",
+        "Readers cannot tell whether a governed metric they use is still signed off."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "ossie"
         ]
       }
     },
@@ -9204,7 +9898,7 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "1bf6a199de9b26d82de1a8b0347b825355c2f057b873530e6013aa44853f210a",
+      "sha256": "7918d6fcadc83c619089d0ca6b79e6bcbba6709c2720d012f6bf6d8c137dd164",
       "title": "Reconcile consignment stock by owner and the amount owed to each supplier when their stock sells",
       "trigger": [
         "A supplier owns stock until it sells, that stock shares a store and SKU with stock we bought outright, and the stock report adds the two together.",
@@ -9216,7 +9910,8 @@
           "duckdb_local",
           "motherduck",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9278,7 +9973,7 @@
         "retail-reservation-availability-ledger",
         "sales-commission-payout-ledger"
       ],
-      "sha256": "8a69115645624bd0d203d95b0d639480a4f4910f486e6f224537fe923010c079",
+      "sha256": "c6c7fa14d9c6907f3ea22b89387f8494734279ac24f56025893838f4e650d7f9",
       "title": "Reconcile marketplace orders to net payouts and held reserves by order line and settlement cutoff",
       "trigger": [
         "Finance cannot say what each marketplace order settled for or what is still owed, because fees, refunds, chargebacks and reserves are netted into payouts.",
@@ -9292,7 +9987,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9349,7 +10045,7 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "8a280fea47dba3a33a54afae946a4e2bdcd9ab3dda4eaaf4daae3cf3efc600d8",
+      "sha256": "4283ce367c743231f682b00f1147c6a2db540e38e18e51f7f331bc8edb2f8aad",
       "title": "Settle store till sessions to counted cash, tender mix and deposit slips with an explicit over or short",
       "trigger": [
         "Stores count each till at shift close and Finance cannot tell which shortages are real and which come from how the POS records voids, refunds, change and float moves.",
@@ -9363,7 +10059,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9418,7 +10115,7 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "119d799a88e40cbbff80085223e000f858f5c60662330c880db7482dbd2e1a94",
+      "sha256": "f1a02e920acd695bb9e99006778836a3918acda1085cba11f3ab1e1741df8983",
       "title": "Reconstruct available-to-promise stock by SKU, location and cutoff from reservation and fulfilment events",
       "trigger": [
         "Customer service promises stock that is already reserved, or sells the same units twice because reservations that expired or shipped still count against availability.",
@@ -9432,7 +10129,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9490,7 +10188,7 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "d1f17bc9618820bbb63d9471c7c5f5012db3dac9fb8b571a67db003cb042ac47",
+      "sha256": "c78b8219d0943f4fda290768ae45b774508a816cb0a0f10a23bf7f18fd4b8ba7",
       "title": "Build sell-through and stockout risk by store, SKU, and day",
       "trigger": [
         "Planners cannot tell which items are about to run out because sell-through and stock-outs live in spreadsheets, and each one counts a day with no stock differently.",
@@ -9505,7 +10203,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9549,7 +10248,7 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "29edb71cf2deb9bb7cc4a3df9da6d653c19f0d37ecaf37dfdf8d582d6d1a6c54",
+      "sha256": "142ea474eaf05b7eb84407fd7ed40399d8ddec1bfd6734a6e8d4c1c1a3961c5a",
       "title": "Retire the old version of a published relation once every named consumer has moved to the new one",
       "trigger": [
         "A breaking new version of a published relation has run beside the old one, and the named consumers say they have moved.",
@@ -9564,7 +10263,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9613,7 +10313,7 @@
         "metric-population-and-rollups",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "4018410d9cc9c17ce628c191e99abbd1d6922fb9566322e3d31327524de70e6b",
+      "sha256": "386594b9cb51d08e2fc21f23ffb126f7b63b27d0c7ae70dc97cbe3766e183ce6",
       "title": "Reverse-engineer a semantic model from existing dbt marts and prove it matches the SQL",
       "trigger": [
         "A team inherited dbt marts nobody has described, and no one can say what each table is, what one row stands for or how its numbers roll up.",
@@ -9627,7 +10327,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -9682,7 +10383,7 @@
         "finance-revenue-recognition",
         "effective-dated-business-rules"
       ],
-      "sha256": "d20528c0fed3d7b8cde95df668726117fc9eec4c9bf02a170ed9ea7fceda469a",
+      "sha256": "a48ef6a8ce0cd7b393cf13a5bf3a083a17b08465aea4dc3c16d3b62e29b163d5",
       "title": "Tie bookings to billings to cash and classify every break",
       "trigger": [
         "RevOps and Finance each quote booked, billed and collected, and the three numbers never agree because every team ties them together with its own spreadsheet.",
@@ -9696,7 +10397,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9746,7 +10448,7 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "d891c0225605b943730b66db7259d23bf842044d0514977d86ada3f35235dd0f",
+      "sha256": "18868ec034391c4355c8dd381b124f58f24e9f4fc22d3fc547a532e868952062",
       "title": "Build a periodic opportunity pipeline snapshot with stage conversion and slippage",
       "trigger": [
         "The CRM overwrites opportunity stage, amount and close date, so past pipeline cannot be reproduced as it stood at an earlier point.",
@@ -9760,7 +10462,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9808,7 +10511,7 @@
         "metric-population-and-rollups",
         "business-event-fact"
       ],
-      "sha256": "3d9f0eb94300c1913b971e42c704067d39514cfc8313d82951b223aeb4689c1b",
+      "sha256": "200a6e37a843867bbd88a386e880de7eb8836c3b8e6deaa2312ab5bc9074564d",
       "title": "Build commission-eligible bookings and quota attainment from explicit plan rules",
       "trigger": [
         "Reps, managers and finance disagree on attainment because each team credits bookings with its own spreadsheet logic.",
@@ -9822,10 +10525,69 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Hold a table of who may read which rows of a secured relation, write the platform's own row policy to read it as reviewable code and, where applying is approved, show per test identity the rows read and not read, with a person holding no entitlement or approved bypass reading nothing.",
+      "domain_objects": [
+        "entitlement_table",
+        "group_membership",
+        "row_security_policy",
+        "secured_relation",
+        "test_identity",
+        "access_role"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "row-security-from-entitlement-table",
+      "job_category": "build",
+      "path": "recipes/row-security-from-entitlement-table/recipe.md",
+      "pitch": "Drive row-level security from an entitlement table, write the policy as code and, where applying is approved, show what each test person reads.",
+      "qualifiers": [
+        "Needs a secured relation with an entity column, such as region or business unit, that grants can name.",
+        "Needs identities the platform can tell apart, groups it can resolve, and a way to read as each test identity.",
+        "Applying the policy and querying as each test identity need a live warehouse and approval to change access.",
+        "DuckDB and MotherDuck have no identities or row policies; the Fabric Lakehouse SQL endpoint does not govern OneLake.",
+        "With no write control, inserts and updates that move a row outside a person's rows stay open; the result says so.",
+        "Aggregates, error messages and statistics can still hint at withheld rows; the result names routes not attempted.",
+        "Grants name a flat entity; hierarchies, HR upkeep, column or tag policies, channel parity and gating are separate.",
+        "Planned, as Studio cannot yet write or apply row policies or query as each identity; no listed platform is assessed."
+      ],
+      "readiness": "planned",
+      "related": [
+        "pii-classification-and-masking"
+      ],
+      "sha256": "34ba4165ed1cdf562a32ce98a95c9bd509a4065e42e15e0e8ba096a87f006258",
+      "title": "Build row-level security from an entitlement table, write the policy as code and check each test person's rows",
+      "trigger": [
+        "A table must show each person or team only its own rows, such as by region or business unit, and no table says who may see what.",
+        "Row filters are written against a person's name or email, with the rules spread across the code.",
+        "A reviewer asks, for each test person, which rows the rule lets them read and which it keeps from them, and whether someone not listed reads nothing."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "sql"
         ]
       }
     },
@@ -9883,7 +10645,7 @@
         "effective-dated-business-rules",
         "database-tables-to-bronze"
       ],
-      "sha256": "e1efa0abbeb87141d4ab805224a7f46f33755c3e1d091fc0af5e2801ff1252a9",
+      "sha256": "c82ca7a3916c14f102b52166b70bcb1b2ace9de542a104e4235197d337e6d753",
       "title": "Build the MRR waterfall with net and gross revenue retention",
       "trigger": [
         "Finance, RevOps and the board each quote a different net revenue retention because each turns subscriptions into monthly recurring revenue its own way.",
@@ -9897,7 +10659,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -9945,7 +10708,7 @@
         "revops-quota-commission",
         "effective-dated-business-rules"
       ],
-      "sha256": "11d761d0407225b37405ab71299d223109f0563bf6c2d7d3ac21efe123e60747",
+      "sha256": "23282d987c87b061a7410e9f068c21f9967211527abda85904c20a8a015ef471",
       "title": "Build a sales commission payout ledger with accelerator tiers, caps and clawbacks",
       "trigger": [
         "Finance cannot say what each rep is owed because tier rates, caps, holds, payments and cancellations are applied by hand in a spreadsheet.",
@@ -9959,7 +10722,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10008,7 +10772,7 @@
         "finance-budget-forecast-actual",
         "metric-population-and-rollups"
       ],
-      "sha256": "e49a1c4b142b180e384f04274c688cd1d4ea6ef5b3a10e2aa388bb318db6ef64",
+      "sha256": "54741468ee06d868f0e1c42292276a4171d95c53da25c6e4e4ffd29eded12184",
       "title": "Score submitted sales forecasts against realized bookings by forecast horizon",
       "trigger": [
         "Leaders submit a sales forecast every week, but nobody can say how close each submission came to what booked, or whether the misses run over or under.",
@@ -10022,7 +10786,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10073,7 +10838,7 @@
         "effective-dated-business-rules",
         "marketing-attribution-models"
       ],
-      "sha256": "3275f7e38b2cf290999a6762cf5d5d321af4cb739e1da9b50d28470299d3863d",
+      "sha256": "6eca8e47005520adfb78fedef0b772f1cc3b251d5053330fbee39f8c5161fe79",
       "title": "Build an auditable lead-to-account-to-opportunity lifecycle that counts deals and new customers once",
       "trigger": [
         "Leads, accounts, contacts and opportunities sit in separate CRM tables and the conversion links are patchy, so nobody can show which lead became which customer or deal.",
@@ -10088,7 +10853,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10139,7 +10905,7 @@
         "order-return-contribution-margin",
         "procurement-three-way-match"
       ],
-      "sha256": "4ad5fbc90a201168a1350cab409301f9e3741c45386c61fca7fc243309e6046c",
+      "sha256": "fda615eede81cb84405e85ff2a1b851341f002eaa98f75da594368e468da8290",
       "title": "Reconcile accepted quote versions to orders and invoices with a price-exception ledger",
       "trigger": [
         "Sales and Finance disagree about the price a customer was promised, and someone reconciles quotes to orders and invoices by hand.",
@@ -10153,7 +10919,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10199,7 +10966,7 @@
         "prove-dbt-change-safe",
         "file-drop-to-bronze"
       ],
-      "sha256": "be7e3cdc2568b515c3f61cf686e77a8f278dc7b0c4666eeb89c04d844bf43f2a",
+      "sha256": "9ad6940d60f014b605e78d8fd51fedd7adcafd2f1a569b464b5051e0a0b23f53",
       "title": "Rebuild a SAS DATA-step batch job in dbt and prove the rows match",
       "trigger": [
         "A monthly or nightly table is still produced by a SAS batch job whose DATA steps keep running totals, merge by key or write only some rows, and nobody left can explain it.",
@@ -10213,7 +10980,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10262,7 +11030,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "724680ecc5602326fdc3fa5cb37d2e05daa1cb11446f37955a7dd702af405de5",
+      "sha256": "91c7aa66c32b7f5bcc504fc65ed6863e4cada4298bc00afcd65f3a693d50d209",
       "title": "Convert a scalar SQL function into a dbt macro and prove equivalence",
       "trigger": [
         "Models or views call a scalar function created directly in the warehouse, so dbt cannot see the dependency and changes to it are not reviewed or tested.",
@@ -10276,7 +11044,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10335,7 +11104,7 @@
         "legacy-periodic-snapshot-to-dbt",
         "bitemporal-business-history"
       ],
-      "sha256": "84cf66e6e5658467bc9b216a46c0777cfd7966ba9f10488760c8d9c2291b263b",
+      "sha256": "c3851e3c29dd5b66baf26540abbe6ebbe59b200066d69df887c952a72aad50f0",
       "title": "Convert a hand-written history routine into a dbt snapshot and prove history parity",
       "trigger": [
         "A Type 2 dimension is kept by a hand-written MERGE procedure or trigger that nobody wants to maintain.",
@@ -10349,7 +11118,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10398,7 +11168,7 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "d18b0263effe67bbeed68b8a04429661f38f70675bd9daaab6e0b18b09650dac",
+      "sha256": "ef7b345d56f289d4c34b482042f435a04818d522021ede0eca4491471bb6d964",
       "title": "Track ticket SLA attainment and backlog aging outside the vendor dashboard",
       "trigger": [
         "The ticketing vendor's dashboard reports SLA met or breached, but nobody can check how its numbers are calculated.",
@@ -10413,7 +11183,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10466,7 +11237,7 @@
         "customer-retention-churn-features",
         "finance-budget-forecast-actual"
       ],
-      "sha256": "b19b7d5ceaab5033ed29f6a92ebce825dd4f298d97a3d19476351b7907bae443",
+      "sha256": "dba440b1024c427736e4cf6214f401e85e57e07ca60de4d5504d8e6fbc15ad51",
       "title": "Build one shared calendar and fiscal-period date table",
       "trigger": [
         "Two reports put the same day in different weeks, months, quarters or fiscal periods because each mart builds its own date logic.",
@@ -10480,7 +11251,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10530,7 +11302,7 @@
         "ops-procurement-spend",
         "revops-quota-commission"
       ],
-      "sha256": "ab19df22c9a324d41479b9972e14b4bf993706b38d70fc6ccb75b71db12dd532",
+      "sha256": "fb33f8d80339d8785f30d711a2ba5c6283c37c5bdd14e4a5ca72ab91bfcb2c7d",
       "title": "Normalize multi-currency amounts to a reporting currency with as-of rates",
       "trigger": [
         "Finance adds amounts held in several currencies as if they were one, or restates old transactions at today's rate, and the total changes every time someone reruns it.",
@@ -10544,7 +11316,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10584,7 +11357,7 @@
       "path": "recipes/shift-unit-economics/recipe.md",
       "pitch": "Explain shift economics with traceable revenue, complete cost status and allocations that conserve source amounts.",
       "readiness": "supported",
-      "sha256": "4e56341efcc926cf7f828d212a3d4d38b7dd5077d5816442f967f5aa0f09b87f",
+      "sha256": "d7e4870de624756d56cafba724dd5dc101c22bbfa3ceaf08e490db6919c7db38",
       "title": "Build shift revenue, cost and margin with reconciled rollups",
       "trigger": [
         "A fleet dashboard reports revenue per shift but cannot establish whether a shift covers its applicable costs.",
@@ -10598,7 +11371,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10641,7 +11415,7 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "74144dc2e974551aa2b6490e41ba0d19270dfc834c9b563c3522f0abb9265e77",
+      "sha256": "d374f267bd118dd6c196612395e9c0dcf0e443f4d01325d3ce1430e9786046eb",
       "title": "Declare source freshness SLAs and make stale data fail before downstream work",
       "trigger": [
         "A load stopped and nothing failed; downstream models rebuilt on old data and the reports still looked current.",
@@ -10655,7 +11429,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10696,6 +11471,8 @@
       "qualifiers": [
         "Needs the notebook's code, the tables it landed, and read access to the files it reads.",
         "Needs a Studio route for dlt to read the notebook's source files; cloud buckets (ADLS, S3) have none today.",
+        "On Snowflake dlt reads no local file; an HTTPS file needing no credential loads through an external access integration.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
@@ -10706,7 +11483,7 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "c33429c1bb15f9fdf8a4afafb3dff4002e51a5d7e28899d997ad4aeb2ebbc4aa",
+      "sha256": "9270836ef05dbe40ad21970c36ae1e46ad223f695a891530408972a107a89b88",
       "title": "Convert a Spark ingestion notebook into a dlt pipeline and reconcile what it lands",
       "trigger": [
         "A Spark notebook lands raw files into bronze, and the team wants that load as tested pipeline code without keeping a cluster for it.",
@@ -10720,7 +11497,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt"
@@ -10765,7 +11543,7 @@
         "A procedure with one in-scope table belongs to stored-procedure-to-dbt.",
         "Tables that keep row history, such as hand-rolled slowly changing dimensions, belong to scd-procedure-to-dbt-snapshot.",
         "A table other routines also write belongs to consolidate-legacy-table-writers-to-dbt.",
-        "Not yet assessed end to end on motherduck, fabric_lakehouse, fabric_warehouse, redshift or databricks."
+        "Not yet assessed end to end on motherduck, fabric_lakehouse, fabric_warehouse, redshift, databricks or snowflake."
       ],
       "readiness": "planned",
       "related": [
@@ -10776,7 +11554,7 @@
         "inventory-legacy-database-over-mcp",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "79ece4d68b822a2153f740e78d2c95b7dcf2f4cf73e12d0c8a305107ddae6232",
+      "sha256": "ebee597a26a5f78e7a33a7549d6844c77fc00137c2f490a22c471b0e64a97745",
       "title": "Split a procedure that writes several tables into one dbt model per table, with parity for each",
       "trigger": [
         "One legacy stored procedure loads several tables in a single run, and each table should become its own dbt model.",
@@ -10790,7 +11568,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -10842,7 +11621,7 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "8ed71b8f334136ee7b99ddd21442e79f07f82fec0d17b8ad0e5651252a0bd40f",
+      "sha256": "aa8fcedadfda962fcac1d574cd0a1566213e4424b8945772122b462af0f68f4f",
       "title": "Rebuild a calculation workbook as governed inputs and dbt models compared cell by cell",
       "trigger": [
         "A calculation is run in a hand-edited workbook every period, and nobody can prove what it does or why a number came out as it did.",
@@ -10856,7 +11635,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -10991,7 +11771,7 @@
         "legacy-periodic-snapshot-to-dbt",
         "late-arriving-fact-keys-to-dbt"
       ],
-      "sha256": "2e5b316f625beb1d1e1b8b40e206b68d3eff5f9ad1dab23a1329a8b1271862f2",
+      "sha256": "435df7a36a8246f4f2f502811887059e59fc1be346b268b3ec1ce1b3210a4074",
       "title": "Convert a stored procedure into a dbt model and check parity after every compared run",
       "trigger": [
         "A nightly load is a stored procedure nobody fully understands, and it inserts, updates, deletes or merges rows in a table people depend on.",
@@ -11003,7 +11783,8 @@
           "duckdb_local",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11045,6 +11826,8 @@
         "Needs a Studio route for dlt to read the drop; cloud buckets (ADLS, S3) have none today.",
         "Needs each batch to arrive with a manifest stating its declared record count, or the batch cannot be judged.",
         "Needs a source of expected batches; a batch neither expected nor delivered cannot be seen.",
+        "On Snowflake HTTPS gives no listing, so an unexpected or unpaired file is reported unseen unless a listing route exists.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
         "Covers delimited text batches such as CSV; other layouts are out of scope.",
         "Stops at subscriber-day usage; rating, billing, churn, ARPU, fraud and network quality are separate work.",
         "Landing controls for layout, rescans and part-way failure follow file-drop-to-bronze.",
@@ -11057,7 +11840,7 @@
         "business-event-fact",
         "customer-retention-churn-features"
       ],
-      "sha256": "d9b9f9fb67c6d57d9670d2e72d65ebde9e2a8a01f47983aa5fd6af6ab35de0d5",
+      "sha256": "4820cf2f89bf400e324a1b16c75898e5a2e80474be1e15515fdb1be4abd0cc3f",
       "title": "Land call-detail batches and aggregate them into subscriber-day usage with manifest completeness",
       "trigger": [
         "Monthly subscriber usage differs by who ran it, because nobody can say which call-detail batches had landed or whether each arrived complete.",
@@ -11071,7 +11854,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",
@@ -11114,7 +11898,7 @@
         "metric-population-and-rollups",
         "explain-report-number-differences"
       ],
-      "sha256": "c6f443711020cdd979da059247608e0886d10d3bbd7d9211456c7f6bb6c58fc4",
+      "sha256": "4827b6227d1d2bbec02155406fd4078c0e2586f560371412fc26db8a50fa3592",
       "title": "Trace a governed metric to the SQL and source tables behind it",
       "trigger": [
         "A number is reported under a business metric name and nobody can say how it is computed or which tables it comes from.",
@@ -11129,7 +11913,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11185,7 +11970,7 @@
         "scalar-sql-function-to-dbt-macro",
         "cross-platform-dbt-macro"
       ],
-      "sha256": "48e17f3db6e48d899bae358d3ad19c7875c5b0e9862fb26ee8240fb3df92ae9c",
+      "sha256": "d4b4236c0a8c34ad4ffee09d20901150ccb3a1df696d9502512f1dc53f7e1636",
       "title": "Translate a legacy query's engine-specific constructs into dbt and prove each matches or differs only as approved",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL report relies on PIVOT, UNPIVOT, CUBE, ROLLUP, grouping sets, a recursive hierarchy or generated keys that the target platform handles differently.",
@@ -11199,13 +11984,80 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
           "sql_server",
           "oracle",
           "postgresql"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Take one failing dbt test and decide for each group of failing rows or values whether the data is bad or not yet arrived, the test is out of date, the model logic is wrong, the difference is environmental or the cause is unproven, with evidence; ship the change that evidence supports and escalate what the repository cannot fix.",
+      "domain_objects": [
+        "dbt_test",
+        "dbt_model",
+        "root_cause",
+        "rejected_records",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "triage-failing-dbt-test",
+      "job_category": "fix",
+      "path": "recipes/triage-failing-dbt-test/recipe.md",
+      "pitch": "Decide whether a failing dbt test is catching bad data or is itself wrong, then fix the test or model, or handle and escalate the rows, with evidence.",
+      "qualifiers": [
+        "Starts from one failing dbt data test and the data it ran on in the project the Intent already holds.",
+        "Judges the test against an approved authority, such as a governed list; the user may supply it during the run.",
+        "Stops at a pull request for a person to land, handled rows or an escalation; production is not rerun.",
+        "A run whose only failures are data tests may start here, one test at a time; other failures go to fix-failed-dbt-run.",
+        "Writing tests from a validation procedure belongs to the validation-procedure-to-dbt-tests Recipe.",
+        "Stale data with no failing test belongs to the source-freshness-sla Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "validation-procedure-to-dbt-tests",
+        "prove-dbt-change-safe",
+        "source-freshness-sla",
+        "bounded-partition-backfill"
+      ],
+      "sha256": "c9483c60792a1d40f1538124526aa8e63f545525afe1abba784c84c3c1bdc866",
+      "title": "Decide whether a failing dbt test catches bad data or the test or model is wrong, then fix it or handle the rows",
+      "trigger": [
+        "A dbt test that used to pass now fails, and nobody has said whether the data or the test is at fault.",
+        "A test fails right after a source added a value, feed, version or record type that the test was written before.",
+        "The team is about to loosen, disable or work around a failing test, or let its failing rows through, to get a green run."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
         ]
       }
     },
@@ -11260,7 +12112,7 @@
         "shared-fx-conversion",
         "file-drop-to-bronze"
       ],
-      "sha256": "494acaf26673083cb75a0468ed9e9ce65ab51a661a2da6f88bebbfd33f1b748b",
+      "sha256": "195873b90fd881880eb95217bfa6f0e4ccc33061d519857821c3e21f1bfc2702",
       "title": "Calculate rated usage charges with allowances, tiers, credits and restated corrections",
       "trigger": [
         "Usage charges differ by who calculated them, because graduated and volume pricing, shared allowances and credits are applied differently from one run to the next.",
@@ -11274,7 +12126,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11329,7 +12182,7 @@
         "effective-dated-business-rules",
         "shared-calendar-fiscal-periods"
       ],
-      "sha256": "e66fbe9ef2545be36c3f33d0619a11e8d22d81bc12b0082626f1b56eeb0175c6",
+      "sha256": "f43a8a8b3cf282757c30640502bf87e38b19e170fd79d298ae7ecb746983d938",
       "title": "Reconcile meter reads to bills and quantify unbilled energy",
       "trigger": [
         "Revenue assurance compares metered usage with billed usage in a spreadsheet each month, and nobody can say which differences are real and which are timing, estimates or a meter swap.",
@@ -11343,7 +12196,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11397,7 +12251,7 @@
         "plan-legacy-procedure-package-intents",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "9cfeaefef4ab909cb4d558e995c2744e0502931d450aca20dea8586676779eb5",
+      "sha256": "468e0cf048e5fa82ffdfbfec3fe6ce06242334ad96dad200b8935d88330fbe35",
       "title": "Convert a validation procedure into dbt tests and source checks that gate the build",
       "trigger": [
         "A load runs behind a stored procedure that checks the staging data, and nobody can say which checks it makes or what happens when one fails.",
@@ -11411,7 +12265,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt",
@@ -11457,7 +12312,7 @@
         "incremental-dbt-model-with-contract",
         "prove-dbt-change-safe"
       ],
-      "sha256": "ad7869fc518e1552247498aed82dfa05ccad3b9594d3e8a5f55d245deb0f8a58",
+      "sha256": "78e2637a103c913784af92cd067ae9daf1ad9b7210615703a6a70f2926bc9f69",
       "title": "Add a breaking data contract change as a new version beside the old one and revise its named consumers",
       "trigger": [
         "A required change to a published relation's grain, column meaning or shape cannot keep the old interface.",
@@ -11472,7 +12327,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11518,6 +12374,7 @@
         "Needs a readable export of the mapping, its resolved parameters and read access to its sources.",
         "Needs the mapping's own output on the agreed slice, or an approved reference built from its declared semantics.",
         "Studio has no connection to the visual ETL tool; the mapping is read from its export and never run or edited.",
+        "On Snowflake only remote sources needing no credential load here, through an external access integration.",
         "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
@@ -11528,7 +12385,7 @@
         "notebook-transformation-to-dbt",
         "spark-ingestion-notebook-to-dlt"
       ],
-      "sha256": "12f8a893153d9eb12f156672ee50bdc201d4db1fb2ae2d3954ad9552413de8a0",
+      "sha256": "6d44060b38f0b753df8b90f0749aa626ca1605ccba8b0a695acea3a77ac5466f",
       "title": "Rebuild an exported visual ETL mapping as dlt and dbt and prove parity",
       "trigger": [
         "A load into a fact or reporting table still runs from a mapping built in a visual ETL tool, and its lookups, filters, routing and insert-update-delete rules are visible only on the tool's canvas.",
@@ -11542,7 +12399,8 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
-          "databricks"
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dlt",

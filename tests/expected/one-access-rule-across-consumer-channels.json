@@ -1,0 +1,9 @@
+{
+  "readiness": "planned",
+  "platforms": [
+    "fabric_warehouse",
+    "fabric_lakehouse",
+    "redshift",
+    "databricks"
+  ]
+}

@@ -4,15 +4,16 @@
   "kind": "problem-area",
   "description": "Recipes for defining governed metrics and semantic models that downstream tools query.",
   "members": [
-    "map-keys-to-business-objects-in-ontology",
-    "bi-calculations-to-governed-metrics",
-    "prune-unused-measures-from-semantic-model",
-    "reverse-engineer-semantic-model-from-dbt-marts",
-    "governed-metrics-in-semantic-model",
-    "trace-governed-metric-to-sql-and-sources",
-    "keep-semantic-model-in-step-with-mart",
-    "fabric-direct-lake-semantic-model",
     "audit-semantic-model-against-sql-and-warehouse",
-    "restore-direct-lake-after-directquery-fallback"
+    "bi-calculations-to-governed-metrics",
+    "fabric-direct-lake-semantic-model",
+    "governed-metrics-in-semantic-model",
+    "keep-semantic-model-in-step-with-mart",
+    "map-keys-to-business-objects-in-ontology",
+    "prune-unused-measures-from-semantic-model",
+    "recertify-governed-metrics-after-change",
+    "restore-direct-lake-after-directquery-fallback",
+    "reverse-engineer-semantic-model-from-dbt-marts",
+    "trace-governed-metric-to-sql-and-sources"
   ]
 }
