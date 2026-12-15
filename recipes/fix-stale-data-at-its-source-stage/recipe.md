@@ -5,8 +5,8 @@ trigger:
   - A report or table shows old figures and nobody can say whether the source sent late, a load or build did not pick the data up, or a schedule did not fire.
   - Several columns of one report stop on different days while every recorded run is green.
   - A person must tell a data provider or owner what is late, since when and against what limit, with evidence.
-description: Find, for each stale relation a consumer reads, the first stage where its data stops being current (source, load, transform selection or schedule) with evidence at each boundary, fix what the repository owns in an approved non-production run, prove it current, and escalate the rest.
-pitch: Find the stage where stale data starts, fix what the repository owns, prove the report current and hand the rest to its owner with evidence.
+description: Find, for each stale relation a consumer reads, each stage where its data stops being current (source, load, transform selection or schedule) with evidence at each boundary, fix what the repository owns in an approved non-production run, prove it current, and escalate the rest.
+pitch: Find each stage where stale data starts, fix what the repository owns, prove each fixed relation current and hand the rest to its owner with evidence.
 job_category: fix
 area: orchestration
 readiness: supported
@@ -27,6 +27,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
     - dbt
@@ -48,11 +49,11 @@ related:
   - bounded-partition-backfill
   - readiness-gated-orchestration
   - motherduck-flight-scheduling
+  - cross-platform-scheduled-job
 evidence:
   features:
     - diagnosing
     - generating-dlt-pipeline
-    - generating-dbt-model
     - verifying
     - shipping
   evals: []
@@ -60,15 +61,15 @@ evidence:
 
 ## Prompt
 
-Find why <stale_relations> are not current, starting from <staleness_evidence> and <run_records> where kept. Judge each as of the approved instant against its approved limit and measure, then trace it back through <load_names>, <build_selection>, <schedule_definition> and <source_name> to the earliest stage whose output is older than the approved lag for that stage allows, or report that no stage is at fault, with the evidence at each boundary: last delivery, last landed data, last run, last build. Name each further cause per input path in stage order. Fix, as approved, each cause the repository owns, such as a schedule or trigger definition, a selection that leaves a model out or a load position held past valid data. Recover in an approved non-production run what each missed within scope without losing or duplicating any, and show each fixed relation current. Hand over production recovery as approved, escalate each cause outside the repository, such as a provider that stopped delivering, with the evidence, and report a stage the records cannot show as inconclusive. Open a pull request where approved. Do not land the fix, rerun or reschedule production.
+Find why <stale_relations> are not current, starting from <staleness_evidence> and <run_records> where kept. Judge each as of the approved instant against its approved limit and measure, then trace it back through <load_names>, <build_selection>, <schedule_definition> and <source_name> through every stage on each input path, judging each against its own input and approved lag, and name each stage that lags, in stage order, or report that no stage is at fault, with the evidence at each boundary: last delivery, last landed data, last run, last build. Fix, as approved, each cause the repository owns, such as a schedule or trigger definition, a selection that leaves a model out or a load position held past valid data. Recover in an approved non-production run what each missed within scope without losing or duplicating any, and show each relation whose causes are all fixed current. Hand over production recovery as approved, escalate each cause outside the repository, such as a provider that stopped delivering, with the evidence, and report a stage the records cannot show as inconclusive. Open a pull request where approved. Do not land the fix, rerun or reschedule production.
 
 ## Verified by
 
 - Each stale relation is judged at the approved grain, as of the approved instant and time zone, against its approved limit and measure; one with no approved limit is reported as having none; a column, partition or entity below that grain that stopped is reported as not judged.
-- Each stale relation is traced, per input path, to the earliest stage where it stops being current (source, load, transform or schedule) with evidence at each boundary, never to a stage whose own input is stale; one stale only for a limit tighter than its approved cadence has no stage at fault.
+- Each stage on a stale relation's input paths is judged against its own input and approved lag, with evidence at each boundary; each stage lagging beyond that is named, none is blamed for staleness it inherits, and one stale only for a limit tighter than its cadence has no stage at fault.
 - A feed idle by its approved cadence or calendar is not reported as stopped; a stage the records cannot place is inconclusive, or labelled inferred from table timestamps where approved; no run is asserted missing, and no record absent, from absence alone.
 - Each cause is classed as the repository's to fix or outside it as approved, a stage beyond source, load, transform and schedule, such as a consumer extract, being named as such; a failed dbt run or structure change is handed to its owning Recipe with the evidence.
-- In the approved non-production run each fixed relation is current at the approved instant against its limit, its rows equal values derived independently from the sources and approved rules, the instant used is stated, and the next scheduled run keeping it current is unverified.
+- In the approved non-production run a relation whose causes were all fixed is current at the approved instant, the instant stated; one with a cause still open stays reported stale, its fixed paths shown current; rows equal values derived independently from the sources and approved rules.
 - Each record a stage missed within the approved scope ends landed once on the approved record key and update and delete rule, held as approved or shown unrecoverable with its reason, such as expired retention; none is lost or duplicated, and the rest are counted with reason or unproven.
 - A record that holds a load past valid data, such as a timestamp far ahead of its own period, follows the approved disposition and stays visible with its reason; if the load stops, the relation stays reported stale.
 - For a schedule or trigger fix, the outcome shows the committed definition yields the expected run times, or an event trigger's firing condition, under the approved schedule, time zone and clock-change rule, and states firing is unverified until deployed; the recovery run is not proof of it.
@@ -81,7 +82,7 @@ Find why <stale_relations> are not current, starting from <staleness_evidence> a
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain and sources. Start from the staleness evidence the user gives and read the run records, load times and landing logs the platform keeps or the user provides. Judge each relation the consumer reads against its approved limit, not only its source tables, because a source can be current while the relation built on it is not. Walk back from the relation through each stage and stop at the first whose output is older than its input allows, collecting the last delivery, last landed data, last run and last build at each boundary. Read the schedule and selection definitions as committed and compare them with what ran. Decide fix or escalate against the approved boundary before changing code. Fix each cause the repository owns, recover only what the approved scope covers in a non-production run, and show each fixed relation current from values derived from the sources, not from the fixed code. Reproduce the failing state first, where evidence allows, and where a check would fail on the old behaviour, commit one. Prove a schedule fix by the run times its committed definition yields. Write the production recovery as approved, then open the pull request or raise the escalation.
+Inherit the Intent's repository, platform, Domain and sources. Start from the staleness evidence the user gives and read the run records, load times and landing logs the platform keeps or the user provides. Judge each relation the consumer reads against its approved limit, not only its source tables, because a source can be current while the relation built on it is not. Walk back from the relation through every stage on each input path, judge each against its own input and approved lag, and name every stage that lags, collecting the last delivery, last landed data, last run and last build at each boundary. Read the schedule and selection definitions as committed and compare them with what ran. Decide fix or escalate against the approved boundary before changing code. Fix each cause the repository owns, recover only what the approved scope covers in a non-production run, and show each relation whose causes are all fixed current from values derived from the sources, not from the fixed code. Reproduce the failing state first, where evidence allows, and where a check would fail on the old behaviour, commit one built from synthetic or approved data. Prove a schedule fix by the run times its committed definition yields. Write the production recovery as approved, then open the pull request or raise the escalation.
 
 ### Compose
 
@@ -104,8 +105,8 @@ Inherit the Intent's repository, platform, Domain and sources. Start from the st
 - What lag may each load, build and schedule add, what run times and time zone does each job intend, and how are clock changes and missed runs handled?
 - Which causes may the repository own, such as a schedule, trigger, selection or load position, and which go to an owner, through which channel; may a limit change and who records it; who confirms why a job was turned off; may the pull request open while a cause is escalated?
 - For a record or condition that holds a load past valid data, such as a future-dated timestamp, is it set aside, corrected, kept with its timestamp altered or does the load stop; how far ahead counts as implausible; to what point may the load position go back?
-- Which records does recovery cover, from which point, in which environment; what identifies a landed record and how are source updates and deletes of landed records treated; is production recovery a person-run step or left to the next scheduled run?
-- May record values, timestamps or captured source copies appear in the pull request, the escalation or a fixture, and where may a copy live and for how long?
+- Which records does recovery cover, from which point, in which non-production environment; what identifies a landed record and how are source updates and deletes of landed records treated; is production recovery a person-run step or left to the next scheduled run?
+- May record values or captured source copies appear in the pull request, the escalation or a fixture, and where may a copy live and for how long; delivery and run times are evidence, not record values, and are always stated?
 
 ### Guardrails
 
