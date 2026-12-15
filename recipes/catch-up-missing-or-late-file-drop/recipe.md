@@ -23,30 +23,27 @@ works_with:
   platforms:
     - duckdb_local
     - motherduck
-    - fabric_lakehouse
-    - fabric_warehouse
     - redshift
-    - databricks
   tools:
     - dbt
     - dlt
 qualifiers:
   - Needs the drop's existing load, its delivery statuses and a record of each file it landed.
+  - Needs a Vibedata dlt file route for the drop, which only the listed platforms have today; cloud buckets have none.
   - Needs each delivery to state its own completeness, such as a control file with a record count.
   - Needs the relations built on the drop that consumers read, or the approved new ones to be held.
   - Stops at a fix pull request and a catch-up step a person runs; production is not rerun.
   - Holds what is built on the drop; changing what the load lands belongs to file-drop-to-bronze.
-  - Gating a scheduled build on readiness belongs to readiness-gated-orchestration.
-  - Table-level age limits that stop dbt work belong to source-freshness-sla.
-  - Restating a date range after a rule change belongs to bounded-partition-backfill.
+  - Readiness-gated scheduled builds and table age limits belong to readiness-gated-orchestration and source-freshness-sla.
   - Covers file drops; late data from an API or a database is outside this Recipe.
-  - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
+  - Complete outcome assessed for duckdb_local only; motherduck and redshift remain unassessed.
 related:
   - file-drop-to-bronze
   - readiness-gated-orchestration
   - source-freshness-sla
   - bounded-partition-backfill
   - fix-volume-anomaly-after-successful-load
+  - late-arriving-fact-keys-to-dbt
   - fix-dlt-load-after-source-change
 evidence:
   features:
@@ -68,15 +65,15 @@ Fix how <consumer_relations> are built from the file drop <drop_name> so an expe
 - Every expected period, at the approved hold grain, appears once in the coverage report with its delivery outcomes, reconciliation result and state: published, released, held (naming what holds it), pending (not yet due or in the approved grace) or a gap; none is missing.
 - From the approved moment, a period is a gap while any delivery it needs under the approved rule has no current version that reconciles, such as one missing, rejected or short, with its reason shown, until it closes or an approved release covers it; a pending period is not a gap.
 - A delivery reconciles only when its current version, or parts and supplements, has completeness evidence agreeing with what landed plus what the load set aside, within any approved set-aside limit, each record once under the approved identity rule, whatever the load's run status.
-- While a gap is open, no held relation publishes new figures for a period the approved hold covers (the gap, and pending or later periods where approved); each held period shows as approved, and periods outside the hold publish normally; unheld relations on the drop are named.
+- While a gap is open, no held relation publishes new figures for a period the approved hold covers (the gap, and pending or later periods where approved); a figure drawing on one, such as a rolling total, publishes only as approved and labelled partial; unheld relations on the drop are named.
 - Each published period's figures equal values derived independently from the records the approved rules place in it (the current version, or the published one while a correction awaits approval): each counted once, none from a held period or a gap; a released period shows only what its release names.
 - Each open gap is raised as approved, naming the periods it holds, and stays raised until it closes or is released; a run with none raises none, and a raising route the non-production run cannot exercise is reported unproven.
 - When late deliveries land, at once or out of order, a period publishes only when nothing the approved hold ties it to is open; a later period that arrives first stays held only where the hold covers it, and closing a gap publishes the reconciled periods nothing else holds.
 - Rerunning the catch-up at the same as-of time, with the drop and approvals unchanged, changes no coverage, gap or published figure and duplicates no record; a run whose load or build fails ends failed, naming the step, and coverage shows no period published that a held relation lacks.
 - A newer version of a published or released period, or a later record placed in it, changes its figures only if it passes and the approved correction rule allows; a failing one follows the approved current-version rule (gap, earlier figures labelled held, or earlier version kept), shown rejected.
 - A period that never arrives or has no current version that reconciles is neither treated as empty or complete nor published unless an approved release covers it, recorded with who approved it and labelled released, never complete, in the coverage report.
-- Every landed record is accounted for once, in a published, released, held or pending period, a superseded, repeated or rejected version, outside the expected periods, or set aside by the load, shown or counted with its reason; none joins a published period unless an approved rule says so.
-- Periods published across a gap before the fix are named with the relations affected, or reported unproven where history cannot show them, and the approved rebuild, restatement with notice or listing is shown in an approved non-production run, or reported unproven, and left to the catch-up step.
+- Every landed record is accounted for once, in a published, released, held, pending or gap period, a superseded, repeated or rejected version, outside the expected periods, or set aside by the load, shown or counted with its reason; none joins a published period unless an approved rule says so.
+- Periods published across a gap before the fix are named with their relations, or unproven where history cannot show them; the approved rebuild, restatement with notice or listing is shown in an approved non-production run (unproven where it cannot hold the history) and left to the catch-up step.
 
 ## Agent guidance
 
@@ -99,7 +96,7 @@ Inherit the Intent's repository, platform, Domain and sources. Read the load's s
 
 - Which periods are expected (the load's status list, business days or a vendor calendar), which deliveries make up one (parts, feeds or entities), which date and time zone place a record in a period, and does an undelivered one become a gap when the load marks it or after an approved grace?
 - What proves a delivery complete, and may it publish with records the load set aside, up to what limit? Which version, or repeated record, is current after a re-send, replacement, supplement or removal, and does a passing correction restate a published period with notice or await approval?
-- Which relations are held, and at what grain (the whole period, or per feed or entity), and does a gap, or a period still in its grace, hold only itself or every later period too, such as for running balances?
+- Which relations are held, at what grain (whole period, or per feed or entity), does a gap or a period in its grace hold only itself or every later period, such as for running balances, and how is a figure spanning periods, such as a rolling total, held?
 - Does a held period show as left out and listed in coverage, or keep its previous contents, labelled as held?
 - How is an open gap raised (a gap relation, a failing step, or a message to a named owner in an approved channel), and does a run with an open gap fail once coverage and the periods outside the hold are built?
 - May a period that never arrives or stays rejected be released, by whom, as what (empty, accepted as delivered, or a named substitute), where is the approval recorded, and what happens when its delivery arrives later?
@@ -116,5 +113,5 @@ Inherit the Intent's repository, platform, Domain and sources. Read the load's s
 - Do not change what the load lands, delete or rewrite bronze records, or move its saved position to make a period reconcile; that belongs to file-drop-to-bronze.
 - Do not add records placed outside the expected periods, or set aside by the load, to a published period unless an approved rule places them there.
 - Do not copy delivered files or their records into the repository, a fixture or the pull request unless approved; the worked scenario is labelled synthetic.
-- Never commit or post a credential or secret, including one quoted in a log.
+- Do not change a held relation's published columns, types or grain, or where consumers read it, beyond the approved held label, unless that change is approved.
 - Do not rerun, backfill or change production, or run the catch-up against it; the pull request and the catch-up step for a person to run are the stop-line.
