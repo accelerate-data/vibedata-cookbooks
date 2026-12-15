@@ -66,6 +66,7 @@
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
         "fix-volume-anomaly-after-successful-load",
+        "governance-tag-driven-access-policies",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-readmission-cohort",
@@ -472,6 +473,7 @@
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
+        "governance-tag-driven-access-policies",
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -484,6 +486,7 @@
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
+        "governance-tag-driven-access-policies",
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
@@ -5405,6 +5408,66 @@
           "fabric_lakehouse",
           "fabric_warehouse",
           "redshift",
+          "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Author column tags and the policies bound to them as approved, hold a record of each column's tags, reaching policies and test-person treatment, report tag defects as approved, and show a newly tagged column covered by an unchanged policy where applying is approved.",
+      "domain_objects": [
+        "tag_vocabulary",
+        "column_tag",
+        "tag_bound_policy",
+        "access_record",
+        "approved_tag_baseline",
+        "test_identity"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "generating-dbt-model",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "governance-tag-driven-access-policies",
+      "job_category": "build",
+      "path": "recipes/governance-tag-driven-access-policies/recipe.md",
+      "pitch": "Tag columns once, bind policies to the tags and, where applying is approved, show a new tagged column is covered with no new policy.",
+      "qualifiers": [
+        "Applying tags and policies and querying as each test person need a live Databricks and approval to change access.",
+        "Needs governed tags, serverless or Runtime 16.4+ (dedicated with fine-grained filtering; views 19+ and a preview).",
+        "Planned because Studio cannot yet query as each test person or apply governed tags and tag-bound policies on Databricks.",
+        "DuckDB and MotherDuck have no access policies; Fabric and Redshift bind masks and row filters to objects, not tags.",
+        "A policy reaches a column by the governed tag name, or name and values, it lists; an uncovered value is reported.",
+        "Per-relation masked views and grants by kind of personal data are pii-classification-and-masking, not this Recipe.",
+        "Encryption, erasure, sensitivity labels and access auditing are outside this Recipe.",
+        "Assumes the lower-privilege audience has no storage-level read path that bypasses the policies.",
+        "Clones need an identity every applicable policy excepts, and a tag change can take minutes to take effect.",
+        "Not yet assessed end to end on databricks."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "pii-classification-and-masking"
+      ],
+      "sha256": "8529b75cbd2d388a04b83e393061e3487512a8907002c1ede6519172e5d99723",
+      "title": "Tag columns, bind access policies to the tags, check tag defects and, where approved, show a new column covered",
+      "trigger": [
+        "Access policies are attached column by column, so each new sensitive column needs a new policy and a missed one is exposed.",
+        "Nobody can show which tags reach which policies, so a mistyped or edited tag can silently remove a column's protection.",
+        "An auditor asks whether a column added last week is protected and what each test person reads."
+      ],
+      "works_with": {
+        "platforms": [
           "databricks"
         ],
         "tools": [
