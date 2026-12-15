@@ -111,5 +111,5 @@ Inherit the Intent's repository, platform, Domain and sources. From a moved figu
 - Do not apply a correction outside the change's segment and approved range (open-ended only where approved), or to a column the evidence does not show changed.
 - Do not call a change established from the data alone when another factor or explanation also fits; report both.
 - Do not publish a restated figure under the old figure's name without saying it was restated.
-- Do not commit or post record-level values or a credential unless approved; aggregate published figures stay in the restatement.
+- Do not commit or post record-level values unless approved. Never commit or post a credential or secret, including one quoted in a log. Keep aggregate published figures in the restatement.
 - Do not land the fix, rewrite stored history or rerun production; the pull request and the restatement are the stop-line.
