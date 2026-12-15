@@ -6,6 +6,7 @@
   "members": [
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
+    "fix-stale-data-at-its-source-stage",
     "triage-failing-dbt-test",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
