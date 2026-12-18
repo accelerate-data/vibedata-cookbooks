@@ -6,8 +6,8 @@
   "members": [
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
-    "recover-failed-incremental-batches",
     "triage-failing-dbt-test",
+    "recover-failed-incremental-batches",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
     "fabric-data-pipeline-as-code",
