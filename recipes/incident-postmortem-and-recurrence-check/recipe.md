@@ -32,7 +32,8 @@ qualifiers:
   - Needs the shipped fix and its records, such as a Case record, an Issue or the fix pull request.
   - Needs the incident's bad inputs kept or reproducible; otherwise the check's failing run is unproven.
   - An incident not yet fixed belongs to fix-failed-dbt-run or another fix Recipe.
-  - A defect a fix Recipe's check already guards keeps that check; this Recipe proves it on the incident's state.
+  - Covers wrong or missing figures; an access or personal-data exposure incident is out of scope.
+  - A defect an existing check already guards reuses that check, proven on the incident's state; no duplicate.
   - Adds a dbt test or contract; a freshness limit belongs to source-freshness-sla, a load's per-run check to its Recipe.
   - Sets up no scheduled monitor or alert; the check runs where the approved build runs it.
   - Correcting published history after the fix belongs to bounded-partition-backfill.
@@ -57,15 +58,15 @@ evidence:
 
 ## Prompt
 
-Close out the incident recorded in <incident_record>, whose fix shipped in <fix_change>: write a postmortem from its records and the data that states each cause, the outputs and consumers it reached by lineage with the wrong and correct figures, how long the wrong figures were visible and how long it took to notice, the timeline and the fix, and says what is still to be done; then add a check for each approved defect at the approved point and severity, written against the defect rather than the incident's own keys or dates unless approved, and show it failing on <incident_bad_inputs> as they stood at the approved point, such as when the wrong figures were first published, or on an approved labelled reproduction, or report that run unproven, and passing on today's data bar approved flags, all in one pull request for a person to review.
+Close out the incident recorded in <incident_record>, whose fix shipped in <fix_change>: write a postmortem from its records and the data that states each cause, the outputs and consumers it reached by lineage with the wrong or missing and correct figures, how long they were visible and how long it took to notice, the timeline and the fix, and says what is still to be done; then add a check for each approved defect at the approved point and severity, written against the defect rather than the incident's own keys or dates unless approved, and show it failing on <incident_bad_inputs> as they stood at the approved replay point, such as when the wrong figures were first published, or on an approved labelled reproduction, or report that run unproven, and passing on today's data bar approved flags, all in one pull request for a person to review.
 
 ## Verified by
 
 - The postmortem sits at the approved path in the pull request, as a draft for a person to post where approved, and cites the incident's records; each date in it comes from the records or data, is labelled inferred with its basis, or is stated unknown.
 - The postmortem states each cause, contributing ones included, with its evidence or as inconclusive, the outputs and consumers reached by lineage, the timeline and the fix, and, where the check uses a reference, how long a defect may last before it moves it.
-- Each wrong and correct figure, by output at the grain the approved disclosure allows, and the total effect equal values recomputed from the kept inputs, not copied from the fix or the check; a figure whose inputs were not kept is taken from a named record and labelled so, or stated unknown.
-- The postmortem says when the wrong figures were first published, when they were noticed and how long they stay visible, and its status names each step still to do, such as a production rebuild or telling consumers; it is not called resolved while consumers can still see wrong figures.
-- On the incident's state at the approved point, such as first publication, its inputs and stored tables as they stood with the code then, the check fails at its approved severity and names what it caught, such as keys at its grain; a unit test fails against the code then on approved given rows.
+- Each wrong or missing figure and its correct value, by output at the approved disclosure grain, and the total effect where it adds, equal values recomputed from kept inputs under the fix's rule, not copied from the fix or check; one without kept inputs is from a named record, labelled, or unknown.
+- The postmortem says when wrong or missing figures were first published, when noticed and how long they stay visible; its status names each step still to do, such as a production rebuild or telling consumers, and is not resolved while consumers see them, bar an approved closed period named.
+- On the incident's state at the approved replay point, such as first publication, rebuilt as approved with inputs, tables and code as they stood, the check fails at its approved severity and names what it caught, such as keys at its grain; a unit test fails on the code then with approved given rows.
 - On today's state the check passes, bar flags handled as approved; a flag showing the fix incomplete leaves the check failing, the postmortem open and the case handed back. The outcome states what the next build on today's data does with the check, such as stop the build or warn.
 - The check tests the defect's signature, such as a unit or range, so the same defect on another covered key or date fails it, shown on approved planted rows or reported unproven; keys it leaves out or passes, or an approved incident-only scope, are named unguarded.
 - When the check fails, consumers of the outputs it guards see what the approved behaviour gives, such as last good figures kept, shown with the approved jobs' run order where readable, else recorded as their requirement; unguarded outputs and jobs left out are named, not claimed protected.
@@ -78,13 +79,15 @@ Close out the incident recorded in <incident_record>, whose fix shipped in <fix_
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain and sources. Read the incident's records, the fix and its verification, the repository history and the lineage from the defect before writing anything, and recompute the impact by output, key and grain from the kept inputs, so the postmortem's figures do not rest on the fix's own numbers; say what lineage cannot show, such as exports or decisions made from the wrong figures, as unknown. Establish from the records and the data when wrong figures were first published, when they were noticed and what is still to do. Name the property each defect broke and agree each check's point, severity, rule, reference and population before writing it. Within the approved copy rule, rebuild the incident's state, the inputs and stored tables as they stood at the approved point, such as first publication, with the code then, in the Intent's working target, never production, and run the check there and on today's state. To show reach, where copies are approved, also run it on a labelled copy with the same defect placed on another key or date, beside, never instead of, the run on the incident's own data, else report reach unproven, and show what consumers would see when it fails, in the run order the approved jobs use where it can be read. Restore the working target afterwards, name what stays unproven, then stop at the pull request.
+Inherit the Intent's repository, platform, Domain and sources. Read the incident's records, the fix and its verification, the repository history and the lineage from the defect before writing anything, and recompute the impact by output, key and grain from the kept inputs, so the postmortem's figures do not rest on the fix's own numbers; say what lineage cannot show, such as exports or decisions made from the wrong figures, as unknown. Establish from the records and the data when wrong figures were first published, when they were noticed and what is still to do. Name the property each defect broke and agree each check's point, severity, rule, reference and population before writing it. Within the approved copy rule, rebuild the incident's state, the inputs and stored tables as they stood at the approved replay point, such as first publication, with the code then, in the Intent's working target, never production, and run the check there and on today's state. To show reach, where copies are approved, also run it on a labelled copy with the same defect placed on another key or date, beside, never instead of, the run on the incident's own data, else report reach unproven, and show what consumers would see when it fails, in the run order the approved jobs use where it can be read. Restore the working target afterwards, name what stays unproven, then stop at the pull request.
 
 ### Compose
 
 - capturing-requirements
+- diagnosing
 - designing
 - generating-dbt-model
+- data-contract
 - dbt-unit-testing
 - running-dbt-in-sandbox
 - verifying
@@ -96,7 +99,7 @@ Inherit the Intent's repository, platform, Domain and sources. Read the incident
 - Does the check run before the affected outputs publish, keeping last good figures but holding back ones the defect missed, or after, flagging rows in an approved column or a warning; does a failing test stop the build; which production jobs must run it, and who changes them after the pull request?
 - What rule decides that data is wrong, such as a range, a ratio to a key's usual value, an allowed unit, a key property, a contract or a unit test for a logic cause; against what reference, over which window, is it kept free of the data it judges, and with what tolerance?
 - Which records, keys or entities does the check cover, and how are those with little or no history treated: checked, passed or held for review? Must it catch the incident's first wrong publication, or may a later approved state do, with the exposure that leaves stated?
-- The incident's bad rows may still sit in the raw data: does the check judge the data after the fix's correction, or only loads within an approved recent window; who approves it?
+- The incident's bad rows may still sit in the raw data or a closed period: does the check judge the data after the fix's correction, or only loads within an approved recent window; may a closed period keep its wrong figures, named; who approves it?
 - May the incident's inputs as they stood be copied to the working target or kept as a fixture, where and for how long? If they or the code before the fix cannot be read, rebuilt or copied as approved, may a labelled reproduction stand in, or is the failing run reported unproven?
 - If today's or a later run flags a record, is it a genuine case, with the rule changed, the record let through on an approved exception, reported for review or the check set to warn, or a sign the fix is incomplete, handed back to the fix Recipe; who confirms it?
 - If the incident had several causes or defects, which get a check; where an existing test already covers one, such as one a fix added or one at warn severity, is it proven, changed as approved or kept, and how is each defect left without a new check recorded?
