@@ -20,6 +20,7 @@
     "governed-spreadsheet-table",
     "legacy-reference-table-to-dbt-seed",
     "managed-connector-to-dlt",
+    "quarantine-and-reprocess-bad-delivery",
     "spark-ingestion-notebook-to-dlt",
     "ssis-package-to-versioned-pipeline",
     "telecom-cdr-usage",
