@@ -6,6 +6,7 @@
   "members": [
     "dbt-full-refresh-to-incremental",
     "fix-runtime-growth-against-baseline",
+    "cut-compute-cost-of-costliest-models",
     "dbt-refactor-output-identical",
     "cross-platform-dbt-macro",
     "incremental-dbt-model-with-contract",
