@@ -8,6 +8,7 @@
     "fix-runtime-growth-against-baseline",
     "cut-compute-cost-of-costliest-models",
     "dbt-refactor-output-identical",
+    "cut-compute-cost-of-costliest-models",
     "cross-platform-dbt-macro",
     "incremental-dbt-model-with-contract",
     "upgrade-dbt-and-clear-deprecations",
