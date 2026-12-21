@@ -8,6 +8,7 @@
     "fix-failed-dbt-run",
     "triage-failing-dbt-test",
     "cross-platform-scheduled-job",
+    "retime-colliding-scheduled-jobs",
     "validation-procedure-to-dbt-tests",
     "fabric-data-pipeline-as-code",
     "motherduck-flight-scheduling",
