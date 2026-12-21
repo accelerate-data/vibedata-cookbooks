@@ -5,7 +5,7 @@ trigger:
   - An incremental model is correct, but each normal run re-reads far more history than it writes, and the gap has grown with the data.
   - A lookback, scan window or merge was sized at launch to catch late records, and now costs more each run than those records justify.
   - A wide load window needs narrowing, and nobody can say how late records really arrive or what a narrower window would miss.
-description: Re-fit an incremental model's window or strategy from measured lateness and an approved bound so a normal run reads less, show rows read against written before and after on the same data, name each late record or change, or the row holding it, that the load no longer reaches, and prove the table matches a full rebuild once those are counted, reporting any gap the old loading already had.
+description: Re-fit an incremental model's window or strategy from measured lateness and an approved bound so a normal run reads less, show what a normal run reads and writes before and after on the same data, name each late record or change, or the row holding it, that the load no longer reaches, and prove the table matches a full rebuild once those are counted, reporting any gap the old loading already had.
 pitch: Re-fit an incremental model whose window has outgrown its data, show what a normal run reads before and after, and name the late data it now misses.
 job_category: maintain
 area: transformation
@@ -35,16 +35,20 @@ qualifiers:
   - Converting a full-refresh model to incremental belongs to the dbt-full-refresh-to-incremental Recipe.
   - Restating a date range after a logic change belongs to the bounded-partition-backfill Recipe.
   - Downstream incremental models may miss a restated or late row; they are listed, and fixing them is separate work.
+  - A filter or prune lost in a change is fix-runtime-growth-against-baseline; this re-fits a window that works as designed.
+  - Ranking models by cost to choose which to change belongs to cut-compute-cost-of-costliest-models.
   - Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed.
 related:
   - dbt-full-refresh-to-incremental
   - bounded-partition-backfill
   - incremental-dbt-model-with-contract
+  - dbt-refactor-output-identical
 evidence:
   features:
     - diagnosing
     - generating-dbt-model
     - dbt-unit-testing
+    - generating-orchestration
     - running-dbt-in-sandbox
     - verifying
   evals: []
@@ -52,27 +56,27 @@ evidence:
 
 ## Prompt
 
-Re-fit how <target_model> loads incrementally so that a normal run reads much less, because each run now re-reads far more than it writes, while <consumers> keep the table they read under the approved contract. Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Measure how late records arrive and what a normal run reads and writes, then choose a re-fit the evidence and the approved requirements support, such as a narrower window set by an approved lateness bound, an arrival or change marker, partition pruning, microbatches or a different merge. Late records and source changes that the re-fitted load no longer reaches are found and named, or the published rows holding them are, and handled as approved, never dropped silently. Deliver the re-fitted model, rows read against rows written for a normal run before and after on the same data, and evidence that the new loading gives the old loading's table apart from the listed records, and once those are counted as approved equals a full rebuild, with any gap the old loading already had reported. A defect found along the way is reported as separate work.
+Re-fit how <target_model> loads incrementally so that a normal run reads much less, because each run now re-reads far more than it writes, while <consumers> keep the table they read under the approved contract. Measure how late records arrive and what a normal run reads and writes, then choose a re-fit the evidence and the approved requirements support, such as a narrower window set by an approved lateness bound, an arrival or change marker, partition pruning, microbatches or a different merge. Late records and source changes that the re-fitted load no longer reaches are found and named, or the published rows holding them are, and handled as approved, never dropped silently. Deliver the re-fitted model, what a normal run reads and writes in the approved measure before and after on the same data, and evidence that the new loading gives the old loading's table apart from the listed records, and once those are counted as approved equals a full rebuild, with any gap the old loading already had reported. A defect found along the way is reported as separate work.
 
 ## Verified by
 
-- For a normal run over the same source data, rows read and written, or the approved measure, are recorded before and after with how each was counted; the re-fitted loading, with the late-record check and any catch-up at the approved cadence, reads less, or the shortfall is reported, not shipped.
+- For a normal run on the same data, what it reads and writes, in the approved measure, is recorded before and after with how it was counted, a filter count only if the plan shows it bounds the scan; with the check and any catch-up at the approved cadence it reads less, or the shortfall is reported.
 - The re-fitted load states what it relies on and what anchors its window, such as an approved lateness bound or a reliable arrival or change marker, which records it would miss if that does not hold, and that a record with no usable event time cannot move it.
-- How late records arrive is shown from the source's own arrival evidence with the share each candidate bound reaches; where the source has none, the bound is reported as resting on the user's word and unverified.
-- Replayed over the same runs from the same starting table, the new loading publishes the old loading's rows at the approved precision, except rows holding late records or source changes the re-fitted load no longer reaches as approved.
+- How late records arrive is shown from the source's own arrival evidence, over event days old enough for each candidate bound to be seen, with the share each reaches and arrivals not yet seen stated; with no such evidence the bound rests on the user's word and what the re-fit misses is unproven.
+- Replayed over the same runs from the same starting table, each run seeing only what had arrived by then, the new loading publishes the old loading's rows at the approved precision, except rows holding late records or source changes the re-fitted load no longer reaches as approved.
 - Each such row is listed, or where the approved disposition fails the check or run, the failure names it; the list names nothing else: the late record or change where the data can tell it apart, otherwise its published row; none is lost without a trace.
 - Once the listed records are counted as the approved disposition says, the table equals a full rebuild at the approved precision; any row where the old loading already differed from a full rebuild is shown and reported as a pre-existing gap.
 - A full rebuild still runs and gives that table, and a rerun with nothing new changes no published row at the approved precision.
-- A restatement of an approved range re-derives exactly that range and nothing outside it, and an incomplete or invalid range is refused rather than run as a normal load.
+- A restatement of an approved range re-derives exactly that range and nothing outside it; an incomplete, reversed or otherwise invalid range is refused, never run as a normal load or as a no-op reported as success.
 - Every column a consumer reads keeps its approved contract, grain and key, and records with no usable event time are left out and counted with their reason, or flagged, as approved.
-- The check that finds what the re-fitted load no longer reaches runs at the approved cadence, declared where the pipeline's runs are defined; where nothing runs that definition, it is reported as a cutover requirement.
+- The check that finds what the re-fitted load no longer reaches runs at the approved cadence over the approved reach, declared where the pipeline's runs are defined, or where nothing runs that definition reported as a cutover requirement; anything older than its reach is stated as unchecked.
 - Defects found, downstream incremental models that would miss a restated row, and output changes requested during the re-fit are reported as follow-up work and not applied, and anything the comparison cannot prove is stated.
 
 ## Agent guidance
 
 ### Instructions
 
-Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Read the target model, its incremental strategy and window, why the window was set, and every consumer with the columns it reads. Learn from the source how records arrive: whether a landed time, batch id or arrival log shows when each record arrived, how late records come, and whether corrections or deletes also reach history the window covers. Measure what a normal run reads and writes, and show the user the measured lateness beside the cost of each candidate bound or strategy before anything changes. Re-fit the load as approved, keep a bounded restatement path for records past its reach, and build the check that finds and lists them. Replay the same runs from the same starting table under the old and the new loading, compare the two tables, then count the listed records as approved and compare again with a full rebuild, reporting where the old loading already differed from one. Where the platform does not reproduce floating-point sums bit for bit, show that with two full rebuilds of the unchanged code and compare measures at the approved precision. If corrections or deletes must keep being absorbed and the source carries no reliable change marker, report that no safe re-fit exists rather than narrow the load. Report follow-up work and anything left unproven.
+Inherit the Intent's repository, platform, Domain, sources and approved requirements, and resolve only the semantics they leave open. Read the target model, its incremental strategy and window, why the window was set, and every consumer with the columns it reads. Learn from the source how records arrive: whether a landed time, batch id or arrival log shows when each record arrived, how late records come, and whether corrections or deletes also reach history the window covers. Measure what a normal run reads and writes, and show the user the measured lateness beside the cost of each candidate bound or strategy before anything changes. Re-fit the load as approved, keep a bounded restatement path for records past its reach, and build the check that finds and lists them. Replay the same runs from the same starting table under the old and the new loading, compare the two tables, then count the listed records as approved and compare again with a full rebuild, reporting where the old loading already differed from one. Where the platform does not reproduce floating-point sums bit for bit, show that with two full rebuilds of the unchanged code and compare measures at the approved precision. If corrections or deletes must keep being absorbed and the source carries no reliable change marker, report that no safe re-fit exists by the normal run alone rather than narrow the load. Report follow-up work and anything left unproven.
 
 ### Compose
 
@@ -89,7 +93,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, which model is re-fitted, which columns its consumers read, and must they match exactly or within an approved precision?
 - If unresolved, how is a normal run's cost compared, as rows read and written, bytes or partitions scanned, or run time, and over which data and runs?
 - If unresolved, how late may a record arrive, measured from which event time to which arrival time and in which time zone, and still be counted by the normal run, and may the load rely on an arrival or change marker the source carries in production?
-- If unresolved, what happens to a record that arrives later than that: counted at once by a separate catch-up, listed and left until a restatement counts it, or the run fails; and how often is the check that finds them run?
+- If unresolved, what happens to a record that arrives later than that: counted at once by a separate catch-up, listed and left until a restatement counts it, or the run fails; how often is the check that finds them run, and how far back does it look?
 - If unresolved, besides late arrivals, which source changes did the old window absorb, such as corrected, deleted or re-delivered records, and must the re-fitted load still absorb them?
 - If unresolved, how are records with a missing, invalid or future event time, which no window can place, treated: left out and counted with their reason, or flagged?
 - If unresolved, is any other change to schedules or to what consumers read actually wanted? If so, it belongs in a separate change.
