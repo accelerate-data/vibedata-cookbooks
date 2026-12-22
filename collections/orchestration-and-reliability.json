@@ -11,6 +11,7 @@
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
+    "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
     "motherduck-flight-scheduling",
     "source-freshness-sla"
