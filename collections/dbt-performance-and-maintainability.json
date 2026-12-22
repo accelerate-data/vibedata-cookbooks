@@ -9,6 +9,7 @@
     "dbt-refactor-output-identical",
     "cross-platform-dbt-macro",
     "incremental-dbt-model-with-contract",
+    "upgrade-dbt-and-clear-deprecations",
     "bounded-partition-backfill"
   ]
 }
