@@ -43,6 +43,8 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
@@ -65,6 +67,7 @@
         "file-drop-to-bronze",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "fix-volume-anomaly-after-successful-load",
         "governance-tag-driven-access-policies",
         "governed-metrics-in-semantic-model",
@@ -74,6 +77,7 @@
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "incident-postmortem-and-recurrence-check",
         "incremental-dbt-model-with-contract",
         "inventory-legacy-database-over-mcp",
         "keep-semantic-model-in-step-with-mart",
@@ -89,6 +93,7 @@
         "metric-population-and-rollups",
         "motherduck-flight-scheduling",
         "move-dbt-project-destination",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "notebook-transformation-to-dbt",
         "one-access-rule-across-consumer-channels",
         "operational-state-duration",
@@ -104,7 +109,10 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
+        "restore-source-access-and-backfill-cursor-gap",
+        "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "row-security-from-entitlement-table",
@@ -122,6 +130,7 @@
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
+        "upgrade-dbt-and-clear-deprecations",
         "validation-procedure-to-dbt-tests",
         "versioned-data-contract-cutover",
         "visual-etl-mapping-to-dlt-dbt"
@@ -131,7 +140,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 82,
+      "supported_or_proven_count": 91,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -172,16 +181,25 @@
         "assess-consumer-impact-before-relation-change",
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "entitlement-table-refresh",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "fix-volume-anomaly-after-successful-load",
+        "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "recertify-governed-metrics-after-change",
+        "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
+        "restore-source-access-and-backfill-cursor-gap",
+        "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "source-freshness-sla",
         "triage-failing-dbt-test",
+        "upgrade-dbt-and-clear-deprecations",
         "versioned-data-contract-cutover"
       ],
       "selector": {
@@ -190,7 +208,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 10,
+      "supported_or_proven_count": 19,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -201,9 +219,11 @@
       "kind": "curated",
       "members": [
         "dbt-full-refresh-to-incremental",
+        "fix-runtime-growth-against-baseline",
         "dbt-refactor-output-identical",
         "cross-platform-dbt-macro",
         "incremental-dbt-model-with-contract",
+        "upgrade-dbt-and-clear-deprecations",
         "bounded-partition-backfill"
       ],
       "resolved_members": [
@@ -211,9 +231,11 @@
         "cross-platform-dbt-macro",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
-        "incremental-dbt-model-with-contract"
+        "fix-runtime-growth-against-baseline",
+        "incremental-dbt-model-with-contract",
+        "upgrade-dbt-and-clear-deprecations"
       ],
-      "supported_or_proven_count": 5,
+      "supported_or_proven_count": 7,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -240,6 +262,8 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -277,6 +301,7 @@
         "finops-saas-license-utilization",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
@@ -286,6 +311,7 @@
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "incident-postmortem-and-recurrence-check",
         "incremental-dbt-model-with-contract",
         "insurance-loss-triangles",
         "inventory-legacy-database-over-mcp",
@@ -314,6 +340,7 @@
         "master-product-sku-hierarchy",
         "metric-population-and-rollups",
         "move-dbt-project-destination",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "notebook-transformation-to-dbt",
         "operational-state-duration",
         "ops-inventory-reconciliation",
@@ -339,11 +366,14 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "recertify-governed-metrics-after-change",
+        "rekey-facts-left-on-unknown-member",
+        "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
@@ -371,6 +401,7 @@
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
+        "upgrade-dbt-and-clear-deprecations",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -382,7 +413,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 142,
+      "supported_or_proven_count": 151,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -506,6 +537,7 @@
       "members": [
         "adf-mapping-data-flow-to-dlt-dbt",
         "api-to-bronze-incremental-contract",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
         "batch-cdc-current-state",
         "consolidate-duplicate-source-extracts",
@@ -515,6 +547,7 @@
         "explain-report-number-differences",
         "file-drop-to-bronze",
         "fix-dlt-load-after-source-change",
+        "restore-source-access-and-backfill-cursor-gap",
         "governed-spreadsheet-table",
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
@@ -537,13 +570,15 @@
         "late-arriving-fact-keys-to-dbt",
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
+        "restore-source-access-and-backfill-cursor-gap",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 18,
+      "supported_or_proven_count": 20,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -742,6 +777,8 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
@@ -782,6 +819,7 @@
         "finops-saas-license-utilization",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
@@ -791,6 +829,7 @@
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "incident-postmortem-and-recurrence-check",
         "incremental-dbt-model-with-contract",
         "insurance-loss-triangles",
         "inventory-legacy-database-over-mcp",
@@ -820,6 +859,7 @@
         "materialized-view-to-dbt",
         "metric-population-and-rollups",
         "move-dbt-project-destination",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "notebook-transformation-to-dbt",
         "one-access-rule-across-consumer-channels",
         "operational-state-duration",
@@ -848,11 +888,14 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
+        "restore-source-access-and-backfill-cursor-gap",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
@@ -880,6 +923,7 @@
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
+        "upgrade-dbt-and-clear-deprecations",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -916,7 +960,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 145,
+      "supported_or_proven_count": 154,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -928,6 +972,7 @@
       "members": [
         "business-event-fact",
         "late-arriving-fact-keys-to-dbt",
+        "rekey-facts-left-on-unknown-member",
         "metric-population-and-rollups",
         "event-resource-attribution",
         "dbt-snapshot-history",
@@ -1051,6 +1096,7 @@
         "product-sessionization-funnels",
         "prove-dbt-change-safe",
         "public-sector-grant-funds",
+        "rekey-facts-left-on-unknown-member",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
@@ -1071,7 +1117,7 @@
         "utilities-meter-to-bill",
         "versioned-data-contract-cutover"
       ],
-      "supported_or_proven_count": 71,
+      "supported_or_proven_count": 72,
       "title": "Build models that answer the right questions",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1098,6 +1144,8 @@
         "bitemporal-business-history",
         "bounded-partition-backfill",
         "business-event-fact",
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -1136,6 +1184,7 @@
         "finops-saas-license-utilization",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "fix-volume-anomaly-after-successful-load",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
@@ -1145,6 +1194,7 @@
         "hospitality-occupancy-adr-revpar",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "incident-postmortem-and-recurrence-check",
         "incremental-dbt-model-with-contract",
         "insurance-loss-triangles",
         "inventory-legacy-database-over-mcp",
@@ -1174,6 +1224,7 @@
         "metric-population-and-rollups",
         "motherduck-flight-scheduling",
         "move-dbt-project-destination",
+        "move-dlt-load-to-new-api-version-before-retirement",
         "notebook-transformation-to-dbt",
         "operational-state-duration",
         "ops-inventory-reconciliation",
@@ -1200,11 +1251,14 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "rekey-facts-left-on-unknown-member",
+        "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
         "retail-pos-till-settlement",
         "retail-reservation-availability-ledger",
         "retail-sell-through-stockout",
+        "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
@@ -1231,6 +1285,7 @@
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
+        "upgrade-dbt-and-clear-deprecations",
         "usage-metering-rated-charges",
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
@@ -1242,7 +1297,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 144,
+      "supported_or_proven_count": 153,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1254,24 +1309,34 @@
       "members": [
         "readiness-gated-orchestration",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
         "triage-failing-dbt-test",
+        "catch-silent-source-meaning-change",
         "cross-platform-scheduled-job",
+        "retime-colliding-scheduled-jobs",
         "validation-procedure-to-dbt-tests",
+        "incident-postmortem-and-recurrence-check",
         "fabric-data-pipeline-as-code",
         "motherduck-flight-scheduling",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "source-freshness-sla"
       ],
       "resolved_members": [
+        "catch-silent-source-meaning-change",
+        "close-check-coverage-gaps-and-prune-stale-checks",
         "cross-platform-scheduled-job",
         "fabric-data-pipeline-as-code",
         "fix-failed-dbt-run",
+        "fix-runtime-growth-against-baseline",
+        "incident-postmortem-and-recurrence-check",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
+        "retime-colliding-scheduled-jobs",
         "source-freshness-sla",
         "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 8,
+      "supported_or_proven_count": 13,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -2661,6 +2726,149 @@
         "Transaction feeds overlap, and source deliveries may be counted as separate business events.",
         "Replayed deliveries change a report's unique event count or additive totals.",
         "A trip or consignment fact must preserve valid similar events and explain conflicting records."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Show from the landed data that a source column's unit, code set or meaning changed while it still passed its tests, name the column and the load it began, trace each model and figure it reached, ship the approved handling, restate what was wrong for the approved scope, and give what the data cannot settle the approved treatment.",
+      "domain_objects": [
+        "source_column",
+        "change_point",
+        "source_profile",
+        "dbt_model",
+        "metric",
+        "restatement",
+        "source_check"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "catch-silent-source-meaning-change",
+      "job_category": "fix",
+      "path": "recipes/catch-silent-source-meaning-change/recipe.md",
+      "pitch": "Catch a source column whose unit or meaning changed while it passed validation, fix its handling and restate the figures in scope.",
+      "qualifiers": [
+        "Needs the source landed in the target and read by a dbt project; landing it belongs to an ingestion Recipe.",
+        "Needs an earlier load, a stated expectation or an independent reference to compare with; else the change is unproven.",
+        "A failed dbt run belongs to fix-failed-dbt-run, and a changed source shape to ingestion; nothing fails here.",
+        "A gap between two reports with no source change belongs to explain-report-number-differences.",
+        "Rewriting stored history after the fix lands belongs to the bounded-partition-backfill Recipe.",
+        "A new version beside the old for named consumers belongs to versioned-data-contract-cutover.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "bounded-partition-backfill",
+        "explain-report-number-differences",
+        "assess-consumer-impact-before-relation-change",
+        "source-freshness-sla",
+        "versioned-data-contract-cutover"
+      ],
+      "sha256": "fe87fc533f91c22c47e3ef1a5cf6aa76b9fd4056e62181fc42a654b009f28183",
+      "title": "Catch a source column whose unit or meaning changed while tests pass, fix its handling and restate the figures in scope",
+      "trigger": [
+        "A published figure moved sharply, or someone doubts it, and no run failed and every test on the source and the models still passes.",
+        "A source column kept its name and declared type, but its unit, code set or meaning may have changed at some load.",
+        "A source owner reports a change in what a column holds, and nobody knows which models and figures it reached.",
+        "Readers may have used figures for weeks that were wrong without any alert."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Map which published relations, keys and money columns in a dbt project are checked by a test or monitor that is set to run and can fail, close the approved gaps with new checks each shown to fail on bad data, and repair or remove those that no longer apply, each with its evidence, without changing the models or, beyond what an approved blocking check holds back, the data they publish.",
+      "domain_objects": [
+        "boundary_relation",
+        "coverage_map",
+        "coverage_gap",
+        "dbt_test",
+        "data_monitor",
+        "check_evidence",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "surveying",
+          "capturing-requirements",
+          "designing",
+          "running-dbt-in-sandbox",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "close-check-coverage-gaps-and-prune-stale-checks",
+      "job_category": "maintain",
+      "path": "recipes/close-check-coverage-gaps-and-prune-stale-checks/recipe.md",
+      "pitch": "Know what your dbt checks cover, close the gaps that matter with checks proven to catch bad data, and remove the ones shown to be redundant, dead or outdated.",
+      "qualifiers": [
+        "Needs a dbt project that builds, with data to check; the builds that run its checks must be readable or named by you.",
+        "A monitor is a row-count, freshness or other check you approve, run with a build or in an approved tool.",
+        "Adds, repairs and removes checks only; a defect in a model or in the data becomes follow-up work.",
+        "One failing test, or a decision about its rows, belongs to triage-failing-dbt-test.",
+        "Freshness limits on declared sources belong to source-freshness-sla.",
+        "Data contracts for published relations belong to add-contracts-to-uncontracted-published-relations.",
+        "Checks inside a legacy procedure belong to validation-procedure-to-dbt-tests.",
+        "Alert grouping, alert ownership and flaky tests are outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "triage-failing-dbt-test",
+        "source-freshness-sla",
+        "add-contracts-to-uncontracted-published-relations",
+        "validation-procedure-to-dbt-tests",
+        "fix-volume-anomaly-after-successful-load",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "95a777f4dea4274d836bd65a1889abe61f6a5a04597aa9b4a3da63da6328d0f7",
+      "title": "Close test and monitor coverage gaps across a dbt project, and prune the checks that no longer apply",
+      "trigger": [
+        "The project grew faster than its checks, and nobody can say which published tables, keys or money columns nothing checks.",
+        "A published table was half empty, late or double counted, and every test stayed green.",
+        "The build runs hundreds of tests, and nobody knows which are duplicates, can never fail or check something that has gone.",
+        "A test exists in the project, but no scheduled job runs it."
       ],
       "works_with": {
         "platforms": [
@@ -5350,6 +5558,77 @@
       }
     },
     {
+      "area": "orchestration",
+      "description": "From recorded run times, find the models that run slower than their approved baseline without matching input growth, name each cause with evidence, fix what the approved boundary gives the repository with consumer output unchanged apart from approved differences and run time measured against the baseline, escalate the rest, and report growth the design explains.",
+      "domain_objects": [
+        "dbt_model",
+        "job_run",
+        "approved_baseline",
+        "runtime_measurement",
+        "root_cause",
+        "consumer_contract",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-runtime-growth-against-baseline",
+      "job_category": "maintain",
+      "path": "recipes/fix-runtime-growth-against-baseline/recipe.md",
+      "pitch": "Find the model that slowed down without more data, fix the cause with output unchanged as approved and measure its run time against baseline, or escalate it.",
+      "qualifiers": [
+        "Needs readable run history with each model's or step's run time per run; without it the baseline is unproven.",
+        "Needs an input measure per run, such as rows landed in the model's sources; without it data growth cannot be ruled out.",
+        "Stops at a fix pull request, an escalation or a report; it sets up no runtime monitor or alert.",
+        "A failed run belongs to fix-failed-dbt-run.",
+        "Fixes dbt models and hooks; any other slow step, such as a load, snapshot, test or script, is escalated or reported.",
+        "Forecasting when a pipeline misses its deadline is a separate outcome; this Recipe starts from each model's baseline.",
+        "A count or total that moved belongs to fix-volume-anomaly-after-successful-load.",
+        "Growth by design, such as a full rebuild over history, is reported; dbt-full-refresh-to-incremental owns that.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "dbt-full-refresh-to-incremental",
+        "fix-volume-anomaly-after-successful-load",
+        "fix-failed-dbt-run",
+        "cost-attribution-by-model-job"
+      ],
+      "sha256": "1281f35eacdf08f7f95ed375be7d63b990387bb6cdd747940494eedb73555a51",
+      "title": "Fix a model that slowed without more data, output kept as approved, run time measured against baseline, or escalate it",
+      "trigger": [
+        "A job or model takes longer run after run, or jumped to a slower level, while its landed input has not grown to match.",
+        "Every run still succeeds and the output looks right, so nobody has noticed which model slowed down or why.",
+        "A slowdown must be traced to its cause, such as a dropped filter, a join fan-out or a lost partition prune, and fixed without changing what consumers read."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "data-quality",
       "description": "Attribute each movement of a published table's counts and named totals to named causes such as a source, filter, join fan-out, duplicate load, late arrival or real business change, reconcile it from each approved before figure, open a fix pull request where the approved boundary lets a fix ship, and escalate the rest with evidence.",
       "domain_objects": [
@@ -5981,6 +6260,75 @@
         "A deduplication or golden-record step needs stable, explainable match keys before any fuzzy matching.",
         "Addresses arrive in mixed formats across countries, so reports group the same address several ways.",
         "Match results must be reproducible from run to run, without depending on run order or an external service."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Write the postmortem of a data incident whose fix has shipped, from its records and data, with each cause, the impact found by lineage, exposure, timeline, fix and what remains to do, and add a check for each approved defect at the approved point and severity, shown failing on the incident's state where it can be rebuilt and passing on today's data bar approved flags, in one pull request.",
+      "domain_objects": [
+        "incident",
+        "postmortem",
+        "root_cause",
+        "dbt_test"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "generating-dbt-model",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "incident-postmortem-and-recurrence-check",
+      "job_category": "fix",
+      "path": "recipes/incident-postmortem-and-recurrence-check/recipe.md",
+      "pitch": "Turn a shipped fix into a postmortem and a check that would have caught it, tested on the incident's own bad data where it is kept.",
+      "qualifiers": [
+        "Needs the shipped fix and its records, such as a Case record, an Issue or the fix pull request.",
+        "Needs the incident's bad inputs kept or reproducible; otherwise the check's failing run is unproven.",
+        "An incident not yet fixed belongs to fix-failed-dbt-run or another fix Recipe.",
+        "Covers wrong or missing figures; an access or personal-data exposure incident is out of scope.",
+        "A defect an existing check already guards reuses that check, proven on the incident's state; no duplicate.",
+        "Adds a dbt test or contract; a freshness limit belongs to source-freshness-sla, a load's per-run check to its Recipe.",
+        "Sets up no scheduled monitor or alert; the check runs where the approved build runs it.",
+        "Correcting published history after the fix belongs to bounded-partition-backfill.",
+        "Stops at a pull request; it sends no postmortem, notice or alert and changes no production run.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
+        "fix-volume-anomaly-after-successful-load",
+        "fix-dlt-load-after-source-change",
+        "source-freshness-sla",
+        "bounded-partition-backfill"
+      ],
+      "sha256": "00440e3477ac064b5edd1138e2eeb8c35037c00e7dbce4302b9ccad8d50ace24",
+      "title": "Close out a fixed incident with a postmortem and a check tested on its bad data where kept and on today's data",
+      "trigger": [
+        "A data incident is fixed and shipped, and nobody has written down what happened, what it hit or for how long.",
+        "The fix restored the figures but added nothing that would catch the same defect next time.",
+        "The team wants proof that the new check fails on the incident's own bad data and passes on today's data."
       ],
       "works_with": {
         "platforms": [
@@ -8009,6 +8357,72 @@
       }
     },
     {
+      "area": "ingestion",
+      "description": "Move a running dlt load to a new source API version while the old one still serves, land the same window through both into non-production, name every difference and explain it or report it unexplained, and hand over a pull request with the cutover for a person to run.",
+      "domain_objects": [
+        "dlt_pipeline",
+        "dlt_resource",
+        "bronze_table",
+        "schema_change",
+        "source_api_version",
+        "cutover_plan"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "generating-dlt-pipeline",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "move-dlt-load-to-new-api-version-before-retirement",
+      "job_category": "maintain",
+      "path": "recipes/move-dlt-load-to-new-api-version-before-retirement/recipe.md",
+      "pitch": "Move a dlt load to the new API version before the deadline, with every difference in what lands named and explained or flagged.",
+      "qualifiers": [
+        "Needs the existing dlt load, both API versions reachable with their credentials, and a non-production target.",
+        "Needs the retirement notice or the source's documentation of the new version.",
+        "Stops at a pull request and cutover steps for a person to run; production stays on the old version.",
+        "A load already broken by a change, or an old version already gone, belongs to fix-dlt-load-after-source-change.",
+        "A breaking change to a published relation belongs to versioned-data-contract-cutover.",
+        "Building a new load belongs to api-to-bronze-incremental-contract and its source-type siblings.",
+        "Covers a dlt load of an API; a file or database load, or a change of dlt release, is outside this Recipe.",
+        "A difference in records neither version returns in the compared window cannot be shown.",
+        "On Snowflake the API needs an external access integration, and its credential a SECRET the load names.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-dlt-load-after-source-change",
+        "versioned-data-contract-cutover",
+        "api-to-bronze-incremental-contract",
+        "profile-api-source-from-docs"
+      ],
+      "sha256": "fbdf26aaa940dfc17ff27198f9b4faeb6fce6cc0c6c25cc380f5d491efb84ecc",
+      "title": "Move a dlt load to a new source API version before the old one retires, with each landed difference accounted for",
+      "trigger": [
+        "A source's owner announced a retirement date for the API version a dlt load reads, and the old version still serves.",
+        "A load must move to a successor API version that serves the same records in a new shape before a deadline."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dlt"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Bring a hand-run notebook transformation into dbt as models that publish the same contract, proven against what the unchanged notebook writes on the same inputs, with its implicit dataframe behaviour and defects reproduced and reported as follow-up work.",
       "domain_objects": [
@@ -9845,6 +10259,77 @@
       }
     },
     {
+      "area": "transformation",
+      "description": "Find the in-scope fact rows left on the unknown member after a dimension load was repaired, re-key those whose member now resolves under the fact's own matching and version rules, or adjust or keep them as approved where a period is closed, list the rest with a reason, prove totals by member before and after, and add a check that catches the next case.",
+      "domain_objects": [
+        "fact_table",
+        "dimension",
+        "dimension_member",
+        "unknown_member",
+        "reconciliation_report",
+        "dbt_test",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "rekey-facts-left-on-unknown-member",
+      "job_category": "fix",
+      "path": "recipes/rekey-facts-left-on-unknown-member/recipe.md",
+      "pitch": "Re-key fact rows stuck on the unknown member, or adjust or keep them as approved, prove the totals by member, and catch the next one.",
+      "qualifiers": [
+        "Needs each affected row's natural key, on the fact or in its landed inputs; a row with none is reported unresolved.",
+        "Needs the dimension load and its history already repaired; fixing that load is outside this Recipe.",
+        "Repairs one dimension's keys per run; other dimensions' keys change only on rows the approved repair re-derives.",
+        "Re-keys facts with one natural key per row; a fact whose unknown rows sum several members is outside this Recipe.",
+        "Making normal runs re-key rows whose member arrives later changes the fact's load; it is outside this Recipe.",
+        "Finding why a total moved is fix-volume-anomaly-after-successful-load; rows it finds on unknown are repaired here.",
+        "Moving a legacy load's key resolution into dbt is late-arriving-fact-keys-to-dbt.",
+        "Changing match or version rules is bounded-partition-backfill; adding dimension history is dbt-snapshot-history.",
+        "A dbt run or test that still fails after the repair is fix-failed-dbt-run or triage-failing-dbt-test.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-volume-anomaly-after-successful-load",
+        "late-arriving-fact-keys-to-dbt",
+        "bounded-partition-backfill",
+        "dbt-snapshot-history",
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test"
+      ],
+      "sha256": "a3faad0edbe595f40b495fb6c62c05785ea5deedb7a29521bcc5cb5425135e7f",
+      "title": "Re-key fact rows left on the unknown member, reconcile totals by member and flag a repeat",
+      "trigger": [
+        "A dimension load was broken for a while and is now repaired, but fact rows loaded during the break still point to the unknown member.",
+        "An incremental fact only reads rows past its watermark, so a normal run will never go back to rows it already keyed to the unknown member.",
+        "A report shows an unknown or unassigned line that belongs to real members, and its owner needs proof that totals by member are right again."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
       "area": "semantic-layer",
       "description": "Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with independently checked values.",
       "domain_objects": [
@@ -9900,6 +10385,79 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "ingestion",
+      "description": "Name why a dlt API load lost access and each window its saved positions moved past without landing records, hand the access fix to a person, prove in an approved non-production run that the approved recovery lands every record the source still serves for those windows without duplicates, make the next access failure visible without moving a position, and hand over the recovery.",
+      "domain_objects": [
+        "dlt_pipeline",
+        "dlt_resource",
+        "api_source",
+        "source_connection",
+        "incremental_cursor",
+        "backfill_window",
+        "bronze_table",
+        "failed_run",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dlt-pipeline",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "restore-source-access-and-backfill-cursor-gap",
+      "job_category": "fix",
+      "path": "recipes/restore-source-access-and-backfill-cursor-gap/recipe.md",
+      "pitch": "Find why the API load lost access and which records it silently skipped, recover them with no duplicates, and make the next break visible.",
+      "qualifiers": [
+        "Needs the existing dlt load, its run records and saved position, and a non-production target.",
+        "Needs a person who can restore access, such as by rotating the load's secret or changing the network path.",
+        "Records the source no longer serves stay unrecoverable; loading them from an export belongs to file-drop-to-bronze.",
+        "Stops at a fix pull request or handover with a recovery step for a person; production is not rerun.",
+        "A failure caused by a change in the API's structure belongs to fix-dlt-load-after-source-change.",
+        "Counts that moved after green loads for another cause belong to fix-volume-anomaly-after-successful-load.",
+        "Restating a window after a business rule changed belongs to bounded-partition-backfill.",
+        "Covers an existing dlt API load; building one is api-to-bronze-incremental-contract; database or file loads are out.",
+        "On Snowflake the API needs an external access integration, and its credential a SECRET the load names.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-dlt-load-after-source-change",
+        "fix-volume-anomaly-after-successful-load",
+        "bounded-partition-backfill",
+        "api-to-bronze-incremental-contract",
+        "file-drop-to-bronze",
+        "source-freshness-sla"
+      ],
+      "sha256": "ad63a1595298c3540cef72633a200d550cb724320e2088d73d51cdad2a0f0aaf",
+      "title": "Fix a dlt API load that lost source access, backfill the window its cursor skipped, and surface the next failure",
+      "trigger": [
+        "A dlt load of an API failed, or kept finishing green while landing nothing, after its credential expired or was revoked.",
+        "A network, firewall, allowlist or connection-limit change cut a dlt load off from its API, and reports built on it went short.",
+        "Access to an API source is back, but the records from the days it was broken never landed."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dlt"
         ]
       }
     },
@@ -10271,6 +10829,67 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "From each job's committed schedule and recorded run times, lay every run over an approved full cycle, name each collision, make only approved changes so no budgeted run, started where the scheduler puts it, overlaps its next run, a run it needs, a protected window or a shared limit, prove it on every day of the cycle, and report what no allowed change can fit, stopping at a pull request.",
+      "domain_objects": [
+        "scheduled_job",
+        "schedule",
+        "job_run",
+        "schedule_collision",
+        "runtime_budget"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "retime-colliding-scheduled-jobs",
+      "job_category": "maintain",
+      "path": "recipes/retime-colliding-scheduled-jobs/recipe.md",
+      "pitch": "Re-time scheduled jobs so no run overlaps its next run, a run it needs, a protected window or a shared limit, over a full cycle, or say what won't fit.",
+      "qualifiers": [
+        "Needs each job's schedule as committed code or declarations that the repository owns.",
+        "Needs the recorded runs each job has, with trigger, start, finish and status, as landed tables.",
+        "Needs what each job reads and writes or waits on, from its declarations, the orchestrator or lineage.",
+        "Stops at a pull request; activating the new schedule and watching a production cycle stay with the owner.",
+        "Starting a consumer on upstream readiness instead of a clock belongs to readiness-gated-orchestration.",
+        "Cutting a job's own runtime, or adding capacity, is outside this Recipe; it re-times what already runs.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "readiness-gated-orchestration",
+        "cross-platform-scheduled-job",
+        "motherduck-flight-scheduling",
+        "fabric-data-pipeline-as-code",
+        "source-freshness-sla"
+      ],
+      "sha256": "8359eeaf8696550529e3875e184134fb54dd4a681112ace3fe70b6aed597a7bd",
+      "title": "Re-time scheduled jobs so no run overlaps its next run, a run it needs or a protected window, or report what cannot fit",
+      "trigger": [
+        "A nightly rebuild sometimes runs into the morning, so dashboards or KPI tables built after it show half-built or missing data.",
+        "A job sometimes takes longer than its interval, so its runs queue behind each other and fall further behind.",
+        "Jobs that read each other's output start on their own clocks, and on long nights a reader starts before the writer it needs has finished."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ]
       }
     },
@@ -12118,6 +12737,71 @@
           "fabric_warehouse",
           "redshift",
           "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Clear dbt deprecation warnings at their source, reporting any the approved choice leaves, pin the approved dbt Core, adapter, engine or driver library and package versions, and compare each in-scope relation built on the old and new versions, reporting every difference and every unproven relation instead of editing models to match.",
+      "domain_objects": [
+        "dbt_project",
+        "dbt_version_pin",
+        "dbt_deprecation",
+        "approved_baseline",
+        "parity_report",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "executing-the-plan",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "upgrade-dbt-and-clear-deprecations",
+      "job_category": "maintain",
+      "path": "recipes/upgrade-dbt-and-clear-deprecations/recipe.md",
+      "pitch": "Move to a newer dbt with deprecations fixed at their source or reported, and a relation-by-relation report of what the upgrade changed.",
+      "qualifiers": [
+        "Relations whose inputs the build environment cannot read stay unproven until those inputs are readable.",
+        "Updating jobs or tools that read dbt artifacts is separate work.",
+        "Pins on an install surface Vibedata or the platform manages last only until that surface is next updated.",
+        "Moving the project to another platform belongs to move-dbt-project-destination.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "dbt-refactor-output-identical",
+        "prove-dbt-change-safe",
+        "fix-failed-dbt-run",
+        "move-dbt-project-destination"
+      ],
+      "sha256": "5e206d4f876fe639c2bbec749b34f910a2f5c17a1abea8e25ff573128d5b2fda",
+      "title": "Upgrade dbt Core or its adapter with deprecations cleared or reported and an output parity report",
+      "trigger": [
+        "Every dbt parse prints deprecation warnings, and the next major dbt release turns them into errors.",
+        "A dbt Core or adapter release is needed for a fix, a support window or a platform requirement, and consumers must not see a different number.",
+        "An adapter release is due, and nobody knows whether it also moves the database engine or packages underneath it."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
