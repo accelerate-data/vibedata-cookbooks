@@ -15,6 +15,7 @@
     "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
     "motherduck-flight-scheduling",
+    "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla"
   ]
 }
