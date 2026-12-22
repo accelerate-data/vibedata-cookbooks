@@ -10,6 +10,7 @@
     "cross-platform-dbt-macro",
     "incremental-dbt-model-with-contract",
     "upgrade-dbt-and-clear-deprecations",
+    "upgrade-engine-keep-files-readable",
     "bounded-partition-backfill"
   ]
 }
