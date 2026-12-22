@@ -7,6 +7,7 @@
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
     "triage-failing-dbt-test",
+    "close-check-coverage-gaps-and-prune-stale-checks",
     "cross-platform-scheduled-job",
     "validation-procedure-to-dbt-tests",
     "fabric-data-pipeline-as-code",
