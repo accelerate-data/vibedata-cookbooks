@@ -5,6 +5,7 @@
   "description": "Recipes for improving dbt performance and maintainability while preserving required behaviour.",
   "members": [
     "dbt-full-refresh-to-incremental",
+    "fix-runtime-growth-against-baseline",
     "dbt-refactor-output-identical",
     "cross-platform-dbt-macro",
     "incremental-dbt-model-with-contract",
