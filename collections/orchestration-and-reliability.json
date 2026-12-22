@@ -10,6 +10,7 @@
     "triage-failing-dbt-test",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
+    "retime-colliding-scheduled-jobs",
     "validation-procedure-to-dbt-tests",
     "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
