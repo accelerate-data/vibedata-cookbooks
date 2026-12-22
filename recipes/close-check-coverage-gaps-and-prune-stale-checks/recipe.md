@@ -6,7 +6,7 @@ trigger:
   - A published table was half empty, late or double counted, and every test stayed green.
   - The build runs hundreds of tests, and nobody knows which are duplicates, can never fail or check something that has gone.
   - A test exists in the project, but no scheduled job runs it.
-description: Map which published relations, keys and money columns in a dbt project are checked by a test or monitor that runs and can fail, close the approved gaps with new checks each shown to fail on bad data, and repair or remove those that no longer apply, each with its evidence, without changing the models or, beyond what an approved blocking check holds back, the data they publish.
+description: Map which published relations, keys and money columns in a dbt project are checked by a test or monitor that is set to run and can fail, close the approved gaps with new checks each shown to fail on bad data, and repair or remove those that no longer apply, each with its evidence, without changing the models or, beyond what an approved blocking check holds back, the data they publish.
 pitch: Know what your dbt checks cover, close the gaps that matter with checks proven to catch bad data, and remove the ones shown to be redundant, dead or outdated.
 job_category: maintain
 area: data-quality
@@ -61,22 +61,22 @@ evidence:
 
 ## Prompt
 
-Close the check gaps in <project_scope> and prune the checks that no longer apply. Map every published relation in scope, with its key and money columns, to the tests and monitors that cover it, and count a check only when an approved build or tool runs it, or will once the change lands, and it either can fail on bad data or is a guard against a later model change approved as coverage. Rank the gaps by the approved priority and close the approved ones with new checks or by repairing existing ones. Show that each new or repaired check passes on good data and fails on data that breaks its rule, naming the rows, group or relation at fault. Where a new check already fails on current data, report what it found and handle it as approved. Remove a check only on approved evidence that it duplicates another, can never fail or checks a subject or rule that no longer applies, and keep any that is unproven. Deliver the check changes as code, the coverage map before and after on the same scope, the evidence for each check added, repaired or removed, and the gaps left open. Do not change the models or the data they publish, apart from what an approved blocking check holds back.
+Close the check gaps in <project_scope> and prune the checks that no longer apply. Map every published relation in scope, with its key and money columns, to the tests and monitors that cover it, and count a check only when an approved build or tool selects it to run and it either can fail on bad data or is a guard against a later model change approved as coverage. Rank the gaps by the approved priority and close the approved ones with new checks or by repairing existing ones. Show that each new or repaired check passes on good data and fails on data that breaks its rule, naming the rows, group or relation at fault. Where a new check already fails on current data, report what it found and handle it as approved. Remove a check only on approved evidence that it duplicates another, can never fail or checks a subject or rule that no longer applies, and keep any that is unproven. Deliver the check changes as code, the coverage map before and after on the same scope, the evidence for each check added, repaired or removed, and the gaps left open. Do not change the models or the data they publish, apart from what an approved blocking check holds back.
 
 ## Verified by
 
 - Every published relation in the approved scope appears in the map before and after with its key, its money columns, and the checks covering each, or none; a relation added, removed or excluded between the two is named with its reason, so the counts compare like with like.
-- A check counts as coverage only for what it would catch and where an approved build or tool runs it, or will once the change lands; one disabled, reached by none or unable to fail is listed apart, as is a guard against a later model change unless approved as coverage; each counts once.
+- A check counts as coverage only for what it would catch and where an approved build or tool selects it; one disabled, selected by none or unable to fail is listed apart, as is a guard against a later model change unless approved as coverage; each check counts once however many columns it reads.
 - Each gap in the approved priority set is closed by a check that counts as coverage under the approved rules, or stays open with its approved reason; gaps outside the set are listed as found and not closed.
 - A relation's key counts as checked only when checks cover the uniqueness of the whole key at the relation's grain and missing values in every part of it, under the approved rules for parts that may be empty and for how much of the table is read.
 - A money rule counts as checked only where a missing or wrong value can still be seen, before any later sum, default or filter that would hide it; one no approved check can see is left open and listed as follow-up work.
 - Each new or repaired check passes on data that meets its rule and fails on data that breaks only that rule, naming the rows, group or relation at fault; a check not shown to do both is reported as unproven and not counted as coverage.
 - Each new or repaired monitor holds an approved limit or rule at the approved level, and the outcome states what that level would hide, such as part of a day or one missing group under a whole-table total; an empty or stopped relation is handled as approved, never as a pass by default.
 - A new or repaired check that fails on current data reports what it found, with the rows or count as approved, its owner and its effect on published amounts where it has one, follows the approved handling, and is never counted as passing.
-- Each removed check cites its approved ground with evidence: a named running check that fails on the same bad data, apart from any approved loss; proof that no data the project can produce makes it fail; or a subject or rule an approved authority shows has ended. One without it stays as unproven.
-- Every existing check in scope ends as kept, repaired, removed or unproven, with its reason; whatever bad data a removed or repaired check could still catch, a named running check catches after it, as often and with the same power to stop the build, unless that loss is approved and listed.
+- Each removed check cites its approved ground with evidence: a named counted check that fails on the same bad data, apart from any approved loss; proof that no data the project can produce makes it fail; or a subject or rule an approved authority shows has ended. One without it stays as unproven.
+- Every existing check in scope ends as kept, repaired, removed or unproven, with its reason; whatever bad data a removed or repaired check could still catch, a named counted check catches after it, as often and with the same power to stop the build, unless that loss is approved and listed.
 - On the same input models and published data are unchanged, apart from approved run-time columns and named rows or tables a blocking check newly stops or passes; each new or repaired check not held or skipped by a reported block has run in an approved build's selection or tool, all failures reported.
-- The outcome names what the checks still cannot see, such as a limit that covers only today's groups or a relation with no load date, and does not call the project fully covered.
+- The outcome names what the checks still cannot see, such as a limit that covers only today's groups or a relation with no load date, says which approved builds are switched off and so not yet running their checks, and does not call the project fully covered.
 
 ## Agent guidance
 
@@ -109,7 +109,7 @@ Inherit the Intent's repository, platform, Domain and approved requirements, and
 
 ### Guardrails
 
-- Do not count as coverage a check that is disabled or that no approved build or tool runs or will run once the change lands, nor one that cannot fail unless it is a guard against a later model change approved as coverage; do not add one to raise the count.
+- Do not count as coverage a check that is disabled or that no approved build or tool selects to run, nor one that cannot fail unless it is a guard against a later model change approved as coverage; do not add one to raise the count.
 - Do not take today's data as the rule: propose a limit, an accepted value or a sign from it, and apply it only once approved.
 - Do not loosen, filter, skip or downgrade a new or existing check to make it pass on current data; report what it found.
 - Do not remove a check because it is noisy, slow, old or always passes; without approved evidence it stays and is listed.
