@@ -8,6 +8,7 @@
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "triage-failing-dbt-test",
+    "cut-alert-noise-and-give-every-check-an-owner",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
