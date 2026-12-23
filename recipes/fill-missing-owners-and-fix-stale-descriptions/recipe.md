@@ -6,7 +6,7 @@ trigger:
   - A column is described as days while the SQL returns hours, or a table described as weekly holds a row per day.
   - The team named as a model's owner has closed, or the person has left.
   - A catalog, an assistant or a new analyst relies on descriptions nobody has checked since the models changed.
-description: Give each published dbt model in the approved scope an owner with evidence of where it came from and a description, describe its in-scope columns, correct the text its SQL no longer matches, and raise any agreed rule the model breaks instead of hiding it, without changing the models, their tests or the data they publish.
+description: Give each published dbt model in the approved scope an owner with evidence of where it came from, or list it as open where approved, give it a description, describe its in-scope columns, correct the text its SQL no longer matches, and raise any agreed rule the model breaks instead of hiding it, without changing the models, their tests or the data they publish.
 pitch: Give the published dbt models in scope an owner and a description people can trust, with each correction proven.
 job_category: maintain
 area: data-quality
@@ -65,7 +65,7 @@ Fill the missing owners and descriptions on the published dbt models in <project
 
 - Each published relation in the approved scope is listed before and after with its owner, description and in-scope columns, taken from the built relation, so one with no entry at all still counts as a gap; one set aside because it cannot be built is listed with its reason and never counted as filled.
 - Each of those relations ends with an owner and a description, each in-scope column with a description; fallback or unconfirmed owners and texts saying a meaning is not recorded are counted apart; a gap or undecided text is listed with its reason and who can answer, and the scope is then incomplete.
-- Each statement added or changed agrees with the SQL and, where data can show it, a separate check of the rows or inputs (what one row is, filters, units, dates, sources, limits, values), or states an agreed rule as approved; a meaning cites its source; rows from earlier SQL are worded as approved.
+- Each added or changed statement agrees with the SQL and, where testable, separate checks of rows or inputs (grain, filters, units, dates, sources, limits, values), or as approved states an agreed rule or is marked unconfirmed; a meaning cites its source; rows from earlier SQL are worded as approved.
 - Each statement in the existing texts is compared with the SQL and ends as kept, corrected, raised as a question or, where nothing confirms or disproves it, handled as approved; each correction shows the old text, the new text and the SQL, data, document or approved answer that proves the old wrong.
 - Text that was already true stays word for word, unless an approved wording rule or the approved master place changes it, and each such change is listed.
 - An agreed business rule the model does not follow, stated in an existing text or an approved document, is reported with its source and the number of rows affected, or why they cannot be counted, and handled as approved; no text stating one is changed to match the SQL without that approval.
