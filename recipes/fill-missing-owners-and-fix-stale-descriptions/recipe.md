@@ -45,6 +45,7 @@ related:
   - add-contracts-to-uncontracted-published-relations
   - adopt-boundary-data-contracts-on-existing-dbt-repo
   - audit-semantic-model-against-sql-and-warehouse
+  - reverse-engineer-semantic-model-from-dbt-marts
   - catch-silent-source-meaning-change
   - close-check-coverage-gaps-and-prune-stale-checks
   - assess-consumer-impact-before-relation-change
@@ -58,7 +59,7 @@ evidence:
 
 ## Prompt
 
-Fill the missing owners and descriptions on the published dbt models in <project_scope>, and correct the ones that no longer match the SQL. List every published relation in scope with its owner, its description and a description for each in-scope column of the built relation, and sort the owners and texts into missing, wrong and still true. Give each relation an owner with evidence of where it came from, the approved fallback marked as one, or list it as open where approved, and replace an owner shown to be gone. Write each missing description and correct each wrong one from what the SQL does and the built rows show, in the place where the text is kept. Where a text or an approved document states an agreed business rule the model does not follow, show it to me with the number of rows affected and handle it as approved. Ask about any meaning the project does not show. Leave true text as it is unless an approved rule changes it. Deliver the documentation changes as code, the gap list before and after, each correction with its old text, new text and proof, the source of each owner, and what is still open. Do not change the models, their tests or the data they publish.
+Fill the missing owners and descriptions on the published dbt models in <project_scope>, and correct the ones that no longer match the SQL. List every published relation in scope with its owner, its description and a description for each in-scope column of the built relation, and sort the owners and texts into missing, wrong, unproven and still true. Give each relation an owner with evidence of where it came from, the approved fallback marked as one, or list it as open where approved, and replace an owner shown to be gone. Write each missing description and correct each wrong one from what the SQL does and the built rows show, in the place where the text is kept. Where a text or an approved document states an agreed business rule the model does not follow, show it to me with the number of rows affected and handle it as approved. Ask about any meaning the project does not show. Leave true text as it is unless an approved rule changes it. Deliver the documentation changes as code, the gap list before and after, each correction with its old text, new text and proof, the source of each owner, and what is still open. Do not change the models, their tests or the data they publish.
 
 ## Verified by
 
@@ -68,9 +69,9 @@ Fill the missing owners and descriptions on the published dbt models in <project
 - Each statement in the existing texts is compared with the SQL and ends as kept, corrected, raised as a question or, where nothing confirms or disproves it, handled as approved; each correction shows the old text, the new text and the SQL, data, document or approved answer that proves the old wrong.
 - Text that was already true stays word for word, unless an approved wording rule or the approved master place changes it, and each such change is listed.
 - An agreed business rule the model does not follow, stated in an existing text or an approved document, is reported with its source and the number of rows affected, or why they cannot be counted, and handled as approved; no text stating one is changed to match the SQL without that approval.
-- Each owner shows its source, such as a document or approved answer, and is confirmed in place, and agreed where required, or listed as unconfirmed; one shown to be gone is a gap until replaced, with the old one shown as approved and why; a fallback is marked; where sources disagree both are shown.
+- Each owner shows its source, such as a document or approved answer, and is confirmed in place, and agreed where required, or listed as unconfirmed; one shown to be gone is a gap until replaced, with why, and the old name shown only as approved; a fallback is marked; differing sources are both shown.
 - No text added or corrected gives a meaning, unit, reason or rule that the SQL, the data, the project's documents or an approved answer does not support; a meaning nobody can explain, and an existing statement nothing confirms or disproves, are handled as approved and listed.
-- Each documented column of a built relation exists in it under that name; an entry for a renamed or dropped column is corrected or removed and listed, unless it carries a test or a contract promise, when it is left and reported as follow-up work.
+- Each column entry names a column of the built relation; one for a renamed or dropped column is corrected or removed and listed, or, where it carries a test or a contract promise, left and reported as follow-up work.
 - Text generated from another file is corrected where it is kept, so generating it again leaves the new text in place; shared text is changed only where the change is true for every relation that uses it, otherwise the relation it does not fit gets its own text.
 - On the same input, published rows, columns, types and names are unchanged apart from approved run-time columns, and so are the SQL each model runs and the tests; besides text and owners, only the version of a contract whose text or owner changed moves, where its own rules require it.
 - The outcome lists the gaps filled, the corrections, each owner's source, the models that may be wrong as follow-up work, and the gaps outside the scope as approved, and says what was not compared.
@@ -95,7 +96,7 @@ Inherit the Intent's repository, platform, Domain and approved requirements, and
 ### Ask first
 
 - If unresolved, which models, schemas or groups are in scope, which count as published, must every column be described or only some, is one that cannot be built set aside with its reason, and are gaps in unpublished models listed or only counted?
-- If unresolved, when a text and the SQL disagree, which is right and who decides each case; which documents or people hold the agreed rules; does a kept rule text say the model does not follow it yet; and what does a text say where older stored rows follow earlier SQL?
+- If unresolved, when a text and the SQL disagree, which is right and who decides; which documents or people hold the agreed rules, and which reading holds when a rule can be read two ways; does a kept rule text say the model breaks it; and what does a text say where older rows follow earlier SQL?
 - If unresolved, what counts as an owner, such as a team, a role or a person, may a model have more than one, and must a named owner agree; what proof is enough; which source wins when two disagree; and does the owner of a report also own the model behind it?
 - If unresolved, what shows that an owner has left or closed, and who takes over; when nobody can be shown to own a model, does a fallback team own it, marked as one, or does it stay open?
 - If unresolved, who can explain a code, flag or term the project does not define; when nobody can, does the text say the meaning is not recorded or stay empty; and is an existing statement nothing confirms or disproves kept, marked as unconfirmed or removed?
