@@ -68,8 +68,8 @@ Re-fit how <target_model> loads incrementally so that a normal run reads much le
 - Once the listed records are counted as the approved disposition says, the table equals a full rebuild at the approved precision; any row where the old loading already differed from a full rebuild is shown and reported as a pre-existing gap.
 - A full rebuild still runs and gives that table, and a rerun with nothing new changes no published row at the approved precision.
 - A restatement of an approved range re-derives exactly that range and nothing outside it; an incomplete, reversed or otherwise invalid range is refused, never run as a normal load or as a no-op reported as success.
-- Every column a consumer reads keeps its approved contract, grain and key, and records with no usable event time are left out and counted with their reason, or flagged, as approved.
-- The check that finds what the re-fitted load no longer reaches runs at the approved cadence over the approved reach, declared where the pipeline's runs are defined, or where nothing runs that definition reported as a cutover requirement; anything older than its reach is stated as unchecked.
+- Every column a consumer reads keeps its approved contract, grain and key; a record with no usable event time that the old loading publishes stays published, and any other is left out and counted with its reason, or flagged, as approved.
+- The check for what the re-fitted load no longer reaches runs at the approved cadence over the approved reach, at least the old load's own, declared where the pipeline's runs are defined, or where nothing runs it reported as a cutover requirement; anything older than its reach is stated as unchecked.
 - Defects found, downstream incremental models that would miss a restated row, and output changes requested during the re-fit are reported as follow-up work and not applied, and anything the comparison cannot prove is stated.
 
 ## Agent guidance
@@ -93,9 +93,9 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, which model is re-fitted, which columns its consumers read, and must they match exactly or within an approved precision?
 - If unresolved, how is a normal run's cost compared, as rows read and written, bytes or partitions scanned, or run time, and over which data and runs?
 - If unresolved, how late may a record arrive, measured from which event time to which arrival time and in which time zone, and still be counted by the normal run, and may the load rely on an arrival or change marker the source carries in production?
-- If unresolved, what happens to a record that arrives later than that: counted at once by a separate catch-up, listed and left until a restatement counts it, or the run fails; how often is the check that finds them run, and how far back does it look?
+- If unresolved, what happens to a record that arrives later than that: counted at once by a separate catch-up, listed and left until a restatement counts it, or the run fails; how often is the check that finds them run, and how far back, at least the old load's own reach, does it look?
 - If unresolved, besides late arrivals, which source changes did the old window absorb, such as corrected, deleted or re-delivered records, and must the re-fitted load still absorb them?
-- If unresolved, how are records with a missing, invalid or future event time, which no window can place, treated: left out and counted with their reason, or flagged?
+- If unresolved, how are records with a missing, invalid or future event time, which no window can place and the old loading does not publish, treated: left out and counted with their reason, or flagged?
 - If unresolved, is any other change to schedules or to what consumers read actually wanted? If so, it belongs in a separate change.
 - If unresolved, where may the starting table, replay copies, comparison snapshots and the list of late records, with which record detail, be kept, and for how long?
 
