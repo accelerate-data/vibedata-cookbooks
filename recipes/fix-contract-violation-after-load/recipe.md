@@ -71,12 +71,12 @@ Restore the data contract of <published_relation>, which <failing_load> broke. I
 - Every source row of the failing load is traced to the published output, a combination or exclusion the approved model rules make, the approved treatment, or a group left unproven; none is silently dropped, nulled, remapped or changed in value.
 - Rows held aside show their reason and count and stay as delivered; a held row returns only as approved; where the approved treatment stops the load instead, the outcome names the rows and reasons and shows what consumers still read.
 - A load or model fault is fixed under an approved rule for every row it reached, earlier loads included; rows left as published, or with no approved rule to fix them, are counted and named with the approved recovery or owner, and nothing is held or loosened to hide the fault.
-- Where the failing and next loads publish, the rows and totals equal values derived independently from the sources, the approved rules and any approved correction, except rows reported as left as published; a next load with no data or approved stand-in is reported unproven.
+- Where the failing and next loads publish, rows and totals in the relation and any affected one a named consumer reads equal values derived independently from the sources, approved rules and corrections, except rows reported left as published; a next load with no data or stand-in is named unproven.
 - After the fix all checked rules pass on the failing load and any next load supplied, in an approved non-production run, and rerunning the latest load on unchanged inputs changes nothing; with a load stopped, a rule unchecked or a group failing, the contract is reported not restored, naming the gap.
 - Each check that now guards a broken rule fails on the unfixed code or on a case made to break it, and passes after the fix except on a group reported as left failing.
 - Each named consumer has a notice stating what it could have read (wrong rows, older or unaffected figures, nothing or unknown), each correction from the figure it read to the fixed one with the rows or amounts between them, any contract change and what to do.
 - Notices match the approved run's figures, call nothing live or corrected in production before it is, and are marked prepared or sent; a known consumer outside the named set is listed as not examined.
-- The pull request, or the report where nothing in the repository changes, states which contract rules each regular load checks and which it does not, how a later violation reaches a person, how wrong published rows are recovered, what rerunning an earlier load does, and what stays unproven.
+- The pull request, or a report where nothing changes, states which contract rules a regular load checks, before or after consumers can read it, and which it does not, how a later violation or held row reaches a person, how wrong rows are recovered, what rerunning an old load does and what stays open.
 
 ## Agent guidance
 
@@ -97,11 +97,11 @@ Start from the contract and the failing load, and reproduce the load in a non-pr
 - If unresolved, which relation, contract and load are in scope, which data serves as the next load, and may a copy of the data be used, kept where and for how long, with which record values shown in the pull request or notices?
 - What authority shows what each disputed contract or model rule should be, from which date and judged by event or load date, who may approve a contract change, and may a rule approved for a future date be added now?
 - Are wrong rows held aside, corrected, left with their owner, or a reason to stop the load; what may still publish; and where, how long and for whom are held rows kept?
-- How long may a row or its reference data be late, and does a held row return by itself once it passes or only when a person releases it?
+- How long may a row or its reference data be late; how does a corrected copy of a held or published row replace it; and does a held row return by itself once it passes or only when a person releases it?
 - Which copy of a repeated row survives, if any, when the copies are identical and when they differ, including where one was already published?
 - How is a readable value in an unexpected format or far outside the usual range treated: published as read, published and flagged, or held?
 - Which contract changes may be made in place and under which versioning rule, and what happens on a load where the authority allows something the contract does not list yet?
-- Who are the named consumers and the owner of each cause, what may each notice show, who sends it and when, how are wrong rows already published recovered, and how does a later violation reach a person?
+- Who are the named consumers and the owner of each cause, what may each notice show, who sends it and when, how are wrong rows already published recovered, and how does a later violation or held row reach a person?
 
 ### Guardrails
 
