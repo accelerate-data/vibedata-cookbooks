@@ -8,6 +8,7 @@
     "fix-runtime-growth-against-baseline",
     "dbt-refactor-output-identical",
     "cross-platform-dbt-macro",
+    "forecast-deadline-breach-and-fix-top-contributor",
     "incremental-dbt-model-with-contract",
     "upgrade-dbt-and-clear-deprecations",
     "bounded-partition-backfill"
