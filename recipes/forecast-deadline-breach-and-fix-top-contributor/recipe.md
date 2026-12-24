@@ -103,7 +103,7 @@ Inherit the Intent's repository, platform, Domain and sources. Read the run reco
 ### Guardrails
 
 - Do not choose the deadline, the runs that count, the trend basis, window, seasonality, horizon or minimum, or the contributor rule without approval.
-- Do not name a step as the driver from its own growth if it is off the path that sets the finish, or off the path projected for the first miss where that is approved, and do not charge a later start, a wait or older data to a step other than by the approved rule.
+- Do not name a step as the driver from its own growth unless it is on the path that sets the finish, or on the path projected for the first miss where that is approved, and do not charge a later start, a wait or older data to a step other than by the approved rule.
 - Do not fill missing run records, invent timings, or project from fewer runs than the approved minimum or from a fit the approved rule calls unproven.
 - Do not move the deadline, leave late runs out other than by the approved rule, or skip a check or drop work a consumer reads other than as an approved listed change, to bring the forecast inside.
 - Do not change what the fixed step publishes beyond the approved tolerance, listed changes and any approved difference the old code shows between its own builds.
