@@ -10,7 +10,6 @@
     "fix-runtime-growth-against-baseline",
     "triage-failing-dbt-test",
     "catch-silent-source-meaning-change",
-    "scheduled-runtime-health-review-to-issues",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
     "validation-procedure-to-dbt-tests",
