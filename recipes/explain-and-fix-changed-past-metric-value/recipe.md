@@ -51,6 +51,7 @@ related:
   - keep-semantic-model-in-step-with-mart
   - recertify-governed-metrics-after-change
   - trace-governed-metric-to-sql-and-sources
+  - audit-semantic-model-against-sql-and-warehouse
   - bounded-partition-backfill
 evidence:
   features:
@@ -70,8 +71,8 @@ Explain why <governed_metric> for <past_period> was <earlier_value> at <earlier_
 - Causes plus residual plus unexplained equal the move at the approved grain and precision. Residual is rounding only and opposite signs are shown apart. A remainder above the threshold stops the run or is reported partly explained, as approved; an approved estimate labels it, never becomes a cause.
 - A release or load that changed several things is split, with an amount and a verdict for each part; a change that went live between the readings and moved nothing is listed as moving nothing.
 - Where causes touch the same record, its amount follows the approved order and is counted once, with the overlap shown. For a non-additive metric, such as a ratio, distinct count or balance, it is recomputed at each step of that order, never summed from record amounts.
-- Each cause is judged right or wrong for the period by a named approved rule. Where correct data moves the metric wrongly through an older model defect, that defect is a wrong cause to fix. A cause no rule settles is undecided and goes to the rule's owner; size or direction decides nothing.
-- With the fix applied, the period's value, its correction shown apart where approved, equals one derived independently from the source rows and approved rules, except undecided or handed-off causes and older defects with no part in the move, each named with its amount; right changes stay.
+- Each cause is judged right or wrong for the period by a named approved rule. Where correct data moves the metric wrongly through an older model defect, that defect is a wrong cause to fix. A cause no rule settles is undecided and goes to its approved decider; size or direction decides nothing.
+- With the fix applied, the period's value, its correction shown apart where approved, equals one derived independently from source rows and approved rules, but for held, undecided, unproven or handed-off causes and older defects outside the move, each named with any amount shown; right changes stay.
 - Where the wrong change costs a different amount in the later value than when it went live, both amounts are shown, so the later and corrected values reconcile to the approved precision, with any unexplained remainder shown.
 - Each other published figure in the approved scope that the wrong change reached has its published and corrected value; other figures and governed metrics that read the changed model but are outside the scope or not checked are listed as such, never as unaffected.
 - Where a fix is made in the repository, a check fails on the code and rows before the fix and passes with it; any test, contract rule or column promise the fix has to alter changes in the same open change, with the reason and the approved version, and nothing else is relaxed.
