@@ -61,7 +61,7 @@ Add a last step to <pipeline_name> that makes the tables each run wrote readable
 - The evidence states which readers were behind when the step started and which had caught up on their own, and credits the step only with a change shown to come from it.
 - Where something is still behind, fails or stays unproven after the approved retries, the run ends, alerts and holds the next load only as approved, naming the table or model, the stage, the reason and any model left unrefreshed; the step changes no rows in the loaded tables.
 - After the cause is fixed, the step runs on its own for the same run and passes, with no load repeated and every loaded table unchanged; a run whose data a later load has replaced is reported as such.
-- A run with no model named follows the approved rule and says no model was checked. A run where the approved rule skips the step, such as after a failure or an empty load, shows that it did not run, and the handover says tables already written may still be behind for readers.
+- With no model named, the approved rule applies and the run says no model was checked. After an earlier failure or an empty load the step runs or is skipped as approved; a skip says readers may still be behind, and a passing step never turns a run that would have failed without it into a success.
 - A column a model uses that was removed, renamed or changed type, and a new column a model lacks, is named and handled as approved; the step never edits a model, and column changes the check cannot see are listed.
 - Each time the step runs it leaves a record of the tables and models covered, the figures compared, the attempts and the result; everything not shown on Fabric, such as the identity a scheduled run uses, is stated.
 
