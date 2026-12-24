@@ -5,6 +5,7 @@
   "description": "Recipes for scheduling, gating and monitoring pipelines so runs start when their inputs are ready and failures are visible.",
   "members": [
     "readiness-gated-orchestration",
+    "scheduled-runtime-health-review-to-issues",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "triage-failing-dbt-test",
