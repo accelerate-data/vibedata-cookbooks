@@ -11,6 +11,7 @@
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
+    "split-build-into-criticality-tiers",
     "validation-procedure-to-dbt-tests",
     "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
