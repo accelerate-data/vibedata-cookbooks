@@ -14,6 +14,7 @@
     "consolidate-legacy-table-writers-to-dbt",
     "late-arriving-fact-keys-to-dbt",
     "split-multi-table-procedure-to-dbt",
+    "legacy-mart-to-incremental-dbt",
     "consolidate-duplicate-source-extracts",
     "ssis-package-to-versioned-pipeline",
     "visual-etl-mapping-to-dlt-dbt",
