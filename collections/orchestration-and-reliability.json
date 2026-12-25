@@ -8,6 +8,7 @@
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "triage-failing-dbt-test",
+    "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
