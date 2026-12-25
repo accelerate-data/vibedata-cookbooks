@@ -6,6 +6,7 @@
   "members": [
     "business-event-fact",
     "late-arriving-fact-keys-to-dbt",
+    "rekey-facts-left-on-unknown-member",
     "metric-population-and-rollups",
     "event-resource-attribution",
     "dbt-snapshot-history",

@@ -27,11 +27,12 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
   - Needs the project's readers in the repository; readers elsewhere are reported as not checked, never as absent.
-  - Studio lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.
+  - Vibedata lacks an inventory of every reader kind and a pre-change run of the project's checks on a copy.
   - Making the change belongs to versioned-data-contract-cutover; this Recipe changes nothing in the project.
   - Assessing a change that already exists belongs to prove-dbt-change-safe.
 related:

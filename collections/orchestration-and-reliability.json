@@ -6,10 +6,16 @@
   "members": [
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
+    "fix-runtime-growth-against-baseline",
+    "triage-failing-dbt-test",
+    "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
+    "retime-colliding-scheduled-jobs",
     "validation-procedure-to-dbt-tests",
+    "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
     "motherduck-flight-scheduling",
+    "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla"
   ]
 }

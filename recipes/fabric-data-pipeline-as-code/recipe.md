@@ -25,7 +25,7 @@ works_with:
     - dlt
     - dbt
 qualifiers:
-  - Needs a Studio route for dlt to read source files; cloud buckets (ADLS, S3) have none today.
+  - Needs a Vibedata route for dlt to read source files; cloud buckets (ADLS, S3) have none today.
   - Sequences existing loads and dbt models; it authors only the pipeline, its schedule and the items that invoke them.
   - Outside a Fabric Domain only the committed definition can be proven; running it needs a Fabric workspace.
   - Scheduling on MotherDuck belongs to motherduck-flight-scheduling.

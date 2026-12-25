@@ -28,8 +28,8 @@ works_with:
     - dbt
 qualifiers:
   - Needs the gold layer in a Fabric lakehouse or warehouse that Direct Lake can read through OneLake.
-  - Studio authors the model offline; deploying it and running its acceptance queries need a Fabric workspace.
-  - Proving the model loads needs the platform's semantic-model parser; Studio's managed runtime does not include it today.
+  - Vibedata authors the model offline; deploying it and running its acceptance queries need a Fabric workspace.
+  - Proving the model loads needs the platform's semantic-model parser; Vibedata's managed runtime lacks it today.
   - An Ossie semantic model of the same metrics belongs to governed-metrics-in-semantic-model.
   - Reports and security roles are outside this Recipe.
   - Not yet assessed end to end on fabric_lakehouse or fabric_warehouse.
