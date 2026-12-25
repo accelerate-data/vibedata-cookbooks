@@ -7,6 +7,7 @@
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
+    "make-control-tables-recoverable",
     "triage-failing-dbt-test",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
