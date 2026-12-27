@@ -71,6 +71,7 @@
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-contract-violation-after-load",
+        "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
@@ -118,6 +119,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "recover-failed-incremental-batches",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
@@ -128,6 +130,7 @@
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
+        "scheduled-runtime-health-review-to-issues",
         "shared-calendar-fiscal-periods",
         "source-freshness-sla",
         "spark-ingestion-notebook-to-dlt",
@@ -152,7 +155,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 103,
+      "supported_or_proven_count": 106,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -202,6 +205,7 @@
         "explain-and-fix-changed-past-metric-value",
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-contract-violation-after-load",
+        "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
@@ -212,11 +216,13 @@
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
         "recertify-governed-metrics-after-change",
+        "recover-failed-incremental-batches",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "scheduled-runtime-health-review-to-issues",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "take-over-undocumented-pipeline",
@@ -231,7 +237,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 30,
+      "supported_or_proven_count": 33,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -251,7 +257,8 @@
         "incremental-dbt-model-with-contract",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
-        "bounded-partition-backfill"
+        "bounded-partition-backfill",
+        "fix-dbt-project-structure-violations"
       ],
       "resolved_members": [
         "bounded-partition-backfill",
@@ -260,13 +267,14 @@
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
         "fill-missing-owners-and-fix-stale-descriptions",
+        "fix-dbt-project-structure-violations",
         "fix-runtime-growth-against-baseline",
         "incremental-dbt-model-with-contract",
         "take-over-undocumented-pipeline",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
-      "supported_or_proven_count": 11,
+      "supported_or_proven_count": 12,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -336,6 +344,7 @@
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
         "fix-contract-violation-after-load",
+        "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
@@ -405,6 +414,7 @@
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
         "recertify-governed-metrics-after-change",
+        "recover-failed-incremental-batches",
         "rekey-facts-left-on-unknown-member",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
@@ -426,6 +436,7 @@
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
+        "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
@@ -455,7 +466,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 162,
+      "supported_or_proven_count": 165,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -944,6 +955,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "recover-failed-incremental-batches",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
@@ -966,6 +978,7 @@
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
+        "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
@@ -1019,7 +1032,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 165,
+      "supported_or_proven_count": 167,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1247,6 +1260,7 @@
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
         "fix-contract-violation-after-load",
+        "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
@@ -1318,6 +1332,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "recover-failed-incremental-batches",
         "rekey-facts-left-on-unknown-member",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
@@ -1339,6 +1354,7 @@
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
+        "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
@@ -1367,7 +1383,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 164,
+      "supported_or_proven_count": 167,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1378,6 +1394,7 @@
       "kind": "problem-area",
       "members": [
         "readiness-gated-orchestration",
+        "scheduled-runtime-health-review-to-issues",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -1393,7 +1410,8 @@
         "make-fabric-loads-visible-to-sql-and-bi",
         "motherduck-flight-scheduling",
         "close-check-coverage-gaps-and-prune-stale-checks",
-        "source-freshness-sla"
+        "source-freshness-sla",
+        "recover-failed-incremental-batches"
       ],
       "resolved_members": [
         "catch-silent-source-meaning-change",
@@ -1408,13 +1426,15 @@
         "make-fabric-loads-visible-to-sql-and-bi",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
+        "recover-failed-incremental-batches",
         "retime-colliding-scheduled-jobs",
+        "scheduled-runtime-health-review-to-issues",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 17,
+      "supported_or_proven_count": 19,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -5905,6 +5925,72 @@
           "motherduck",
           "fabric_lakehouse",
           "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Run the dbt_project_evaluator source-read, model-dependency and public-contract rules over an approved set of models, fix in code the findings the approved rule says matter, keep what consumers read unchanged, and give each finding left an exact exception with a reason and owner, an open question with who decides it, or evidence that an approved setting or a false report explains it.",
+      "domain_objects": [
+        "dbt_project",
+        "dbt_model",
+        "structure_finding",
+        "rule_exception",
+        "approved_baseline",
+        "parity_report",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "generating-dbt-model",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-dbt-project-structure-violations",
+      "job_category": "maintain",
+      "path": "recipes/fix-dbt-project-structure-violations/recipe.md",
+      "pitch": "Turn a wall of dbt structure warnings into fixes that change no published number, and a short list of findings someone owns.",
+      "qualifiers": [
+        "Needs a dbt project that builds today, with dbt_project_evaluator installed or approved for installation.",
+        "Needs a build of the unchanged code on the same inputs, to compare what consumers read before and after.",
+        "Fabric targets are not listed because dbt_project_evaluator does not build on their dbt adapters today.",
+        "Tangled or repeated logic that no rule reports belongs to dbt-refactor-output-identical.",
+        "Missing tests and unchecked keys belong to close-check-coverage-gaps-and-prune-stale-checks.",
+        "Freshness limits on declared sources belong to source-freshness-sla.",
+        "Contract files with business meanings belong to add-contracts-to-uncontracted-published-relations.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "dbt-refactor-output-identical",
+        "close-check-coverage-gaps-and-prune-stale-checks",
+        "add-contracts-to-uncontracted-published-relations",
+        "adopt-boundary-data-contracts-on-existing-dbt-repo",
+        "source-freshness-sla",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "4cf33cc947159841d2e93d3eb6b33025d2983f95c752943b0449823b53db4225",
+      "title": "Fix the dbt structure violations that matter with outputs unchanged, and give every other finding an owned outcome",
+      "trigger": [
+        "dbt_project_evaluator reports a long list of findings on every run, it only warns, and nobody knows which ones matter.",
+        "Published models read raw source tables directly, and the same source is cleaned differently in several places.",
+        "A public dbt model has no enforced contract, so a column can change type without anyone noticing.",
+        "Someone silenced evaluator findings, and nobody can say which ones, why, or who agreed."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
           "redshift",
           "databricks",
           "snowflake"
@@ -10962,6 +11048,74 @@
     },
     {
       "area": "transformation",
+      "description": "Find every batch a failed incremental or microbatch run left missing, partly written or doubled, judged from the relations against the source, not the run's status; prove off production that rerunning those batches, any batch an approved rule adds and, as approved, what is built on them leaves each holding its records once and other batches as they were; hand a person the recovery step.",
+      "domain_objects": [
+        "dbt_model",
+        "incremental_model",
+        "incremental_batch",
+        "failed_run",
+        "reconciliation_report",
+        "pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "recover-failed-incremental-batches",
+      "job_category": "fix",
+      "path": "recipes/recover-failed-incremental-batches/recipe.md",
+      "pitch": "Find the batches a failed incremental run left short, rerun them without a full refresh, and prove each holds its records once.",
+      "qualifiers": [
+        "Needs the incremental relations the failed run wrote, their sources and a non-production target; its run records help.",
+        "Where the non-production target starts empty, the failed state is copied there as approved or replayed.",
+        "Changes in the source since the failed run are shown only where it records them; otherwise they are reported unproven.",
+        "Needs the failure's cause fixed or shown transient; finding or fixing it belongs to fix-failed-dbt-run.",
+        "Stops at a pull request with a recovery step a person runs; production is not rerun.",
+        "Restating a range after a business rule changed belongs to bounded-partition-backfill.",
+        "Covers dbt incremental and microbatch models; a gap in a dlt or file-drop load that lands source data is out.",
+        "A short or missing period with no failed run belongs to fix-volume-anomaly-after-successful-load.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "bounded-partition-backfill",
+        "dbt-full-refresh-to-incremental",
+        "incremental-dbt-model-with-contract",
+        "fix-volume-anomaly-after-successful-load"
+      ],
+      "sha256": "319c1255409e49fd3a58fa79b775c5f3446d5039ab3517c3709475fd9da46aae",
+      "title": "Recover the batches a failed incremental run left missing, partly written or doubled, with proof each holds records once",
+      "trigger": [
+        "An incremental or microbatch dbt run failed part-way, leaving some batches written, one partly written and the rest missing.",
+        "Reports show a missing or short day after a catch-up or backfill run that failed part-way, although every run since has been green.",
+        "A failed incremental run was retried, and nobody can show each period now holds every record once, none skipped and none doubled."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
       "description": "Find the in-scope fact rows left on the unknown member after a dimension load was repaired, re-key those whose member now resolves under the fact's own matching and version rules, or adjust or keep them as approved where a period is closed, list the rest with a reason, prove totals by member before and after, and add a check that catches the next case.",
       "domain_objects": [
         "fact_table",
@@ -12507,6 +12661,73 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "Set up a review that reads the Domain's run record on the approved schedule, judges each in-scope job against the approved health rules, gives each finding one GitHub Issue with its evidence as the approved repeat rule says, raises none when health is clean except an approved gap Issue, and records what each review found.",
+      "domain_objects": [
+        "scheduled_job",
+        "job_run",
+        "runtime_measurement",
+        "runtime_health_finding",
+        "runtime_health_review",
+        "github_issue",
+        "dbt_test"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "scheduled-runtime-health-review-to-issues",
+      "job_category": "maintain",
+      "path": "recipes/scheduled-runtime-health-review-to-issues/recipe.md",
+      "pitch": "Review the Domain's run health on a schedule and raise one GitHub Issue per finding, with its evidence, and none when the runs are healthy.",
+      "qualifiers": [
+        "Needs a run record carrying what the approved signals use, such as schedules, run times, status, tries and test results.",
+        "Needs GitHub access, as the review's user, to list and create Issues, and to update them if the repeat rule does.",
+        "Stops at raised Issues; fixing each one belongs to fix-failed-dbt-run, triage-failing-dbt-test or another fix Recipe.",
+        "Spend and cost trends are outside it; cost-attribution-by-model-job explains where warehouse spend goes.",
+        "Declaring source freshness limits and holding builds back on them belongs to source-freshness-sla.",
+        "Delivers findings as GitHub Issues only; paging, chat alerts and dashboards are separate outcomes.",
+        "The schedule runs the review from the default branch, so its pull request must merge before the first scheduled run.",
+        "Needs the run record landed or readable in place for the whole baseline; keeping run history is a separate outcome.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
+        "source-freshness-sla",
+        "cost-attribution-by-model-job",
+        "readiness-gated-orchestration"
+      ],
+      "sha256": "aa0eced709cbd351333a952f0ca4c7da232c9cacb444d1c7944e6f4e24a09164",
+      "title": "Review the Domain's run health on a schedule and raise one GitHub Issue per finding",
+      "trigger": [
+        "Failed runs, rising retries, late starts and jobs that stopped succeeding are found by the people who read the reports, not by the team that runs the jobs.",
+        "Someone checks the run history by hand when they remember to, and a slow drift such as a model taking longer each week is never seen.",
+        "Each run-health problem needs a tracked owner and evidence, once, rather than a fresh alert every time the check runs."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "github"
         ]
       }
     },
