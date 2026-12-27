@@ -5,6 +5,7 @@
   "description": "Recipes for improving dbt performance and maintainability while preserving required behaviour.",
   "members": [
     "dbt-full-refresh-to-incremental",
+    "forecast-deadline-breach-and-fix-top-contributor",
     "fix-runtime-growth-against-baseline",
     "change-table-layout-to-cut-scans",
     "dbt-refactor-output-identical",
@@ -15,7 +16,6 @@
     "upgrade-dbt-and-clear-deprecations",
     "upgrade-engine-keep-files-readable",
     "bounded-partition-backfill",
-    "fix-dbt-project-structure-violations",
-    "forecast-deadline-breach-and-fix-top-contributor"
+    "fix-dbt-project-structure-violations"
   ]
 }
