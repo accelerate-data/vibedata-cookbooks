@@ -96,6 +96,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
         "map-keys-to-business-objects-in-ontology",
@@ -155,7 +156,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 106,
+      "supported_or_proven_count": 107,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -213,6 +214,7 @@
         "fix-volume-anomaly-after-successful-load",
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
+        "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
         "recertify-governed-metrics-after-change",
@@ -237,7 +239,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 33,
+      "supported_or_proven_count": 34,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -374,6 +376,7 @@
         "life-sciences-enrollment",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
+        "make-control-tables-recoverable",
         "managed-connector-to-dlt",
         "manufacturing-oee-downtime",
         "manufacturing-production-order-flow",
@@ -466,7 +469,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 165,
+      "supported_or_proven_count": 166,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -910,6 +913,7 @@
         "life-sciences-enrollment",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
+        "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
         "manufacturing-oee-downtime",
@@ -1032,7 +1036,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 167,
+      "supported_or_proven_count": 168,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1290,6 +1294,7 @@
         "life-sciences-enrollment",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
+        "make-control-tables-recoverable",
         "managed-connector-to-dlt",
         "manufacturing-oee-downtime",
         "manufacturing-production-order-flow",
@@ -1383,7 +1388,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 167,
+      "supported_or_proven_count": 168,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1411,7 +1416,8 @@
         "motherduck-flight-scheduling",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "source-freshness-sla",
-        "recover-failed-incremental-batches"
+        "recover-failed-incremental-batches",
+        "make-control-tables-recoverable"
       ],
       "resolved_members": [
         "catch-silent-source-meaning-change",
@@ -1423,6 +1429,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "incident-postmortem-and-recurrence-check",
+        "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
@@ -1434,7 +1441,7 @@
         "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 19,
+      "supported_or_proven_count": 20,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -8040,6 +8047,73 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "List the tables and columns that steer the approved pipelines and who changes each, make each recoverable by the approved method, and prove off production that after a bad change the approved state comes back and the next runs skip nothing and load nothing twice, or name what cannot be recovered or shown. A person runs the production restore.",
+      "domain_objects": [
+        "control_table",
+        "incremental_cursor",
+        "source_list",
+        "mapping_rule",
+        "schedule_flag",
+        "saved_state",
+        "restore_procedure",
+        "pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "make-control-tables-recoverable",
+      "job_category": "maintain",
+      "path": "recipes/make-control-tables-recoverable/recipe.md",
+      "pitch": "Put a pipeline's watermarks, source lists and flags back after a bad change, and show the next runs skip and repeat nothing, or name what cannot be recovered.",
+      "qualifiers": [
+        "Needs the pipeline's code, read access to its control tables, and a non-production copy of its state and inputs.",
+        "Values lost before the first saved copy are recoverable only where another record of them exists.",
+        "Covers tables that steer a pipeline; backing up business data or a whole database is out of scope.",
+        "Moving one static legacy lookup into dbt belongs to legacy-reference-table-to-dbt-seed.",
+        "A cursor that passed API records during lost access belongs to restore-source-access-and-backfill-cursor-gap.",
+        "Restating figures after a business rule changed belongs to bounded-partition-backfill.",
+        "Stops at a pull request with a restore procedure; a person restores and reruns production.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "legacy-reference-table-to-dbt-seed",
+        "restore-source-access-and-backfill-cursor-gap",
+        "governed-spreadsheet-table",
+        "bounded-partition-backfill",
+        "fix-volume-anomaly-after-successful-load",
+        "incident-postmortem-and-recurrence-check"
+      ],
+      "sha256": "572463df31ea718acd60b9d3b20fdbb1e83327d7d2fd727cb5439df09712052f",
+      "title": "Make a pipeline's control and config tables recoverable, with a restore proven through the next run",
+      "trigger": [
+        "A small table that steers a pipeline, such as a watermark, source list, mapping rule or schedule flag, has no backup.",
+        "A bad update to a control table made a pipeline skip, repeat or misread records, and nobody could put the old values back.",
+        "People change a pipeline's configuration by hand in the database, and nothing keeps the values they replaced.",
+        "A review found that losing one control table would stop a pipeline or force a full reload."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ]
       }
     },
