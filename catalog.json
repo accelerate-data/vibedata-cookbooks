@@ -77,6 +77,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "governance-tag-driven-access-policies",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
@@ -126,6 +127,7 @@
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "retire-unread-models-sources-exposures",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "row-security-from-entitlement-table",
         "sas-data-step-to-dbt",
@@ -156,7 +158,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 107,
+      "supported_or_proven_count": 109,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -212,6 +214,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
         "make-control-tables-recoverable",
@@ -224,6 +227,7 @@
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "retire-unread-models-sources-exposures",
         "scheduled-runtime-health-review-to-issues",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
@@ -239,7 +243,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 34,
+      "supported_or_proven_count": 36,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -250,6 +254,7 @@
       "kind": "curated",
       "members": [
         "dbt-full-refresh-to-incremental",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "fix-runtime-growth-against-baseline",
         "change-table-layout-to-cut-scans",
         "dbt-refactor-output-identical",
@@ -260,7 +265,8 @@
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
         "bounded-partition-backfill",
-        "fix-dbt-project-structure-violations"
+        "fix-dbt-project-structure-violations",
+        "retire-unread-models-sources-exposures"
       ],
       "resolved_members": [
         "bounded-partition-backfill",
@@ -271,12 +277,14 @@
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-dbt-project-structure-violations",
         "fix-runtime-growth-against-baseline",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "incremental-dbt-model-with-contract",
+        "retire-unread-models-sources-exposures",
         "take-over-undocumented-pipeline",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
-      "supported_or_proven_count": 12,
+      "supported_or_proven_count": 14,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -352,6 +360,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -427,6 +436,7 @@
         "retail-sell-through-stockout",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "retire-unread-models-sources-exposures",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -469,7 +479,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 166,
+      "supported_or_proven_count": 168,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -889,6 +899,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -969,6 +980,7 @@
         "retail-sell-through-stockout",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "retire-unread-models-sources-exposures",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1036,7 +1048,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 168,
+      "supported_or_proven_count": 170,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1270,6 +1282,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
         "healthcare-claims-remittance",
@@ -1347,6 +1360,7 @@
         "retail-sell-through-stockout",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
+        "retire-unread-models-sources-exposures",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1388,7 +1402,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 168,
+      "supported_or_proven_count": 170,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1399,6 +1413,7 @@
       "kind": "problem-area",
       "members": [
         "readiness-gated-orchestration",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
@@ -1428,6 +1443,7 @@
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
+        "forecast-deadline-breach-and-fix-top-contributor",
         "incident-postmortem-and-recurrence-check",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
@@ -1441,7 +1457,7 @@
         "triage-failing-dbt-test",
         "validation-procedure-to-dbt-tests"
       ],
-      "supported_or_proven_count": 20,
+      "supported_or_proven_count": 21,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -6347,6 +6363,75 @@
           "fabric_warehouse",
           "redshift",
           "databricks"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "From recorded run and step times, project, where the trend is proven, when a pipeline's finish or output age will cross its approved deadline, find what drives the slip, a step's growth on the path that sets the finish, a later start or older data, fix it in a non-production run and re-project, escalate it, or leave it as approved, stopping at a pull request, an escalation or the forecast.",
+      "domain_objects": [
+        "job_run",
+        "dbt_model",
+        "deadline_breach_forecast",
+        "critical_path_step",
+        "source_freshness_sla",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "forecast-deadline-breach-and-fix-top-contributor",
+      "job_category": "maintain",
+      "path": "recipes/forecast-deadline-breach-and-fix-top-contributor/recipe.md",
+      "pitch": "See when a pipeline will miss its deadline, then fix the step behind the slip and re-project the finish, or escalate it with evidence.",
+      "qualifiers": [
+        "Needs each run's and each step's start and finish times as landed tables; keeping that run history is separate.",
+        "Needs each step's dependencies, from the run records or the project, to find the path that sets each finish.",
+        "An output-age deadline needs each run's data as-of time; without one, that deadline is judged unknown.",
+        "Stops at a fix pull request proven off production, an escalation or the forecast; it sets up no recurring alert.",
+        "Declaring freshness limits and the gates that enforce them belongs to source-freshness-sla.",
+        "A run that already failed belongs to fix-failed-dbt-run; moving schedules or adding capacity is outside this Recipe.",
+        "Converting a model to incremental as its own goal belongs to dbt-full-refresh-to-incremental.",
+        "Fixing a model that slowed against its own baseline, with no deadline at stake, is a separate outcome.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "source-freshness-sla",
+        "fix-failed-dbt-run",
+        "dbt-full-refresh-to-incremental",
+        "readiness-gated-orchestration"
+      ],
+      "sha256": "38686d9751bd1c875faa65a3c9a13c3d51063266c174eafa977a4b88741ae558",
+      "title": "Forecast when a pipeline will miss its deadline, then fix the step driving the slip and re-project, or escalate it",
+      "trigger": [
+        "Nothing has failed, but a pipeline finishes a little later every night and is creeping toward the time its outputs must be ready.",
+        "A freshness deadline is still being met, but the margin shrinks run by run and nobody can say when it will be missed or which step is to blame.",
+        "Someone must decide what to fix first before a deadline is missed, with a forecast and evidence rather than a guess."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ],
         "tools": [
           "dbt"
@@ -11867,6 +11952,79 @@
         "Someone has to say the old version is safe to remove, and nobody can show that every reader has left it.",
         "The old version is still built, granted, scheduled and tested, and readers cannot tell which version to trust.",
         "A removal that breaks a forgotten reader would show up as a wrong or missing number in a report, not as a failed build."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "List every in-scope model, snapshot, source and exposure with the readers found in the code and in usage evidence, retire from the project those the approved rules show nothing reads, keep the rest with a reason, prove what remains builds and the compared outputs return the same rows in the approved scope, and show the way back; deployed tables are not dropped.",
+      "domain_objects": [
+        "dbt_model",
+        "dbt_snapshot",
+        "source_table",
+        "exposure",
+        "usage_log",
+        "reference_inventory",
+        "approved_baseline",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "profiling-source-data",
+          "evaluating-dbt-project",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "retire-unread-models-sources-exposures",
+      "job_category": "maintain",
+      "path": "recipes/retire-unread-models-sources-exposures/recipe.md",
+      "pitch": "Remove the dbt models, sources and exposures nothing in the searched scope reads, with evidence for each and proof that the compared outputs are unchanged.",
+      "qualifiers": [
+        "Needs a dbt project that builds today, and usage evidence as landed tables or query history the Intent can read.",
+        "Gaps in usage evidence leave readers unseen; objects stay unproven unless a named person accepts the gap.",
+        "A platform's own query history may be shorter than the window; longer windows need history landed over time.",
+        "Code only; dropping deployed tables, revoking grants and changing loaders or schedules stay with a person.",
+        "Measures in a semantic model belong to prune-unused-measures-from-semantic-model.",
+        "An old version with a replacement belongs to retire-superseded-contract-version.",
+        "Legacy database objects outside dbt belong to inventory-legacy-database-over-mcp.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "prune-unused-measures-from-semantic-model",
+        "retire-superseded-contract-version",
+        "assess-consumer-impact-before-relation-change",
+        "inventory-legacy-database-over-mcp",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "e14ba06fca021ac00fef659562ff373d006c306f600ec9d9d84065323c72c36f",
+      "title": "Retire the dbt models, sources and exposures nothing reads, with evidence for each and compared outputs unchanged",
+      "trigger": [
+        "A dbt project has collected models and sources for years, nobody can say which ones anything still reads, and nobody dares delete them.",
+        "The nightly build keeps building and testing tables whose reports or owners have gone.",
+        "An exposure still names a dashboard nobody has opened, and it is keeping its models alive.",
+        "Someone proposes deleting old models and has to show that no report, script, extract or analyst still reads them."
       ],
       "works_with": {
         "platforms": [
