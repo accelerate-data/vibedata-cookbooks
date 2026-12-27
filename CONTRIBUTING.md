@@ -13,7 +13,7 @@ A candidate is a **Recipe** when it is one recognizable engineering requirement 
 - **Title:** the literal deliverable, the thing the engineer ends up with, not a slogan.
 - **Trigger:** one or more situations, written separately from the title, in which an engineer would reach for the Recipe.
 - **Description and pitch:** the bounded outcome in one line, and an optional one-sentence pitch for hero cards.
-- **Prompt:** the paste-and-adapt task. Values the engineer adapts are `<lower_snake_case>` placeholders. Never ask for context Vibedata already knows, such as the platform, the repository or the Domain.
+- **Prompt:** the outcome the agent must deliver. The website supplies a separate short instruction that names the Recipe to read. Values the engineer adapts are `<lower_snake_case>` placeholders. Never ask for context Vibedata already knows, such as the platform, the repository or the Domain.
 - **Agent guidance:** instructions, composed skills, genuinely open questions and guardrails. The agent reads it; the invocation surface does not show it as the prompt.
 
 ## Evidence for a Recipe
@@ -116,6 +116,8 @@ Nothing may escape its section: no HTML tags or comments, no HTML entities, no c
 A Collection in `collections/<id>.json` is a discovery view over Recipes: a `members` list of existing Recipe ids, a `selector` over Recipe metadata, or both. `schema/collection.schema.json` holds the rules.
 
 Every `function` value a Recipe uses needs a `kind: function` Collection whose selector names it, and a Recipe id that starts with `finance-`, `people-`, `revops-`, `ops-` or `service-` must carry the matching function (`finance`, `people`, `revops`, `supply-chain-ops`, `service`). `build_catalog.py --validate` fails otherwise. Every Recipe must carry at least one `function`, because the website's domain row lists Recipes by function. Use `cross-functional` (shown as Any domain) when no single business function consumes the outcome; a Recipe that serves two functions lists both. A function Collection shows on the website once it holds three supported or proven Recipes.
+
+How consumers show Recipes and Collections: use `works_with.platforms` for discovery and compatibility only. Show a `planned` Recipe as planned, and do not offer **Use Recipe** for it. The website publishes a function Collection when it holds at least three `supported` or `proven` Recipes, and any other Collection when it holds at least one.
 
 ## Branches
 
