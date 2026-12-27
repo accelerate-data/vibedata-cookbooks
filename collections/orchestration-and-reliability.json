@@ -9,6 +9,7 @@
     "fix-runtime-growth-against-baseline",
     "fix-stale-data-at-its-source-stage",
     "triage-failing-dbt-test",
+    "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
