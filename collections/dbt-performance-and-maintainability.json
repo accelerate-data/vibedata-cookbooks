@@ -16,6 +16,7 @@
     "upgrade-dbt-and-clear-deprecations",
     "upgrade-engine-keep-files-readable",
     "bounded-partition-backfill",
-    "fix-dbt-project-structure-violations"
+    "fix-dbt-project-structure-violations",
+    "retire-unread-models-sources-exposures"
   ]
 }
