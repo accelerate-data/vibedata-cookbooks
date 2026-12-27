@@ -6,6 +6,7 @@
   "members": [
     "dbt-full-refresh-to-incremental",
     "fix-runtime-growth-against-baseline",
+    "change-table-layout-to-cut-scans",
     "dbt-refactor-output-identical",
     "take-over-undocumented-pipeline",
     "cross-platform-dbt-macro",
