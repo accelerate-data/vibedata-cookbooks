@@ -20,6 +20,7 @@
     "make-fabric-loads-visible-to-sql-and-bi",
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
-    "source-freshness-sla"
+    "source-freshness-sla",
+    "recover-failed-incremental-batches"
   ]
 }
