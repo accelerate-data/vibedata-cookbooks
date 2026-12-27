@@ -22,6 +22,7 @@
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla",
-    "recover-failed-incremental-batches"
+    "recover-failed-incremental-batches",
+    "make-control-tables-recoverable"
   ]
 }
