@@ -7,16 +7,20 @@
     "readiness-gated-orchestration",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
-    "recover-failed-incremental-batches",
+    "fix-stale-data-at-its-source-stage",
     "triage-failing-dbt-test",
+    "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
+    "split-build-into-criticality-tiers",
     "validation-procedure-to-dbt-tests",
     "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
+    "make-fabric-loads-visible-to-sql-and-bi",
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
-    "source-freshness-sla"
+    "source-freshness-sla",
+    "recover-failed-incremental-batches"
   ]
 }
