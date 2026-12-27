@@ -6,10 +6,15 @@
   "members": [
     "dbt-full-refresh-to-incremental",
     "fix-runtime-growth-against-baseline",
+    "change-table-layout-to-cut-scans",
     "dbt-refactor-output-identical",
+    "take-over-undocumented-pipeline",
     "cross-platform-dbt-macro",
+    "fill-missing-owners-and-fix-stale-descriptions",
     "incremental-dbt-model-with-contract",
     "upgrade-dbt-and-clear-deprecations",
-    "bounded-partition-backfill"
+    "upgrade-engine-keep-files-readable",
+    "bounded-partition-backfill",
+    "fix-dbt-project-structure-violations"
   ]
 }
