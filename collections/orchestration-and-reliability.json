@@ -5,18 +5,26 @@
   "description": "Recipes for scheduling, gating and monitoring pipelines so runs start when their inputs are ready and failures are visible.",
   "members": [
     "readiness-gated-orchestration",
+    "forecast-deadline-breach-and-fix-top-contributor",
+    "scheduled-runtime-health-review-to-issues",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
+    "fix-stale-data-at-its-source-stage",
     "triage-failing-dbt-test",
     "cut-alert-noise-and-give-every-check-an-owner",
+    "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
     "retime-colliding-scheduled-jobs",
+    "split-build-into-criticality-tiers",
     "validation-procedure-to-dbt-tests",
     "incident-postmortem-and-recurrence-check",
     "fabric-data-pipeline-as-code",
+    "make-fabric-loads-visible-to-sql-and-bi",
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
-    "source-freshness-sla"
+    "source-freshness-sla",
+    "recover-failed-incremental-batches",
+    "make-control-tables-recoverable"
   ]
 }

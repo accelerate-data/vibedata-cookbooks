@@ -6,6 +6,7 @@
   "members": [
     "audit-semantic-model-against-sql-and-warehouse",
     "bi-calculations-to-governed-metrics",
+    "explain-and-fix-changed-past-metric-value",
     "fabric-direct-lake-semantic-model",
     "governed-metrics-in-semantic-model",
     "keep-semantic-model-in-step-with-mart",
