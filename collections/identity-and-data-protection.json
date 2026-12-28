@@ -4,6 +4,7 @@
   "kind": "problem-area",
   "description": "Recipes for matching and standardising identities, for classifying, masking and erasing personal data, and for controlling, reviewing and gating who can access data.",
   "members": [
+    "access-drift-reconciliation",
     "access-regression-gate",
     "access-review-pack",
     "column-and-object-security-by-audience",
