@@ -10,6 +10,9 @@ pitch: Trace a user's wrong or missing rows to the rule or record behind them, t
 job_category: fix
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
