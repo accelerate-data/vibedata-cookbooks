@@ -11,6 +11,9 @@ pitch: One stock ledger per distributor and product that foots to the unit, a ma
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
   - revops

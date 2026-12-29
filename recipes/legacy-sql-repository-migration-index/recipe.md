@@ -10,6 +10,9 @@ pitch: Know what a legacy SQL repository holds and what depends on what, with ev
 job_category: re-engineer
 area: re-engineering
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

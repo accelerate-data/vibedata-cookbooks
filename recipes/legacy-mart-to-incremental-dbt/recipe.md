@@ -10,6 +10,9 @@ pitch: Move a whole legacy mart to dbt that updates what each delivery changes, 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

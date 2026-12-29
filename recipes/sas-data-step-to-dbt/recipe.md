@@ -10,6 +10,9 @@ pitch: Retire a SAS batch job by rebuilding it in dbt and proving the models ret
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

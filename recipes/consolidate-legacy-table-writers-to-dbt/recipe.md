@@ -10,6 +10,9 @@ pitch: Replace the routines that write one table with one incremental dbt model,
 job_category: re-engineer
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

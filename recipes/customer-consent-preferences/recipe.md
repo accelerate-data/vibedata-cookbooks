@@ -10,6 +10,9 @@ pitch: One auditable answer to whether a customer may be contacted, with the dec
 job_category: build
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

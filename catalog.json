@@ -1,6 +1,21 @@
 {
   "collections": [
     {
+      "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure and apply approved changes.",
+      "id": "cloud-and-platform-upkeep",
+      "kind": "curated",
+      "members": [
+        "keep-workloads-inside-capacity-budget"
+      ],
+      "resolved_members": [
+        "keep-workloads-inside-capacity-budget"
+      ],
+      "supported_or_proven_count": 0,
+      "title": "Cloud and platform upkeep",
+      "website_publication_threshold": 1,
+      "website_visible": false
+    },
+    {
       "description": "Recipes for consumer packaged goods data engineering, including trade-promotion lift, gross-to-net revenue and distributor sell-in, sell-out and channel stock.",
       "id": "cpg-data-engineering",
       "kind": "industry",
@@ -90,6 +105,7 @@
         "incremental-dbt-model-with-contract",
         "inventory-legacy-database-over-mcp",
         "keep-semantic-model-in-step-with-mart",
+        "keep-workloads-inside-capacity-budget",
         "late-arriving-fact-keys-to-dbt",
         "legacy-mart-to-incremental-dbt",
         "legacy-periodic-snapshot-to-dbt",
@@ -217,6 +233,7 @@
         "forecast-deadline-breach-and-fix-top-contributor",
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
+        "keep-workloads-inside-capacity-budget",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
@@ -915,6 +932,7 @@
         "inventory-lot-traceability",
         "inventory-valuation-cogs",
         "keep-semantic-model-in-step-with-mart",
+        "keep-workloads-inside-capacity-budget",
         "late-arriving-fact-keys-to-dbt",
         "legacy-mart-to-incremental-dbt",
         "legacy-periodic-snapshot-to-dbt",
@@ -1688,6 +1706,7 @@
       ],
       "id": "access-regression-gate",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/access-regression-gate/recipe.md",
       "pitch": "Fail a change that changes what a role can see without approval, before a reviewer has to spot it.",
       "qualifiers": [
@@ -1707,7 +1726,10 @@
         "pii-classification-and-masking",
         "prove-dbt-change-safe"
       ],
-      "sha256": "540953420240f68bfdb9b80ccff680b925b0861ff5dea8515d00dacb65d958f5",
+      "sha256": "d96f1cc6867a481d74041bafe837cfc8e7c7def268008abb94b15efd001380e1",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Gate each change on what every test role can see, failing it when what a role reads moves without approval",
       "trigger": [
         "A rebuild, rename or new join could drop a row-security policy or widen a role's view while every existing test still passes.",
@@ -1750,6 +1772,7 @@
       ],
       "id": "access-review-pack",
       "job_category": "prove",
+      "output": "action",
       "path": "recipes/access-review-pack/recipe.md",
       "pitch": "Show reviewers who can see which rows and columns, why, and who gets past row security, in a pack they can sign.",
       "qualifiers": [
@@ -1766,7 +1789,10 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "115e130ffd532cc868df0f8b17bb1739e16242c5f91ffde97c03cee022ac505c",
+      "sha256": "be441b6558b4f24f0a457db2b5869404454cb0f7a5af17a85a2148a283a14915",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Produce a signable pack of who sees which rows and columns, who gets past row security and what is undeclared",
       "trigger": [
         "Auditors ask the data team to recertify who can see which rows and columns of each data product, and to sign it off.",
@@ -1815,6 +1841,7 @@
       ],
       "id": "accumulating-snapshot-procedure-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/accumulating-snapshot-procedure-to-dbt/recipe.md",
       "pitch": "Retire a hand-rolled milestone-filling load by proving dbt keeps every process row and milestone date after each run.",
       "qualifiers": [
@@ -1830,7 +1857,10 @@
         "batched-loop-procedure-to-set-based-dbt",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "09477b70ae7175b5312996fa174d4bc3684f5efa5fc4b3e4e6ae02cb37f9621e",
+      "sha256": "3c41227d2d1ac6da512a15f8f569a223c489ad06508081042b08b0332260b77f",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a legacy accumulating snapshot load into dbt and prove milestone parity",
       "trigger": [
         "A fact table holds one row per order, claim or case, filled in place as each milestone date arrives, by a procedure nobody wants to maintain.",
@@ -1878,6 +1908,7 @@
       ],
       "id": "add-contracts-to-uncontracted-published-relations",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/add-contracts-to-uncontracted-published-relations/recipe.md",
       "pitch": "Keep contract coverage current as a project grows, with open business questions queued for their owners instead of guessed.",
       "qualifiers": [
@@ -1894,7 +1925,10 @@
         "versioned-data-contract-cutover",
         "publish-boundary-contracts-on-re-engineered-gold"
       ],
-      "sha256": "ae93b65d0ea3eab2927ff18bbe0a7639893c34e659b0b2436a8239f80cb2743a",
+      "sha256": "9b48be65b8006d83fa7ae0ab614d3a649ffe7ad834237d04518ac947d5c67f8b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Add data contracts to published relations that have none, with open business questions queued for their owners",
       "trigger": [
         "New relations keep being published, some have a contract, and nobody can say which published relations have none.",
@@ -1949,6 +1983,7 @@
       ],
       "id": "adf-mapping-data-flow-to-dlt-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/adf-mapping-data-flow-to-dlt-dbt/recipe.md",
       "pitch": "Rebuild an ADF mapping data flow as dlt and dbt code and prove sink by sink that it returns what the flow wrote.",
       "qualifiers": [
@@ -1966,7 +2001,10 @@
         "stored-procedure-to-dbt",
         "managed-connector-to-dlt"
       ],
-      "sha256": "e3a8518e6cef4dd33e5e96f3ac109f06ffea9b407ff0a81c991d9482a60c9951",
+      "sha256": "7ecbe6ef42d54d06aa86d93b447361daa23e138128dd5ca88c63d139f71852f7",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert an ADF mapping data flow into dlt and dbt and prove parity",
       "trigger": [
         "Order or customer reporting still comes from an Azure Data Factory mapping data flow whose logic lives only on the ADF canvas, with no tests or review.",
@@ -2014,6 +2052,7 @@
       ],
       "id": "adopt-boundary-data-contracts-on-existing-dbt-repo",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/adopt-boundary-data-contracts-on-existing-dbt-repo/recipe.md",
       "pitch": "Give every published and landed relation in the approved scope a stated promise, with open questions queued and a gate that flags a contract changing silently.",
       "qualifiers": [
@@ -2026,7 +2065,10 @@
         "incremental-dbt-model-with-contract",
         "consolidate-duplicate-source-extracts"
       ],
-      "sha256": "b61fc785fc99a0c003192579a3740c1d199ecc919b8b60449c1225fcba1740b3",
+      "sha256": "45e8d43c0b36f7ccb407df0dfcc01e5274c017bf4653419bcd7318d6912f21d1",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Adopt boundary data contracts on an existing dbt repo with a review queue and a CI diff gate",
       "trigger": [
         "A dbt repo publishes relations to readers, and loader landings feed them, but nothing states each relation's grain, nulls, allowed values or links to other relations.",
@@ -2067,6 +2109,7 @@
       ],
       "id": "ai-pull-request-review-single-approval",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/ai-pull-request-review-single-approval/recipe.md",
       "pitch": "Review each in-scope pull request against your own guide and let a clean change merge on one automatic approval.",
       "qualifiers": [
@@ -2079,7 +2122,10 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "8461b21348d62fcf15be884ff54d1c119992e5b8eefd36692131d9c050f458ed",
+      "sha256": "89fc9ddb7699a6fc6c42c1b672d635b9d76fa571e4da300d72796fceb4ab0869",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Add an AI pull-request review to CI that can approve clean changes as the single required approval",
       "trigger": [
         "Pull requests in a Domain repository wait on a second human reviewer even when the change is routine.",
@@ -2129,6 +2175,7 @@
       ],
       "id": "api-to-bronze-incremental-contract",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/api-to-bronze-incremental-contract/recipe.md",
       "pitch": "Land an API into bronze incrementally, with a schema contract for changed fields and an account of every record it can see.",
       "qualifiers": [
@@ -2142,7 +2189,10 @@
       "related": [
         "managed-connector-to-dlt"
       ],
-      "sha256": "55ac96856c4927d34a6678078efd66563d8fda94be05865dae5ca594c5e977d2",
+      "sha256": "19cfbed817fc2815fbbe480536ae0b16ac1150e15ccead3d3944081aabd9e3a2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Land a SaaS or REST API into bronze with an incremental cursor and a schema contract",
       "trigger": [
         "An API source has to load into bronze incrementally instead of reloading everything on every run.",
@@ -2185,6 +2235,7 @@
       ],
       "id": "assess-consumer-impact-before-relation-change",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/assess-consumer-impact-before-relation-change/recipe.md",
       "pitch": "Know which readers in the project a change to a published relation reaches, how it breaks them and the safe path, before it is made.",
       "qualifiers": [
@@ -2199,7 +2250,10 @@
         "prove-dbt-change-safe",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "sha256": "05a778b28c94ccd86a937215eef596d5cab11901cf57bbb3da6e813457a1bb6c",
+      "sha256": "482a8d43f5e7156cdd0a3bc195797062feb6a00a84768be98e3a8d476efa47e8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Classify a change to a published relation or metric as breaking or not, with who it reaches and the safe path",
       "trigger": [
         "Someone proposes to change the grain, meaning, name or shape of a published relation or governed metric and nobody has listed who reads it.",
@@ -2244,6 +2298,7 @@
       ],
       "id": "assess-synapse-ssis-for-fabric",
       "job_category": "cross-platform",
+      "output": "action",
       "path": "recipes/assess-synapse-ssis-for-fabric/recipe.md",
       "pitch": "Find out what a Synapse or SSIS estate would take to rebuild on Fabric, what blocks it and whether to go, before anyone converts a line.",
       "qualifiers": [
@@ -2258,7 +2313,10 @@
         "stored-procedure-to-dbt",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "561e4b74aa9565b2647bcc2aa8bee7d5d75e67605d7bfeb38980a94543d1fc67",
+      "sha256": "09ebc38a67ca9e28ce9477c8008f399fecb9d2dad820bd9a2f6674f1b598edfb",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Assess a Synapse dedicated pool or SSIS estate for a Fabric rebuild and recommend whether to go",
       "trigger": [
         "A Synapse dedicated SQL pool or a set of SSIS packages is due to move to Fabric, and nobody can say what is in it, what each piece would take or what stops it.",
@@ -2307,6 +2365,7 @@
       ],
       "id": "audit-semantic-model-against-sql-and-warehouse",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/audit-semantic-model-against-sql-and-warehouse/recipe.md",
       "pitch": "Find where a semantic model no longer matches its marts, warehouse and contracts, fix what the evidence settles, and put the rest to the owner.",
       "qualifiers": [
@@ -2326,7 +2385,10 @@
         "versioned-data-contract-cutover",
         "explain-report-number-differences"
       ],
-      "sha256": "08811d060eb7fb2f265657c7d729d863eb3f1272f59424084d28da2f251caa7a",
+      "sha256": "a098b59cfc58c5a478fb9df32d9f09d3b3885177399b7f6f5769af565cd14de3",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Audit a semantic model against its SQL and warehouse, fix the drift the evidence settles, and report the rest",
       "trigger": [
         "A semantic model was written once, the marts behind it have moved on, and nobody can say which declared fields, bindings, metric definitions and contracts still match.",
@@ -2378,6 +2440,7 @@
         "banking"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/banking-aml-features/recipe.md",
       "pitch": "One reproducible feature row per account and day under a stated time basis, with every transaction counted or explained.",
       "qualifiers": [
@@ -2398,7 +2461,10 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "e536c96137a410f580165c924a745f9a625e7f2f26ee4ad4ae22b7ed024f247c",
+      "sha256": "a48023a9a9dc775d4728933144056bfb156db79c1c98dadf0a8c31931bf717fe",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build AML monitoring features at account-day grain",
       "trigger": [
         "A transaction-monitoring model is fed hand-built features nobody can reproduce, so two runs on the same data disagree.",
@@ -2452,6 +2518,7 @@
         "banking"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/banking-delinquency-vintages/recipe.md",
       "pitch": "Month-end buckets, roll rates and vintage curves for a term-loan book that add up, keep currencies apart by default and never invent a cure.",
       "qualifiers": [
@@ -2466,7 +2533,10 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "060cff3634a14191625b4f8778d4e96202e069ca7d02f1d9a77e50707c8ae2e5",
+      "sha256": "101d6895e205c07e2fc711e75999569a060b74995ee3c87404dbc823acae436e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build loan delinquency roll rates and vintage curves from loan, schedule, payment and event records",
       "trigger": [
         "Credit risk reads delinquency off a servicer status field that each system refreshes on its own day, so bucket counts and roll rates differ from report to report.",
@@ -2512,6 +2582,7 @@
       ],
       "id": "batch-cdc-current-state",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/batch-cdc-current-state/recipe.md",
       "pitch": "Rebuild current state from exported change events by source position, with every gap and unusable event listed and affected tables blocked as approved.",
       "qualifiers": [
@@ -2529,7 +2600,10 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "a25f887bb6273ee1744c56d4a8557ba016966044e03c89b513a343166146550c",
+      "sha256": "385ce8891d46f28ed0bedbb979d9bedc611b419b20ac6f6ff327b273ba878c95",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build current-state tables from exported database change events",
       "trigger": [
         "A batch export of database change events is available and the current state of its tables has to be rebuilt without reading the source database again.",
@@ -2581,6 +2655,7 @@
       ],
       "id": "batched-loop-procedure-to-set-based-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/batched-loop-procedure-to-set-based-dbt/recipe.md",
       "pitch": "Drop the loop from a legacy load and prove one set-based model leaves the same rows, or the differences you approve, including after a failed page and a rerun.",
       "qualifiers": [
@@ -2604,7 +2679,10 @@
         "plan-legacy-procedure-package-intents",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "d74eb5509f2d1d5dfe93627cee08800bdfc8d57e8e9f1f32aeecbf52ee4f6a6d",
+      "sha256": "9bd04730f079ab71d66ecedc3c3d41e0a740351829d4b2bdec234a6f7aa3e091",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Replace a batched row-loop procedure with one set-based dbt model and prove parity",
       "trigger": [
         "A nightly or historical load is a procedure that pages through its rows in a loop, with a batch size, a size threshold or a commit after every page, and nobody trusts replacing it.",
@@ -2654,6 +2732,7 @@
       ],
       "id": "bi-calculations-to-governed-metrics",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/bi-calculations-to-governed-metrics/recipe.md",
       "pitch": "Move report-local measures into governed metrics, prove each queryable number in every filter context, and list what cannot move.",
       "qualifiers": [
@@ -2673,7 +2752,10 @@
         "metric-population-and-rollups",
         "file-drop-to-bronze"
       ],
-      "sha256": "d19cfa19ca4fb944718d081531e8031390f5a2c8e64a30656ab0c444e00d6968",
+      "sha256": "aeb65cd2819e9d759a1e92b5dd565482c562f2387bbf93fec03a054aa8a6a344",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Rebuild selected BI calculations as governed metrics in the canonical semantic model",
       "trigger": [
         "Key numbers live as measures inside BI reports, so each report page defines the same number its own way and nobody can review it.",
@@ -2722,6 +2804,7 @@
       ],
       "id": "bitemporal-business-history",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/bitemporal-business-history/recipe.md",
       "pitch": "Answer what applied on a date and what we knew at a cutoff, from one preserved version ledger.",
       "qualifiers": [
@@ -2735,7 +2818,10 @@
         "scd-procedure-to-dbt-snapshot",
         "effective-dated-business-rules"
       ],
-      "sha256": "bced30df54c884a3231963d4a2ba65b6436f1fc374747762b1c86f6dff2e2572",
+      "sha256": "328b022fd0d3ef39c8eb86d133e53e6468dc04cbce082e1091e29e535c948ae4",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Preserve business-effective history and what was known at each reporting cutoff",
       "trigger": [
         "A backdated correction must change today's reading of the past, yet a report issued earlier has to stay reproducible as it was published.",
@@ -2782,6 +2868,7 @@
       ],
       "id": "bounded-partition-backfill",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/bounded-partition-backfill/recipe.md",
       "pitch": "Restate one date range after a logic change, and prove nothing else moved because of it.",
       "qualifiers": [
@@ -2794,7 +2881,10 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "ae46f5ac4db8e9951d456ab85b05c8caa0811fde2055586172c38928a1e57fe3",
+      "sha256": "7275dd74ac81fb6858cbbf9bc8646f87f286f0fb7d70ecec8a417b88cdcec7fa",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Backfill a bounded date range after a logic change without a full refresh",
       "trigger": [
         "A business rule in an incremental model was corrected, and only a known date range of published history should be restated.",
@@ -2840,10 +2930,14 @@
       ],
       "id": "business-event-fact",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/business-event-fact/recipe.md",
       "pitch": "Count business events with a defensible identity rule and an audit trail for every source row.",
       "readiness": "supported",
-      "sha256": "fec147adabf88e1bcc6ddaf732cc27e4f77997004d39ae18aef4aef08b53c6c4",
+      "sha256": "bab4d707402930fb3dfb7d38d78379add6a9cdb1ab0435c7a316197abb2e8b7d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a business-event fact with auditable duplicate handling",
       "trigger": [
         "Transaction feeds overlap, and source deliveries may be counted as separate business events.",
@@ -2893,6 +2987,7 @@
       ],
       "id": "catch-silent-source-meaning-change",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/catch-silent-source-meaning-change/recipe.md",
       "pitch": "Catch a source column whose unit or meaning changed while it passed validation, fix its handling and restate the figures in scope.",
       "qualifiers": [
@@ -2913,7 +3008,10 @@
         "source-freshness-sla",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "fe87fc533f91c22c47e3ef1a5cf6aa76b9fd4056e62181fc42a654b009f28183",
+      "sha256": "0355d148fb26c3577a87c7eb054e6074c8827c5fd9b40cab4d77df71fde7f9e4",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Catch a source column whose unit or meaning changed while tests pass, fix its handling and restate the figures in scope",
       "trigger": [
         "A published figure moved sharply, or someone doubts it, and no run failed and every test on the source and the models still passes.",
@@ -2963,6 +3061,7 @@
       ],
       "id": "catch-up-missing-or-late-file-drop",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/catch-up-missing-or-late-file-drop/recipe.md",
       "pitch": "Unless released, stop reports publishing a missing or incomplete period, raise the gap, and catch up late files with proof nothing was skipped or doubled.",
       "qualifiers": [
@@ -2986,7 +3085,10 @@
         "late-arriving-fact-keys-to-dbt",
         "fix-dlt-load-after-source-change"
       ],
-      "sha256": "3593703b56788a9dd5c3b6fa6641a5134e043761a04be1d185c9bf4e28612ac7",
+      "sha256": "24f289e883ae652d4563be750ff82f9091298715f8b22ac4b12bd377e54518f4",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Hold file-drop reports while a delivery is missing or incomplete, then catch up with exactly-once proof",
       "trigger": [
         "An expected file in a recurring drop never arrived, and reports built on the drop published the period anyway, partial or empty, with nothing to show it was incomplete.",
@@ -3031,6 +3133,7 @@
       ],
       "id": "change-table-layout-to-cut-scans",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/change-table-layout-to-cut-scans/recipe.md",
       "pitch": "Store a table to match how it is queried, and show what every named query scans and takes before and after, with the same results.",
       "qualifiers": [
@@ -3050,7 +3153,10 @@
         "prove-dbt-change-safe",
         "cost-attribution-by-model-job"
       ],
-      "sha256": "061eaf543b55f0896160323f0550255bf182858e2d7f2b9bc7e6a1dad7f209d7",
+      "sha256": "5ebb3e868d09a57dcae3e85425d3b8099a61a62f89b8bd172857428dae6501e1",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Change how a table is stored so its named queries scan less, results unchanged, or show that no layout earns it",
       "trigger": [
         "The queries people run most against a table read nearly all of it to return a small part.",
@@ -3099,6 +3205,7 @@
       ],
       "id": "close-check-coverage-gaps-and-prune-stale-checks",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/close-check-coverage-gaps-and-prune-stale-checks/recipe.md",
       "pitch": "Know what your dbt checks cover, close the gaps that matter with checks proven to catch bad data, and remove the ones shown to be redundant, dead or outdated.",
       "qualifiers": [
@@ -3121,7 +3228,10 @@
         "fix-volume-anomaly-after-successful-load",
         "prove-dbt-change-safe"
       ],
-      "sha256": "95a777f4dea4274d836bd65a1889abe61f6a5a04597aa9b4a3da63da6328d0f7",
+      "sha256": "84a94a462c4e6bb6d5f988e3bfadbe03a4a76a6a1027d284d06aea9a95e7b31c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Close test and monitor coverage gaps across a dbt project, and prune the checks that no longer apply",
       "trigger": [
         "The project grew faster than its checks, and nobody can say which published tables, keys or money columns nothing checks.",
@@ -3168,6 +3278,7 @@
       ],
       "id": "column-and-object-security-by-audience",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/column-and-object-security-by-audience/recipe.md",
       "pitch": "Decide per audience what is visible, masked or hidden, write the access policy as code and, where applying is approved, show what each reads.",
       "qualifiers": [
@@ -3184,7 +3295,10 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "b04ded915bc5fc8563e36eb5aa80f39d24df0e930c91a37c2c9225ba65bf3065",
+      "sha256": "16992a64abdd333df6f8fb8680a01a515d2577d8086a08d888754e0d11cb55cd",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Set columns and objects clear, masked or hidden per audience, write the policy and, where applied, show what each reads",
       "trigger": [
         "Some audiences must not see some columns or whole tables at all, and others may see a changed form of them.",
@@ -3227,6 +3341,7 @@
       ],
       "id": "consolidate-duplicate-source-extracts",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/consolidate-duplicate-source-extracts/recipe.md",
       "pitch": "Consolidate overlapping extracts into one shared feed and per-team projections that match each baseline, with reads counted and cutover planned.",
       "qualifiers": [
@@ -3249,7 +3364,10 @@
         "cross-platform-live-reconciliation",
         "batch-cdc-current-state"
       ],
-      "sha256": "354cb35fc46ddccc83b855ab7f942eafba9df51572f8bc5939bf1950c5a72f9a",
+      "sha256": "3702c3bd8b91e3213a2dc7163fa7e1416757fa6e528e459388c63ab4b169887e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Consolidate overlapping extracts of one source table into a shared feed and per-team projections",
       "trigger": [
         "Several downstream teams each pull their own extract of the same source table, each with its own filter, cursor, delete handling and cutoff, so the source is read repeatedly.",
@@ -3299,6 +3417,7 @@
       ],
       "id": "consolidate-legacy-table-writers-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/consolidate-legacy-table-writers-to-dbt/recipe.md",
       "pitch": "Replace the routines that write one table with one incremental dbt model, proven against the approved legacy logic for each load mode.",
       "qualifiers": [
@@ -3319,7 +3438,10 @@
         "scd-procedure-to-dbt-snapshot",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "34c7961f073d8a374c344045caf813a112032dda1cf601fe87a6f1a9948a42ed",
+      "sha256": "dd22ca367420abd5719f117f4cdfb221e71012f59fba3a9abb7e4c0886cd8248",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Consolidate a table's legacy writers into one incremental dbt model and prove parity per load mode",
       "trigger": [
         "One legacy table is written by more than one stored procedure or job, and the team wants one dbt model to replace them all.",
@@ -3373,6 +3495,7 @@
       ],
       "id": "cost-attribution-by-model-job",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/cost-attribution-by-model-job/recipe.md",
       "pitch": "Show which models and job runs drive the warehouse bill, with idle and untied cost visible and each interval closing to its bill as approved.",
       "qualifiers": [
@@ -3389,7 +3512,10 @@
         "file-drop-to-bronze",
         "database-tables-to-bronze"
       ],
-      "sha256": "c907cfb83e785f37b1d2adab3eb3c5a21a6efab8c44b60c1cea14bdb42f65db6",
+      "sha256": "981f123ca9834691fc4f1ec6b4d86d73980082cb55de43a473b4a8a62927d536",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Attribute warehouse spend to the models and job runs behind it, keeping idle and untied cost visible",
       "trigger": [
         "The warehouse bill keeps growing and nobody can say which models or jobs are behind it.",
@@ -3444,6 +3570,7 @@
         "cpg"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/cpg-distributor-secondary-sales/recipe.md",
       "pitch": "One stock ledger per distributor and product that foots to the unit, a market view that says what feed is missing, and a reason on every record set aside.",
       "qualifiers": [
@@ -3462,7 +3589,10 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "682962d984b71ee170742249214486b184656d03037982ff7f5b651785c6756c",
+      "sha256": "48f11fd6265f6d62882401c2d8c34b6e0ec70a71982cdc827d513d1c2ee74440",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile sell-in, sell-out and channel stock in a distributor ledger and a market view labelled by feed coverage",
       "trigger": [
         "Sales ops, demand planning and channel finance each report a different sell-in, sell-out and channel stock figure, because distributors report in different units, codes and cutoffs.",
@@ -3518,6 +3648,7 @@
         "cpg"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/cpg-gross-to-net-revenue/recipe.md",
       "pitch": "Net revenue and the trade liability that tie to the approved rounding, with every amount traced to its invoice, credit, claim and agreement.",
       "qualifiers": [
@@ -3538,7 +3669,10 @@
         "finance-ar-aging-dso",
         "file-drop-to-bronze"
       ],
-      "sha256": "50250e944f908926ff60bab2205704f8a13e05e5d37a17a2c260308386063a72",
+      "sha256": "fb8a227a915b1463d24a56f438f4066882f61586662e4942f5b05c4d8b6e4582",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build manufacturer gross-to-net revenue with trade accruals and settlements",
       "trigger": [
         "Revenue accounting closes the month by working gross to net in spreadsheets, nobody can audit them, and the trade accrual never ties to what customers claim.",
@@ -3592,6 +3726,7 @@
         "cpg"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/cpg-promotion-lift/recipe.md",
       "pitch": "One lift and dip figure per promotion event, with the baseline method shown and a reason for every event that cannot be measured.",
       "qualifiers": [
@@ -3606,7 +3741,10 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "f8754386d5262b48a7681e9d735f2c6c05815842b6cc4ca39e148a1c1425587f",
+      "sha256": "3e5d27964f4f4444d3a8bab9934c3d3ac6ceb52c83acec4fc0cb5fc9a8a87e30",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Measure trade-promotion lift and the post-promotion dip against an explicit baseline",
       "trigger": [
         "Trade marketing reports promotion results with whatever comparison each analyst chose, and nobody can say what \"without the promotion\" meant for a given event.",
@@ -3662,6 +3800,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/cpg-shelf-life-fefo-eligibility/recipe.md",
       "pitch": "See which lots are ageing out, who each lot can serve and why a line stays short, with every lot and line placed once.",
       "qualifiers": [
@@ -3683,7 +3822,10 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "5bc933252e96d4171d69601d05045c2c1c67ed2583e2433e59445fee9c491c8f",
+      "sha256": "11a8090464125dbeb8595943cdc4c145e3e39f8d899bfa8a90edd2add1de9068",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Shelf-life exposure and first-expiry allocation eligibility by lot, location and open order line",
       "trigger": [
         "Planners cannot see which lots are close to expiry, how much of each is still usable, or how much will go unallocated, so stock is written off that a customer could have taken.",
@@ -3733,6 +3875,7 @@
       ],
       "id": "cross-platform-dbt-macro",
       "job_category": "cross-platform",
+      "output": "action",
       "path": "recipes/cross-platform-dbt-macro/recipe.md",
       "pitch": "Port one dbt macro to each approved warehouse, with the models that call it left alone.",
       "qualifiers": [
@@ -3748,7 +3891,10 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "32de0151334b04fb2ad285b44ea96c3b3ecfbae2d30070ea98abaefee63e5f11",
+      "sha256": "324426dd3caab7d07dbc8778d2973fd3913b6b6ddd412654974830a0b4b961ca",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Port a dbt macro to each approved warehouse without changing its callers",
       "trigger": [
         "Part of a dbt project is moving to another warehouse, and a macro its models call only compiles, or only returns correct values, on the old one.",
@@ -3790,6 +3936,7 @@
       ],
       "id": "cross-platform-live-reconciliation",
       "job_category": "cross-platform",
+      "output": "action",
       "path": "recipes/cross-platform-live-reconciliation/recipe.md",
       "pitch": "Show that the old and the rebuilt table hold the same data, read live from both, before you cut over.",
       "qualifiers": [
@@ -3802,7 +3949,10 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "e6a2c217769fcbe032d4eebd6b06ec39d576633bb7fb419c39e9ca15aaccc2a5",
+      "sha256": "be57cc2defd05db074e47d0d0f19cef1feff0686924e9314e7c51cbafb4afd94",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile equivalent data across two live systems before cutover",
       "trigger": [
         "A table or model has been rebuilt on another platform or database while the original is still running, and the owner needs evidence the two hold the same data before cutting over.",
@@ -3842,6 +3992,7 @@
       ],
       "id": "cross-platform-scheduled-job",
       "job_category": "cross-platform",
+      "output": "action",
       "path": "recipes/cross-platform-scheduled-job/recipe.md",
       "pitch": "Move a scheduled job to a new platform and get a per-behavior answer on what held and what could not.",
       "qualifiers": [
@@ -3858,7 +4009,10 @@
         "fabric-data-pipeline-as-code",
         "readiness-gated-orchestration"
       ],
-      "sha256": "ad1c885f242b11bf9b83f69bd5ee8753870f86944bde63369669d6049062da03",
+      "sha256": "2b5761d187339adbec0a8fa5824bff785e855bbd89ebc25448d03175910ca86e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a scheduled data job to another platform without changing its required behavior",
       "trigger": [
         "A scheduled load-and-build job has to move to another platform, and nobody has written down what it must keep doing.",
@@ -3908,6 +4062,7 @@
       ],
       "id": "customer-consent-preferences",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/customer-consent-preferences/recipe.md",
       "pitch": "One auditable answer to whether a customer may be contacted, with the deciding event and a suppression list that never loosens an opt-out.",
       "qualifiers": [
@@ -3927,7 +4082,10 @@
         "source-freshness-sla",
         "file-drop-to-bronze"
       ],
-      "sha256": "52565fa8b5c945edffde31888a3b163316a6886a5dfb83c718fb37b9132679c6",
+      "sha256": "47a68e4ad0db0770aa729f73da556709808f1afb900fb0b6d0a48dce13aaa75d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Unify consent and communication preferences with auditable latest-wins logic",
       "trigger": [
         "A customer who opted out in one system still gets messages from another, because each source says something different and whichever job ran last wins.",
@@ -3976,6 +4134,7 @@
       ],
       "id": "customer-historical-ltv",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/customer-historical-ltv/recipe.md",
       "pitch": "One reproducible, cohort-by-tenure customer value built on net revenue and margin, with refunds, unknown cost and unreached months shown honestly.",
       "qualifiers": [
@@ -3996,7 +4155,10 @@
         "identity-golden-record-crosswalk",
         "finance-revenue-recognition"
       ],
-      "sha256": "7912445ab34a875182e52122ff9c6619eca6fbf70203beee4a59d3d9166cd68b",
+      "sha256": "bf5591ca4f131d2b677e2d78a438eb0abb435474b668c21e694f967717800cc8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Compute historical customer lifetime value with margin",
       "trigger": [
         "The payback conversation uses a customer value from a spreadsheet nobody can reproduce, and it counts order revenue only, with no refunds and no cost of serving the orders.",
@@ -4048,6 +4210,7 @@
       ],
       "id": "customer-retention-churn-features",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/customer-retention-churn-features/recipe.md",
       "pitch": "One agreed definition of active and lost, a cohort retention table, and features with a churn label that only looks forward.",
       "qualifiers": [
@@ -4067,7 +4230,10 @@
         "customer-rfm-segmentation",
         "customer-historical-ltv"
       ],
-      "sha256": "99b633fcfef93441d540260a474ce0b182e3599332785062f4906ed749356d5c",
+      "sha256": "70e2eb99b2b206d4ef16a272d4e31e8e00fdfc0dd8961ad805f08a764ba2742a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build retention cohorts and a churn feature table",
       "trigger": [
         "Marketing, finance and product each quote a different churn rate because each defines an active and a lost customer differently.",
@@ -4115,6 +4281,7 @@
       ],
       "id": "customer-rfm-segmentation",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/customer-rfm-segmentation/recipe.md",
       "pitch": "Repeatable RFM segments that stay current as data arrives, equal a rebuild from zero, and say why a customer moved.",
       "qualifiers": [
@@ -4132,7 +4299,10 @@
         "dbt-full-refresh-to-incremental",
         "revops-pipeline-snapshots"
       ],
-      "sha256": "836939b933f915da3866cf8c2e9469cc34c881999a5837feb3939e1c4c4154a9",
+      "sha256": "bfdded08b281aed8a5b120ab917ce8663c34610efbcba72c99728c2fd0eaf566",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Score customers with RFM, maintain segments incrementally and explain every move",
       "trigger": [
         "Marketing segment lists come from a spreadsheet or BI export nobody can reproduce, and the same customer lands in different segments depending on who pulled the list.",
@@ -4180,6 +4350,7 @@
       ],
       "id": "database-tables-to-bronze",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/database-tables-to-bronze/recipe.md",
       "pitch": "Land a database's tables into bronze, each the way it changes, and reconcile each approved run against the source with a cause for every difference found.",
       "qualifiers": [
@@ -4195,7 +4366,10 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "0f023c0af39f54b5f48b7fde6a7f88dcd45f23e6fe0fdf27bebb4816f4647847",
+      "sha256": "d969c0936cf120267cc7e2592f8be52ca92eef847b5b1d959cc566a4351ce08b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Load a database table set into bronze with a bounded incremental strategy and landed-data proof",
       "trigger": [
         "An operational database's tables have to land in bronze, and reloading every table in full on each run is too slow or too heavy on the source.",
@@ -4242,6 +4416,7 @@
       ],
       "id": "dbt-full-refresh-to-incremental",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/dbt-full-refresh-to-incremental/recipe.md",
       "pitch": "Make a slow full-refresh dbt model incremental, prove its output still matches, and measure the runtime change.",
       "qualifiers": [
@@ -4253,7 +4428,10 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "220d8b01fbda9ef60c7193d7fc7b936b5ec5d79dabc8d67bb13c49cee713a519",
+      "sha256": "5588d8a9d0bf7fbf409dc27fa3a5a2993d71f63126a23fd883d0a8204bf6e5f6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a full-refresh dbt model to incremental and show the runtime delta",
       "trigger": [
         "A dbt model is correct but a full refresh is too slow or too expensive to run routinely, and gets slower as history grows.",
@@ -4300,6 +4478,7 @@
       ],
       "id": "dbt-refactor-output-identical",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/dbt-refactor-output-identical/recipe.md",
       "pitch": "Clean up tangled dbt models and prove that nothing your consumers read has changed.",
       "qualifiers": [
@@ -4310,7 +4489,10 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "72da115bc72a33e356836530c1fad98ee20e30e4069f3b6049d28f204363db6a",
+      "sha256": "014a091f77d903081742ec70f5fffeadf072292dbdf184d6bd1d0430d5ab1faa",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Refactor dbt models without changing consumer output",
       "trigger": [
         "A model has grown into one long query with logic packed inline, and nobody dares change it because dashboards and reports depend on its output.",
@@ -4357,6 +4539,7 @@
       ],
       "id": "dbt-snapshot-history",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/dbt-snapshot-history/recipe.md",
       "pitch": "Preserve recorded dimension changes and prove that historical events select the right version.",
       "qualifiers": [
@@ -4364,7 +4547,10 @@
         "Complete snapshot outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
-      "sha256": "7895d81d63044ca54b469c059ec8b70ebabd584642f35f5eed7679d207fd2a1a",
+      "sha256": "67992feaf970212a4ae485c04fb02d83100718fb5daaf120f99960401d667d0b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Add dimension history with verified historical fact classification",
       "trigger": [
         "Customer, asset or vendor attributes change, but past events need a defensible historical classification.",
@@ -4418,6 +4604,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/effective-dated-bom-requirements/recipe.md",
       "pitch": "Component demand from the BOM revision in force, with every broken BOM explained.",
       "qualifiers": [
@@ -4431,7 +4618,10 @@
         "effective-dated-business-rules",
         "ops-inventory-reconciliation"
       ],
-      "sha256": "940a2a0a3ba464a7e91ed7d83111f868d4d5705c7fb794e0478f78b7a37a81c3",
+      "sha256": "b198051cef2b8397e0128003f51efa7c157bc968e226be8a18919ed853b1c27a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Explode an effective-dated bill of materials into component requirements",
       "trigger": [
         "Component demand for an approved quantity of finished goods is worked out by hand or in a spreadsheet, and nobody can show which BOM revision, unit conversion or scrap rate produced a figure.",
@@ -4479,10 +4669,14 @@
       ],
       "id": "effective-dated-business-rules",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/effective-dated-business-rules/recipe.md",
       "pitch": "Calculate historical amounts from the rules that apply to each event, with visible exceptions and independent amount checks.",
       "readiness": "supported",
-      "sha256": "2cdca04551b696155a887b9528c8106751e436496cf7a15d208ba2caf865fa97",
+      "sha256": "bcf3653111f2b428f6dbc98e49a328c5ec91c2d9b4b936ddfbb93989f536ce02",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build historical event amounts from effective-dated business rules",
       "trigger": [
         "Historical fees or surcharges change when a current rate is applied to past events.",
@@ -4533,6 +4727,7 @@
       ],
       "id": "entitlement-table-refresh",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/entitlement-table-refresh/recipe.md",
       "pitch": "Keep who-may-see-what in step with HR, show every access change, hold oversized refreshes and fail closed when the HR feed is stale.",
       "qualifiers": [
@@ -4550,7 +4745,10 @@
       "related": [
         "source-freshness-sla"
       ],
-      "sha256": "92d5280e33033aeb179c8171582f9ed2525a15d231fb337c4eecf4d7b592dbf3",
+      "sha256": "154ee183d984044eee26cd657c3d249d03a2f00626628b8ceff7b1f7eb699183",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Refresh the entitlement table from HR, list every access change, hold oversized refreshes and fail closed when stale",
       "trigger": [
         "People change role or org unit, or leave, and the table that says who may see what is not updated, so access outlives the job.",
@@ -4596,6 +4794,7 @@
       ],
       "id": "erase-person-from-every-layer-with-proof",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/erase-person-from-every-layer-with-proof/recipe.md",
       "pitch": "Take one erasure request through every layer, settle what later loads do with the person, and prove what is gone and what is not.",
       "qualifiers": [
@@ -4612,7 +4811,10 @@
         "pii-classification-and-masking",
         "customer-consent-preferences"
       ],
-      "sha256": "62069ada781284d02815ad8b72535a89594d3be35f47a8937c1d97522a17005d",
+      "sha256": "5ec5ae596f6a0299aee8c0ebef6005c981e39d7c24d2e4e597123450a09062a5",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Erase one person's data from every layer and prove nothing is left beyond the approved exceptions",
       "trigger": [
         "A customer, employee or member has asked for their personal data to be erased, and the privacy team needs it done and shown.",
@@ -4660,10 +4862,14 @@
       ],
       "id": "event-resource-attribution",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/event-resource-attribution/recipe.md",
       "pitch": "Explain who or what is responsible for each event, with evidence and totals that survive attribution joins.",
       "readiness": "supported",
-      "sha256": "9b37f912c5c2595dfa1311f8bd21870d122fcdda1b0a08b813045b0644687614",
+      "sha256": "3c9ce3d14613ac20f72b5954cea610d20c4a667d224da85c302616c3b8cb970a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build auditable event-to-resource attribution",
       "trigger": [
         "Revenue or productivity must be reported by employee, asset or team, but responsibility for each event is unclear.",
@@ -4709,6 +4915,7 @@
       ],
       "id": "explain-and-fix-changed-past-metric-value",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/explain-and-fix-changed-past-metric-value/recipe.md",
       "pitch": "Find what moved a past figure of a governed metric, measure each cause, and fix only the changes that were wrong.",
       "qualifiers": [
@@ -4734,7 +4941,10 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill"
       ],
-      "sha256": "fc6fc00be381a3c6ab49ab6bfa4a380b799effd7a9534a4edb05c428010ec5dc",
+      "sha256": "b80ec658f2a1a0991b0949772b891e62d922380d7d48d011bc953751bb5a1381",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Explain why a governed metric changed for a past period, and fix the change where it was wrong",
       "trigger": [
         "A governed metric gave one number for a finished period last week and gives another today, and nobody can say why.",
@@ -4781,6 +4991,7 @@
       ],
       "id": "explain-report-number-differences",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/explain-report-number-differences/recipe.md",
       "pitch": "Show which filter, definition or grain makes two reports disagree, with every cause measured and closed to the gap.",
       "qualifiers": [
@@ -4796,7 +5007,10 @@
         "bi-calculations-to-governed-metrics",
         "metric-population-and-rollups"
       ],
-      "sha256": "39a60c4b18f29fd6dd9b3c86056797c08dbde41ad884d1c83e2ad1df9ef2cfb9",
+      "sha256": "2a4bdb712109f7203f359c46b399c1505960db293603356dd9dd6f1b466b8670",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Explain why two reports differ on one measure, with each cause measured and closed to the gap",
       "trigger": [
         "Two reports that should show the same measure disagree, and nobody can say which table, filter, grain or definition accounts for the gap.",
@@ -4839,6 +5053,7 @@
       ],
       "id": "fabric-data-pipeline-as-code",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/fabric-data-pipeline-as-code/recipe.md",
       "pitch": "Turn a clicked-together Fabric pipeline into committed code whose order, failure rules and schedule are proven against its definition.",
       "qualifiers": [
@@ -4853,7 +5068,10 @@
         "motherduck-flight-scheduling",
         "source-freshness-sla"
       ],
-      "sha256": "9571fc2b7af6d4b4f1d1829c91a6bfcea579b7ff610c7c90e29143ca08cfeede",
+      "sha256": "a40d9023b02c02b6c0d946915df1286e25b130c907121f15aafeeff601623f61",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Author a Fabric Data Pipeline that sequences ingestion, dbt, and downstream refresh as committed code",
       "trigger": [
         "The nightly loads, the dbt build and the report refresh are run by hand or live only as a pipeline clicked together in the workspace.",
@@ -4899,6 +5117,7 @@
       ],
       "id": "fabric-direct-lake-semantic-model",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/fabric-direct-lake-semantic-model/recipe.md",
       "pitch": "Author one Direct Lake model as code over governed gold, each approved KPI defined once with independently computed expected values.",
       "qualifiers": [
@@ -4913,7 +5132,10 @@
       "related": [
         "metric-population-and-rollups"
       ],
-      "sha256": "aa275717a6148089f49c42f207a03ec6ac5e6a0c977e25d3b4e3f0841aeab83f",
+      "sha256": "91771eef5eebe46a3da0fa2eb65f65b2b0908c91bf96291123c01bab91541e2b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Author a Direct Lake semantic model as code over governed gold tables",
       "trigger": [
         "The gold marts exist and the Power BI team is about to rebuild the star schema by hand in every report.",
@@ -4958,6 +5180,7 @@
       ],
       "id": "file-drop-to-bronze",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/file-drop-to-bronze/recipe.md",
       "pitch": "Land a recurring file drop into bronze so a rerun duplicates nothing, with completeness checks, a schema contract and a status for each expected delivery.",
       "qualifiers": [
@@ -4973,7 +5196,10 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "8302d296b931f387d74d05dafdf0d0ddacafb974fe6267f6e23028dc90d19e3a",
+      "sha256": "d54419a8bd2c18e8f1f236a6e89205cbc2bc297737c1cc4817a82b3d4c2032de",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Load a recurring file drop into bronze with file-completeness and schema controls",
       "trigger": [
         "A partner or vendor drops files into a folder on a schedule, and bronze has to pick up each delivery without a rerun loading it twice.",
@@ -5018,6 +5244,7 @@
       ],
       "id": "fill-missing-owners-and-fix-stale-descriptions",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/fill-missing-owners-and-fix-stale-descriptions/recipe.md",
       "pitch": "Give the published dbt models in scope an owner and a description people can trust, with each correction proven.",
       "qualifiers": [
@@ -5041,7 +5268,10 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "assess-consumer-impact-before-relation-change"
       ],
-      "sha256": "12c1e4b5ce00a824e5d11285dafb380143f1f75aa2f6bada6223e016578939dc",
+      "sha256": "686a7ade0c6d97ed1c1693457ae905d7273f0b789a7d3f9f50841504f73fc1f2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fill missing owners and descriptions on published dbt models, and bring stale ones back in line with the SQL",
       "trigger": [
         "Published tables have no owner, and nobody knows whom to ask when a number looks wrong.",
@@ -5095,6 +5325,7 @@
       ],
       "id": "finance-ap-aging",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-ap-aging/recipe.md",
       "pitch": "Rebuild aged payables and a reconciling roll-forward for any approved as-of date from dated supplier bills, credits, payments and applications.",
       "qualifiers": [
@@ -5109,7 +5340,10 @@
         "finance-gl-subledger-tieout",
         "dbt-snapshot-history"
       ],
-      "sha256": "fb944f1fed75689bbf7daec75c57bb5acd3067ec489daaae74bf8f27be0d3dff",
+      "sha256": "63475d8748c6ca343fee94bc2a588454f1e7ac4b2fec7d9d257cb0823d01fec9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Age payables from open items as of any chosen date and reconcile the total",
       "trigger": [
         "Finance needs the aged payables for a past month or quarter end, but the payables system only shows what is owed today.",
@@ -5161,6 +5395,7 @@
       ],
       "id": "finance-ar-aging-dso",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-ar-aging-dso/recipe.md",
       "pitch": "Rebuild aged receivables and DSO for each approved as-of date from dated receivable documents, payments and, where recorded, cash applications.",
       "qualifiers": [
@@ -5173,7 +5408,10 @@
       "related": [
         "dbt-snapshot-history"
       ],
-      "sha256": "b441d0f8a22070ae5ceaebef7752824e4adfaaab064fe70996b18a0178874e14",
+      "sha256": "6650f5e30f0b9badbc15b89f86c613dd1fe22fba96be271266ae18671ebc514c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Age receivables and compute DSO from open invoices as of any chosen date",
       "trigger": [
         "Finance needs the aged receivables report and DSO for a past month or quarter end, but the receivables system only shows what is open today.",
@@ -5227,6 +5465,7 @@
       ],
       "id": "finance-budget-forecast-actual",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-budget-forecast-actual/recipe.md",
       "pitch": "Compare GL actuals with the approved budget and selected forecast per cost center, account and period, with flagged variances and every line reconciled.",
       "qualifiers": [
@@ -5243,7 +5482,10 @@
         "metric-population-and-rollups",
         "dbt-snapshot-history"
       ],
-      "sha256": "ead25705d310945018b10a813dda29a88be1f6852fc6e348a3d7077a3e153df2",
+      "sha256": "6093210e90e2e623d64777fa791d9dd37be110832e65ce76268367a319e7867b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Compare budget and forecast to actuals at cost-center grain",
       "trigger": [
         "Budget-versus-actual is a monthly copy-paste from the general ledger into the budget spreadsheet, and the variances change depending on who built them.",
@@ -5296,6 +5538,7 @@
       ],
       "id": "finance-duplicate-invoice-detection",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-duplicate-invoice-detection/recipe.md",
       "pitch": "Catch suspected duplicate supplier invoices before they are paid, with the rule behind every match and a hold list the team can act on.",
       "qualifiers": [
@@ -5311,7 +5554,10 @@
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses"
       ],
-      "sha256": "9511f4955989d806f2de8d2a41428adae08c09502262b5c3643819f365886195",
+      "sha256": "6e3da181dce5823f1405ec08cc829017f44ef288c5159eae8f035f334c4f8c11",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Detect duplicate invoice candidates from explicit matching rules before payment",
       "trigger": [
         "Accounts payable paid the same supplier invoice twice and only found out when the supplier returned the money.",
@@ -5359,6 +5605,7 @@
       ],
       "id": "finance-fixed-asset-rollforward",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-fixed-asset-rollforward/recipe.md",
       "pitch": "Turn asset events and approved policies into a register and net-book-value roll-forward that foot each period of a completed run and sit beside the ledger.",
       "qualifiers": [
@@ -5376,7 +5623,10 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "00bdb50fe90bbf7c3d0a15e8bd6ea637a8cea6e65075d6d8b3ede015aed34d6c",
+      "sha256": "43c119213964fb487a9dbafa12186dd58b81bb0b4efd5c8eedfcd63e7f74fe35",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a fixed-asset register and reconcile its net-book-value roll-forward",
       "trigger": [
         "Every month someone rebuilds the fixed-asset register and depreciation schedule in a spreadsheet to prove that opening value plus additions less depreciation and disposals equals closing value.",
@@ -5426,6 +5676,7 @@
       ],
       "id": "finance-gl-subledger-tieout",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-gl-subledger-tieout/recipe.md",
       "pitch": "Reconcile every control account to its subledger with each break classified and nothing quietly absorbed.",
       "qualifiers": [
@@ -5439,7 +5690,10 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "0fe60b7bde442664ca0396e1714035f75c21db02e03faa42a7861811f7512112",
+      "sha256": "aaf7c5b0d2298510d197c5fc747ec4785ab51848e4868d53dc4b6c87ae42b738",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Tie the general ledger to its subledgers and classify every break",
       "trigger": [
         "Month-end close stalls because control accounts do not agree with their subledgers and the difference is worked out by hand in a spreadsheet.",
@@ -5492,6 +5746,7 @@
       ],
       "id": "finance-gross-margin-variance-bridge",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-gross-margin-variance-bridge/recipe.md",
       "pitch": "Show why gross margin moved between two periods, with every component adding up to the change when it closes and nothing hidden in a plug.",
       "qualifiers": [
@@ -5511,7 +5766,10 @@
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion"
       ],
-      "sha256": "fa8e20e66f3585bbadb9aaf96eea22aa455030202c19d40f564ddeb709719a56",
+      "sha256": "fe1dae995d146c0bdad1771daaf7b483047911d545937ee7199c7bc8bf09fb74",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Explain gross-margin change with a reconciled price, volume, mix, and cost bridge",
       "trigger": [
         "Finance subtracts one period's gross margin from another and writes the explanation by hand, and the story changes with whoever builds it.",
@@ -5563,6 +5821,7 @@
       ],
       "id": "finance-revenue-recognition",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-revenue-recognition/recipe.md",
       "pitch": "Turn contracts and invoices into a revenue schedule and a deferred-revenue roll-forward that tie to each other and to every invoice line.",
       "qualifiers": [
@@ -5579,7 +5838,10 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "9043fbe50c42b0278259772f78badf2b77c33bac59a4d29ba5fb7593dec57bad",
+      "sha256": "57bb3cddbbaa76b01005602b066781521912e1eb1e141eb43a054d48ec42700e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Generate the revenue-recognition schedule and deferred-revenue roll-forward from contracts",
       "trigger": [
         "Revenue is spread across months by hand in a spreadsheet and never agrees with the deferred revenue balance or with what was invoiced.",
@@ -5633,6 +5895,7 @@
       ],
       "id": "finance-thirteen-week-cash-plan",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-thirteen-week-cash-plan/recipe.md",
       "pitch": "Roll cash forward week by week for each approved scenario, with the date and rule behind every movement and nothing quietly dropped.",
       "qualifiers": [
@@ -5651,7 +5914,10 @@
         "finance-duplicate-invoice-detection",
         "revops-bookings-billings-cash"
       ],
-      "sha256": "fc5b8bfcabb986fb30365969a7f2ec0bf201e57430392d95c172ae3e6a30d22e",
+      "sha256": "60b17c993d11c41112ccaf2477e4fa1c3e288ab89c30070d835a0f1a5d87eab2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a thirteen-week cash plan with traceable scenario assumptions",
       "trigger": [
         "The weekly cash view is a spreadsheet rebuilt by hand each week, and nobody can say which receipt, payment or assumption moved a week's balance.",
@@ -5702,6 +5968,7 @@
       ],
       "id": "finance-trial-balance-close",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finance-trial-balance-close/recipe.md",
       "pitch": "Rebuild the trial balance and close pack every period, with closed periods recorded, later changes caught and every journal accounted for.",
       "qualifiers": [
@@ -5715,7 +5982,10 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "fda3ccff422dfe5ee5c59f1098349722876e6c5be60d096931faa0a165e6a8c3",
+      "sha256": "b4e7b74950ebd03899838da18995c75648e00f96883de0195b1205ab15a8c019",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Produce the trial balance and close pack as code",
       "trigger": [
         "The close pack is rebuilt by hand every period and last quarter's trial balance cannot be reproduced as it was when the period closed.",
@@ -5766,6 +6036,7 @@
       ],
       "id": "finops-cloud-allocation",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finops-cloud-allocation/recipe.md",
       "pitch": "Show which team drives the cloud bill, with untagged cost kept as untagged and every allocation closing to the invoice.",
       "qualifiers": [
@@ -5782,7 +6053,10 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "24bc5a44d7e5c78a02fd1d3540b4eccfed6e5b983aa678703077c604ca31f73d",
+      "sha256": "f907abefc82540f92c1432a0ccba9e12bd4f1765e037788df8e5be6316f75ec6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Allocate cloud and platform spend to teams and flag untagged cost and daily spikes",
       "trigger": [
         "The cloud bill grew and nobody can say which team or product drove the increase.",
@@ -5838,6 +6112,7 @@
       ],
       "id": "finops-saas-license-utilization",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/finops-saas-license-utilization/recipe.md",
       "pitch": "Measure paid SaaS seats against real use, flag shelfware before renewal, and keep the idle-user list restricted.",
       "qualifiers": [
@@ -5863,7 +6138,10 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "ce16bc6039a41052c6a2b365e85e12c2acf30e604dc05f8f8b29bb91c63096a1",
+      "sha256": "122f622f62c9fbb61293b808ebaf6e0b47af7e64ba3c87a49990235d2fa57abd",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Measure SaaS licence utilisation and shelfware against contracts and invoices",
       "trigger": [
         "A SaaS renewal is due and nobody can say how many of the paid seats are actually used.",
@@ -5911,6 +6189,7 @@
       ],
       "id": "fix-contract-violation-after-load",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/fix-contract-violation-after-load/recipe.md",
       "pitch": "Settle each contract violation as wrong data, wrong model or outdated contract, fix it, warn the consumers and prove the next load holds.",
       "qualifiers": [
@@ -5934,7 +6213,10 @@
         "add-contracts-to-uncontracted-published-relations",
         "bounded-partition-backfill"
       ],
-      "sha256": "07b993295e89b4473ea41255ccdaf091303623a35fe8bdf79e81812d86381a1e",
+      "sha256": "4b7c596c2e207d581a7913736eba985dd250cffba9e76b0f2f9b8454f214e8a7",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fix a published table that broke its data contract on a load, warn its consumers and prove the next load holds",
       "trigger": [
         "A load finished or failed and a published relation no longer keeps its data contract, such as its key, required columns, allowed values or parent rows.",
@@ -5981,6 +6263,7 @@
       ],
       "id": "fix-dbt-project-structure-violations",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/fix-dbt-project-structure-violations/recipe.md",
       "pitch": "Turn a wall of dbt structure warnings into fixes that change no published number, and a short list of findings someone owns.",
       "qualifiers": [
@@ -6002,7 +6285,10 @@
         "source-freshness-sla",
         "prove-dbt-change-safe"
       ],
-      "sha256": "4cf33cc947159841d2e93d3eb6b33025d2983f95c752943b0449823b53db4225",
+      "sha256": "d76b47e73561bda3fb00b81cf2528056c7de1a07cda63eecc2cae660466f5330",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fix the dbt structure violations that matter with outputs unchanged, and give every other finding an owned outcome",
       "trigger": [
         "dbt_project_evaluator reports a long list of findings on every run, it only warns, and nobody knows which ones matter.",
@@ -6048,6 +6334,7 @@
       ],
       "id": "fix-dlt-load-after-source-change",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/fix-dlt-load-after-source-change/recipe.md",
       "pitch": "Find what the source changed, fix the dlt load, prove in an approved non-production run the approved reports are right again and get warned next time.",
       "qualifiers": [
@@ -6070,7 +6357,10 @@
         "fix-failed-dbt-run",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "5e8fa3a71d389c2dcf3b152a558ae10cdef3c67dbb33233f9769facd125b7a12",
+      "sha256": "5fd4a8f27a011d7b48420e07b8b02dfaa039e5019981f86fc661e75d61d4d552",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fix a dlt API load after a source structure change, prove recovery and consumers off production, flag the next change",
       "trigger": [
         "A dlt load of an API failed, or finished green, after the API added, removed, renamed or retyped a field.",
@@ -6117,6 +6407,7 @@
       ],
       "id": "fix-failed-dbt-run",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/fix-failed-dbt-run/recipe.md",
       "pitch": "Trace a failed dbt run to its cause and open a fix pull request for review, or hand the cause to its owner with the evidence.",
       "qualifiers": [
@@ -6138,7 +6429,10 @@
         "explain-report-number-differences",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "733bf1f860792d986ded4b2f09ad779b7f4a0c47cb82bff03f35c43b9c933937",
+      "sha256": "812d7bef20a40fe3a31d1bac1c1b8f41fe627ff600b789f6b828fe790d22e11b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Find why a dbt run failed and ship the fix, or escalate the cause with evidence",
       "trigger": [
         "A scheduled or manual dbt run failed and someone has the error, the run results or an Issue, but not the cause.",
@@ -6189,6 +6483,7 @@
       ],
       "id": "fix-runtime-growth-against-baseline",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/fix-runtime-growth-against-baseline/recipe.md",
       "pitch": "Find the model that slowed down without more data, fix the cause with output unchanged as approved and measure its run time against baseline, or escalate it.",
       "qualifiers": [
@@ -6209,7 +6504,10 @@
         "fix-failed-dbt-run",
         "cost-attribution-by-model-job"
       ],
-      "sha256": "1281f35eacdf08f7f95ed375be7d63b990387bb6cdd747940494eedb73555a51",
+      "sha256": "0d04ffa871d1258d786fd9b9829852483903e3a45012c5d6eefb354cfd010b66",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fix a model that slowed without more data, output kept as approved, run time measured against baseline, or escalate it",
       "trigger": [
         "A job or model takes longer run after run, or jumped to a slower level, while its landed input has not grown to match.",
@@ -6256,6 +6554,7 @@
       ],
       "id": "fix-stale-data-at-its-source-stage",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/fix-stale-data-at-its-source-stage/recipe.md",
       "pitch": "Find each stage where stale data starts, fix what the repository owns, show what is then current and hand the rest to its owner with evidence.",
       "qualifiers": [
@@ -6280,7 +6579,10 @@
         "motherduck-flight-scheduling",
         "cross-platform-scheduled-job"
       ],
-      "sha256": "169f50631913a637a2e90efebe81ba273dfb8273a8160adff23c076bbeb2eff0",
+      "sha256": "f868a2ed4572dccde75c772db2d8b4e0c6d8d01ef754678e73b5d159ee02055e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Find the stage where stale data starts, fix what the repository owns, prove it current, or escalate with evidence",
       "trigger": [
         "A report or table shows old figures and nobody can say whether the source sent late, a load or build did not pick the data up, or a schedule did not fire.",
@@ -6325,6 +6627,7 @@
       ],
       "id": "fix-volume-anomaly-after-successful-load",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/fix-volume-anomaly-after-successful-load/recipe.md",
       "pitch": "Trace a count or total that moved after green loads to its cause where evidence allows, reconcile it, and open a fix or hand it to its owner.",
       "qualifiers": [
@@ -6348,7 +6651,10 @@
         "cross-platform-live-reconciliation",
         "consolidate-duplicate-source-extracts"
       ],
-      "sha256": "ac8d6c20be3edb20659fc869772f5dd7df124a8ecde69c831810b2ae00eb4443",
+      "sha256": "80e5ad78a652a0e25c67bb49d1fc3ec823dc2bf855eba8d3ed8e626e509fa789",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Find why a count or total moved after loads that succeeded, reconcile it, then open a fix pull request or escalate",
       "trigger": [
         "Every load and test is green, yet a table's row count or a key total jumped or dropped against its usual range.",
@@ -6396,6 +6702,7 @@
       ],
       "id": "forecast-deadline-breach-and-fix-top-contributor",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/forecast-deadline-breach-and-fix-top-contributor/recipe.md",
       "pitch": "See when a pipeline will miss its deadline, then fix the step behind the slip and re-project the finish, or escalate it with evidence.",
       "qualifiers": [
@@ -6416,7 +6723,10 @@
         "dbt-full-refresh-to-incremental",
         "readiness-gated-orchestration"
       ],
-      "sha256": "38686d9751bd1c875faa65a3c9a13c3d51063266c174eafa977a4b88741ae558",
+      "sha256": "fa3fa1b60931eef7fc5e87d6ad7a00ae3ab79ce66b535fbe4249317db3a9b218",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Forecast when a pipeline will miss its deadline, then fix the step driving the slip and re-project, or escalate it",
       "trigger": [
         "Nothing has failed, but a pipeline finishes a little later every night and is creeping toward the time its outputs must be ready.",
@@ -6463,6 +6773,7 @@
       ],
       "id": "governance-tag-driven-access-policies",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/governance-tag-driven-access-policies/recipe.md",
       "pitch": "Tag columns once, bind policies to the tags and, where applying is approved, show a new tagged column is covered with no new policy.",
       "qualifiers": [
@@ -6482,7 +6793,10 @@
         "access-review-pack",
         "pii-classification-and-masking"
       ],
-      "sha256": "8a2afab44686f65009780040f2c8d440290e01f3059b58b535e09f037d2890df",
+      "sha256": "5dfba38b1081ece8f848e622815e06be74c3cf1339ff46d59401e4238b8a81fe",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Tag columns, bind access policies to the tags, check tag defects and, where approved, show a new column covered",
       "trigger": [
         "Access policies are attached column by column, so each new sensitive column needs a new policy and a missed one is exposed.",
@@ -6525,6 +6839,7 @@
       ],
       "id": "governed-metrics-in-semantic-model",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/governed-metrics-in-semantic-model/recipe.md",
       "pitch": "Define each metric once, prove its numbers, and name and size every difference from the agreed reference figures.",
       "qualifiers": [
@@ -6541,7 +6856,10 @@
         "bi-calculations-to-governed-metrics",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "f701cb340d0fd8006ead30c0e3724f9cf4950a527193f2dee512fbf17e326935",
+      "sha256": "8d0ac5692101a8e13a6267fa124e0964efd478be14b67ea82a80ab4eca0eb36e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Define governed metrics once in the Domain's semantic model over a gold fact and prove their values",
       "trigger": [
         "Revenue or average order value means different things in different marts and dashboards, and nobody can say which number is right.",
@@ -6595,6 +6913,7 @@
       ],
       "id": "governed-spreadsheet-table",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/governed-spreadsheet-table/recipe.md",
       "pitch": "Turn the spreadsheet everyone depends on into a governed table that fails loudly when its structure breaks.",
       "qualifiers": [
@@ -6607,7 +6926,10 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "ccea9d3cc5f12da0d26a2211c49e35d1dde09daca943cf4fe2b598ad24d07339",
+      "sha256": "baab6a63c98affabb89f6bbd827e343aded905de4d6519a38f6e619021201f86",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Promote a spreadsheet or CSV to a governed, tested table",
       "trigger": [
         "A spreadsheet that reports and models depend on is edited by hand, and a moved, renamed or retyped column keeps breaking them quietly.",
@@ -6663,6 +6985,7 @@
         "healthcare"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/healthcare-claims-remittance/recipe.md",
       "pitch": "Billed to paid, adjusted, denied and open for every claim line and payer, with every remittance line applied or explained and every batch tied to its payment.",
       "qualifiers": [
@@ -6676,7 +6999,10 @@
         "finance-duplicate-invoice-detection",
         "finance-ar-aging-dso"
       ],
-      "sha256": "cee09a278367ea3e1551f8b53879dd2c0d3e505405b5ebd6476357d8cdb6db54",
+      "sha256": "6b41ae3e6dd3dc3f1a69e55014e47132f3f779308e6641a63fbb8d10a0140d9c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile billed claims to payer remittances, denials and batch payments by payer",
       "trigger": [
         "The revenue cycle team matches payer remittances to billed claims by hand, and nobody can say, payer by payer, how much of what was billed was paid, adjusted, denied or is still open.",
@@ -6729,6 +7055,7 @@
         "healthcare"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/healthcare-readmission-cohort/recipe.md",
       "pitch": "Every admission is an index, excluded for a stated reason or set aside, and the readmission rate ties back to it.",
       "qualifiers": [
@@ -6741,7 +7068,10 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "0735a80b13b3fafb270c63eb167b0b46baf4b1368132866db6cf7045c7382afd",
+      "sha256": "e1e9a74dde8b47e72244a23f035e35534d49489a0225b90ec9a01d00323fa4c1",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a thirty-day readmission cohort with explicit exclusions",
       "trigger": [
         "The quality team rebuilds a readmission rate from a spreadsheet each quarter, and nobody can say who was left out of the rate or why.",
@@ -6786,6 +7116,7 @@
       ],
       "id": "hierarchy-security-bridge",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/hierarchy-security-bridge/recipe.md",
       "pitch": "Show every manager their whole subtree within the approved rules, proven level by level, with a loop, a double parent or mismatched ids stopping the build.",
       "qualifiers": [
@@ -6802,7 +7133,10 @@
         "pii-classification-and-masking",
         "people-headcount-rollforward"
       ],
-      "sha256": "1d8231ea81fba9a96966b87497386e0d9e18d6c03f5c13ad8025148e4ed3c21c",
+      "sha256": "89a2739b2c4056a2c736ffdc1254cd7f1f2b2a7f4aea05ec1f07725de7c67e1a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Flatten a management hierarchy into a person-to-scope security bridge and prove each person sees their approved subtree",
       "trigger": [
         "Access to facts follows a reporting or territory tree, and who may see what is maintained by hand or breaks silently when the tree changes.",
@@ -6859,6 +7193,7 @@
         "hospitality"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/hospitality-occupancy-adr-revpar/recipe.md",
       "pitch": "One nightly table of occupancy, ADR and RevPAR that reconciles to every reservation line and rolls up from sums.",
       "qualifiers": [
@@ -6874,7 +7209,10 @@
         "governed-metrics-in-semantic-model",
         "shared-fx-conversion"
       ],
-      "sha256": "ad8be28304896a0eb0216ec4ebe2be5d9f8a6c4a67f2718c22a39cd2239ccf13",
+      "sha256": "27fb1282f4dd5eede97f22e4478ea61b02c660becc44053a1d940d41adbd7f6c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build nightly occupancy, ADR and RevPAR by property with closed-night restatements",
       "trigger": [
         "Occupancy, ADR and RevPAR differ between reports because each one counts stays, comps, out-of-order rooms and cancellations its own way.",
@@ -6926,6 +7264,7 @@
       ],
       "id": "identity-golden-record-crosswalk",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/identity-golden-record-crosswalk/recipe.md",
       "pitch": "One customer, one stable id, every source record traced to it and every unresolved one explained.",
       "qualifiers": [
@@ -6939,7 +7278,10 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "382253aa5dbbaae4f113401c8b37be9a3d710e9cfc2c7bc7f58fa2b21f754c31",
+      "sha256": "ca1588a2f1d363ab3c0048415427ffbf5d10860df28b7985dcbd1244601eb721",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Deduplicate customers into a golden record with a source crosswalk",
       "trigger": [
         "The same customer exists in several systems under different ids, so customer counts and per-customer revenue are inflated.",
@@ -6987,6 +7329,7 @@
       ],
       "id": "identity-standardize-names-addresses",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/identity-standardize-names-addresses/recipe.md",
       "pitch": "Give every customer record a clean name, a clean address and a match key you can explain.",
       "qualifiers": [
@@ -6997,7 +7340,10 @@
       "related": [
         "business-event-fact"
       ],
-      "sha256": "d14ef515c0802637b0a0e750092398a0b04cfa514dbce10e5b7f2c4f173b1e9d",
+      "sha256": "a9c430f8a57f57eaf47c2fff53dc2cad900084bab961e2c465b30e24ff54b2fd",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Standardize names and addresses and mint deterministic match keys",
       "trigger": [
         "The same customer is written differently across CRM, billing and support, so joins on name or address miss.",
@@ -7044,6 +7390,7 @@
       ],
       "id": "incident-postmortem-and-recurrence-check",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/incident-postmortem-and-recurrence-check/recipe.md",
       "pitch": "Turn a shipped fix into a postmortem and a check that would have caught it, tested on the incident's own bad data where it is kept.",
       "qualifiers": [
@@ -7067,7 +7414,10 @@
         "source-freshness-sla",
         "bounded-partition-backfill"
       ],
-      "sha256": "00440e3477ac064b5edd1138e2eeb8c35037c00e7dbce4302b9ccad8d50ace24",
+      "sha256": "25715f2830c77afbd40667abe61862b4f8f2040b901a581b96e79b57bcf1da03",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Close out a fixed incident with a postmortem and a check tested on its bad data where kept and on today's data",
       "trigger": [
         "A data incident is fixed and shipped, and nobody has written down what happened, what it hit or for how long.",
@@ -7114,6 +7464,7 @@
       ],
       "id": "incremental-dbt-model-with-contract",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/incremental-dbt-model-with-contract/recipe.md",
       "pitch": "Build an incremental dbt model with an enforced contract and show that a rerun or a re-delivery of records already applied leaves it unchanged.",
       "qualifiers": [
@@ -7122,7 +7473,10 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "bdd38d32dc8350ecf840bb36cfba43c74ea551a530d6b72dad107a5293a1db27",
+      "sha256": "1449cb027925fb694446c6c9f4f1bee43323d9667684be24f85b7d4285ab6285",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Author an incremental dbt model with its contract and prove idempotency",
       "trigger": [
         "A new dbt model must be brought up to date incrementally on each run, and nobody can show that a rerun or a re-delivery of records already applied leaves it unchanged.",
@@ -7176,6 +7530,7 @@
         "insurance"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/insurance-loss-triangles/recipe.md",
       "pitch": "Reproducible paid and incurred triangles whose older diagonals never move, with every claim transaction counted or explained.",
       "qualifiers": [
@@ -7192,7 +7547,10 @@
         "business-event-fact",
         "metric-population-and-rollups"
       ],
-      "sha256": "a952e6b122e24c8794a01d4aa084d0987d4eb3836ab6dca2a6976a87921e0b72",
+      "sha256": "2b94a064a3d8883277f63638ffdda420766a80dc9d76af08bd7c6e61a7d81914",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build paid and incurred claims loss triangles by accident and development period",
       "trigger": [
         "Reserving analysts rebuild loss triangles by hand in spreadsheets, and a late payment or reserve change pushes back into cells that were already reported.",
@@ -7241,6 +7599,7 @@
       ],
       "id": "inventory-legacy-database-over-mcp",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/inventory-legacy-database-over-mcp/recipe.md",
       "pitch": "Find out what a legacy database holds, who calls and writes what, and what its data looks like, then get a saved plan for migrating it.",
       "qualifiers": [
@@ -7258,7 +7617,10 @@
         "assess-synapse-ssis-for-fabric",
         "database-tables-to-bronze"
       ],
-      "sha256": "a149ea0d81e4c10582ddf3f25fa067d24dd85adb1021cdc925f022f01a07d4c9",
+      "sha256": "f1f7dfddd9462ef047e4f4c9a50d38bb38295c01bd2ee05ad50249a0a4b778ca",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Inventory a legacy SQL Server, Oracle or PostgreSQL database over MCP and plan its migration",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL database is due to be re-engineered and nobody can say which routines call which, or which objects write each table.",
@@ -7311,6 +7673,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/inventory-lot-traceability/recipe.md",
       "pitch": "Trace a recalled lot to every affected shipment once, and show unreconciled runs and shipments whose history cannot be followed.",
       "qualifiers": [
@@ -7326,7 +7689,10 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "c40f8cb8e5dfb2e5142aa3e4e8bc2471a9513f1b2f9f037400df4bdb5b57049b",
+      "sha256": "03a6e1d1db0b255b84ecb8c53a7a36a8aa44b10b59a29ebc99c770a349cb83d3",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Trace a recalled input lot to affected shipments and flag unreconciled runs and lineage that cannot be traced",
       "trigger": [
         "A raw material lot is recalled and nobody can say which finished lots and which customer shipments contain it, or how much of it each holds.",
@@ -7378,6 +7744,7 @@
       ],
       "id": "inventory-valuation-cogs",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/inventory-valuation-cogs/recipe.md",
       "pitch": "Value every stock movement and cost of goods sold under one approved costing policy, with no missing cost quietly becoming zero.",
       "qualifiers": [
@@ -7399,7 +7766,10 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "22eca58402952b7960c72199fad454b909c6288fd35d980e0079e755e7f1f8b0",
+      "sha256": "5fbace4fe7e0c3e04e7fb2c2a2396434943266a18fb4cf98d15faaeeab403211",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Value inventory movements, closing stock and cost of goods sold under an approved costing policy",
       "trigger": [
         "Finance cannot say what closing inventory is worth or how much cost of goods sold a month carries because receipts, issues, returns and adjustments are costed by hand.",
@@ -7451,6 +7821,7 @@
       ],
       "id": "keep-semantic-model-in-step-with-mart",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/keep-semantic-model-in-step-with-mart/recipe.md",
       "pitch": "Make the mart change and the semantic model change as one change, and prove each metric returns its agreed figures or that each move is approved.",
       "qualifiers": [
@@ -7473,7 +7844,10 @@
         "reverse-engineer-semantic-model-from-dbt-marts",
         "prove-dbt-change-safe"
       ],
-      "sha256": "0b80ac54211b971d11e664f21b63480d5af7611fbe1f51a684173d8f5f3c26b4",
+      "sha256": "b445b87fba206b6264cc7d79ff77297bb194966a33046c5dce514ef361686f57",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Change a mart with its semantic model, contracts and readers, and prove every metric's figures are unchanged or approved",
       "trigger": [
         "A mart is about to change by a rename, an added field or a changed grain, and the model, its contracts and report definitions must move with it.",
@@ -7494,6 +7868,54 @@
           "dbt",
           "ossie",
           "odcs"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "Measure what each load uses, find which windows exceed the shared budget and show a schedule that fits. Apply only approved platform changes, hand load changes to an Intent and report any shortfall.",
+      "domain_objects": [
+        "job_run",
+        "schedule",
+        "capacity",
+        "compute_budget"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "keep-workloads-inside-capacity-budget",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/keep-workloads-inside-capacity-budget/recipe.md",
+      "pitch": "See which loads push a shared capacity over budget and whether they can meet their deadlines without a scale-up.",
+      "qualifiers": [
+        "Planned until Vibedata doctor can run Snowflake and AWS commands; Redshift needs the AWS ones.",
+        "No run on any listed platform has yet shown usage per load and an approved guardrail end to end.",
+        "The handoff from the Doctor to an Intent still needs testing on a real installation.",
+        "Only a full production cycle can show whether throttling has stopped."
+      ],
+      "readiness": "planned",
+      "related": [
+        "cost-attribution-by-model-job",
+        "retime-colliding-scheduled-jobs",
+        "split-build-into-criticality-tiers"
+      ],
+      "sha256": "7be72635e9a407b852080cc8753e0d446d5290a97dbd09956584829d299b410f",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Keep workloads inside their capacity or compute budget",
+      "trigger": [
+        "A shared capacity or warehouse throttles loads when several teams run jobs at once.",
+        "Compute use is close to the agreed limit and the next batch of loads may push it over budget."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks"
         ]
       }
     },
@@ -7527,6 +7949,7 @@
       ],
       "id": "late-arriving-fact-keys-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/late-arriving-fact-keys-to-dbt/recipe.md",
       "pitch": "Prove a dbt fact puts late and unseen-member lines where the legacy load did, with each line it cannot place listed with its reason.",
       "qualifiers": [
@@ -7550,7 +7973,10 @@
         "inventory-legacy-database-over-mcp",
         "plan-legacy-procedure-package-intents"
       ],
-      "sha256": "200aa4db90833a2a4095f31687e9fafaa24a8ec8caf952910fed6940ae2866f7",
+      "sha256": "36df572ab0e21ddab545a0a8151c69e90ef4cd236629c623cb6c8c1822e29c03",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Resolve late-arriving facts and unseen dimension members in a dbt fact and list every line it cannot place",
       "trigger": [
         "A legacy fact load looks up dimension keys, and a line that arrives late or names a member never seen lands on a key nobody can explain, or vanishes.",
@@ -7604,6 +8030,7 @@
       ],
       "id": "legacy-mart-to-incremental-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/legacy-mart-to-incremental-dbt/recipe.md",
       "pitch": "Move a whole legacy mart to dbt that updates what each delivery changes, with every in-scope table checked against the old job after each compared delivery.",
       "qualifiers": [
@@ -7631,7 +8058,10 @@
         "dbt-full-refresh-to-incremental",
         "cross-platform-live-reconciliation"
       ],
-      "sha256": "f29ebe759616ffcaf4852ce2dc8919c6b26115879a4c8c9a82b076a90b157988",
+      "sha256": "5e3709ecbeae8eb2c2539991c6453c07900bf5656f64095c4d8a8f02f2ea3ca0",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Migrate a legacy data mart to incremental dbt and reconcile each in-scope table after every compared delivery",
       "trigger": [
         "A small mart, from raw load through dimensions, facts and aggregates, still runs as stored procedures or Spark jobs that rebuild every table on each delivery.",
@@ -7681,6 +8111,7 @@
       ],
       "id": "legacy-periodic-snapshot-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/legacy-periodic-snapshot-to-dbt/recipe.md",
       "pitch": "Move a legacy period-by-period snapshot into dbt and show every period still matches after each run.",
       "qualifiers": [
@@ -7706,7 +8137,10 @@
         "inventory-valuation-cogs",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "0b7e0a06010516e1fb488c576e2f07a1a605593ba8c46a452bab1346be2417ef",
+      "sha256": "87e32bb1cdba5e6882959845156d8db5cdb6bbecb6e2e4c95de60b26dddf6434",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a legacy periodic snapshot load into dbt and prove parity period by period",
       "trigger": [
         "A scheduled job publishes one row per entity per period, such as stock on hand at each month-end, and the team wants it in dbt.",
@@ -7753,6 +8187,7 @@
       ],
       "id": "legacy-reference-table-to-dbt-seed",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/legacy-reference-table-to-dbt-seed/recipe.md",
       "pitch": "Give a legacy lookup table to the dbt project as a seed, and show the reports that read it change only as you approve.",
       "qualifiers": [
@@ -7776,7 +8211,10 @@
         "prove-dbt-change-safe",
         "dbt-snapshot-history"
       ],
-      "sha256": "c599ead46cb5b756e5014b07e2afa649e3792becd6b122fd4452d823034bdbe5",
+      "sha256": "65d80423d1797318fe379afe1672c1ee062e66fa0c4e9ab423f8ed2bf5814ff2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Move an approved legacy reference table into a dbt seed and prove downstream parity",
       "trigger": [
         "A small, static lookup or code list that dbt models read lives in a legacy database, and its owner wants the dbt project to own it.",
@@ -7823,6 +8261,7 @@
       ],
       "id": "legacy-sql-repository-migration-index",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/legacy-sql-repository-migration-index/recipe.md",
       "pitch": "Know what a legacy SQL repository holds and what depends on what, with evidence and honest gaps, before anyone picks a migration scope.",
       "qualifiers": [
@@ -7843,7 +8282,10 @@
         "legacy-sql-to-dbt",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "a631d6cfdfce27aaeafef2d6227c0b07b25582fdb8bb747b7fc7438c3d74c56b",
+      "sha256": "02083dbb62b394f8b5285656d9588d30d19aad9d47abcf691e7200ecf0972c00",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Index a legacy SQL repository's objects and dependencies for migration planning",
       "trigger": [
         "A legacy warehouse's SQL, or a DDL snapshot, is committed to a repository and nobody can say what objects exist or what depends on what before migration scope is chosen.",
@@ -7896,6 +8338,7 @@
       ],
       "id": "legacy-sql-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/legacy-sql-to-dbt/recipe.md",
       "pitch": "Retire a legacy SQL script, view or full-rebuild procedure by rebuilding it in dbt and proving the new models return what it did, at the approved precision.",
       "qualifiers": [
@@ -7922,7 +8365,10 @@
         "materialized-view-to-dbt",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "7603aa33826b1bbaf399b0ea69ade3a3af644d542d395c8ff48a6cef909f0229",
+      "sha256": "1339c3b2d6d4a39e370e2f0ee7f39ab492e868b99ea412a0435993623614f1ab",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a legacy SQL script, view or full-rebuild procedure into dbt models and prove parity",
       "trigger": [
         "A report or table is still produced by a hand-run SQL script, a database view or a procedure that rebuilds it in full each run, outside dbt, with no tests, lineage or review.",
@@ -7976,6 +8422,7 @@
         "life-sciences"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/life-sciences-enrollment/recipe.md",
       "pitch": "Every screening record is enrolled, failed for a stated reason, set aside or left out of scope, and site performance ties back to the subjects.",
       "qualifiers": [
@@ -7991,7 +8438,10 @@
         "operational-state-duration",
         "healthcare-readmission-cohort"
       ],
-      "sha256": "5e6226a8a1f9f320471358bc9d013de45be93fac12d36d8896c017f729ba634c",
+      "sha256": "477fdf77cf2a89b0d75333ddae8bc611e50241dae9383d121014108882a1b35e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build clinical-trial enrollment and site-performance models with every screened subject accounted for",
       "trigger": [
         "Clinical operations rebuilds enrollment and site performance in a spreadsheet each month, and nobody can say who was left out of the enrolled count or why a site looks slow.",
@@ -8043,10 +8493,14 @@
         "logistics"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/logistics-fleet-utilization/recipe.md",
       "pitch": "Measure fleet use against defensible available asset time while keeping missing observations and maintenance evidence visible.",
       "readiness": "supported",
-      "sha256": "279b9b365b3a71578d216cf42c12b7d2efdf9dd6adb486b64c3987a3e55f50e6",
+      "sha256": "3c0471b15a89ee53cdc26751f441cb8e68a82cdbf4662ae5368fe393a914c1dd",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build fleet utilisation against explicit asset availability",
       "trigger": [
         "A fleet dashboard labels observed vehicle occupancy as utilisation without an authoritative available-time denominator.",
@@ -8097,6 +8551,7 @@
         "logistics"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/logistics-lane-on-time-performance/recipe.md",
       "pitch": "A lane-by-day on-time view built from trip events, with open trips, quiet lanes and unmeasurable records shown as approved.",
       "qualifiers": [
@@ -8112,7 +8567,10 @@
         "business-event-fact",
         "effective-dated-business-rules"
       ],
-      "sha256": "50c5b96dce4a05b35fb755ba098e1d6ff2d9e40529fc3f00c6391b9254d97f5a",
+      "sha256": "0c0baf11742e2735fd4881b30a52ad003efadea8e7f748b9662191bb7259d7ca",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build lane-day on-time transport performance with open trips and exceptions shown as approved",
       "trigger": [
         "A TMS dashboard reports on-time performance by lane, but nobody can inspect how it is calculated or reproduce its figure.",
@@ -8161,6 +8619,7 @@
       ],
       "id": "make-control-tables-recoverable",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/make-control-tables-recoverable/recipe.md",
       "pitch": "Put a pipeline's watermarks, source lists and flags back after a bad change, and show the next runs skip and repeat nothing, or name what cannot be recovered.",
       "qualifiers": [
@@ -8182,7 +8641,10 @@
         "fix-volume-anomaly-after-successful-load",
         "incident-postmortem-and-recurrence-check"
       ],
-      "sha256": "572463df31ea718acd60b9d3b20fdbb1e83327d7d2fd727cb5439df09712052f",
+      "sha256": "daf1cb0d0953f100d292f88ba361799b2096461fc2e87d755f02ba1b244e4021",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Make a pipeline's control and config tables recoverable, with a restore proven through the next run",
       "trigger": [
         "A small table that steers a pipeline, such as a watermark, source list, mapping rule or schedule flag, has no backup.",
@@ -8227,6 +8689,7 @@
       ],
       "id": "make-fabric-loads-visible-to-sql-and-bi",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/make-fabric-loads-visible-to-sql-and-bi/recipe.md",
       "pitch": "End each Fabric run with a step that brings SQL and Power BI up to date and proves both match the Lakehouse.",
       "qualifiers": [
@@ -8246,7 +8709,10 @@
         "restore-direct-lake-after-directquery-fallback",
         "source-freshness-sla"
       ],
-      "sha256": "a0ce20d7d33eec7a1657a16c520cbc9041d9b298544cabb5509eaf017dd2882d",
+      "sha256": "18c7233a78096cf737e6a34911c68d21245f0e2f40e28046d3a95995bc1e4500",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Make freshly loaded Fabric tables visible to SQL and Power BI after each run, and prove they match",
       "trigger": [
         "A Fabric pipeline run finishes green, but SQL queries on the Lakehouse or a Power BI report still show the old figures.",
@@ -8289,6 +8755,7 @@
       ],
       "id": "managed-connector-to-dlt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/managed-connector-to-dlt/recipe.md",
       "pitch": "Swap a Fivetran or Airbyte connector for a dlt pipeline you own, and prove table by table that it lands what the connector did before you cut over.",
       "qualifiers": [
@@ -8303,7 +8770,10 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "b77b5c13b039e8020f28aee6e7c7daab7c83c825d2d468e1809c1ab2a818e844",
+      "sha256": "7a06d4389247e2dd7f766a4bdfc8dd2b651829992cf0f0ded607c7d65b11e1af",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Replace a Fivetran or Airbyte connector with a dlt pipeline and reconcile the result",
       "trigger": [
         "A managed connector's bill changed shape, or it broke and the vendor fix has been pending for weeks, and the team wants the load in code it owns.",
@@ -8356,6 +8826,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/manufacturing-oee-downtime/recipe.md",
       "pitch": "Show what cost each line its OEE points with every stop, piece and machine accounted for.",
       "qualifiers": [
@@ -8370,7 +8841,10 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "afb9cf20b00aa3c8762969506d0b975ba0d54a60c179a0c516238b5cd9ff2bb0",
+      "sha256": "e325580d33934a07db91de21bc3eb16e4d6a9b88c2df222e319a5e7eab360a56",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build overall equipment effectiveness and a downtime Pareto",
       "trigger": [
         "Plant OEE comes from a hand-built spreadsheet and nobody can say whether stops, slow running or scrap cost a line its points.",
@@ -8425,6 +8899,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/manufacturing-production-order-flow/recipe.md",
       "pitch": "Reconcile every production-order movement into work in progress and yield, so a reworked unit counts once and every unplaced quantity stays visible.",
       "qualifiers": [
@@ -8446,7 +8921,10 @@
         "ops-inventory-reconciliation",
         "file-drop-to-bronze"
       ],
-      "sha256": "0cff408a0bb2f6f0a6e8ce8e5210d302f5f7c6e34357261fec44ff864e88356d",
+      "sha256": "ef821425d0c7b59fad940864808efd6ec8b77e07e3d9008e27b9a2811f542e13",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile production-order movements into work in progress by operation, first-pass and final yield, and exceptions",
       "trigger": [
         "Yield and work in progress come from a spreadsheet that counts a reworked unit as a second unit produced and cannot keep first-pass yield apart from final yield.",
@@ -8502,6 +8980,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/manufacturing-standard-actual-cost/recipe.md",
       "pitch": "Reconcile each production order's standard cost to actual by element, with every difference a named effect or a labelled exception and no rate made zero.",
       "qualifiers": [
@@ -8523,7 +9002,10 @@
         "manufacturing-oee-downtime",
         "file-drop-to-bronze"
       ],
-      "sha256": "44574f30f4573b3258a184fc7ec2a306cc781a7de9ed612217e32b1e26f01859",
+      "sha256": "2084de0604a24a730b49f59baec2495cc640c493bd3d82206deb1548641caa03",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile production-order standard cost to actual by element, with variance effects, overhead absorption and exceptions",
       "trigger": [
         "Production-order variances are worked out in a spreadsheet nobody can audit, and nobody can say which standard version each variance was measured against.",
@@ -8576,6 +9058,7 @@
         "manufacturing"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/manufacturing-subcontract-production-reconciliation/recipe.md",
       "pitch": "Show what sits at the subcontractor, how its reports compare with approved usage, and whether its invoices match delivered work, every input accounted for.",
       "qualifiers": [
@@ -8598,7 +9081,10 @@
         "effective-dated-bom-requirements",
         "file-drop-to-bronze"
       ],
-      "sha256": "dacb62d9696310737d069010f293e1f755acb71569a524f619ac050320af15fb",
+      "sha256": "b0e8f598b3b8c217a17a10ab974cb07998964356aca74c5f0779b6600590fb12",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile components held at a subcontractor and processing charges to delivered work, with exceptions and coverage",
       "trigger": [
         "Nobody can say how much of the company's material is sitting at a subcontractor, because transfers, returns, scrap reports and finished receipts live in different places and are never netted.",
@@ -8647,6 +9133,7 @@
       ],
       "id": "map-keys-to-business-objects-in-ontology",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/map-keys-to-business-objects-in-ontology/recipe.md",
       "pitch": "Say which object every key identifies, and name every dataset keyed by an object nothing maps.",
       "qualifiers": [
@@ -8661,7 +9148,10 @@
         "governed-metrics-in-semantic-model",
         "bi-calculations-to-governed-metrics"
       ],
-      "sha256": "ad8210b83527740d97d9d39fdb48cb1c845bdb28a1ef13764067af758f3111bb",
+      "sha256": "63b82856da9242a0a725856c0b01f6ca8482f1f8bba85a61e11c7faded11f5bb",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Map each key to the business object it identifies across a Domain and find datasets keyed by an unmapped object",
       "trigger": [
         "Several datasets carry customer, product or order keys, and nobody can say which business object a key identifies or whether two keys name the same one.",
@@ -8713,6 +9203,7 @@
       ],
       "id": "marketing-acquisition-cost-payback",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/marketing-acquisition-cost-payback/recipe.md",
       "pitch": "One reproducible cohort table that shows what each channel cost, what it has earned back and whether it has paid back, with shared cost counted once.",
       "qualifiers": [
@@ -8730,7 +9221,10 @@
         "identity-golden-record-crosswalk",
         "shared-fx-conversion"
       ],
-      "sha256": "d404cbf7ef9e3193215c809b93d49a04de4f7218bbaf9e7b51697b060acd3dc9",
+      "sha256": "17132d02f367ea2e049347a2c3ec1927bb848f345b8d93c66dc334c19e657fa8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build fully loaded acquisition cost and contribution payback by customer cohort",
       "trigger": [
         "Marketing says a channel pays back quickly and Finance says it never does, and nobody can show the sum from the spend and contribution records.",
@@ -8778,6 +9272,7 @@
       ],
       "id": "marketing-attribution-models",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/marketing-attribution-models/recipe.md",
       "pitch": "One reproducible attribution whose credit under every model adds back to booked value, so teams can see exactly where they differ.",
       "qualifiers": [
@@ -8794,7 +9289,10 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "8de10b6602a0591da1141368a88ba2e1f2765307c6d398c6b272099ceb73613a",
+      "sha256": "304985a3f79bc12676e396faf72f09ad5d15e5f499fce69679693a1e5ae77821",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Attribute conversions to touchpoints under several models side by side",
       "trigger": [
         "Marketing and Sales each have a spreadsheet crediting their channel with the same revenue, and together they claim more than was booked.",
@@ -8847,6 +9345,7 @@
       ],
       "id": "marketing-campaign-budget-pacing",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/marketing-campaign-budget-pacing/recipe.md",
       "pitch": "A point-in-time pacing ledger where each cutoff keeps its own approved plan and every cost, credit and set-aside reconciles to the portfolio.",
       "qualifiers": [
@@ -8863,7 +9362,10 @@
         "marketing-attribution-models",
         "marketing-acquisition-cost-payback"
       ],
-      "sha256": "2101f94e6b63485dd107b7ca729a7186ceda3f6653143a898f2dd62fe45811fe",
+      "sha256": "885b869f26531a3234f4079562b4957336e757173d77f473a0245c8f6be081b4",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a campaign-day budget pacing ledger against versioned flight plans",
       "trigger": [
         "Campaign owners ask whether a campaign is on pace and the answer changes with which budget version and which cost number someone used.",
@@ -8912,6 +9414,7 @@
       ],
       "id": "marketing-contact-pressure-eligibility",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/marketing-contact-pressure-eligibility/recipe.md",
       "pitch": "One auditable send-eligibility table that counts each delivery once, ranks competing contacts the same way every run and says why a contact was held back.",
       "qualifiers": [
@@ -8929,7 +9432,10 @@
         "source-freshness-sla",
         "pii-classification-and-masking"
       ],
-      "sha256": "fb3b68ee3523e0e9d64b90cf32632c9bf1b12352274a9118ff599ebc5954e6eb",
+      "sha256": "4a2305e3921546de65e26b2676a1179efd4c20bde6a44b2a26ec6cb5080e3129",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build cross-channel contact-pressure and send-eligibility decisions for planned contacts",
       "trigger": [
         "The same person is emailed, texted and pushed by several tools in one week, and nobody can say whether the next planned contact is allowed.",
@@ -8978,6 +9484,7 @@
       ],
       "id": "master-b2b-account-hierarchy",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/master-b2b-account-hierarchy/recipe.md",
       "pitch": "See every corporate family's total, with every account placed or explicitly unresolved and every broken parent link explained.",
       "qualifiers": [
@@ -8992,7 +9499,10 @@
         "dbt-snapshot-history",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "c93e89085bd0fcbc1022fbd2e023910af24284dfa353cbe6369f8e59989c10eb",
+      "sha256": "55adf95ed921fc1a4b731b74f2de7774eb8b884e5f94fc8963cde50bcce58345",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Resolve B2B account hierarchies and roll measures to the ultimate parent",
       "trigger": [
         "Sales and finance cannot see total revenue or pipeline for a whole corporate family because subsidiaries sit as separate accounts.",
@@ -9042,6 +9552,7 @@
       ],
       "id": "master-product-sku-hierarchy",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/master-product-sku-hierarchy/recipe.md",
       "pitch": "One conformed catalog, every item bound or explained, every product rolled up once, and totals that tie back to each source.",
       "qualifiers": [
@@ -9057,7 +9568,10 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "7d00d2c2b83273d3783360856d4edfa21f51f4cda96fae704d0ee4c14c63f26f",
+      "sha256": "37d500dcc977dc7c362a240ac82d48d0caa30a1aa82d5a01ac257c2842d42cd5",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Conform product and SKU hierarchies across systems",
       "trigger": [
         "The same product carries different SKUs and category trees in the ERP, the web shop and the point of sale, so sales by category disagree between reports.",
@@ -9108,6 +9622,7 @@
       ],
       "id": "materialized-view-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/materialized-view-to-dbt/recipe.md",
       "pitch": "Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's.",
       "qualifiers": [
@@ -9120,7 +9635,10 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "cfdb567cd6efa64a5fcfce69d81c0c56a658cae0a32036f2fcfa0bc5f5c56b51",
+      "sha256": "282592c059c0207f3c798bf04d1e21136b235c77eb8abe1f0f116a76c825f016",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a materialized view into a dbt model and preserve its required refresh semantics",
       "trigger": [
         "Warehouse logic lives in a materialized view that nobody can test, review or trace, and the team wants it in the dbt project.",
@@ -9163,10 +9681,14 @@
       ],
       "id": "metric-population-and-rollups",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/metric-population-and-rollups/recipe.md",
       "pitch": "Make the metric's population and components explicit so its values and supported totals can be checked.",
       "readiness": "supported",
-      "sha256": "10a11de367f0c331ed1d687306945aae92dc868b7bece6ea52dfa274be2f65e8",
+      "sha256": "70abf614131db755f678b43f2ffe5132011f26340e3702cc48d555fbfd07495b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a metric with explicit eligibility and reconcilable rollups",
       "trigger": [
         "A new percentage, rate or average needs a defensible eligible population and missing-value policy.",
@@ -9210,6 +9732,7 @@
       ],
       "id": "motherduck-flight-scheduling",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/motherduck-flight-scheduling/recipe.md",
       "pitch": "Replace the laptop cron with a committed MotherDuck Flight that loads, builds and fails loudly on a schedule.",
       "qualifiers": [
@@ -9226,7 +9749,10 @@
         "readiness-gated-orchestration",
         "source-freshness-sla"
       ],
-      "sha256": "973a7e2fcfffb07c01d6bc49714821bb5729ee09c3ec7977ca235ff47c130a06",
+      "sha256": "4b4b21391a322219836b0cc8d9a5ba446e72a82dd05ffef839e4a5e3815104b8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Schedule a dlt load and a dbt build on MotherDuck as a committed MotherDuck Flight",
       "trigger": [
         "The MotherDuck load and the dbt build that follows it run from a cron job on someone's laptop.",
@@ -9268,6 +9794,7 @@
       ],
       "id": "move-dbt-project-destination",
       "job_category": "cross-platform",
+      "output": "action",
       "path": "recipes/move-dbt-project-destination/recipe.md",
       "pitch": "Find out whether a dbt project returns the same results on its new destination, within rules you approve, before anyone cuts over.",
       "qualifiers": [
@@ -9280,7 +9807,10 @@
         "prove-dbt-change-safe",
         "database-tables-to-bronze"
       ],
-      "sha256": "f55ac5c052cda984b502b4fab9c12b6b550eb3bd17160c3f5ebd4e1b389b761c",
+      "sha256": "98382d0bd49cbf9a5db26311bc3df5de80645c970ddd988674617cd70817e5b0",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Move a dbt project to a new destination and check parity before cutover",
       "trigger": [
         "A dbt project has to run on a different warehouse or lakehouse, and the dashboards and reports that read it cannot show a different number afterwards.",
@@ -9327,6 +9857,7 @@
       ],
       "id": "move-dlt-load-to-new-api-version-before-retirement",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/move-dlt-load-to-new-api-version-before-retirement/recipe.md",
       "pitch": "Move a dlt load to the new API version before the deadline, with every difference in what lands named and explained or flagged.",
       "qualifiers": [
@@ -9348,7 +9879,10 @@
         "api-to-bronze-incremental-contract",
         "profile-api-source-from-docs"
       ],
-      "sha256": "fbdf26aaa940dfc17ff27198f9b4faeb6fce6cc0c6c25cc380f5d491efb84ecc",
+      "sha256": "5cea58428cc77e3e230930b8cd747bae40b5aa327c216ce7f1321ed3ff5c4ac6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Move a dlt load to a new source API version before the old one retires, with each landed difference accounted for",
       "trigger": [
         "A source's owner announced a retirement date for the API version a dlt load reads, and the old version still serves.",
@@ -9397,6 +9931,7 @@
       ],
       "id": "notebook-transformation-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/notebook-transformation-to-dbt/recipe.md",
       "pitch": "Retire a hand-run notebook by rebuilding its dataframe logic in dbt and proving the new models publish what the notebook did.",
       "qualifiers": [
@@ -9408,7 +9943,10 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "3a19864a52bcc1f6c1742c4245b89eefe224ec20f37a2815b1ab15268239db6a",
+      "sha256": "7535dd3fa2cf076c457df678931462063a2bf7c8812818e27da7139a80722a27",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a notebook transformation into a dbt model and prove parity",
       "trigger": [
         "A table or report is still produced by running a notebook by hand, pulling warehouse data into dataframes, with no tests, lineage or review.",
@@ -9455,6 +9993,7 @@
       ],
       "id": "one-access-rule-across-consumer-channels",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/one-access-rule-across-consumer-channels/recipe.md",
       "pitch": "Write the access rule once and fail any readable channel that shows a role different rows or columns.",
       "qualifiers": [
@@ -9471,7 +10010,10 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "00ec540abe6b2b1beae0a6b455e2a516c26efef501da3b8215a39073f6553fc9",
+      "sha256": "92e68e2ca9089f012afb620869b7e00a3bb9d97cb0c63f7df893969d2224e4ed",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Declare one access rule, render it to each consumer channel and fail any readable channel that departs from it",
       "trigger": [
         "The same people read one data product through a report, an application and an agent, and each channel's access is set up separately.",
@@ -9516,10 +10058,14 @@
       ],
       "id": "operational-state-duration",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/operational-state-duration/recipe.md",
       "pitch": "Explain how long each entity spent in a state and where, without inventing locations or filling unknown time with activity.",
       "readiness": "supported",
-      "sha256": "0e75335471ad47fc6f38ae90bb112ed76efbed857f3a5599ce6cd48a240c99fd",
+      "sha256": "2db20cb16e7c60fd84466d687a01bf42fb3b47a47c6768ea625cd9eb8c19d07b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build state durations by entity, location and reporting period",
       "trigger": [
         "Waiting, idle, available or busy time must be measured by site or zone and hour from operational event histories.",
@@ -9569,6 +10115,7 @@
       ],
       "id": "ops-inventory-reconciliation",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/ops-inventory-reconciliation/recipe.md",
       "pitch": "Put three inventory systems side by side and give every difference a reason, with nothing quietly absorbed.",
       "qualifiers": [
@@ -9587,7 +10134,10 @@
         "file-drop-to-bronze",
         "governed-spreadsheet-table"
       ],
-      "sha256": "e12d3f5b7a3d33eb8e6a1ad25e4dacb8a2f6a3a773710f60dfe637b5de65c8d7",
+      "sha256": "7c9e3b1906ff2fc06647fafa31de7ebdd5f505c731aa59d39fec1ba10bafe45a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile inventory positions across warehouse, ERP and physical counts and give every difference a reason",
       "trigger": [
         "The warehouse system, the ERP and the last stock count report different quantities for the same item and nobody can say which is right or why.",
@@ -9637,6 +10187,7 @@
       ],
       "id": "ops-otif",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/ops-otif/recipe.md",
       "pitch": "One delivery figure per order line, order, customer, carrier and plant, with a reason for every miss and nothing dropped.",
       "qualifiers": [
@@ -9653,7 +10204,10 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "507683ad0fdf8dd06e1ac2e1fbc98c0a7c0b8eaa90bf4b4130fd60e344db9c8d",
+      "sha256": "5a80205fb941c362886e44761b6e9ac12ca0b0a34b4ae571d63068c03413fe3a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Measure on-time-in-full delivery by customer, carrier and plant",
       "trigger": [
         "Customers report late deliveries, and Sales, Supply Chain and the carriers each quote a different on-time-in-full figure because each applies its own promise date, tolerance and partial-shipment rule.",
@@ -9706,6 +10260,7 @@
       ],
       "id": "ops-procurement-spend",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/ops-procurement-spend/recipe.md",
       "pitch": "Build one defensible monthly spend cube and see which lines were bought off contract, and why, line by line.",
       "qualifiers": [
@@ -9724,7 +10279,10 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "a437dc557d8c5e045f80140fe7d856421a26d2bf7632846eda79cf581dd31e40",
+      "sha256": "588bb9da512e3fa97da6ad355cde24eee3fa805643011e23b5e6ca399071f184",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build the procurement spend cube and flag invoice lines on or off contract",
       "trigger": [
         "Procurement, Finance and the business units each quote a different spend total, and nobody can say how much was bought outside a contract.",
@@ -9778,6 +10336,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/order-return-contribution-margin/recipe.md",
       "pitch": "Show what an order actually earned after refunds, returns and recovered stock, with every adjustment counted once and no missing cost hidden as zero.",
       "qualifiers": [
@@ -9790,7 +10349,10 @@
         "customer-historical-ltv",
         "retail-sell-through-stockout"
       ],
-      "sha256": "e02f0c19469a5c1d31f606f391a98fa3697a4e3016b3c38d5b31a52ee7b43139",
+      "sha256": "89f1ffe29641254b32102aa6ecb55f859220c287f09e184dcb75e6e41aa7d8bb",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build order-line contribution margin with order and period rollups after refunds and returns",
       "trigger": [
         "Gross sales minus original item cost overstates order margin because refunds and returns arrive after the order.",
@@ -9843,6 +10405,7 @@
       ],
       "id": "people-attrition-tenure",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/people-attrition-tenure/recipe.md",
       "pitch": "One attrition, tenure and retention picture built on the same people the headcount counts, with every leaver accounted for.",
       "qualifiers": [
@@ -9859,7 +10422,10 @@
         "pii-classification-and-masking",
         "dbt-snapshot-history"
       ],
-      "sha256": "f5547c4f0b7c770f8d544738d7ef466f6f090dc9986bcce6c5a7b38b143dd0ca",
+      "sha256": "b25a4849c8937c9390a55b0d00b43360a4db78de236f15a399c72e4e6abd4ccd",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Measure attrition, tenure and hire-cohort retention from the headcount outputs",
       "trigger": [
         "Leadership asks whether attrition is rising and where, and nobody can answer from one consistent set of figures.",
@@ -9914,6 +10480,7 @@
       ],
       "id": "people-headcount-rollforward",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/people-headcount-rollforward/recipe.md",
       "pitch": "Turn effective-dated HR job history into one month-end headcount and FTE everyone can use, with a roll-forward that ties every period.",
       "qualifiers": [
@@ -9929,7 +10496,10 @@
         "metric-population-and-rollups",
         "master-b2b-account-hierarchy"
       ],
-      "sha256": "ada8bba2654f969d3f5c5a94d542746630b2f371db226cdcb64a0532306daf93",
+      "sha256": "4891673667f1f6ad06a8b300319eaa37c84a654bc8f13722167205f65bab9145",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build period-end headcount and FTE by org and a roll-forward that ties every period",
       "trigger": [
         "HR, finance and the board deck each report a different headcount for the same month-end, and nobody can say why.",
@@ -9979,6 +10549,7 @@
       ],
       "id": "people-pay-band-gaps",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/people-pay-band-gaps/recipe.md",
       "pitch": "Check pay against salary bands and publish approved pay gaps by group, with approved small-group hiding and its remaining limits stated.",
       "qualifiers": [
@@ -10000,7 +10571,10 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "3a70268591d0d3f809a0fb501576de70fd2019d407e3e78de0079f2fcf8d9db5",
+      "sha256": "48a049d2b03862742e8f1a0b27ad05b9126863cc951f7a02dc47037fe9d2cf98",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Check pay against salary bands and report pay gaps at an aggregate grain",
       "trigger": [
         "A pay-equity review is due and worker-level compensation cannot be shared widely.",
@@ -10053,6 +10627,7 @@
       ],
       "id": "people-payroll-gl-tieout",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/people-payroll-gl-tieout/recipe.md",
       "pitch": "Reconcile payroll to the ledger at every cut-off with each break classified and nothing quietly absorbed.",
       "qualifiers": [
@@ -10068,7 +10643,10 @@
         "finance-gl-subledger-tieout",
         "effective-dated-business-rules"
       ],
-      "sha256": "41f8160767f504a3725fd5bb3dd0b92d0fc587828283c863d56bd8a0a88c18d8",
+      "sha256": "8f238b04c01b72805d9d90e7b88ba5102b825db7c87f321007ffa7bd986931d6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Tie payroll to the general ledger at every cut-off and classify every break",
       "trigger": [
         "Payroll expense in the general ledger does not match the payroll register at close, and the gap is worked out by hand.",
@@ -10116,6 +10694,7 @@
       ],
       "id": "pii-classification-and-masking",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/pii-classification-and-masking/recipe.md",
       "pitch": "Classify personal data by column, mask it by kind for a lower-privilege audience, and verify that audience's access where grants are applied.",
       "qualifiers": [
@@ -10134,7 +10713,10 @@
         "identity-standardize-names-addresses",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "c802485def9302d6c5fbb0d8ed4c46308860079d6684814721a4891162b21480",
+      "sha256": "6b4a770a4c274ff8029729aff28af866111ef69b7fd32d0351af47592bdef2d6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Tag personal-data columns, mask them by kind for a lower-privilege audience and prove the masked outputs",
       "trigger": [
         "Analysts need tables that carry names, addresses, emails, phone numbers or ID numbers they must not see.",
@@ -10179,6 +10761,7 @@
       ],
       "id": "plan-legacy-procedure-package-intents",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/plan-legacy-procedure-package-intents/recipe.md",
       "pitch": "Turn a legacy procedure package into a measured plan and one requirements-only Intent per object, before anyone converts a line.",
       "qualifiers": [
@@ -10196,7 +10779,10 @@
         "scalar-sql-function-to-dbt-macro",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "ea9a55d5d89217d738bb4e1f14e7274132a746a2544bc0744d3af2a258fb1c89",
+      "sha256": "8d4de44d1bd5434a98d7ef657c9213dff8bfe3830b243452f0a4d8ac8e506fc6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Plan a legacy procedure package and open one requirements-only Intent per object",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL warehouse is moving to dbt, and its loads run as packages of procedures that one routine calls in order.",
@@ -10248,6 +10834,7 @@
       ],
       "id": "plan-legacy-warehouse-layers-to-dbt-intents",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/plan-legacy-warehouse-layers-to-dbt-intents/recipe.md",
       "pitch": "Turn a legacy warehouse into a layer-ordered migration plan and requirements-only Intents, before anyone converts an object.",
       "qualifiers": [
@@ -10269,7 +10856,10 @@
         "scd-procedure-to-dbt-snapshot",
         "materialized-view-to-dbt"
       ],
-      "sha256": "7b850a290724903e46d0641dc825bc5543adeece640303eed5f97b0edc474225",
+      "sha256": "11d132d7793e9af453ccc7cdd8e30ebbbef74b973a9ff9d7195884246158475e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Plan a legacy warehouse layer by layer through its reports and open a requirements-only Intent per unit",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL warehouse is moving to dbt from a landed layer up through dimensions, facts and reports, and nobody holds one plan for the whole chain.",
@@ -10324,6 +10914,7 @@
       ],
       "id": "point-in-time-training-dataset",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/point-in-time-training-dataset/recipe.md",
       "pitch": "Training rows whose features see only what was known at prediction time, and a check that fails when a join looks ahead.",
       "qualifiers": [
@@ -10340,7 +10931,10 @@
         "effective-dated-business-rules",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "a6c75a9616750ecb3e38bfb057d463b4fa520c333e5c0fb31bf859140cfc6663",
+      "sha256": "76eddb2ad625358db1eafe6a7d55ae4937ed719426b87aebe7084110e885bc0d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a training dataset that uses only information available at prediction time",
       "trigger": [
         "A model scores well in training but worse in production because training rows used facts, corrections or labels a real prediction could not have seen.",
@@ -10392,6 +10986,7 @@
       ],
       "id": "power-query-preparation-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/power-query-preparation-to-dbt/recipe.md",
       "pitch": "Move a Power Query preparation into tested dbt models, prove each output against a reference refresh, and plan the cutover without touching the workbook.",
       "qualifiers": [
@@ -10409,7 +11004,10 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "29fb2dba1efb63bd2c22917c08465ae3a6b038265cfe2dbed722663f7045719b",
+      "sha256": "0ee5dcb05bb153165c407695a097d57da3140504a7bcc32d4313d5588464466e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Move a Power Query data preparation into tested dbt models and prove parity",
       "trigger": [
         "A workbook or report prepares its data in Power Query, and the M code is the only place that logic lives, with no tests and nobody able to review it.",
@@ -10459,6 +11057,7 @@
       ],
       "id": "procurement-open-commitment-rollforward",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/procurement-open-commitment-rollforward/recipe.md",
       "pitch": "See what is still committed on every open purchase order line at each cutoff, with a roll-forward that ties or shows its gap and every exception kept.",
       "qualifiers": [
@@ -10477,7 +11076,10 @@
         "effective-dated-business-rules",
         "shared-fx-conversion"
       ],
-      "sha256": "8dc032018f11a72d9437edd990625cef72f2510ceca0667e3425fd1d36f725a0",
+      "sha256": "94d73f78024f2be34c6dddc24bc3ec186549b82588db5c9d2a8385c7366a5cb8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build the open purchase commitment balance and a roll-forward that explains every cutoff",
       "trigger": [
         "Procurement and finance are asked what is still owed to suppliers on open orders at a month-end, and each answer comes from a different spreadsheet.",
@@ -10527,6 +11129,7 @@
       ],
       "id": "procurement-savings-realization",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/procurement-savings-realization/recipe.md",
       "pitch": "Show which procurement savings were actually paid, which were only negotiated, and why, line by line.",
       "qualifiers": [
@@ -10543,7 +11146,10 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "c138689707f5d70a0fb340b9d60a48b55abd845e482a7dca7a95dc0aaf45413e",
+      "sha256": "96e91cb6c616f6459dd44b276f97a1de4052e8b97b29f7af4ad2f37caa10e315",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile negotiated procurement savings to realized invoice prices in a traceable savings ledger",
       "trigger": [
         "Procurement reports savings from negotiated agreements and Finance cannot trace them to the prices actually paid.",
@@ -10594,6 +11200,7 @@
       ],
       "id": "procurement-supplier-rebate-accrual",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/procurement-supplier-rebate-accrual/recipe.md",
       "pitch": "See what each supplier owes you under each approved contract, how it moved and what suppliers have already credited.",
       "qualifiers": [
@@ -10612,7 +11219,10 @@
         "finance-duplicate-invoice-detection",
         "effective-dated-business-rules"
       ],
-      "sha256": "da99d93c9dcac46564bbc6d8a4d89c05e3fddf7e6e1611e8be8aa1fb5f44cb84",
+      "sha256": "78dc31c1e48b33dd52cf8d79d728f578bae8f2d8b255323d8bf17ffb11bc84b6",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Accrue supplier rebates from purchasing contracts and reconcile settlements",
       "trigger": [
         "Procurement cannot say how much supplier rebate has been earned under each purchasing agreement this period, or how much of it suppliers have already credited.",
@@ -10665,6 +11275,7 @@
       ],
       "id": "procurement-three-way-match",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/procurement-three-way-match/recipe.md",
       "pitch": "See what each purchase order line settles to against goods received and invoiced, with every exception listed before anyone pays.",
       "qualifiers": [
@@ -10680,7 +11291,10 @@
         "finance-ap-aging",
         "effective-dated-business-rules"
       ],
-      "sha256": "7f08624e12ab847d9508afd68fdd804c9a7f43f6d5a08e68fadf9e25737d2ee5",
+      "sha256": "3cb77322c3faf1e4c0a032749c79c49909d7d32a99b4dfe6b61ccb874d540ffc",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Match purchase orders, receipts and invoices line by line with an exception ledger",
       "trigger": [
         "Accounts payable is asked to release payment and cannot say how much of an invoice is covered by the goods actually received.",
@@ -10728,6 +11342,7 @@
       ],
       "id": "product-sessionization-funnels",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/product-sessionization-funnels/recipe.md",
       "pitch": "Rebuild visits and funnels from landed event exports so every conversion figure traces to events and differences from the vendor are explained.",
       "qualifiers": [
@@ -10745,7 +11360,10 @@
         "business-event-fact",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "8d2ac8432fc08e60e4da1e89eab7a4332a2a9c3077d9e1c270a9d9858183b2a4",
+      "sha256": "30a001d7e3c63e3d9d178efbafd1441d5c165abdc5df8067375f4ffb74df1801",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Sessionize event streams and build reproducible funnels from batch exports",
       "trigger": [
         "Product analytics numbers cannot be reproduced outside the vendor's screen, and nobody can say why two conversion figures differ.",
@@ -10791,6 +11409,7 @@
       ],
       "id": "profile-api-source-from-docs",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/profile-api-source-from-docs/recipe.md",
       "pitch": "Read a new API's docs, sample it and profile the sample before you build on it.",
       "qualifiers": [
@@ -10805,7 +11424,10 @@
       "related": [
         "api-to-bronze-incremental-contract"
       ],
-      "sha256": "66be737d5d289cb7080bf1e9c39f0a7ac0997b338355602380f29c06e442be74",
+      "sha256": "38dbf2ae9657e47c61051e2bfcdaf718336d9c08983b0152796b986ae904c7f1",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Read a new API's docs, add it as a source and profile a sample before you build on it",
       "trigger": [
         "A new API source is being considered and the team has to understand it before building a pipeline on it.",
@@ -10850,10 +11472,14 @@
       ],
       "id": "prove-dbt-change-safe",
       "job_category": "prove",
+      "output": "action",
       "path": "recipes/prove-dbt-change-safe/recipe.md",
       "pitch": "Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged.",
       "readiness": "supported",
-      "sha256": "f65e24449607469c79710b79cb207bea10296ab352500d76c1cd5ea9c902e909",
+      "sha256": "8757bb0465533e034a58beba007eea7d4d0586cb23e0667188dc1745fe4e2499",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Assess an existing dbt change for safe merge without modifying it",
       "trigger": [
         "An existing dbt change builds successfully but reviewers still need evidence that its business answers remain valid.",
@@ -10902,6 +11528,7 @@
       ],
       "id": "prune-unused-measures-from-semantic-model",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/prune-unused-measures-from-semantic-model/recipe.md",
       "pitch": "Remove semantic-model measures nothing in the searched scope reads or a governed metric replaces, after flagging them, and prove every kept metric unchanged.",
       "qualifiers": [
@@ -10921,7 +11548,10 @@
         "bi-calculations-to-governed-metrics",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "1833e7a857851567a57cb5b811c14df8f8b96ba31da4c72f23094fabd88c199c",
+      "sha256": "0111c71059e060abe1ad117e4e1e0f350c776043f04f1b1cc913477c0d9f7ea7",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Prune unread or replaced measures from a semantic model, with evidence for each removal and proof the rest is unchanged",
       "trigger": [
         "A semantic model has collected measures over several changes, nobody can say which ones anything still reads, and nobody dares delete them.",
@@ -10975,6 +11605,7 @@
         "public-sector"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/public-sector-grant-funds/recipe.md",
       "pitch": "Show each award's authorized, obligated, expended and drawn position per budget category and period, with flagged exceptions and every line reconciled.",
       "qualifiers": [
@@ -10992,7 +11623,10 @@
         "ops-procurement-spend",
         "file-drop-to-bronze"
       ],
-      "sha256": "e59bfd7fda113f3d757601fe10d51a1b1826fb82371f8576fe4bdc42fcc0b575",
+      "sha256": "4280cd76e8020c6db41ac20c1f7a50db6fc10f57446a2788c64880ca5a4672f2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Track grant funds per award from authorization to drawdown and flag exceptions",
       "trigger": [
         "Grants accountants cannot say per award how much is authorized, obligated, spent and drawn, and each report gives a different answer.",
@@ -11040,6 +11674,7 @@
       ],
       "id": "publish-boundary-contracts-on-re-engineered-gold",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/publish-boundary-contracts-on-re-engineered-gold/recipe.md",
       "pitch": "Put a reviewed data contract on each re-engineered gold table in scope and check it against the legacy report.",
       "qualifiers": [
@@ -11055,7 +11690,10 @@
         "versioned-data-contract-cutover",
         "incremental-dbt-model-with-contract"
       ],
-      "sha256": "836489db13440e68ab0fc3dbeafd26fd043a757d692cf51cff02377ce47058d1",
+      "sha256": "53a616d4c0ee5a549795b0b24ecbd882646bdeb8ee8ca592c18a15c520979a5b",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Publish boundary data contracts on re-engineered gold tables and queue what the legacy output leaves open",
       "trigger": [
         "A legacy warehouse is re-engineered into dbt and consumers read its gold tables, but nothing states their grain, nulls or allowed values, or how they differ from the legacy reports.",
@@ -11099,6 +11737,7 @@
       ],
       "id": "readiness-gated-orchestration",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/readiness-gated-orchestration/recipe.md",
       "pitch": "Start the build when the data is ready, not when the clock says so, and fail loudly instead of building on partial data.",
       "qualifiers": [
@@ -11113,7 +11752,10 @@
         "source-freshness-sla",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "9fdc08658223489e0f0f19b0c186fc2a3c656e7a7b82de4fbfb4a7ab4ad789f2",
+      "sha256": "f5ed3a362a27017b526cd397aa0ca7a1fdcaa9b89cc530a8cbf2386cf9c47ce5",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Gate a consumer pipeline on upstream data readiness instead of a clock",
       "trigger": [
         "A consumer build runs at a fixed time and, on runs where an upstream load is late, builds on partial data without anyone noticing.",
@@ -11159,6 +11801,7 @@
       ],
       "id": "recertify-governed-metrics-after-change",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/recertify-governed-metrics-after-change/recipe.md",
       "pitch": "Keep a record of which governed metrics are signed off, show readers their status, lapse a sign-off a signalled counted change reached, and re-check the metric.",
       "qualifiers": [
@@ -11181,7 +11824,10 @@
         "prove-dbt-change-safe",
         "bi-calculations-to-governed-metrics"
       ],
-      "sha256": "37fcd75adc27616f896c06c824a14cc038046f996c1563c2599f4dab657b7a6f",
+      "sha256": "7cc15b90d0f51e9bb07e446a03d886b4c111188507571b5724b2f329ba5abb9f",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Keep governed-metric sign-offs current; lapse one a counted signalled change reaches; re-check, re-sign, flag or hold it",
       "trigger": [
         "A governed metric was signed off once against the figures the business trusts, then its formula, population, grain or a mart under it changed and nobody re-checked it.",
@@ -11230,6 +11876,7 @@
       ],
       "id": "recover-failed-incremental-batches",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/recover-failed-incremental-batches/recipe.md",
       "pitch": "Find the batches a failed incremental run left short, rerun them without a full refresh, and prove each holds its records once.",
       "qualifiers": [
@@ -11251,7 +11898,10 @@
         "incremental-dbt-model-with-contract",
         "fix-volume-anomaly-after-successful-load"
       ],
-      "sha256": "319c1255409e49fd3a58fa79b775c5f3446d5039ab3517c3709475fd9da46aae",
+      "sha256": "b00d4c281d3726aea17e98a35d6cc8b274799ac07fc6ed8709946a15c8345e9c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Recover the batches a failed incremental run left missing, partly written or doubled, with proof each holds records once",
       "trigger": [
         "An incremental or microbatch dbt run failed part-way, leaving some batches written, one partly written and the rest missing.",
@@ -11299,6 +11949,7 @@
       ],
       "id": "rekey-facts-left-on-unknown-member",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/rekey-facts-left-on-unknown-member/recipe.md",
       "pitch": "Re-key fact rows stuck on the unknown member, or adjust or keep them as approved, prove the totals by member, and catch the next one.",
       "qualifiers": [
@@ -11322,7 +11973,10 @@
         "fix-failed-dbt-run",
         "triage-failing-dbt-test"
       ],
-      "sha256": "a3faad0edbe595f40b495fb6c62c05785ea5deedb7a29521bcc5cb5425135e7f",
+      "sha256": "7605648825283813f116e3c0c0f97fbc27f54f4397d84e47cdf4d9d503ced934",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Re-key fact rows left on the unknown member, reconcile totals by member and flag a repeat",
       "trigger": [
         "A dimension load was broken for a while and is now repaired, but fact rows loaded during the break still point to the unknown member.",
@@ -11370,6 +12024,7 @@
       ],
       "id": "restore-direct-lake-after-directquery-fallback",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/restore-direct-lake-after-directquery-fallback/recipe.md",
       "pitch": "Name why a Direct Lake model fell back to DirectQuery, fix it, and show its queries running in Direct Lake again with independently checked values.",
       "qualifiers": [
@@ -11385,7 +12040,10 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "governed-metrics-in-semantic-model"
       ],
-      "sha256": "e48ce4bf3210c3881a8563d858078eb3bed7608f7401b1b18032f8b3f9414ccc",
+      "sha256": "9c13196745c1080d7094b9fbb7dfbd6ca5e7970b95bcaed95d509a7e0c66a529",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Restore Direct Lake mode on a semantic model that fell back to DirectQuery or failed to refresh",
       "trigger": [
         "Reports on a Direct Lake semantic model have slowed, and nobody can say whether its queries still run in Direct Lake or have fallen back to DirectQuery.",
@@ -11431,6 +12089,7 @@
       ],
       "id": "restore-source-access-and-backfill-cursor-gap",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/restore-source-access-and-backfill-cursor-gap/recipe.md",
       "pitch": "Find why the API load lost access and which records it silently skipped, recover them with no duplicates, and make the next break visible.",
       "qualifiers": [
@@ -11454,7 +12113,10 @@
         "file-drop-to-bronze",
         "source-freshness-sla"
       ],
-      "sha256": "ad63a1595298c3540cef72633a200d550cb724320e2088d73d51cdad2a0f0aaf",
+      "sha256": "04908f1f7a6823053ca20674c65c13e135308e377233be2eb1048904c12e069f",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Fix a dlt API load that lost source access, backfill the window its cursor skipped, and surface the next failure",
       "trigger": [
         "A dlt load of an API failed, or kept finishing green while landing nothing, after its credential expired or was revoked.",
@@ -11510,6 +12172,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/retail-consignment-stock-liability/recipe.md",
       "pitch": "Know whose stock is on each shelf and what each supplier is owed, with nothing owed on receipt and every unit and amount tied back.",
       "qualifiers": [
@@ -11534,7 +12197,10 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "7918d6fcadc83c619089d0ca6b79e6bcbba6709c2720d012f6bf6d8c137dd164",
+      "sha256": "3f4f5dd8f136feeff490dc0ccbfa4b2a3501305f0774f6b01cda9a17a30b5445",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile consignment stock by owner and the amount owed to each supplier when their stock sells",
       "trigger": [
         "A supplier owns stock until it sells, that stock shares a store and SKU with stock we bought outright, and the stock report adds the two together.",
@@ -11586,6 +12252,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/retail-marketplace-settlement/recipe.md",
       "pitch": "What each marketplace order settled for and what is still owed, with every payout tied to its lines and no fee or refund counted twice.",
       "qualifiers": [
@@ -11609,7 +12276,10 @@
         "retail-reservation-availability-ledger",
         "sales-commission-payout-ledger"
       ],
-      "sha256": "c6c7fa14d9c6907f3ea22b89387f8494734279ac24f56025893838f4e650d7f9",
+      "sha256": "206eb6d518650ddc0cf675c1794ddeb16c30ac221e0f12d2f3866fa9355f78c5",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile marketplace orders to net payouts and held reserves by order line and settlement cutoff",
       "trigger": [
         "Finance cannot say what each marketplace order settled for or what is still owed, because fees, refunds, chargebacks and reserves are netted into payouts.",
@@ -11660,6 +12330,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/retail-pos-till-settlement/recipe.md",
       "pitch": "One row per till session shows expected cash, the count and the difference, with tenders apart and every deposit gap shown as in transit or a variance.",
       "qualifiers": [
@@ -11681,7 +12352,10 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "4283ce367c743231f682b00f1147c6a2db540e38e18e51f7f331bc8edb2f8aad",
+      "sha256": "851e13c26515094d49c94081eb8e00c82c89301d0e7302aaf1be2e5ea3e5964e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Settle store till sessions to counted cash, tender mix and deposit slips with an explicit over or short",
       "trigger": [
         "Stores count each till at shift close and Finance cannot tell which shortages are real and which come from how the POS records voids, refunds, change and float moves.",
@@ -11733,6 +12407,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/retail-reservation-availability-ledger/recipe.md",
       "pitch": "A nightly ledger of what you can still promise, with every reservation released once, every shipment counted once and nothing dropped.",
       "qualifiers": [
@@ -11751,7 +12426,10 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "f1a02e920acd695bb9e99006778836a3918acda1085cba11f3ab1e1741df8983",
+      "sha256": "5373efd5f08334164eb088accba2a732d67d18250a8c32c19fed74fad969a3c8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconstruct available-to-promise stock by SKU, location and cutoff from reservation and fulfilment events",
       "trigger": [
         "Customer service promises stock that is already reserved, or sells the same units twice because reservations that expired or shipped still count against availability.",
@@ -11807,6 +12485,7 @@
         "retail"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/retail-sell-through-stockout/recipe.md",
       "pitch": "One row per store, SKU and day that says what sold, what is left and what is about to run out, with a reason on every flag and nothing dropped.",
       "qualifiers": [
@@ -11824,7 +12503,10 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "c78b8219d0943f4fda290768ae45b774508a816cb0a0f10a23bf7f18fd4b8ba7",
+      "sha256": "3ea0d2f89e37f839c48fe31c1a1f5520b448411fb45c78e313a1a2b1f5ae29a9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build sell-through and stockout risk by store, SKU, and day",
       "trigger": [
         "Planners cannot tell which items are about to run out because sell-through and stock-outs live in spreadsheets, and each one counts a day with no stock differently.",
@@ -11870,6 +12552,7 @@
       ],
       "id": "retime-colliding-scheduled-jobs",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/retime-colliding-scheduled-jobs/recipe.md",
       "pitch": "Re-time scheduled jobs so no run overlaps its next run, a run it needs, a protected window or a shared limit, over a full cycle, or say what won't fit.",
       "qualifiers": [
@@ -11889,7 +12572,10 @@
         "fabric-data-pipeline-as-code",
         "source-freshness-sla"
       ],
-      "sha256": "8359eeaf8696550529e3875e184134fb54dd4a681112ace3fe70b6aed597a7bd",
+      "sha256": "febb76f06cb6613fd37e33a3ee22c19b56293826016bd3d5c72c1789006442db",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Re-time scheduled jobs so no run overlaps its next run, a run it needs or a protected window, or report what cannot fit",
       "trigger": [
         "A nightly rebuild sometimes runs into the morning, so dashboards or KPI tables built after it show half-built or missing data.",
@@ -11932,6 +12618,7 @@
       ],
       "id": "retire-superseded-contract-version",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/retire-superseded-contract-version/recipe.md",
       "pitch": "Retire the old version of a contract only when each named consumer is shown on the new one and nothing is left that still reads the old one.",
       "qualifiers": [
@@ -11945,7 +12632,10 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "becff674b5555eefef2376fe7e5e6e3c7d46bf1560db19407fa9512804c49030",
+      "sha256": "a7621ae0fb85171ce1c12473ec84bc4829820f76a5f4e672c8c3e0ca67407b7c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Retire the old version of a published relation once every named consumer has moved to the new one",
       "trigger": [
         "A breaking new version of a published relation has run beside the old one, and the named consumers say they have moved.",
@@ -11998,6 +12688,7 @@
       ],
       "id": "retire-unread-models-sources-exposures",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/retire-unread-models-sources-exposures/recipe.md",
       "pitch": "Remove the dbt models, sources and exposures nothing in the searched scope reads, with evidence for each and proof that the compared outputs are unchanged.",
       "qualifiers": [
@@ -12018,7 +12709,10 @@
         "inventory-legacy-database-over-mcp",
         "prove-dbt-change-safe"
       ],
-      "sha256": "e14ba06fca021ac00fef659562ff373d006c306f600ec9d9d84065323c72c36f",
+      "sha256": "59650929abd8e5dc817c693ef95188c65fd594d4a43231f16f2c57cf211e6d43",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Retire the dbt models, sources and exposures nothing reads, with evidence for each and compared outputs unchanged",
       "trigger": [
         "A dbt project has collected models and sources for years, nobody can say which ones anything still reads, and nobody dares delete them.",
@@ -12068,6 +12762,7 @@
       ],
       "id": "reverse-engineer-semantic-model-from-dbt-marts",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/reverse-engineer-semantic-model-from-dbt-marts/recipe.md",
       "pitch": "Turn marts nobody has described into a checked semantic model, and name every table that cannot honestly be described.",
       "qualifiers": [
@@ -12083,7 +12778,10 @@
         "metric-population-and-rollups",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "386594b9cb51d08e2fc21f23ffb126f7b63b27d0c7ae70dc97cbe3766e183ce6",
+      "sha256": "b6716cc1c7bfbaf20e291b30e4162f4454c0c2a5597a38248d36baf0728d73e8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reverse-engineer a semantic model from existing dbt marts and prove it matches the SQL",
       "trigger": [
         "A team inherited dbt marts nobody has described, and no one can say what each table is, what one row stands for or how its numbers roll up.",
@@ -12137,6 +12835,7 @@
       ],
       "id": "revops-bookings-billings-cash",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/revops-bookings-billings-cash/recipe.md",
       "pitch": "Reconcile what was booked to what was billed and what was collected, with every gap named and nothing quietly absorbed.",
       "qualifiers": [
@@ -12153,7 +12852,10 @@
         "finance-revenue-recognition",
         "effective-dated-business-rules"
       ],
-      "sha256": "a48ef6a8ce0cd7b393cf13a5bf3a083a17b08465aea4dc3c16d3b62e29b163d5",
+      "sha256": "99ee77272f01b16a599734d8f3bc6ce0d7d019f053fecf4e436e89e5c3ee9af9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Tie bookings to billings to cash and classify every break",
       "trigger": [
         "RevOps and Finance each quote booked, billed and collected, and the three numbers never agree because every team ties them together with its own spreadsheet.",
@@ -12202,6 +12904,7 @@
       ],
       "id": "revops-pipeline-snapshots",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/revops-pipeline-snapshots/recipe.md",
       "pitch": "Reproduce the pipeline as it stood at each captured snapshot period and measure how deals move, convert and slip.",
       "qualifiers": [
@@ -12218,7 +12921,10 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "18868ec034391c4355c8dd381b124f58f24e9f4fc22d3fc547a532e868952062",
+      "sha256": "210e7ab879d8c103dfe0566b22e88ea1009aa7c1483f44bac6f60c75a6f26a19",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a periodic opportunity pipeline snapshot with stage conversion and slippage",
       "trigger": [
         "The CRM overwrites opportunity stage, amount and close date, so past pipeline cannot be reproduced as it stood at an earlier point.",
@@ -12267,6 +12973,7 @@
       ],
       "id": "revops-quota-commission",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/revops-quota-commission/recipe.md",
       "pitch": "Turn written compensation plan rules into tested, traceable commission-eligible bookings and quota attainment.",
       "qualifiers": [
@@ -12281,7 +12988,10 @@
         "metric-population-and-rollups",
         "business-event-fact"
       ],
-      "sha256": "200a6e37a843867bbd88a386e880de7eb8836c3b8e6deaa2312ab5bc9074564d",
+      "sha256": "fd9a5e4b41e43d94b1e80635897186f7937e8134e28b06f8c21f4c7845cf2aca",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build commission-eligible bookings and quota attainment from explicit plan rules",
       "trigger": [
         "Reps, managers and finance disagree on attainment because each team credits bookings with its own spreadsheet logic.",
@@ -12327,6 +13037,7 @@
       ],
       "id": "row-security-from-entitlement-table",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/row-security-from-entitlement-table/recipe.md",
       "pitch": "Drive row-level security from an entitlement table, write the policy as code and, where applying is approved, show what each test person reads.",
       "qualifiers": [
@@ -12343,7 +13054,10 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "320eb783b842be945a7a18daadb464e8ebb924730c8643d087c03946de1a2e84",
+      "sha256": "de4cb29e6e94857f104d558a69fa8075d4c73122d3eb5f2109671491bf20e59f",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build row-level security from an entitlement table, write the policy as code and check each test person's rows",
       "trigger": [
         "A table must show each person or team only its own rows, such as by region or business unit, and no table says who may see what.",
@@ -12394,6 +13108,7 @@
         "saas"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/saas-mrr-waterfall-nrr/recipe.md",
       "pitch": "One agreed definition of monthly recurring revenue, a waterfall that foots, and retention figures the board can trace.",
       "qualifiers": [
@@ -12415,7 +13130,10 @@
         "effective-dated-business-rules",
         "database-tables-to-bronze"
       ],
-      "sha256": "c82ca7a3916c14f102b52166b70bcb1b2ace9de542a104e4235197d337e6d753",
+      "sha256": "bd5d35e59da0703e0f5752be43b3f45cc8c61834df7f5f97e381c8c9c2a3d9fa",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build the MRR waterfall with net and gross revenue retention",
       "trigger": [
         "Finance, RevOps and the board each quote a different net revenue retention because each turns subscriptions into monthly recurring revenue its own way.",
@@ -12465,6 +13183,7 @@
       ],
       "id": "sales-commission-payout-ledger",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/sales-commission-payout-ledger/recipe.md",
       "pitch": "Turn approved booking credit and plan rules into a rep-period payout ledger that rolls forward and shows every clawback.",
       "qualifiers": [
@@ -12478,7 +13197,10 @@
         "revops-quota-commission",
         "effective-dated-business-rules"
       ],
-      "sha256": "23282d987c87b061a7410e9f068c21f9967211527abda85904c20a8a015ef471",
+      "sha256": "6be1c7fdaac6dbe901da710e7eeb49b1ea89e1bf45040af57215ea4d05aabf01",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build a sales commission payout ledger with accelerator tiers, caps and clawbacks",
       "trigger": [
         "Finance cannot say what each rep is owed because tier rates, caps, holds, payments and cancellations are applied by hand in a spreadsheet.",
@@ -12528,6 +13250,7 @@
       ],
       "id": "sales-forecast-backtesting",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/sales-forecast-backtesting/recipe.md",
       "pitch": "Show how accurate each submitted forecast was and why it missed, without a later revision ever improving an earlier score.",
       "qualifiers": [
@@ -12542,7 +13265,10 @@
         "finance-budget-forecast-actual",
         "metric-population-and-rollups"
       ],
-      "sha256": "54741468ee06d868f0e1c42292276a4171d95c53da25c6e4e4ffd29eded12184",
+      "sha256": "ede3a3d7ead17d15174f6f50826e22c0d0fccd7eff22f45a27570e162ed8062d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Score submitted sales forecasts against realized bookings by forecast horizon",
       "trigger": [
         "Leaders submit a sales forecast every week, but nobody can say how close each submission came to what booked, or whether the misses run over or under.",
@@ -12591,6 +13317,7 @@
       ],
       "id": "sales-lead-opportunity-lifecycle",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/sales-lead-opportunity-lifecycle/recipe.md",
       "pitch": "Show how each lead cycle ended and count every deal and new customer once, with missing links left visibly unresolved.",
       "qualifiers": [
@@ -12608,7 +13335,10 @@
         "effective-dated-business-rules",
         "marketing-attribution-models"
       ],
-      "sha256": "6eca8e47005520adfb78fedef0b772f1cc3b251d5053330fbee39f8c5161fe79",
+      "sha256": "e7042a178feff5bcb1a9b271d7b1d4492c8c0910a20633b42bfb864e5b5b4568",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build an auditable lead-to-account-to-opportunity lifecycle that counts deals and new customers once",
       "trigger": [
         "Leads, accounts, contacts and opportunities sit in separate CRM tables and the conversion links are patchy, so nobody can show which lead became which customer or deal.",
@@ -12662,6 +13392,7 @@
       ],
       "id": "sales-quote-order-price-reconciliation",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/sales-quote-order-price-reconciliation/recipe.md",
       "pitch": "Show what became of each accepted quote and each price departing from the approved one under approved rules, with no approval inferred from invoices.",
       "qualifiers": [
@@ -12675,7 +13406,10 @@
         "order-return-contribution-margin",
         "procurement-three-way-match"
       ],
-      "sha256": "fda615eede81cb84405e85ff2a1b851341f002eaa98f75da594368e468da8290",
+      "sha256": "0844e06e8e2ef8891ed92e85d74b51134ae1f2f3bdd95f2ee583e1c048b43d63",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile accepted quote versions to orders and invoices with a price-exception ledger",
       "trigger": [
         "Sales and Finance disagree about the price a customer was promised, and someone reconciles quotes to orders and invoices by hand.",
@@ -12721,6 +13455,7 @@
       ],
       "id": "sas-data-step-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/sas-data-step-to-dbt/recipe.md",
       "pitch": "Retire a SAS batch job by rebuilding it in dbt and proving the models return what it returned, row by row, bar approved changes.",
       "qualifiers": [
@@ -12736,7 +13471,10 @@
         "prove-dbt-change-safe",
         "file-drop-to-bronze"
       ],
-      "sha256": "9ad6940d60f014b605e78d8fd51fedd7adcafd2f1a569b464b5051e0a0b23f53",
+      "sha256": "289e0bcc794cfb58e11e6356ede9c0c7aff0e27440ce6e503273f7bb7fa867b7",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Rebuild a SAS DATA-step batch job in dbt and prove the rows match",
       "trigger": [
         "A monthly or nightly table is still produced by a SAS batch job whose DATA steps keep running totals, merge by key or write only some rows, and nobody left can explain it.",
@@ -12787,6 +13525,7 @@
       ],
       "id": "scalar-sql-function-to-dbt-macro",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/scalar-sql-function-to-dbt-macro/recipe.md",
       "pitch": "Move a hidden warehouse function into dbt as a macro and prove the SQL it generates gives what the function did.",
       "qualifiers": [
@@ -12800,7 +13539,10 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "91c7aa66c32b7f5bcc504fc65ed6863e4cada4298bc00afcd65f3a693d50d209",
+      "sha256": "e18c0b3e13cb974b730822969519c7b07820fb22db5e3399deb4ca763b7333f9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a scalar SQL function into a dbt macro and prove equivalence",
       "trigger": [
         "Models or views call a scalar function created directly in the warehouse, so dbt cannot see the dependency and changes to it are not reviewed or tested.",
@@ -12852,6 +13594,7 @@
       ],
       "id": "scd-procedure-to-dbt-snapshot",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/scd-procedure-to-dbt-snapshot/recipe.md",
       "pitch": "Prove a dbt snapshot keeps a hand-rolled history routine's versions and dates after every batch, bar keys left out as approved, before any retirement.",
       "qualifiers": [
@@ -12874,7 +13617,10 @@
         "legacy-periodic-snapshot-to-dbt",
         "bitemporal-business-history"
       ],
-      "sha256": "c3851e3c29dd5b66baf26540abbe6ebbe59b200066d69df887c952a72aad50f0",
+      "sha256": "f76bff0ec98068f7321bcba301ac0c436761b7e53bf88f7de9f8faf92f1a2f09",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a hand-written history routine into a dbt snapshot and prove history parity",
       "trigger": [
         "A Type 2 dimension is kept by a hand-written MERGE procedure or trigger that nobody wants to maintain.",
@@ -12920,6 +13666,7 @@
       ],
       "id": "scheduled-runtime-health-review-to-issues",
       "job_category": "maintain",
+      "output": "skill",
       "path": "recipes/scheduled-runtime-health-review-to-issues/recipe.md",
       "pitch": "Review the Domain's run health on a schedule and raise one GitHub Issue per finding, with its evidence, and none when the runs are healthy.",
       "qualifiers": [
@@ -12941,7 +13688,10 @@
         "cost-attribution-by-model-job",
         "readiness-gated-orchestration"
       ],
-      "sha256": "aa0eced709cbd351333a952f0ca4c7da232c9cacb444d1c7944e6f4e24a09164",
+      "sha256": "20da6883852bc0b1a304c99d2f7fd5b02341fe1d124f20099b2b60235455ca64",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Review the Domain's run health on a schedule and raise one GitHub Issue per finding",
       "trigger": [
         "Failed runs, rising retries, late starts and jobs that stopped succeeding are found by the people who read the reports, not by the team that runs the jobs.",
@@ -12990,6 +13740,7 @@
       ],
       "id": "service-ticket-sla",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/service-ticket-sla/recipe.md",
       "pitch": "See how every SLA number is computed and how old the open backlog was on any past day.",
       "qualifiers": [
@@ -13005,7 +13756,10 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "ef7b345d56f289d4c34b482042f435a04818d522021ede0eca4491471bb6d964",
+      "sha256": "25c8ae738f1a5edecc67e88922ec3554452f7d81fd85f6d3bfd57e0d735b3fca",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Track ticket SLA attainment and backlog aging outside the vendor dashboard",
       "trigger": [
         "The ticketing vendor's dashboard reports SLA met or breached, but nobody can check how its numbers are calculated.",
@@ -13058,6 +13812,7 @@
       ],
       "id": "shared-calendar-fiscal-periods",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/shared-calendar-fiscal-periods/recipe.md",
       "pitch": "One date table every mart joins, so a day lands in the same fiscal period in every report.",
       "qualifiers": [
@@ -13074,7 +13829,10 @@
         "customer-retention-churn-features",
         "finance-budget-forecast-actual"
       ],
-      "sha256": "dba440b1024c427736e4cf6214f401e85e57e07ca60de4d5504d8e6fbc15ad51",
+      "sha256": "823455ded1b307f4b7564e652ce9fe3248c1911d598dee1b930a51e5b97bfac9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build one shared calendar and fiscal-period date table",
       "trigger": [
         "Two reports put the same day in different weeks, months, quarters or fiscal periods because each mart builds its own date logic.",
@@ -13120,6 +13878,7 @@
       ],
       "id": "shared-fx-conversion",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/shared-fx-conversion/recipe.md",
       "pitch": "One repeatable reporting-currency figure where every amount shows its rate, date, source and method, and every amount that could not convert shows why.",
       "qualifiers": [
@@ -13139,7 +13898,10 @@
         "ops-procurement-spend",
         "revops-quota-commission"
       ],
-      "sha256": "fb33f8d80339d8785f30d711a2ba5c6283c37c5bdd14e4a5ca72ab91bfcb2c7d",
+      "sha256": "5e76252d0305dc6909c05f589b4b1f6055678f7e79a5a0b40d78ab31530e41d8",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Normalize multi-currency amounts to a reporting currency with as-of rates",
       "trigger": [
         "Finance adds amounts held in several currencies as if they were one, or restates old transactions at today's rate, and the total changes every time someone reruns it.",
@@ -13191,10 +13953,14 @@
         "logistics"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/shift-unit-economics/recipe.md",
       "pitch": "Explain shift economics with traceable revenue, complete cost status and allocations that conserve source amounts.",
       "readiness": "supported",
-      "sha256": "d7e4870de624756d56cafba724dd5dc101c22bbfa3ceaf08e490db6919c7db38",
+      "sha256": "ab5b994c61928e7bff1678c663e9e974f7ac061cf4d260608ff046c081bf6041",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Build shift revenue, cost and margin with reconciled rollups",
       "trigger": [
         "A fleet dashboard reports revenue per shift but cannot establish whether a shift covers its applicable costs.",
@@ -13243,6 +14009,7 @@
       ],
       "id": "source-freshness-sla",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/source-freshness-sla/recipe.md",
       "pitch": "Give every source a freshness limit and stop stale data before downstream models rebuild on it.",
       "qualifiers": [
@@ -13252,7 +14019,10 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "d374f267bd118dd6c196612395e9c0dcf0e443f4d01325d3ce1430e9786046eb",
+      "sha256": "a4a07ef09b1320ee3fec619361d5128fa39211a104ecd56a1ddc5c604e81048e",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Declare source freshness SLAs and make stale data fail before downstream work",
       "trigger": [
         "A load stopped and nothing failed; downstream models rebuilt on old data and the reports still looked current.",
@@ -13303,6 +14073,7 @@
       ],
       "id": "spark-ingestion-notebook-to-dlt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/spark-ingestion-notebook-to-dlt/recipe.md",
       "pitch": "Turn a Spark ingestion notebook into a dlt pipeline you own, and prove table by table what it lands and why any row differs.",
       "qualifiers": [
@@ -13320,7 +14091,10 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "919b6e75776847c82d3d9bd21c571d4f5dfdf9aa2a40616c9bd238f8b788a09a",
+      "sha256": "4a8e9cddfd61456b284dc5af2fb1209998c03142acb9d8bc7805dbb9a26a4043",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a Spark ingestion notebook into a dlt pipeline and reconcile what it lands",
       "trigger": [
         "A Spark notebook lands raw files into bronze, and the team wants that load as tested pipeline code without keeping a cluster for it.",
@@ -13365,6 +14139,7 @@
       ],
       "id": "split-build-into-criticality-tiers",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/split-build-into-criticality-tiers/recipe.md",
       "pitch": "Split one all-or-nothing build into tiers, so a broken backlog table no longer stops or pages for the morning reports.",
       "qualifiers": [
@@ -13385,7 +14160,10 @@
         "cross-platform-scheduled-job",
         "source-freshness-sla"
       ],
-      "sha256": "18fc9b1ae112df064640afbedd8a20ee1d340e390effa6843cc9a14c2a31aa23",
+      "sha256": "f68485237bed2f514777c1ee31db6323a0b6d323765aadd04236e432dc5aa5bb",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Split one monolithic build into criticality tiers, each with its own schedule and response route",
       "trigger": [
         "One scheduled build runs the whole project, so a failure in a rarely read model fails the run that feeds the morning reports.",
@@ -13436,6 +14214,7 @@
       ],
       "id": "split-multi-table-procedure-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/split-multi-table-procedure-to-dbt/recipe.md",
       "pitch": "Turn one procedure that loads several tables into one dbt model per table, each with its own parity proof.",
       "qualifiers": [
@@ -13456,7 +14235,10 @@
         "inventory-legacy-database-over-mcp",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "ebee597a26a5f78e7a33a7549d6844c77fc00137c2f490a22c471b0e64a97745",
+      "sha256": "a531cd40865a3c169a545010b45149b49a2af824480399fec1070452c8fb255d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Split a procedure that writes several tables into one dbt model per table, with parity for each",
       "trigger": [
         "One legacy stored procedure loads several tables in a single run, and each table should become its own dbt model.",
@@ -13509,6 +14291,7 @@
       ],
       "id": "spreadsheet-calculation-workbook-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/spreadsheet-calculation-workbook-to-dbt/recipe.md",
       "pitch": "Rebuild a hand-edited calculation workbook as governed inputs and models, compared cell by cell with its own recalculation.",
       "qualifiers": [
@@ -13523,7 +14306,10 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "aa8fcedadfda962fcac1d574cd0a1566213e4424b8945772122b462af0f68f4f",
+      "sha256": "4237d977de6e5974320d30b75575533e6df0b06914b192635f1c8b6675c19b6a",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Rebuild a calculation workbook as governed inputs and dbt models compared cell by cell",
       "trigger": [
         "A calculation is run in a hand-edited workbook every period, and nobody can prove what it does or why a number came out as it did.",
@@ -13577,6 +14363,7 @@
       ],
       "id": "ssis-package-to-versioned-pipeline",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/ssis-package-to-versioned-pipeline/recipe.md",
       "pitch": "Rebuild an SSIS package as dlt, dbt and runnable control-flow code, then prove each sink matches the package and that a failed run restarts cleanly.",
       "qualifiers": [
@@ -13596,7 +14383,10 @@
         "legacy-sql-to-dbt",
         "cross-platform-scheduled-job"
       ],
-      "sha256": "f8253da0212fa4368309c96186bd94d74d1f5ca36d83bded98b55e520a98c155",
+      "sha256": "7201a9c60454a62331ce737aed2adb0a4bfeab5bf4e5c112093871adad910f45",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Rebuild an SSIS package as dlt, dbt and restartable control-flow code and prove parity and recovery",
       "trigger": [
         "A nightly load still runs as an SSIS package whose data flow, precedence constraints and restart behaviour live only in a .dtsx file, with no tests, and the person who understood it has left.",
@@ -13646,6 +14436,7 @@
       ],
       "id": "stored-procedure-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/stored-procedure-to-dbt/recipe.md",
       "pitch": "Retire a stored procedure by rebuilding it in dbt and checking the table after every compared run, proven where the baseline is the procedure's own output.",
       "qualifiers": [
@@ -13673,7 +14464,10 @@
         "legacy-periodic-snapshot-to-dbt",
         "late-arriving-fact-keys-to-dbt"
       ],
-      "sha256": "435df7a36a8246f4f2f502811887059e59fc1be346b268b3ec1ce1b3210a4074",
+      "sha256": "4079853b85d1acfa371141541cda5ac8d62a24504631cd29bab6dcdbe42d0157",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a stored procedure into a dbt model and check parity after every compared run",
       "trigger": [
         "A nightly load is a stored procedure nobody fully understands, and it inserts, updates, deletes or merges rows in a table people depend on.",
@@ -13718,6 +14512,7 @@
       ],
       "id": "take-over-undocumented-pipeline",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/take-over-undocumented-pipeline/recipe.md",
       "pitch": "Turn a pipeline nobody can explain into one with a checked description and tests that guard its next change.",
       "qualifiers": [
@@ -13739,7 +14534,10 @@
         "assess-consumer-impact-before-relation-change",
         "inventory-legacy-database-over-mcp"
       ],
-      "sha256": "9dc60253fda26dfeb56ad7d7eabbb50abd48c0bafe604dffda774a4a1d2015ef",
+      "sha256": "dbbd9a8cd87558e4a934144c0dd3a57b6d2756537737a6e396f5c1862def3ca2",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Take over an undocumented pipeline by describing what it does today and holding that behaviour with tests",
       "trigger": [
         "The person who built a pipeline has left, and nobody can say why it drops, changes or replaces certain rows.",
@@ -13791,6 +14589,7 @@
         "telecom"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/telecom-cdr-usage/recipe.md",
       "pitch": "Land call-detail batches and publish subscriber-day usage with batch completeness, day backing and visible restatement of late batches.",
       "qualifiers": [
@@ -13811,7 +14610,10 @@
         "business-event-fact",
         "customer-retention-churn-features"
       ],
-      "sha256": "ec137d55d2fa8b5ab7fdda097179acca1f32706e4232c0581a95300738f7f316",
+      "sha256": "44c213ac96aacc27250c99c492741efe69b911c7afdd221b05434ca9035cf54c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Land call-detail batches and aggregate them into subscriber-day usage with manifest completeness",
       "trigger": [
         "Monthly subscriber usage differs by who ran it, because nobody can say which call-detail batches had landed or whether each arrived complete.",
@@ -13856,6 +14658,7 @@
       ],
       "id": "trace-governed-metric-to-sql-and-sources",
       "job_category": "explain",
+      "output": "action",
       "path": "recipes/trace-governed-metric-to-sql-and-sources/recipe.md",
       "pitch": "Name a governed metric and see the SQL it compiles to and the source tables behind it, with every gap in the trace named.",
       "qualifiers": [
@@ -13869,7 +14672,10 @@
         "metric-population-and-rollups",
         "explain-report-number-differences"
       ],
-      "sha256": "4827b6227d1d2bbec02155406fd4078c0e2586f560371412fc26db8a50fa3592",
+      "sha256": "1a0aa45f4e4021dd6ce8799a9b9afcb12e32f58b7eeb6ddb292126b4c4da9965",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Trace a governed metric to the SQL and source tables behind it",
       "trigger": [
         "A number is reported under a business metric name and nobody can say how it is computed or which tables it comes from.",
@@ -13920,6 +14726,7 @@
       ],
       "id": "translate-engine-specific-sql-to-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/translate-engine-specific-sql-to-dbt/recipe.md",
       "pitch": "Rebuild a legacy report's pivots, subtotals, hierarchies and keys in dbt and prove each matches the legacy query or differs only as approved.",
       "qualifiers": [
@@ -13941,7 +14748,10 @@
         "scalar-sql-function-to-dbt-macro",
         "cross-platform-dbt-macro"
       ],
-      "sha256": "d4b4236c0a8c34ad4ffee09d20901150ccb3a1df696d9502512f1dc53f7e1636",
+      "sha256": "7ec2616c748da3c3212ddb697efc83e1f4d9f5089caf4575905810642fff23ae",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Translate a legacy query's engine-specific constructs into dbt and prove each matches or differs only as approved",
       "trigger": [
         "A legacy SQL Server, Oracle or PostgreSQL report relies on PIVOT, UNPIVOT, CUBE, ROLLUP, grouping sets, a recursive hierarchy or generated keys that the target platform handles differently.",
@@ -13992,6 +14802,7 @@
       ],
       "id": "triage-failing-dbt-test",
       "job_category": "fix",
+      "output": "action",
       "path": "recipes/triage-failing-dbt-test/recipe.md",
       "pitch": "Decide whether a failing dbt test is catching bad data or is itself wrong, then fix the test or model, or handle and escalate the rows, with evidence.",
       "qualifiers": [
@@ -14011,7 +14822,10 @@
         "source-freshness-sla",
         "bounded-partition-backfill"
       ],
-      "sha256": "c9483c60792a1d40f1538124526aa8e63f545525afe1abba784c84c3c1bdc866",
+      "sha256": "df0cc1744c1931cce21b27eac1396c0620c6e967ee62a74ff742c5ce24672192",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Decide whether a failing dbt test catches bad data or the test or model is wrong, then fix it or handle the rows",
       "trigger": [
         "A dbt test that used to pass now fails, and nobody has said whether the data or the test is at fault.",
@@ -14059,6 +14873,7 @@
       ],
       "id": "upgrade-dbt-and-clear-deprecations",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/upgrade-dbt-and-clear-deprecations/recipe.md",
       "pitch": "Move to a newer dbt with deprecations fixed at their source or reported, and a relation-by-relation report of what the upgrade changed.",
       "qualifiers": [
@@ -14075,7 +14890,10 @@
         "fix-failed-dbt-run",
         "move-dbt-project-destination"
       ],
-      "sha256": "5e206d4f876fe639c2bbec749b34f910a2f5c17a1abea8e25ff573128d5b2fda",
+      "sha256": "e1461822826cd4a92fdf05805740c446125a70fd445af6f3d7f092990316b3fc",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Upgrade dbt Core or its adapter with deprecations cleared or reported and an output parity report",
       "trigger": [
         "Every dbt parse prints deprecation warnings, and the next major dbt release turns them into errors.",
@@ -14121,6 +14939,7 @@
       ],
       "id": "upgrade-engine-keep-files-readable",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/upgrade-engine-keep-files-readable/recipe.md",
       "pitch": "Upgrade the engine with a reader-by-reader file check and an output-by-output report of what the new version changed.",
       "qualifiers": [
@@ -14140,7 +14959,10 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "4db2c6328ba4e9da299af983ab6f6eeab45ce6a2ea05a90cbe752fa01738ec35",
+      "sha256": "6cdfd282fb5d7d6d3dcfa024f3335dc2fc66f5efd7b202212b4da29ba70e704d",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Upgrade the data engine or runtime with each reader's file access checked and an output parity report",
       "trigger": [
         "A new engine release writes a file or table format that earlier versions cannot open, and other tools still read those files.",
@@ -14189,6 +15011,7 @@
       ],
       "id": "usage-metering-rated-charges",
       "job_category": "build",
+      "output": "action",
       "path": "recipes/usage-metering-rated-charges/recipe.md",
       "pitch": "Rate usage under approved allowances, tiers and credits so every event is accounted for and a correction restates only what it touches.",
       "qualifiers": [
@@ -14210,7 +15033,10 @@
         "shared-fx-conversion",
         "file-drop-to-bronze"
       ],
-      "sha256": "195873b90fd881880eb95217bfa6f0e4ccc33061d519857821c3e21f1bfc2702",
+      "sha256": "ab904536ac8d214bc236262fccadbe388528b3a4d9b3d78bbcf552fec9460ea9",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Calculate rated usage charges with allowances, tiers, credits and restated corrections",
       "trigger": [
         "Usage charges differ by who calculated them, because graduated and volume pricing, shared allowances and credits are applied differently from one run to the next.",
@@ -14264,6 +15090,7 @@
         "utilities"
       ],
       "job_category": "build",
+      "output": "action",
       "path": "recipes/utilities-meter-to-bill/recipe.md",
       "pitch": "Match metered to billed energy for every in-scope period and quantify what was never billed, with nothing silently dropped.",
       "qualifiers": [
@@ -14280,7 +15107,10 @@
         "effective-dated-business-rules",
         "shared-calendar-fiscal-periods"
       ],
-      "sha256": "f43a8a8b3cf282757c30640502bf87e38b19e170fd79d298ae7ecb746983d938",
+      "sha256": "afe8816ccb7d9c58243be1a4fbcaa346286b01ddb14254f81b3b487e8e9aac0c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Reconcile meter reads to bills and quantify unbilled energy",
       "trigger": [
         "Revenue assurance compares metered usage with billed usage in a spreadsheet each month, and nobody can say which differences are real and which are timing, estimates or a meter swap.",
@@ -14331,6 +15161,7 @@
       ],
       "id": "validation-procedure-to-dbt-tests",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/validation-procedure-to-dbt-tests/recipe.md",
       "pitch": "Move a staging-data validation procedure into dbt so bad input fails the build and stops the work that reads it, or warns where you approve.",
       "qualifiers": [
@@ -14349,7 +15180,10 @@
         "plan-legacy-procedure-package-intents",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "468e0cf048e5fa82ffdfbfec3fe6ce06242334ad96dad200b8935d88330fbe35",
+      "sha256": "a4c4319c3410db4cfda4239f2a8e1d8e0f931e5addf4e6221527fc4f6f6aa37c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Convert a validation procedure into dbt tests and source checks that gate the build",
       "trigger": [
         "A load runs behind a stored procedure that checks the staging data, and nobody can say which checks it makes or what happens when one fails.",
@@ -14398,6 +15232,7 @@
       ],
       "id": "versioned-data-contract-cutover",
       "job_category": "maintain",
+      "output": "action",
       "path": "recipes/versioned-data-contract-cutover/recipe.md",
       "pitch": "Build a breaking change as a new version beside the old one, with named consumers revised and checked and retirement left as stated criteria.",
       "qualifiers": [
@@ -14410,7 +15245,10 @@
         "incremental-dbt-model-with-contract",
         "prove-dbt-change-safe"
       ],
-      "sha256": "78e2637a103c913784af92cd067ae9daf1ad9b7210615703a6a70f2926bc9f69",
+      "sha256": "be46cd909c714037753ca7752cf877579f72aef9d35bdfe6eac9b162fd60fc8c",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Add a breaking data contract change as a new version beside the old one and revise its named consumers",
       "trigger": [
         "A required change to a published relation's grain, column meaning or shape cannot keep the old interface.",
@@ -14466,6 +15304,7 @@
       ],
       "id": "visual-etl-mapping-to-dlt-dbt",
       "job_category": "re-engineer",
+      "output": "action",
       "path": "recipes/visual-etl-mapping-to-dlt-dbt/recipe.md",
       "pitch": "Rebuild a visual ETL mapping as dlt and dbt code, prove each output and reject path against its reference run, and specify the cutover.",
       "qualifiers": [
@@ -14483,7 +15322,10 @@
         "notebook-transformation-to-dbt",
         "spark-ingestion-notebook-to-dlt"
       ],
-      "sha256": "18e775ea646ae6592d8fc6b17f196f0ff0a1f1fa7b64946185bcbaafe71367f8",
+      "sha256": "5792589011f69ffeff9eeffb0fb85885c8ef2629609d456f27794d9d2a875d77",
+      "surfaces": [
+        "intent"
+      ],
       "title": "Rebuild an exported visual ETL mapping as dlt and dbt and prove parity",
       "trigger": [
         "A load into a fact or reporting table still runs from a mapping built in a visual ETL tool, and its lookups, filters, routing and insert-update-delete rules are visible only on the tool's canvas.",
@@ -14508,9 +15350,9 @@
     }
   ],
   "schema_versions": {
-    "catalog": 1,
+    "catalog": 2,
     "collection": 1,
-    "recipe": 1
+    "recipe": 2
   },
   "source": "https://github.com/accelerate-data/vibedata-cookbooks"
 }

@@ -20,7 +20,7 @@ def test_valid_cookbook_builds_a_metadata_only_catalog(cookbook):
     catalog, _ = build_catalog(cookbook)
     assert set(catalog) == {"source", "schema_versions", "recipes", "collections"}
     assert catalog["source"] == "https://github.com/accelerate-data/vibedata-cookbooks"
-    assert catalog["schema_versions"] == {"recipe": 1, "catalog": 1, "collection": 1}
+    assert catalog["schema_versions"] == {"recipe": 2, "catalog": 2, "collection": 1}
     (entry,) = catalog["recipes"]
     assert entry == {**VALID_META, "path": RECIPE_REL, "sha256": hashlib.sha256((cookbook / RECIPE_REL).read_bytes()).hexdigest()}
 
@@ -42,6 +42,18 @@ def test_selector_collection_resolves_by_platform(cookbook):
     assert collection["supported_or_proven_count"] == 1
     assert collection["website_publication_threshold"] == 1
     assert collection["website_visible"] is True
+
+
+def test_recipe_with_no_works_with_builds_and_joins_a_platform_collection(cookbook):
+    text = VALID_RECIPE.replace("works_with:\n  platforms:\n    - duckdb_local\n", "")
+    assert text != VALID_RECIPE
+    write_recipe(cookbook, "sample-recipe", text)
+    write_recipe(cookbook, "duckdb-only", VALID_RECIPE.replace("id: sample-recipe", "id: duckdb-only"))
+    selector = {**COLLECTION, "kind": "platform", "selector": {"platforms_any": ["snowflake"]}}
+    (cookbook / "collections/sample.json").write_text(json.dumps(selector), encoding="utf-8")
+    catalog, _ = build_catalog(cookbook)
+    assert ["works_with" in entry for entry in catalog["recipes"]] == [True, False]
+    assert catalog["collections"][0]["resolved_members"] == ["sample-recipe"]
 
 
 def make_findable(cookbook: Path) -> None:
@@ -140,7 +152,7 @@ REJECTIONS = {
     "generated_readme": (write_file("recipes/sample-recipe/README.md", "# x\n"), "must contain only recipe.md"),
     "stray_file": (write_file("recipes/notes.txt", "x"), "only Recipe directories"),
     "id_mismatch": (replace_in_recipe("id: sample-recipe", "id: other-recipe"), "must match directory name"),
-    "missing_platforms": (replace_in_recipe("works_with:\n  platforms:\n    - duckdb_local\n", "works_with: {}\n"), "'platforms' is a required property"),
+    "empty_works_with": (replace_in_recipe("works_with:\n  platforms:\n    - duckdb_local\n", "works_with: {}\n"), "{} should be non-empty"),
     "legacy_platform": (replace_in_recipe("- duckdb_local", "- duckdb"), "'duckdb' is not one of"),
     "proven_without_evals": (replace_in_recipe("readiness: supported", "readiness: proven"), "'evidence' is a required property"),
     "prompt_in_frontmatter": (replace_in_recipe("readiness: supported\n", "readiness: supported\nprompt: Do the thing.\n"), "'prompt' was unexpected"),

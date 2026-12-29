@@ -11,6 +11,9 @@ pitch: Turn a pipeline nobody can explain into one with a checked description an
 job_category: maintain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

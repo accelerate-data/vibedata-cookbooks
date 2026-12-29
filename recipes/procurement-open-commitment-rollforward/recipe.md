@@ -10,6 +10,9 @@ pitch: See what is still committed on every open purchase order line at each cut
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - supply-chain-ops

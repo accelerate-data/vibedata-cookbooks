@@ -10,6 +10,9 @@ pitch: Roll cash forward week by week for each approved scenario, with the date 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:

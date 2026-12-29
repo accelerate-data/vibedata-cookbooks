@@ -10,6 +10,9 @@ pitch: Fail a change that changes what a role can see without approval, before a
 job_category: maintain
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
