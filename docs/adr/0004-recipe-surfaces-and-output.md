@@ -1,6 +1,6 @@
 # 4. Recipe surfaces and output
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Issue: VD-9396
 - Amends: [ADR 0001](0001-cookbook-recipe-contract.md), decision 5
