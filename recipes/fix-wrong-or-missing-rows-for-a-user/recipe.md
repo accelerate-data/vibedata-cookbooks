@@ -32,7 +32,7 @@ works_with:
     - dbt
 qualifiers:
   - Needs row security already defined for the relation, with its policy text and entitlement records readable.
-  - Needs a statement of approved access that does not come from the policy; the user may supply it during the run.
+  - Needs approved access stated outside the policy and the grants it reads; the user may supply it during the run.
   - Where a login cannot read the policies or their text, as on Redshift without a privileged role, use an export.
   - The affected user must check their own view; the agent does not sign in or query as them.
   - Stops at a pull request or a prepared escalation; a person lands it and applies any policy that builds do not.
@@ -72,7 +72,7 @@ Find why <affected_users> see <reported_symptom> when they read <secured_relatio
 - With the fixes applied, each user's rows equal the approved rows, except rows listed as still wrong, each with its open or held cause and owner, or marked inconclusive, undecided or unproven.
 - Everyone in scope whose rows a fix changes is listed with rows gained and lost, by name or masked key as approved, and checked against the approved access; a fix found to go against it is not shipped. Anyone else it reaches, or left unproven, is counted as unchecked; it ships only if accepted.
 - Rows with a blank or unknown entity value are judged against the approved rule; the result counts them, or says the count is unproven, and says, by name or count as approved, who reads them and why.
-- Each fix changes only what its cause requires, and a check that reads the shipped policy and records fails on the faulty version and passes on the fixed one, or, as approved, the result says why none applies.
+- Each fix changes only what its cause requires and leaves no moment without the policy, or names that moment, and a check that reads the shipped policy and records fails on the faulty version and passes on the fixed one, or, as approved, the result says why none applies.
 - An unapproved route past the policy, a cause outside the approved boundary, or a policy whose text the repository does not hold, gets no change or workaround here; its escalation names the cause, the evidence, the owner and what that owner should check or change.
 - A user whose worked-out rows already match the approved access gets no fix; the complaint stays open, naming what else could explain it, such as a bypass, a cached copy, a report role or an old sign-in, and who checks it. A dispute about the approved access itself goes to its owner.
 - Each result says whether it was read from the platform, and as which login, or worked out; no user's own view is called confirmed before they confirm it; the result says whether the fix is in force, who must still apply it and whether the next build keeps the policy.
@@ -92,7 +92,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 
 ### Ask first
 
-- If unresolved, what states the approved access for these users, who signed it off, and who settles it where it is silent, out of date or contradicts itself?
+- If unresolved, what states the approved access for these users, apart from the policy and the grants it reads, who signed it off, and who settles it where it is silent, out of date or contradicts itself?
 - If unresolved, what does a grant reach (its own node, or everything under it), how do several grants combine, do groups nest, and do dated, delegated or deny rules apply, judged at what time?
 - If unresolved, who reads a row whose entity value is blank or unknown, or that no grant reaches, and which identities or routes may read past the policy (owners, administrators, service or report identities, copies, file reads), each as an approved bypass or a finding for its owner?
 - If not given, which sign-in, report and route did each user use, which key ties that sign-in to the grants and directory records (and how are case or renamed logins matched), does the report add its own filter or role, and does a shared or service login stand in for them?
