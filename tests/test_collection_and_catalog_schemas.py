@@ -27,7 +27,7 @@ VALID_COLLECTION: dict[str, Any] = {
 
 VALID_CATALOG: dict[str, Any] = {
     "source": "https://github.com/accelerate-data/vibedata-cookbooks",
-    "schema_versions": {"recipe": 1, "catalog": 1, "collection": 1},
+    "schema_versions": {"recipe": 2, "catalog": 2, "collection": 1},
     "recipes": [{**VALID_META, "path": "recipes/sample-recipe/recipe.md", "sha256": "0" * 64}],
     "collections": [
         {
@@ -45,10 +45,10 @@ def errors(schema: dict[str, Any], instance: Any) -> list[Any]:
     return list(Draft202012Validator(schema).iter_errors(instance))
 
 
-@pytest.mark.parametrize("schema", [COLLECTION, CATALOG], ids=["collection", "catalog"])
-def test_schema_is_valid_with_version_1(schema):
+@pytest.mark.parametrize(("schema", "version"), [(COLLECTION, 1), (CATALOG, 2)], ids=["collection", "catalog"])
+def test_schema_is_valid_with_its_version(schema, version):
     Draft202012Validator.check_schema(schema)
-    assert schema["version"] == 1
+    assert schema["version"] == version
 
 
 def test_shared_defs_are_identical_across_schemas():

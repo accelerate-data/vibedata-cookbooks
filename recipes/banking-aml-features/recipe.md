@@ -10,6 +10,9 @@ pitch: One reproducible feature row per account and day under a stated time basi
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 industry:

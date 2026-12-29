@@ -10,6 +10,9 @@ pitch: Count business events with a defensible identity rule and an audit trail 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

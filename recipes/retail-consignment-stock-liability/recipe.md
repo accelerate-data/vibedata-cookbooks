@@ -10,6 +10,9 @@ pitch: Know whose stock is on each shelf and what each supplier is owed, with no
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 industry:
   - retail
 function:

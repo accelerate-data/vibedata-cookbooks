@@ -139,7 +139,9 @@ def matches(meta: dict[str, Any], selector: dict[str, Any]) -> bool:
     for key in ("function", "industry"):
         if key in selector and not set(meta.get(key, [])) & set(selector[key]):
             return False
-    if "platforms_any" in selector and not set(meta["works_with"]["platforms"]) & set(selector["platforms_any"]):
+    # A Recipe with no platform list is not limited to a platform, so it matches every one.
+    platforms = meta.get("works_with", {}).get("platforms")
+    if "platforms_any" in selector and platforms is not None and not set(platforms) & set(selector["platforms_any"]):
         return False
     if "job_category" in selector and meta["job_category"] not in selector["job_category"]:
         return False

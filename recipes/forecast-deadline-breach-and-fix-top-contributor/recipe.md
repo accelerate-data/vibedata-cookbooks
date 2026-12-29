@@ -10,6 +10,9 @@ pitch: See when a pipeline will miss its deadline, then fix the step behind the 
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Rebuild an SSIS package as dlt, dbt and runnable control-flow code, then 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Move a Power Query preparation into tested dbt models, prove each output 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

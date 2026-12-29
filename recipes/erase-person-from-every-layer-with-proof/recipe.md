@@ -11,6 +11,9 @@ pitch: Take one erasure request through every layer, settle what later loads do 
 job_category: maintain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

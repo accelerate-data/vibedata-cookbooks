@@ -10,6 +10,9 @@ pitch: Make a slow full-refresh dbt model incremental, prove its output still ma
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

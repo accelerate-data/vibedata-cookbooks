@@ -11,6 +11,9 @@ pitch: Name why a Direct Lake model fell back to DirectQuery, fix it, and show i
 job_category: fix
 area: semantic-layer
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

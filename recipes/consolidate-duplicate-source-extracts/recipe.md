@@ -10,6 +10,9 @@ pitch: Consolidate overlapping extracts into one shared feed and per-team projec
 job_category: re-engineer
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

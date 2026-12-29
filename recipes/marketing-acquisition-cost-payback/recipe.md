@@ -10,6 +10,9 @@ pitch: One reproducible cohort table that shows what each channel cost, what it 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - revops

@@ -11,6 +11,9 @@ pitch: Know which readers in the project a change to a published relation reache
 job_category: maintain
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

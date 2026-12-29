@@ -10,6 +10,9 @@ pitch: Find each stage where stale data starts, fix what the repository owns, sh
 job_category: fix
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

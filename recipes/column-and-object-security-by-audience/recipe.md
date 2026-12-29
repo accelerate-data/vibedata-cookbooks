@@ -10,6 +10,9 @@ pitch: Decide per audience what is visible, masked or hidden, write the access p
 job_category: build
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

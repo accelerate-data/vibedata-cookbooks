@@ -11,6 +11,9 @@ pitch: One auditable send-eligibility table that counts each delivery once, rank
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:

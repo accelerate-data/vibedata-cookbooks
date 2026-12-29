@@ -11,6 +11,9 @@ pitch: Keep a record of which governed metrics are signed off, show readers thei
 job_category: maintain
 area: semantic-layer
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

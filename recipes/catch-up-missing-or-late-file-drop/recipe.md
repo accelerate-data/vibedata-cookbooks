@@ -10,6 +10,9 @@ pitch: Unless released, stop reports publishing a missing or incomplete period, 
 job_category: fix
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Show what an order actually earned after refunds, returns and recovered s
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 industry:

@@ -10,6 +10,9 @@ pitch: Turn a Spark ingestion notebook into a dlt pipeline you own, and prove ta
 job_category: re-engineer
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

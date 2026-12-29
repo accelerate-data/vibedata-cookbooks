@@ -10,6 +10,9 @@ pitch: Reproduce the pipeline as it stood at each captured snapshot period and m
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:
