@@ -10,6 +10,9 @@ pitch: Start the build when the data is ready, not when the clock says so, and f
 job_category: build
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

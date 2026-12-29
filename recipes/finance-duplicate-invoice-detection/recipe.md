@@ -10,6 +10,9 @@ pitch: Catch suspected duplicate supplier invoices before they are paid, with th
 job_category: build
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:

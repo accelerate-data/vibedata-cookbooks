@@ -10,6 +10,9 @@ pitch: One attrition, tenure and retention picture built on the same people the 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - people
 domain_objects:

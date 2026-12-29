@@ -10,6 +10,9 @@ pitch: Build an incremental dbt model with an enforced contract and show that a 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

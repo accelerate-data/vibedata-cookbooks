@@ -10,6 +10,9 @@ pitch: Say which object every key identifies, and name every dataset keyed by an
 job_category: explain
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

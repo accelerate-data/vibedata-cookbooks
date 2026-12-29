@@ -10,6 +10,9 @@ pitch: Give every published and landed relation in the approved scope a stated p
 job_category: build
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

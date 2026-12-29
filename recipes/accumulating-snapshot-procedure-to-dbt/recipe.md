@@ -10,6 +10,9 @@ pitch: Retire a hand-rolled milestone-filling load by proving dbt keeps every pr
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

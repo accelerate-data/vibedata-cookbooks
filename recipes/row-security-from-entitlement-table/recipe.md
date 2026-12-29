@@ -10,6 +10,9 @@ pitch: Drive row-level security from an entitlement table, write the policy as c
 job_category: build
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

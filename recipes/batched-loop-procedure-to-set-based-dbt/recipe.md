@@ -10,6 +10,9 @@ pitch: Drop the loop from a legacy load and prove one set-based model leaves the
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

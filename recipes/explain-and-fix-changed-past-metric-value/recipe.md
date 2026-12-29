@@ -11,6 +11,9 @@ pitch: Find what moved a past figure of a governed metric, measure each cause, a
 job_category: fix
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

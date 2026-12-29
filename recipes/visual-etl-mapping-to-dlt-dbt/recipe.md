@@ -10,6 +10,9 @@ pitch: Rebuild a visual ETL mapping as dlt and dbt code, prove each output and r
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Turn marts nobody has described into a checked semantic model, and name e
 job_category: explain
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
