@@ -10,6 +10,9 @@ pitch: Turn effective-dated HR job history into one month-end headcount and FTE 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - people
 domain_objects:

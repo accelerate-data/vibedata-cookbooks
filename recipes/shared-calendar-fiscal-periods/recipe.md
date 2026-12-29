@@ -10,6 +10,9 @@ pitch: One date table every mart joins, so a day lands in the same fiscal period
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

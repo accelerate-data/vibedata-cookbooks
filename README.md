@@ -1,6 +1,6 @@
 # Vibedata, the platform that runs your data product factory.
 
-This repository is here for you to inspect. It holds the source of every Recipe and Collection in the [Vibedata Cookbook](https://www.getvibedata.ai/cookbook). A Recipe describes one change to a data product and the checks it must pass.
+This repository is here for you to inspect. It holds the source of every Recipe and Collection in the [Vibedata Cookbook](https://www.getvibedata.ai/cookbook). A Recipe describes one outcome, for a data product or the platform it runs on, and the checks it must pass.
 
 ## See what a Recipe asks for
 
@@ -10,9 +10,9 @@ Open the [source freshness Recipe](recipes/source-freshness-sla/recipe.md). **Pr
 
 ## Use a Recipe
 
-Recipes run in Vibedata, where the agent has your repository, your sources and an isolated workspace for the change. Start in either place.
+Each Recipe names where you follow it. Work on a data product happens in an Intent, where the agent has your repository, your sources and an isolated workspace for the change. Work on the cloud resources and data platform underneath belongs to Vibedata doctor. A Recipe marked `planned` still waits for a capability that its file names. Start in either place.
 
-- **In Vibedata.** Describe the problem. The agent searches the Recipes published for your data platform, names a match and shows its outcome and checks. Vibedata can also suggest a Recipe as your next prompt. The agent asks before it adds a Recipe to your change.
+- **In Vibedata.** Describe the problem. The agent searches the Recipes published for your data platform, names a match and shows its outcome and checks. Vibedata can also suggest a Recipe as your next prompt. The agent asks before it adds a Recipe to your change. An Intent offers only the Recipes written for an Intent.
 - **On the site.** [Search the Cookbook](https://www.getvibedata.ai/cookbook), or browse it by job, data platform or Collection. Copy the short instruction from a Recipe's page and paste it into Vibedata.
 
 ## Contribute

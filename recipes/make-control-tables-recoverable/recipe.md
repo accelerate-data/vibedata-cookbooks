@@ -11,6 +11,9 @@ pitch: Put a pipeline's watermarks, source lists and flags back after a bad chan
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

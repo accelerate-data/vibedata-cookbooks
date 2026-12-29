@@ -10,6 +10,9 @@ pitch: Measure paid SaaS seats against real use, flag shelfware before renewal, 
 job_category: build
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - it-finops
   - finance

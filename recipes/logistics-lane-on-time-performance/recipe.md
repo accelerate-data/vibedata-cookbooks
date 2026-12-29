@@ -11,6 +11,9 @@ pitch: A lane-by-day on-time view built from trip events, with open trips, quiet
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 industry:

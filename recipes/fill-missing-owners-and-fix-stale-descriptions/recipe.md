@@ -11,6 +11,9 @@ pitch: Give the published dbt models in scope an owner and a description people 
 job_category: maintain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

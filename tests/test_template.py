@@ -19,5 +19,5 @@ def test_template_frontmatter_names_every_required_key_and_only_known_keys():
     frontmatter, _ = split_frontmatter(TEMPLATE.read_text(encoding="utf-8"))
     meta = load_frontmatter(frontmatter)
     assert set(SCHEMA["required"]) <= set(meta) <= set(SCHEMA["properties"])
-    assert set(meta["works_with"]) == {"platforms", "tools"}
+    assert set(meta["works_with"]) == {"platforms", "clouds", "tools"}
     assert set(meta["evidence"]) == {"features", "evals"}

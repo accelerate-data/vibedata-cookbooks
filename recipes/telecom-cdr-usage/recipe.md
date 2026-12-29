@@ -10,6 +10,9 @@ pitch: Land call-detail batches and publish subscriber-day usage with batch comp
 job_category: build
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 industry:

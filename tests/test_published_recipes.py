@@ -1,4 +1,4 @@
-"""The catalog holds exactly the expected Recipes with their agreed platforms and readiness.
+"""The catalog holds exactly the expected Recipes with their agreed readiness, surfaces, output and platforms.
 
 Each Recipe's agreed values live in their own file, tests/expected/<id>.json, so
 pull requests that add different Recipes never edit the same lines. The catalog
@@ -55,10 +55,18 @@ def test_catalog_holds_exactly_the_expected_recipes():
 
 
 @pytest.mark.parametrize("recipe_id", sorted(EXPECTED))
-def test_recipe_has_its_agreed_platforms_and_readiness(recipe_id):
+def test_recipe_has_its_agreed_values(recipe_id):
     entry = catalog_entries()[recipe_id]
-    assert entry["readiness"] == EXPECTED[recipe_id]["readiness"]
-    assert sorted(entry["works_with"]["platforms"]) == sorted(EXPECTED[recipe_id]["platforms"])
+    expected = EXPECTED[recipe_id]
+    assert entry["readiness"] == expected["readiness"]
+    assert sorted(entry["surfaces"]) == sorted(expected.get("surfaces", ["intent"]))
+    assert entry["output"] == expected.get("output", "action")
+    platforms = entry.get("works_with", {}).get("platforms")
+    if "platforms" in expected:
+        assert platforms is not None, f"{recipe_id} must list its agreed platforms"
+        assert sorted(platforms) == sorted(expected["platforms"])
+    else:
+        assert platforms is None, f"{recipe_id} lists platforms its expected file does not"
     assert entry["pitch"]
     if entry["readiness"] == "proven":
         assert entry["evidence"]["evals"], f"{recipe_id} is proven but names no eval"

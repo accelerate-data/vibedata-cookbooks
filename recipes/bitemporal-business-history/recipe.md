@@ -10,6 +10,9 @@ pitch: Answer what applied on a date and what we knew at a cutoff, from one pres
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 related:

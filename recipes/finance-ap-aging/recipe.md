@@ -10,6 +10,9 @@ pitch: Rebuild aged payables and a reconciling roll-forward for any approved as-
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:

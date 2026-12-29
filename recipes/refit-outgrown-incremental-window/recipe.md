@@ -10,6 +10,9 @@ pitch: Re-fit an incremental model whose window has outgrown its data, show what
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

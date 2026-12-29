@@ -10,6 +10,9 @@ pitch: Review the Domain's run health on a schedule and raise one GitHub Issue p
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: skill
 function:
   - cross-functional
 domain_objects:

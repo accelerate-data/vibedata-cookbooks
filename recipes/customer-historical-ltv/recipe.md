@@ -10,6 +10,9 @@ pitch: One reproducible, cohort-by-tenure customer value built on net revenue an
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:
