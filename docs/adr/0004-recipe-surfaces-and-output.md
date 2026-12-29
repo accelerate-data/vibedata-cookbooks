@@ -22,7 +22,7 @@ Studio ADR-0304 defines the contract from the reader's side.
 
 ## Publish rule
 
-1. **`main` takes version 2 only after a Studio release later than v0.1.96 that contains the version 2 reader.** An older Studio refuses a version 2 cookbook and keeps its last good copy.
+1. **`main` takes version 2 without waiting for a Studio release.** SS decided this on 2026-12-29. A Studio release without the version 2 reader, v0.1.96 and earlier, refuses the new cookbook. An existing install keeps its last good copy, and a new install gets no Recipes until it runs a release with the reader.
 2. **A Doctor Recipe stays `planned` until two things are true:** a Studio release contains the agent image with the surface check, and the Recipe has passed a real test in Vibedata doctor. Studio does not offer a `planned` Recipe in an Intent. An older agent image does not check the surface, so it would offer a `supported` Doctor Recipe there.
 
 ## Consequences
