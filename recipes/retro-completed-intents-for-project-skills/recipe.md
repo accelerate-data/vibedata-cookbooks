@@ -10,6 +10,9 @@ pitch: Turn a set of finished Intents into a short, evidenced list of the projec
 job_category: explain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
