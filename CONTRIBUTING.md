@@ -67,7 +67,7 @@ The review ends with one verdict:
 
 The archive is an author-side step for Accelerate Data employees. It is not part of publication review: CI and reviewers never check it, and review never depends on it.
 
-Every new Recipe that an Accelerate Data employee writes has this archive step.
+Every new Recipe that an Accelerate Data employee builds in a Domain has this archive step. A Recipe followed only in Vibedata doctor or the installer has no Domain to export, so it has none.
 
 1. Export the Domain you used to build the Recipe as a Domain Bundle: Domain Settings, General, **Export Domain**. Keep the Intents and their conversations selected. This step is compulsory.
 2. Upload the bundle ZIP to the [Cookbooks Drive folder](https://drive.google.com/drive/folders/1CSXifZ4fH5GeNce-mpEeTtpENBSHpdP_), in a subfolder whose name is the Recipe `id`: `Cookbooks/<id>/`.

@@ -16,7 +16,7 @@ function:  # who consumes the outcome; use cross-functional when no single domai
   - cross-functional
 domain_objects:
   - <domain_object>
-works_with:  # leave out a list only when the job does not depend on it; a list that is present is never empty
+works_with:  # leave out platforms or clouds only when the job does not depend on it; never leave either one empty
   platforms:  # one or more of duckdb_local, motherduck, fabric_lakehouse, fabric_warehouse, redshift, databricks, snowflake
     - duckdb_local
   clouds:  # one or more of azure, aws, gcp

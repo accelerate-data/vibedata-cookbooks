@@ -48,10 +48,11 @@ def test_recipe_with_no_works_with_builds_and_joins_a_platform_collection(cookbo
     text = VALID_RECIPE.replace("works_with:\n  platforms:\n    - duckdb_local\n", "")
     assert text != VALID_RECIPE
     write_recipe(cookbook, "sample-recipe", text)
+    write_recipe(cookbook, "duckdb-only", VALID_RECIPE.replace("id: sample-recipe", "id: duckdb-only"))
     selector = {**COLLECTION, "kind": "platform", "selector": {"platforms_any": ["snowflake"]}}
     (cookbook / "collections/sample.json").write_text(json.dumps(selector), encoding="utf-8")
     catalog, _ = build_catalog(cookbook)
-    assert "works_with" not in catalog["recipes"][0]
+    assert ["works_with" in entry for entry in catalog["recipes"]] == [True, False]
     assert catalog["collections"][0]["resolved_members"] == ["sample-recipe"]
 
 
