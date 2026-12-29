@@ -10,6 +10,9 @@ pitch: A nightly ledger of what you can still promise, with every reservation re
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 industry:
@@ -31,6 +34,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

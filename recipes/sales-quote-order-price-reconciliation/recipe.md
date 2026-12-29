@@ -10,6 +10,9 @@ pitch: Show what became of each accepted quote and each price departing from the
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
   - finance
@@ -30,6 +33,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

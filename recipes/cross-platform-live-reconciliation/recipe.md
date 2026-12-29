@@ -10,6 +10,9 @@ pitch: Show that the old and the rebuilt table hold the same data, read live fro
 job_category: cross-platform
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -23,6 +26,7 @@ works_with:
     - motherduck
     - redshift
     - databricks
+    - snowflake
 qualifiers:
   - Each side must be readable live and read-only from the Intent; a side that is not stays unproven.
   - A baseline of the same project's unchanged dbt code belongs to dbt-refactor-output-identical.

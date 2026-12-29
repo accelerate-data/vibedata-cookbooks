@@ -10,6 +10,9 @@ pitch: Reproducible paid and incurred triangles whose older diagonals never move
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 industry:
@@ -30,6 +33,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

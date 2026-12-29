@@ -11,6 +11,9 @@ pitch: See every corporate family's total, with every account placed or explicit
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
   - finance
@@ -29,6 +32,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

@@ -10,6 +10,9 @@ pitch: One row per till session shows expected cash, the count and the differenc
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 industry:
@@ -31,6 +34,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

@@ -10,6 +10,9 @@ pitch: One reproducible attribution whose credit under every model adds back to 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:
@@ -29,6 +32,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

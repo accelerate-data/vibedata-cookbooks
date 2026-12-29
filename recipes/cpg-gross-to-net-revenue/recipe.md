@@ -11,6 +11,9 @@ pitch: Net revenue and the trade liability that tie to the approved rounding, wi
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - revops
@@ -35,6 +38,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

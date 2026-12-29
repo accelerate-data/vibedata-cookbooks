@@ -4,6 +4,7 @@
     "duckdb_local",
     "motherduck",
     "redshift",
-    "databricks"
+    "databricks",
+    "snowflake"
   ]
 }

@@ -12,6 +12,9 @@ pitch: One lift and dip figure per promotion event, with the baseline method sho
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 industry:
@@ -35,6 +38,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

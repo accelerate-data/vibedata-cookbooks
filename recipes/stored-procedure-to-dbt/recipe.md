@@ -10,6 +10,9 @@ pitch: Retire a stored procedure by rebuilding it in dbt and checking the table 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

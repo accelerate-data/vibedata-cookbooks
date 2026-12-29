@@ -7,15 +7,20 @@ trigger:
 description: <one_line_outcome_and_scope>
 pitch: <one_sentence_for_the_hero_card>
 job_category: build  # get-running, re-engineer, build, prove, explain, cross-platform, fix or maintain
-area: transformation  # kebab-case, for example ingestion, transformation, orchestration
+area: transformation  # kebab-case, for example ingestion, transformation, orchestration, cloud-resources, data-platform
 readiness: supported  # proven, supported or planned; proven needs at least one evidence.evals entry
+surfaces:  # where the Recipe is followed: one or more of intent, doctor, installer
+  - intent
+output: action  # action or skill; only a Recipe whose one surface is intent can produce a skill
 function:  # who consumes the outcome; use cross-functional when no single domain does
   - cross-functional
 domain_objects:
   - <domain_object>
-works_with:
-  platforms:  # one or more of duckdb_local, motherduck, fabric_lakehouse, fabric_warehouse, redshift, databricks
+works_with:  # leave out platforms or clouds only when the job does not depend on it; never leave either one empty
+  platforms:  # one or more of duckdb_local, motherduck, fabric_lakehouse, fabric_warehouse, redshift, databricks, snowflake
     - duckdb_local
+  clouds:  # one or more of azure, aws, gcp
+    - azure
   tools:
     - dbt
 evidence:

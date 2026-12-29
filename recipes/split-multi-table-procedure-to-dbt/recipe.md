@@ -10,6 +10,9 @@ pitch: Turn one procedure that loads several tables into one dbt model per table
 job_category: re-engineer
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -28,6 +31,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - sql_server
@@ -40,7 +44,7 @@ qualifiers:
   - A procedure with one in-scope table belongs to stored-procedure-to-dbt.
   - Tables that keep row history, such as hand-rolled slowly changing dimensions, belong to scd-procedure-to-dbt-snapshot.
   - A table other routines also write belongs to consolidate-legacy-table-writers-to-dbt.
-  - Not yet assessed end to end on motherduck, fabric_lakehouse, fabric_warehouse, redshift or databricks.
+  - Not yet assessed end to end on motherduck, fabric_lakehouse, fabric_warehouse, redshift, databricks or snowflake.
 related:
   - stored-procedure-to-dbt
   - consolidate-legacy-table-writers-to-dbt

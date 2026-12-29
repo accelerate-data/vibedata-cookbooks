@@ -10,6 +10,9 @@ pitch: Fail a change that changes what a role can see without approval, before a
 job_category: maintain
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -36,7 +39,7 @@ qualifiers:
   - Correcting access that the gate finds is outside this Recipe.
   - On Fabric only SQL connection reads are covered; OneLake, shortcut and Spark reads are not.
   - DuckDB and MotherDuck have no row security, so they are excluded.
-  - Planned until Studio can read as each test role on a listed platform end to end.
+  - Planned until Vibedata can read as each test role on a listed platform end to end.
   - No listed platform is assessed end to end yet.
 related:
   - pii-classification-and-masking

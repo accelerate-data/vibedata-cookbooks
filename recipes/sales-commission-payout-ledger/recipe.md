@@ -10,6 +10,9 @@ pitch: Turn approved booking credit and plan rules into a rep-period payout ledg
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
   - finance
@@ -28,6 +31,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

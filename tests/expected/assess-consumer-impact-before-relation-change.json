@@ -6,6 +6,7 @@
     "fabric_lakehouse",
     "fabric_warehouse",
     "redshift",
-    "databricks"
+    "databricks",
+    "snowflake"
   ]
 }

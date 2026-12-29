@@ -3,6 +3,7 @@
   "platforms": [
     "fabric_lakehouse",
     "redshift",
-    "databricks"
+    "databricks",
+    "snowflake"
   ]
 }

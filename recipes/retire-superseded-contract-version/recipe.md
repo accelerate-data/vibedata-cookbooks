@@ -11,6 +11,9 @@ pitch: Retire the old version of a contract only when each named consumer is sho
 job_category: maintain
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -28,10 +31,11 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
-  - Removal needs a contract that carries and keeps a deprecated state, which Studio does not write or keep today.
+  - Removal needs a contract that carries and keeps a deprecated state, which Vibedata does not write or keep today.
   - Consumers are the bounded set the owner names; every other reference is reported as unknown.
   - Building the new version and moving consumers belong to versioned-data-contract-cutover.
 related:

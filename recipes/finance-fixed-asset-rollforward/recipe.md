@@ -10,6 +10,9 @@ pitch: Turn asset events and approved policies into a register and net-book-valu
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

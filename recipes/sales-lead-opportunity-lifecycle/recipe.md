@@ -11,6 +11,9 @@ pitch: Show how each lead cycle ended and count every deal and new customer once
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:
@@ -29,6 +32,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

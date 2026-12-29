@@ -10,6 +10,9 @@ pitch: Move a staging-data validation procedure into dbt so bad input fails the 
 job_category: re-engineer
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -28,6 +31,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - sql_server

@@ -10,6 +10,9 @@ pitch: One conformed catalog, every item bound or explained, every product rolle
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 domain_objects:
@@ -30,6 +33,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

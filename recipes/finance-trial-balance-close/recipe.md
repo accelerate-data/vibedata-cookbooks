@@ -10,6 +10,9 @@ pitch: Rebuild the trial balance and close pack every period, with closed period
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:
@@ -28,6 +31,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

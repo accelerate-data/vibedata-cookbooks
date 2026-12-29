@@ -10,6 +10,9 @@ pitch: Move a scheduled job to a new platform and get a per-behavior answer on w
 job_category: cross-platform
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

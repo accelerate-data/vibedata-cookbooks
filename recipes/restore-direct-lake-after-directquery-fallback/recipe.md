@@ -11,6 +11,9 @@ pitch: Name why a Direct Lake model fell back to DirectQuery, fix it, and show i
 job_category: fix
 area: semantic-layer
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -27,8 +30,8 @@ works_with:
   tools:
     - dbt
 qualifiers:
-  - Studio reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.
-  - Running queries against a deployed model as a reader needs a Fabric workspace Studio cannot reach.
+  - Vibedata reads a Fabric model's definition but not its query mode, refresh state or fallback evidence today.
+  - Running queries against a deployed model as a reader needs a Fabric workspace Vibedata cannot reach.
   - Capacity and workspace settings belong to the platform owner; moving security needs its owner's approval.
   - Building the model belongs to fabric-direct-lake-semantic-model.
   - Not assessed on fabric_lakehouse or fabric_warehouse.

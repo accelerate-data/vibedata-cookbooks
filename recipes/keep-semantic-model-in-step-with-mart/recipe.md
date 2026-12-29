@@ -10,6 +10,9 @@ pitch: Make the mart change and the semantic model change as one change, and pro
 job_category: maintain
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -26,6 +29,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - ossie

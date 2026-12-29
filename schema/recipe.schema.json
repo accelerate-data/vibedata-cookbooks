@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/accelerate-data/vibedata-cookbooks/schema/recipe.schema.json",
-  "version": 1,
+  "version": 2,
   "title": "Vibedata Recipe frontmatter",
   "description": "The YAML frontmatter of recipes/<id>/recipe.md. x-body publishes the body and markup rules that scripts/build_catalog.py enforces.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "trigger", "description", "job_category", "area", "readiness", "works_with"],
+  "required": ["id", "title", "trigger", "description", "job_category", "area", "readiness", "surfaces", "output"],
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
     "line": { "type": "string", "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$" },
     "token": { "type": "string", "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$", "maxLength": 64 },
-    "platform": { "enum": ["duckdb_local", "motherduck", "fabric_lakehouse", "fabric_warehouse", "redshift", "databricks"] }
+    "platform": { "enum": ["duckdb_local", "motherduck", "fabric_lakehouse", "fabric_warehouse", "redshift", "databricks", "snowflake"] }
   },
   "properties": {
     "id": { "$ref": "#/$defs/id" },
@@ -28,15 +28,18 @@
     "job_category": { "enum": ["get-running", "re-engineer", "build", "prove", "explain", "cross-platform", "fix", "maintain"] },
     "area": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 40 },
     "readiness": { "enum": ["proven", "supported", "planned"] },
+    "surfaces": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["intent", "doctor", "installer"] } },
+    "output": { "enum": ["action", "skill"] },
     "function": { "type": "array", "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
     "industry": { "type": "array", "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
     "domain_objects": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
     "works_with": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["platforms"],
+      "minProperties": 1,
       "properties": {
         "platforms": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/platform" } },
+        "clouds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["azure", "aws", "gcp"] } },
         "tools": { "type": "array", "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } }
       }
     },
@@ -58,6 +61,10 @@
         "required": ["evidence"],
         "properties": { "evidence": { "required": ["evals"], "properties": { "evals": { "minItems": 1 } } } }
       }
+    },
+    {
+      "if": { "required": ["output"], "properties": { "output": { "const": "skill" } } },
+      "then": { "properties": { "surfaces": { "const": ["intent"] } } }
     }
   ],
   "x-body": {

@@ -10,6 +10,9 @@ pitch: Retire a materialized view by rebuilding it in dbt and proving each compa
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -25,11 +28,12 @@ works_with:
     - fabric_lakehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
-  - Needs the view's definition (Studio can't yet read it on these targets), refresh rule and output at refresh points.
-  - Not yet assessed end to end on fabric_lakehouse, redshift or databricks.
+  - Needs the view's definition (Vibedata can't yet read it on these targets), refresh rule and output at refresh points.
+  - Not yet assessed end to end on fabric_lakehouse, redshift, databricks or snowflake.
 related:
   - legacy-sql-to-dbt
   - dbt-full-refresh-to-incremental

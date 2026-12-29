@@ -11,6 +11,9 @@ pitch: Every screening record is enrolled, failed for a stated reason, set aside
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 industry:
@@ -31,6 +34,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

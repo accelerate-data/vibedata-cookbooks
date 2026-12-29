@@ -10,6 +10,9 @@ pitch: Rebuild visits and funnels from landed event exports so every conversion 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -26,6 +29,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
@@ -35,7 +39,7 @@ qualifiers:
   - Consumes an approved identity map; person resolution across systems belongs to identity-golden-record-crosswalk.
   - Event identity beyond delivered copies belongs to business-event-fact.
   - Edge handling needs each batch's covered range; without it, export-edge completeness is unproven.
-  - Complete outcome assessed for duckdb_local only; the other Studio targets remain unassessed.
+  - Complete outcome assessed for duckdb_local only; the other Vibedata targets remain unassessed.
 related:
   - file-drop-to-bronze
   - business-event-fact

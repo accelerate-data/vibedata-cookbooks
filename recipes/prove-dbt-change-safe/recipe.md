@@ -10,6 +10,9 @@ pitch: Review the business answers behind a dbt change with independent evidence
 job_category: prove
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -25,6 +28,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 evidence:

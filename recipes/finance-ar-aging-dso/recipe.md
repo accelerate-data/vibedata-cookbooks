@@ -10,6 +10,9 @@ pitch: Rebuild aged receivables and DSO for each approved as-of date from dated 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 domain_objects:
@@ -29,6 +32,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

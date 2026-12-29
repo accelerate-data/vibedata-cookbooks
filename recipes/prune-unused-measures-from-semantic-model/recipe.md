@@ -10,6 +10,9 @@ pitch: Remove semantic-model measures nothing in the searched scope reads or a g
 job_category: build
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -26,6 +29,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - ossie

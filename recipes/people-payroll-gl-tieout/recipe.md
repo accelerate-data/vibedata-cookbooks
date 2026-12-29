@@ -10,6 +10,9 @@ pitch: Reconcile payroll to the ledger at every cut-off with each break classifi
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - people
   - finance
@@ -30,6 +33,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

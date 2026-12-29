@@ -30,9 +30,9 @@ def errors(instance: dict[str, Any]) -> list[Any]:
     return list(Draft202012Validator(SCHEMA).iter_errors(instance))
 
 
-def test_schema_is_valid_draft_2020_12_with_version_1():
+def test_schema_is_valid_draft_2020_12_with_version_2():
     Draft202012Validator.check_schema(SCHEMA)
-    assert SCHEMA["version"] == 1
+    assert SCHEMA["version"] == 2
 
 
 def test_valid_meta_passes():
@@ -63,11 +63,36 @@ def test_day_2_job_categories_pass(job_category):
     assert errors({**VALID_META, "job_category": job_category}) == []
 
 
+STUDIO_PLATFORMS = ["duckdb_local", "motherduck", "fabric_lakehouse", "fabric_warehouse", "redshift", "databricks", "snowflake"]
+
+
+def test_platform_enum_is_the_adopted_studio_values():
+    assert SCHEMA["$defs"]["platform"]["enum"] == STUDIO_PLATFORMS
+
+
+@pytest.mark.parametrize("platform", STUDIO_PLATFORMS)
+def test_each_adopted_platform_passes(platform):
+    assert errors(mutated(("works_with", "platforms"), [platform])) == []
+
+
+@pytest.mark.parametrize("platform", ["bigquery", "azure_sql"])
+def test_studio_platform_not_adopted_is_rejected(platform):
+    assert errors(mutated(("works_with", "platforms"), [platform]))
+
+
 @pytest.mark.parametrize(
     ("path", "value"),
     [
-        (("works_with",), DELETE),
+        (("surfaces",), DELETE),
+        (("surfaces",), []),
+        (("surfaces",), ["automation"]),
+        (("surfaces",), ["intent", "intent"]),
+        (("output",), DELETE),
+        (("output",), "report"),
         (("works_with",), {}),
+        (("works_with",), {"clouds": []}),
+        (("works_with",), {"clouds": ["oracle"]}),
+        (("works_with",), {"clouds": ["azure", "azure"]}),
         (("works_with",), {"platforms": []}),
         (("works_with",), {"platforms": ["duckdb"]}),
         (("works_with",), {"platforms": ["fabric"]}),
@@ -124,8 +149,16 @@ def test_day_2_job_categories_pass(job_category):
         (("evidence",), {"evals": ["a" * 201]}),
     ],
     ids=[
-        "works_with_missing",
-        "platforms_missing",
+        "surfaces_missing",
+        "surfaces_empty",
+        "surfaces_unknown",
+        "surfaces_duplicate",
+        "output_missing",
+        "output_unknown",
+        "works_with_empty",
+        "clouds_empty",
+        "clouds_unknown",
+        "clouds_duplicate",
         "platforms_empty",
         "legacy_duckdb",
         "generic_fabric",
@@ -184,6 +217,23 @@ def test_day_2_job_categories_pass(job_category):
 )
 def test_rejects_wrong_control(path, value):
     assert errors(mutated(path, value))
+
+
+@pytest.mark.parametrize("surfaces", [["intent"], ["doctor"], ["installer"], ["intent", "doctor"]])
+def test_each_surface_passes_with_an_action(surfaces):
+    assert errors({**VALID_META, "surfaces": surfaces}) == []
+
+
+def test_only_an_intent_can_produce_a_skill():
+    assert errors({**VALID_META, "output": "skill"}) == []
+    for surfaces in (["doctor"], ["installer"], ["intent", "doctor"]):
+        assert errors({**VALID_META, "surfaces": surfaces, "output": "skill"})
+
+
+def test_works_with_and_each_of_its_lists_are_optional():
+    assert errors(mutated(("works_with",), DELETE)) == []
+    for works_with in ({"clouds": ["azure"]}, {"clouds": ["azure", "aws", "gcp"]}, {"tools": ["dbt"]}):
+        assert errors({**VALID_META, "works_with": works_with}) == []
 
 
 def test_proven_with_empty_evals_is_rejected():

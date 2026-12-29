@@ -11,6 +11,9 @@ pitch: Show which filter, definition or grain makes two reports disagree, with e
 job_category: explain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -28,6 +31,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
 qualifiers:
   - Stops at the explanation, so changing a report or restating a figure belongs to its owner.
   - Proving the same data across two live systems for cutover belongs to cross-platform-live-reconciliation.

@@ -10,6 +10,9 @@ pitch: Write the access rule once and fail any readable channel that shows a rol
 job_category: build
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -34,7 +37,7 @@ qualifiers:
   - Access listing, past-reading gates, tag-bound policies, column policy by audience and PII masking are separate Recipes.
   - DuckDB and MotherDuck have no row security, so they are excluded.
   - Only reads through a channel's own query path as a role are covered; OneLake, Spark, datashare and file reads are not.
-  - Planned until Studio can read as a role and deploy semantic-model roles; no listed platform is assessed yet.
+  - Planned until Vibedata can read as a role and deploy semantic-model roles; no listed platform is assessed yet.
 related:
   - pii-classification-and-masking
 evidence:

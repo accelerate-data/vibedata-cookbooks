@@ -11,6 +11,9 @@ pitch: See how every SLA number is computed and how old the open backlog was on 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - service
 domain_objects:
@@ -30,6 +33,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

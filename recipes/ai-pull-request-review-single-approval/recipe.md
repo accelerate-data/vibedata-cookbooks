@@ -10,6 +10,9 @@ pitch: Review each in-scope pull request against your own guide and let a clean 
 job_category: build
 area: data-quality
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -24,6 +27,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - github-actions
 qualifiers:

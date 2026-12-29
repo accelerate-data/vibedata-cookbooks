@@ -10,6 +10,9 @@ pitch: One agreed definition of monthly recurring revenue, a waterfall that foot
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - revops
@@ -31,6 +34,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

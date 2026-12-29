@@ -11,6 +11,9 @@ pitch: Move report-local measures into governed metrics, prove each queryable nu
 job_category: re-engineer
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - ossie

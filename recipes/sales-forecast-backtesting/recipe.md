@@ -10,6 +10,9 @@ pitch: Show how accurate each submitted forecast was and why it missed, without 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:

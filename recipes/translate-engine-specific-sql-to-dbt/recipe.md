@@ -10,6 +10,9 @@ pitch: Rebuild a legacy report's pivots, subtotals, hierarchies and keys in dbt 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
     - sql_server

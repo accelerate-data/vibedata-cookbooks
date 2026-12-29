@@ -10,6 +10,9 @@ pitch: Read a new API's docs, sample it and profile the sample before you build 
 job_category: explain
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -26,10 +29,12 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dlt
 qualifiers:
   - Needs the API's documentation in Context7 or supplied by the user; unreadable docs stop the run.
+  - On Snowflake only an API needing no credential loads here, through an external access integration.
   - Stops at a profiled sample; loading, cursors and schema contracts belong to the API ingestion Recipe.
   - An API with no mounted connector is declared by hand; add-or-update-source cannot configure it.
   - A sample shows only its own slice; behaviour outside it stays unproven.

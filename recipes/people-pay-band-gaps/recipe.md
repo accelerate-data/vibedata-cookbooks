@@ -10,6 +10,9 @@ pitch: Check pay against salary bands and publish approved pay gaps by group, wi
 job_category: build
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - people
 domain_objects:
@@ -29,6 +32,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
@@ -39,6 +43,7 @@ qualifiers:
   - Statutory report formats and statistical significance are separate outcomes.
   - Hiding small groups alone does not make a figure safe to release; totals and other releases can reveal one.
   - Unless issued reports are frozen, a later correction restates them; frozen ones need kept snapshots.
+  - On Snowflake a session holds all of the user's roles, so access as each reader role is reported unproven.
   - Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed.
 related:
   - governed-spreadsheet-table

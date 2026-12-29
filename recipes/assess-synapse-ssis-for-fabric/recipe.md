@@ -11,6 +11,9 @@ pitch: Find out what a Synapse or SSIS estate would take to rebuild on Fabric, w
 job_category: cross-platform
 area: re-engineering
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
@@ -27,6 +30,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
 qualifiers:
   - Reads exported definition files and any usage evidence; it never connects to a live pool, SSISDB or Fabric workspace.
   - Fabric support claims come from cited documentation with an as-of date, never from a Fabric run.

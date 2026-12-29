@@ -6,6 +6,7 @@
   "members": [
     "adf-mapping-data-flow-to-dlt-dbt",
     "api-to-bronze-incremental-contract",
+    "move-dlt-load-to-new-api-version-before-retirement",
     "profile-api-source-from-docs",
     "batch-cdc-current-state",
     "consolidate-duplicate-source-extracts",
@@ -14,6 +15,9 @@
     "database-tables-to-bronze",
     "explain-report-number-differences",
     "file-drop-to-bronze",
+    "catch-up-missing-or-late-file-drop",
+    "fix-dlt-load-after-source-change",
+    "restore-source-access-and-backfill-cursor-gap",
     "governed-spreadsheet-table",
     "legacy-reference-table-to-dbt-seed",
     "managed-connector-to-dlt",

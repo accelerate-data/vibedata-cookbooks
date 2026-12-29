@@ -10,6 +10,9 @@ pitch: Show what sits at the subcontractor, how its reports compare with approve
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
   - finance
@@ -33,6 +36,7 @@ works_with:
     - fabric_warehouse
     - redshift
     - databricks
+    - snowflake
   tools:
     - dbt
 qualifiers:
