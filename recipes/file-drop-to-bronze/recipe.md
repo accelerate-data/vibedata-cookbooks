@@ -10,6 +10,9 @@ pitch: Land a recurring file drop into bronze so a rerun duplicates nothing, wit
 job_category: build
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

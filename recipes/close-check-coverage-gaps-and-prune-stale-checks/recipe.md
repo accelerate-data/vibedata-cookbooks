@@ -11,6 +11,9 @@ pitch: Know what your dbt checks cover, close the gaps that matter with checks p
 job_category: maintain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

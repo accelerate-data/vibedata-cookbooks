@@ -11,6 +11,9 @@ pitch: End each Fabric run with a step that brings SQL and Power BI up to date a
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

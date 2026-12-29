@@ -10,6 +10,9 @@ pitch: Store a table to match how it is queried, and show what every named query
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

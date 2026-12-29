@@ -11,6 +11,9 @@ pitch: One delivery figure per order line, order, customer, carrier and plant, w
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 domain_objects:

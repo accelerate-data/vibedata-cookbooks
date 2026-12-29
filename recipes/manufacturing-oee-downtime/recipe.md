@@ -10,6 +10,9 @@ pitch: Show what cost each line its OEE points with every stop, piece and machin
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 industry:

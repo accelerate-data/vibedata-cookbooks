@@ -10,6 +10,9 @@ pitch: What each marketplace order settled for and what is still owed, with ever
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 industry:

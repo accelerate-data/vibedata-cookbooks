@@ -10,6 +10,9 @@ pitch: Trace a failed dbt run to its cause and open a fix pull request for revie
 job_category: fix
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

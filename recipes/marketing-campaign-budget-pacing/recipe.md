@@ -10,6 +10,9 @@ pitch: A point-in-time pacing ledger where each cutoff keeps its own approved pl
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - revops

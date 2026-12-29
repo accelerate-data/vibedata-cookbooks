@@ -10,6 +10,9 @@ pitch: Reconcile each production order's standard cost to actual by element, wit
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - supply-chain-ops

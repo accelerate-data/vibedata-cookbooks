@@ -1,5 +1,6 @@
 {
   "readiness": "supported",
+  "output": "skill",
   "platforms": [
     "duckdb_local",
     "motherduck",

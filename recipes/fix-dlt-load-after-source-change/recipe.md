@@ -10,6 +10,9 @@ pitch: Find what the source changed, fix the dlt load, prove in an approved non-
 job_category: fix
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

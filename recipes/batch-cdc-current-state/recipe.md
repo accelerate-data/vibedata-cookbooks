@@ -10,6 +10,9 @@ pitch: Rebuild current state from exported change events by source position, wit
 job_category: build
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

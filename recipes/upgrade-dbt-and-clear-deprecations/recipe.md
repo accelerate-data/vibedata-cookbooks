@@ -10,6 +10,9 @@ pitch: Move to a newer dbt with deprecations fixed at their source or reported, 
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

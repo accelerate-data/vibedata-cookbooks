@@ -10,6 +10,9 @@ pitch: Classify personal data by column, mask it by kind for a lower-privilege a
 job_category: build
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
