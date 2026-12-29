@@ -10,6 +10,9 @@ pitch: One nightly table of occupancy, ADR and RevPAR that reconciles to every r
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 industry:

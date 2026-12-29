@@ -10,6 +10,9 @@ pitch: Turn the spreadsheet everyone depends on into a governed table that fails
 job_category: build
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

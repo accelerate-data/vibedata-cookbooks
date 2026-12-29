@@ -10,6 +10,9 @@ pitch: Prove a dbt snapshot keeps a hand-rolled history routine's versions and d
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

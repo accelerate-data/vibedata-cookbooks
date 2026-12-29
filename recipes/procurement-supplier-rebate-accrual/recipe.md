@@ -10,6 +10,9 @@ pitch: See what each supplier owes you under each approved contract, how it move
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - supply-chain-ops

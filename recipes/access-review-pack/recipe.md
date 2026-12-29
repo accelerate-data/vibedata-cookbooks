@@ -10,6 +10,9 @@ pitch: Show reviewers who can see which rows and columns, why, and who gets past
 job_category: prove
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

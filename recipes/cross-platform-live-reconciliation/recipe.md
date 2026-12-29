@@ -10,6 +10,9 @@ pitch: Show that the old and the rebuilt table hold the same data, read live fro
 job_category: cross-platform
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

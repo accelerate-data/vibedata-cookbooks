@@ -10,6 +10,9 @@ pitch: See what each purchase order line settles to against goods received and i
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - supply-chain-ops

@@ -10,6 +10,9 @@ pitch: Put a reviewed data contract on each re-engineered gold table in scope an
 job_category: re-engineer
 area: re-engineering
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

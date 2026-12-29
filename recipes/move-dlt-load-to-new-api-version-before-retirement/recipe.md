@@ -9,6 +9,9 @@ pitch: Move a dlt load to the new API version before the deadline, with every di
 job_category: maintain
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

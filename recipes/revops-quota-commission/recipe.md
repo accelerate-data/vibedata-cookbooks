@@ -10,6 +10,9 @@ pitch: Turn written compensation plan rules into tested, traceable commission-el
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - revops
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Keep who-may-see-what in step with HR, show every access change, hold ove
 job_category: maintain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

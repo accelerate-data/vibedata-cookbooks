@@ -11,6 +11,9 @@ pitch: Month-end buckets, roll rates and vintage curves for a term-loan book tha
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
 industry:

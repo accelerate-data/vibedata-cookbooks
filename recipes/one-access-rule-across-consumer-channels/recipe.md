@@ -10,6 +10,9 @@ pitch: Write the access rule once and fail any readable channel that shows a rol
 job_category: build
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

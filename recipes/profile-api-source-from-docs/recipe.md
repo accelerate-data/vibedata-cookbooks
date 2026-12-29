@@ -10,6 +10,9 @@ pitch: Read a new API's docs, sample it and profile the sample before you build 
 job_category: explain
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

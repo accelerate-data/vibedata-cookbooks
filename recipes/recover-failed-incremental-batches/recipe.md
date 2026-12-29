@@ -10,6 +10,9 @@ pitch: Find the batches a failed incremental run left short, rerun them without 
 job_category: fix
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

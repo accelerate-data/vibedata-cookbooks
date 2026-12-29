@@ -10,6 +10,9 @@ pitch: Retire a legacy SQL script, view or full-rebuild procedure by rebuilding 
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Re-key fact rows stuck on the unknown member, or adjust or keep them as a
 job_category: fix
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
