@@ -10,6 +10,9 @@ pitch: Find every grant, row policy and mask that differs from what you declared
 job_category: maintain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
