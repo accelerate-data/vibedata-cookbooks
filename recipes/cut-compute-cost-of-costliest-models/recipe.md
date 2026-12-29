@@ -10,6 +10,9 @@ pitch: Find the dbt models that cost most or grow fastest, make the picked ones 
 job_category: maintain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - it-finops
 domain_objects:
