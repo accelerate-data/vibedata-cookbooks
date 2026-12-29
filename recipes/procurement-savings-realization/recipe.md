@@ -10,6 +10,9 @@ pitch: Show which procurement savings were actually paid, which were only negoti
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - finance
   - supply-chain-ops

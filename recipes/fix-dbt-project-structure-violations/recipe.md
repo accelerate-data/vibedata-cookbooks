@@ -11,6 +11,9 @@ pitch: Turn a wall of dbt structure warnings into fixes that change no published
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

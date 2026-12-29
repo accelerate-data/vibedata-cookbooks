@@ -10,6 +10,9 @@ pitch: Land an API into bronze incrementally, with a schema contract for changed
 job_category: build
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

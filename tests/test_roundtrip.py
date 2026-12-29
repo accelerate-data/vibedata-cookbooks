@@ -43,5 +43,7 @@ def test_metadata_carries_over_with_the_studio_platform_name():
 
 def test_converted_recipe_passes_schema_and_markup():
     meta, body = parts()
-    assert list(Draft202012Validator(SCHEMA).iter_errors(meta)) == []
+    # The fixture is frozen at schema version 1; version 2 adds two required fields.
+    current = {**meta, "surfaces": ["intent"], "output": "action"}
+    assert list(Draft202012Validator(SCHEMA).iter_errors(current)) == []
     check_markup(body, SCHEMA["x-body"]["markup"], "body")

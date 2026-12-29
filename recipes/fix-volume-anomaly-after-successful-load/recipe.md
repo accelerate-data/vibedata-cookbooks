@@ -10,6 +10,9 @@ pitch: Trace a count or total that moved after green loads to its cause where ev
 job_category: fix
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Tag columns once, bind policies to the tags and, where applying is approv
 job_category: build
 area: governance-cost
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

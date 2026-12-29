@@ -10,6 +10,9 @@ pitch: Check pay against salary bands and publish approved pay gaps by group, wi
 job_category: build
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - people
 domain_objects:

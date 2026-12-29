@@ -11,6 +11,9 @@ pitch: Find out whether a dbt project returns the same results on its new destin
 job_category: cross-platform
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

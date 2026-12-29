@@ -11,6 +11,9 @@ pitch: Clean up tangled dbt models and prove that nothing your consumers read ha
 job_category: re-engineer
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

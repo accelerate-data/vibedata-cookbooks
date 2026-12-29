@@ -10,6 +10,9 @@ pitch: Turn a legacy procedure package into a measured plan and one requirements
 job_category: re-engineer
 area: re-engineering
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
