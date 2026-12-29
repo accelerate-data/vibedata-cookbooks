@@ -27,7 +27,8 @@ works_with:
     - redshift
     - databricks
 qualifiers:
-  - Vibedata doctor still needs to read usage per load and set platform guardrails.
+  - Planned until Vibedata doctor can run Snowflake and AWS commands; Redshift needs the AWS ones.
+  - No run on any listed platform has yet shown usage per load and an approved guardrail end to end.
   - The handoff from the Doctor to an Intent still needs testing on a real installation.
   - Only a full production cycle can show whether throttling has stopped.
 related:
