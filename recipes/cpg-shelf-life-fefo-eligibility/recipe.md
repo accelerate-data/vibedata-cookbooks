@@ -10,6 +10,9 @@ pitch: See which lots are ageing out, who each lot can serve and why a line stay
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 industry:

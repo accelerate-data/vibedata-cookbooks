@@ -11,6 +11,9 @@ pitch: Show which filter, definition or grain makes two reports disagree, with e
 job_category: explain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

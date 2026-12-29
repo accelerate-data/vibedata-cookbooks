@@ -10,6 +10,9 @@ pitch: Turn a clicked-together Fabric pipeline into committed code whose order, 
 job_category: build
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

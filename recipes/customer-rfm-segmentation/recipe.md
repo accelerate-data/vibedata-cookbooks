@@ -10,6 +10,9 @@ pitch: Repeatable RFM segments that stay current as data arrives, equal a rebuil
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

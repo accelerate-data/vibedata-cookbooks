@@ -10,6 +10,9 @@ pitch: Put three inventory systems side by side and give every difference a reas
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 domain_objects:

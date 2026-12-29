@@ -11,6 +11,9 @@ pitch: Retire the old version of a contract only when each named consumer is sho
 job_category: maintain
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -22,6 +22,8 @@ VALID_META: dict[str, Any] = {
     "job_category": "build",
     "area": "transformation",
     "readiness": "supported",
+    "surfaces": ["intent"],
+    "output": "action",
     "works_with": {"platforms": ["duckdb_local"]},
 }
 
@@ -33,6 +35,9 @@ description: Build a sample model from its upstream model and prove its output a
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 works_with:
   platforms:
     - duckdb_local

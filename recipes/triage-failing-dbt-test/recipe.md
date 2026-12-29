@@ -10,6 +10,9 @@ pitch: Decide whether a failing dbt test is catching bad data or is itself wrong
 job_category: fix
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Find why the API load lost access and which records it silently skipped, 
 job_category: fix
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

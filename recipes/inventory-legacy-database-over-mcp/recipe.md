@@ -10,6 +10,9 @@ pitch: Find out what a legacy database holds, who calls and writes what, and wha
 job_category: re-engineer
 area: re-engineering
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

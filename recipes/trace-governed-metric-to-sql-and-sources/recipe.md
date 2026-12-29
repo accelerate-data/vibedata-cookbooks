@@ -11,6 +11,9 @@ pitch: Name a governed metric and see the SQL it compiles to and the source tabl
 job_category: explain
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
