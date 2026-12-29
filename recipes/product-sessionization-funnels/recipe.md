@@ -10,6 +10,9 @@ pitch: Rebuild visits and funnels from landed event exports so every conversion 
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

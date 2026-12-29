@@ -10,6 +10,9 @@ pitch: Explain who or what is responsible for each event, with evidence and tota
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Turn one procedure that loads several tables into one dbt model per table
 job_category: re-engineer
 area: transformation
 readiness: planned
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

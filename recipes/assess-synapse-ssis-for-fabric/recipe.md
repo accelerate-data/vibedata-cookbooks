@@ -11,6 +11,9 @@ pitch: Find out what a Synapse or SSIS estate would take to rebuild on Fabric, w
 job_category: cross-platform
 area: re-engineering
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

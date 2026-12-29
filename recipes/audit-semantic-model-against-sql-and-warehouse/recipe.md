@@ -10,6 +10,9 @@ pitch: Find where a semantic model no longer matches its marts, warehouse and co
 job_category: maintain
 area: semantic-layer
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

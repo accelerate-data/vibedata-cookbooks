@@ -11,6 +11,9 @@ pitch: Build a breaking change as a new version beside the old one, with named c
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

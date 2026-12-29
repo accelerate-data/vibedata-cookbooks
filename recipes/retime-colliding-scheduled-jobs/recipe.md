@@ -10,6 +10,9 @@ pitch: Re-time scheduled jobs so no run overlaps its next run, a run it needs, a
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -10,6 +10,9 @@ pitch: Replace the laptop cron with a committed MotherDuck Flight that loads, bu
 job_category: build
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

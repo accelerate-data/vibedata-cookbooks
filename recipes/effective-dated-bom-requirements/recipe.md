@@ -11,6 +11,9 @@ pitch: Component demand from the BOM revision in force, with every broken BOM ex
 job_category: build
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - supply-chain-ops
 industry:

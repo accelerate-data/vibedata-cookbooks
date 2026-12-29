@@ -11,6 +11,9 @@ pitch: Remove the dbt models, sources and exposures nothing in the searched scop
 job_category: maintain
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

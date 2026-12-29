@@ -11,6 +11,9 @@ pitch: Settle each contract violation as wrong data, wrong model or outdated con
 job_category: fix
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

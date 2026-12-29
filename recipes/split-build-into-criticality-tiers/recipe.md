@@ -10,6 +10,9 @@ pitch: Split one all-or-nothing build into tiers, so a broken backlog table no l
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

@@ -11,6 +11,9 @@ pitch: Catch a source column whose unit or meaning changed while it passed valid
 job_category: fix
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

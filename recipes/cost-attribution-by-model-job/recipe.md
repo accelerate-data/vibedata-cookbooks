@@ -11,6 +11,9 @@ pitch: Show which models and job runs drive the warehouse bill, with idle and un
 job_category: explain
 area: governance-cost
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - it-finops
 domain_objects:

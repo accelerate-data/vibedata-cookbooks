@@ -10,6 +10,9 @@ pitch: Find the model that slowed down without more data, fix the cause with out
 job_category: maintain
 area: orchestration
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

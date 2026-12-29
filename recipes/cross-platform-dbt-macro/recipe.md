@@ -10,6 +10,9 @@ pitch: Port one dbt macro to each approved warehouse, with the models that call 
 job_category: cross-platform
 area: transformation
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

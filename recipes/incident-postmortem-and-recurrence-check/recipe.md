@@ -10,6 +10,9 @@ pitch: Turn a shipped fix into a postmortem and a check that would have caught i
 job_category: fix
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:

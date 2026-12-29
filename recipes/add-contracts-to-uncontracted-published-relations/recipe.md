@@ -11,6 +11,9 @@ pitch: Keep contract coverage current as a project grows, with open business que
 job_category: build
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
