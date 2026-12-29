@@ -7,6 +7,7 @@
     "readiness-gated-orchestration",
     "forecast-deadline-breach-and-fix-top-contributor",
     "scheduled-runtime-health-review-to-issues",
+    "watch-pipeline-failures-to-inbox",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "fix-stale-data-at-its-source-stage",
