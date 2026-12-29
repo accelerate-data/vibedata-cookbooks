@@ -20,7 +20,7 @@ A candidate is a **Recipe** when it is one recognizable engineering requirement 
 
 The PR description carries the evidence, using the PR template in `.github/pull_request_template.md`. Do not add new evidence files to the repository.
 
-- **One example is enough.** Run the example on one platform. Use `duckdb_local` when the outcome can run there, and another platform only when DuckDB cannot support the outcome. Do not build an example for every declared platform.
+- **One example is enough.** Run the example on one platform. Use `duckdb_local` when the outcome can run there, and another platform only when DuckDB cannot support the outcome. Do not build an example for every declared platform. DuckDB cannot show work on the cloud or the platform, so a `doctor` Recipe uses one real cloud account or data platform, and the PR gives the settings before and after with names and identifiers removed.
 - **Other platforms need reasoning, not examples.** For each declared platform, the PR gives the execution path that makes it compatible, says whether you assessed it, and records any limitation.
 - **The example must show the defining behaviour.** An example that skips the core promised behaviour does not support the readiness claim. Fix the example, not the contract.
 - **The contract carries the correctness rules.** `Verified by` states properties of a correct outcome, not an instruction to run tools. Where the Recipe defines business logic, it describes independent expected results, so a check never repeats the implementation's own calculation. `Ask first` names the types of business decision the agent must settle with the user, such as eligibility, time boundaries or tolerances, and never invents the answers. The Recipe describes honest exceptional states: partial work is never reported as complete. `Guardrails` cover the risks that apply to this outcome, such as silent data loss, join fan-out, wrong grain, late records, deletes, reruns and unsafe mutations.
@@ -97,14 +97,14 @@ Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, 
 
 `works_with.platforms` uses Vibedata's own values: `duckdb_local`, `motherduck`, `fabric_lakehouse`, `fabric_warehouse`, `redshift`, `databricks`, `snowflake`. There is no generic `fabric` value; a Recipe for both Fabric targets lists both.
 
-`job_category` names the one job a Recipe does, chosen by its defining outcome: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on a pipeline that already runs:
+`job_category` names the one job a Recipe does, chosen by its defining outcome: `get-running`, `re-engineer`, `build`, `prove`, `explain`, `cross-platform`, `fix` or `maintain`. The last two are Day-2 work on something that already runs, whether a pipeline in a Domain or the cloud and platform under it:
 
 - `fix`: find the cause of a known failure, such as a run that failed, a test that fails or a number reported wrong, and ship the fix, escalating with evidence only where the fix cannot safely ship. A Recipe whose defining outcome is the explanation, stopping before any fix, is `explain`.
 - `maintain`: keep a running pipeline, its code, sources, platform, semantic model or data contracts healthy and current, such as adding freshness limits and the gates that enforce them on its existing builds, applying an already-decided correction, versioning a change to what it publishes, or bringing a model back in line with its sources. Adding new governance or a new data product, such as contracts, masking or a new consumer pipeline, is not `maintain`, and neither is a rebuild that must behave as before.
 
 `readiness` has three values:
 
-- `planned`: at least one required capability is missing today. A `planned` Recipe can be published and is discoverable, but Vibedata does not offer it as executable. It needs a complete reusable contract, and it needs no execution evidence. The PR names the missing capability. Platforms listed for a `planned` Recipe are intended targets, not a claim that it runs today.
+- `planned`: at least one required capability is missing today. A `planned` Recipe can be published and is discoverable. Vibedata does not suggest it, and a reader can still copy its instruction from the website. It needs a complete reusable contract, and it needs no execution evidence. The PR names the missing capability. Platforms listed for a `planned` Recipe are intended targets, not a claim that it runs today.
 - `supported`: current capabilities can execute it end to end. The PR shows one end-to-end execution of the defining outcome, with representative verification.
 - `proven`: `supported` evidence plus a dedicated, repeatable Recipe-level eval or journey, named in `evidence.evals`. The schema rejects `proven` without one.
 
@@ -132,7 +132,7 @@ A Collection in `collections/<id>.json` is a discovery view over Recipes: a `mem
 
 Every `function` value a Recipe uses needs a `kind: function` Collection whose selector names it, and a Recipe id that starts with `finance-`, `people-`, `revops-`, `ops-` or `service-` must carry the matching function (`finance`, `people`, `revops`, `supply-chain-ops`, `service`). `build_catalog.py --validate` fails otherwise. Every Recipe must carry at least one `function`, because the website's domain row lists Recipes by function. Use `cross-functional` (shown as Any domain) when no single business function consumes the outcome; a Recipe that serves two functions lists both. A function Collection shows on the website once it holds three supported or proven Recipes.
 
-How consumers show Recipes and Collections: use `works_with.platforms` for discovery and compatibility only. Show a `planned` Recipe as planned, and do not offer **Use Recipe** for it. The website publishes a function Collection when it holds at least three `supported` or `proven` Recipes, and any other Collection when it holds at least one.
+How consumers show Recipes and Collections: use `works_with.platforms` for discovery and compatibility only. Vibedata does not suggest a `planned` Recipe. The website gives every Recipe the same instruction to copy and prints its readiness with the other facts: the agent reads the Recipe file, which states its readiness and limits. The website publishes a function Collection when it holds at least three `supported` or `proven` Recipes, and any other Collection when it holds at least one.
 
 ## Branches
 
