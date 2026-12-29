@@ -11,6 +11,9 @@ pitch: Turn a flood of check failures into one incident per problem with the tea
 job_category: maintain
 area: data-quality
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
