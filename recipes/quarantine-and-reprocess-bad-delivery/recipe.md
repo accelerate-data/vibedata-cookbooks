@@ -10,6 +10,9 @@ pitch: Hold a delivery with wrong content out of reports, prepare a report for i
 job_category: fix
 area: ingestion
 readiness: supported
+surfaces:
+  - intent
+output: action
 function:
   - cross-functional
 domain_objects:
