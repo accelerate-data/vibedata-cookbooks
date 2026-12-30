@@ -7,6 +7,8 @@ trigger:
   - A re-engineered report table is about to replace a legacy one, and the owner wants its contract reviewed before consumers move.
 description: Publish one boundary data contract on each re-engineered gold table in the approved scope, drafted from the built table and checked against the legacy output it replaced, read over MCP without changing the source, with every difference and doubt queued and, where the owner approves, the contracts enforced in the build.
 pitch: Put a reviewed data contract on each re-engineered gold table in scope and check it against the legacy report.
+search_title: Publish data contracts on re-engineered gold
+search_description: Put a reviewed data contract on each re-engineered gold table in scope, check it against the legacy report and queue what the legacy output leaves open.
 job_category: re-engineer
 area: re-engineering
 readiness: supported

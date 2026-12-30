@@ -7,6 +7,8 @@ trigger:
   - The estate has dynamic SQL, nested calls, tables with two writers or objects nothing calls, and the team needs them found before any conversion starts.
 description: Read a legacy SQL Server, Oracle or PostgreSQL database through its connected MCP, report its objects, call graph, table writers and profile without changing the source, then plan its migration by units, order and what each object becomes.
 pitch: Find out what a legacy database holds, who calls and writes what, and what its data looks like, then get a saved plan for migrating it.
+search_title: Inventory a legacy database over MCP
+search_description: Find out what a legacy database holds, who calls and writes what, and what its data looks like, read over MCP. Ends with a saved re-engineering plan.
 job_category: re-engineer
 area: re-engineering
 readiness: planned

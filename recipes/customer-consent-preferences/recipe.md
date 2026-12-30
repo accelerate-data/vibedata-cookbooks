@@ -7,6 +7,7 @@ trigger:
   - Opt-outs, complaints and STOP replies arrive from several sources and nobody can show which one a decision rests on.
 description: Build one contact-permission state per customer, channel and purpose from consent events across sources under the user's approved ordering, scope and no-record rules, with the deciding event, a suppression list and the full event history, and every event applied or set aside with its reasons.
 pitch: One auditable answer to whether a customer may be contacted, with the deciding event and a suppression list that never loosens an opt-out.
+search_title: Unify customer consent and contact preferences
 job_category: build
 area: governance-cost
 readiness: supported

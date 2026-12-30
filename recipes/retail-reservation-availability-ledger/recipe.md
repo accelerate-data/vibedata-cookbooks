@@ -7,6 +7,7 @@ trigger:
   - A split order, a partial shipment or a cancelled and re-sent reservation leaves the reserved quantity wrong, and the error only shows up when a customer is let down.
 description: At each approved nightly cutoff, publish for every SKU and location the physical, quarantined, in-transit and validly reserved quantities and the available-to-promise quantity under the approved policy, keep physical and reserved balances reconciling on their own, and place every record or list it with its reason.
 pitch: A nightly ledger of what you can still promise, with every reservation released once, every shipment counted once and nothing dropped.
+search_title: Build an available-to-promise stock ledger
 job_category: build
 area: transformation
 readiness: supported

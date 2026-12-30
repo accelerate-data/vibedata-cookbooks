@@ -7,6 +7,7 @@ trigger:
   - An auditor asks why a class's or an entity's closing net book value, or its difference from the ledger, changed between two periods.
 description: Build asset-period movements for cost and accumulated depreciation under the approved policies, roll them up to parent, class, entity and total without counting a component twice, reconcile net book value forward, set closing balances beside the ledger, and keep every unprocessable event or unpoliced asset visible or counted, or fail the run naming it, as approved.
 pitch: Turn asset events and approved policies into a register and net-book-value roll-forward that foot each period of a completed run and sit beside the ledger.
+search_title: Build a fixed-asset register and roll-forward
 job_category: build
 area: transformation
 readiness: supported

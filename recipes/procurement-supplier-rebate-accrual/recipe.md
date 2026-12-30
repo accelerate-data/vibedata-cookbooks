@@ -7,6 +7,8 @@ trigger:
   - Finance books a rebate receivable that does not tie to the agreements, because returns, restated agreements or an over-paid credit are missing from it.
 description: Place purchases under the approved agreement version, net approved returns, compute each contract period's rebate entitlement under the approved tier method, and publish an accrual and settlement ledger that rolls forward, with every in-scope record that accrues or settles nothing listed and what the scope leaves out shown or counted as approved.
 pitch: See what each supplier owes you under each approved contract, how it moved and what suppliers have already credited.
+search_title: Accrue supplier rebates and reconcile settlements
+search_description: See what each supplier owes you under each approved contract, how the balance moved each period and what suppliers have already credited as settlements.
 job_category: build
 area: transformation
 readiness: supported

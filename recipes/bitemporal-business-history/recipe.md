@@ -7,6 +7,8 @@ trigger:
   - Corrections arrive late or overlap an earlier version, and nobody can say which version applied or when it became known.
 description: Keep each business version with its own valid interval and recorded interval, never overwriting history, and answer bounded questions by effective date and by knowledge cutoff, with correction lineage, flagged unresolved overlaps and stable reruns.
 pitch: Answer what applied on a date and what we knew at a cutoff, from one preserved version ledger.
+search_title: Keep business history as known at each cutoff
+search_description: Answer what applied on a date and what you knew at a reporting cutoff, from one preserved version ledger that keeps both kinds of history apart.
 job_category: build
 area: transformation
 readiness: supported

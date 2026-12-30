@@ -8,6 +8,7 @@ trigger:
   - A data team inherits a governed metric and needs to see what the semantic layer really runs, in the Domain and in the workspace being built.
 description: Show, for one governed metric named by its business name, the SQL the semantic layer compiles it to and the lineage from that SQL back to the source tables, from the Domain, the Intent's workspace or both as approved, with the chosen source, the rejected sources and every gap named; it changes no model or Domain relation.
 pitch: Name a governed metric and see the SQL it compiles to and the source tables behind it, with every gap in the trace named.
+search_title: Trace a governed metric to its SQL and sources
 job_category: explain
 area: semantic-layer
 readiness: supported

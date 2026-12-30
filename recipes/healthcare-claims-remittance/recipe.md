@@ -7,6 +7,8 @@ trigger:
   - A remittance batch does not match the payment it carries, a remittance names a claim nobody holds, or a billed claim has no remittance yet, and the gap is found only at month end.
 description: Explain every billed claim line as paid, adjusted, patient responsibility, denied or open so the pieces add up to the billed amount, summarise the same by payer with denial rate and denial reasons, account for every remittance line as applied or set aside with its reason, and tie each remittance batch to its payment.
 pitch: Billed to paid, adjusted, denied and open for every claim line and payer, with every remittance line applied or explained and every batch tied to its payment.
+search_title: Reconcile billed claims to payer remittances
+search_description: Billed to paid, adjusted, denied and open for every claim line and payer, with each remittance line applied or explained and each batch tied to payment.
 job_category: build
 area: transformation
 readiness: supported

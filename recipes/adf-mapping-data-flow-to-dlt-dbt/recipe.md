@@ -7,6 +7,8 @@ trigger:
   - Someone has to show the rebuilt output matches what the data flow writes to each sink before the data flow is switched off.
 description: Convert one exported ADF mapping data flow into a dlt pipeline for its external source reads and dbt models for its transformation graph, with a verdict for every step and each sink proven against the flow's approved reference output on an agreed slice.
 pitch: Rebuild an ADF mapping data flow as dlt and dbt code and prove sink by sink that it returns what the flow wrote.
+search_title: Convert an ADF data flow to dlt and dbt
+search_description: Rebuild an exported ADF mapping data flow as dlt and dbt code, then prove sink by sink that it returns what the flow wrote before you cut over.
 job_category: re-engineer
 area: transformation
 readiness: supported

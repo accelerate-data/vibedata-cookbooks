@@ -7,6 +7,7 @@ trigger:
   - Overdue invoices, disputed items, undated obligations and invoices listed in two inputs are handled differently by each person who builds the plan.
 description: For each approved scenario version, roll cash forward over thirteen weeks from opening balances and approved open items, payroll and commitments, keeping the date and rule behind every movement and every item left out of the weeks visible with its reason and amount.
 pitch: Roll cash forward week by week for each approved scenario, with the date and rule behind every movement and nothing quietly dropped.
+search_title: Build a thirteen-week cash plan with scenarios
 job_category: build
 area: transformation
 readiness: supported

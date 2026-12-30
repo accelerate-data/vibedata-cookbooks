@@ -7,6 +7,7 @@ trigger:
   - A plain join and group-by would look like a faithful translation of the SAS code, but the job's retained state, merge behaviour or output conditions say otherwise.
 description: Rebuild a bounded tabular SAS DATA-step job as dbt models that publish the same contract, proven against the job's output, or an approved reference, on the same inputs, with each behaviour classed preserved, changed with approval or unsupported and each defect reported as follow-up work.
 pitch: Retire a SAS batch job by rebuilding it in dbt and proving the models return what it returned, row by row, bar approved changes.
+search_title: Rebuild a SAS DATA-step batch job in dbt
 job_category: re-engineer
 area: transformation
 readiness: supported

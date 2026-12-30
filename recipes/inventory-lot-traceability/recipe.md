@@ -7,6 +7,7 @@ trigger:
   - A mock recall must show every affected shipment, and every shipment whose history cannot be followed.
 description: From observed receipts, production runs that consume and make lots, and shipments, build the lot genealogy with quantities and units on each link, and for a recalled lot list every affected lot and shipment once with the recalled quantity, with unreconciled runs, cycles and untraceable shipments shown.
 pitch: Trace a recalled lot to every affected shipment once, and show unreconciled runs and shipments whose history cannot be followed.
+search_title: Trace a recalled lot to affected shipments
 job_category: build
 area: transformation
 readiness: supported

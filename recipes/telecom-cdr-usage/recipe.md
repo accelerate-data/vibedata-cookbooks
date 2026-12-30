@@ -7,6 +7,7 @@ trigger:
   - Billing or network analytics need usage per subscriber per day with every record accounted for and each day marked as backed by complete batches or not.
 description: Land switch call-detail batches with their manifests, report every expected batch against its declared count, and publish usage per subscriber and day with each day's backing stated, every record counted or set aside with a reason, and late batches restated visibly.
 pitch: Land call-detail batches and publish subscriber-day usage with batch completeness, day backing and visible restatement of late batches.
+search_title: Aggregate call-detail batches into daily usage
 job_category: build
 area: ingestion
 readiness: supported

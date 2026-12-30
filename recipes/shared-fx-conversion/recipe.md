@@ -7,6 +7,7 @@ trigger:
   - A rate was corrected after the fact and nobody can say whether a past figure used the old rate or the corrected one.
 description: Restate each transaction amount in one reporting currency at the rate the user's approved date basis and rate rules select, keep the original amount and the rate used on every row, set aside what cannot convert with one reason each, and tie converted and set-aside amounts back to what was received in each currency.
 pitch: One repeatable reporting-currency figure where every amount shows its rate, date, source and method, and every amount that could not convert shows why.
+search_title: Convert multi-currency amounts with as-of rates
 job_category: build
 area: transformation
 readiness: supported

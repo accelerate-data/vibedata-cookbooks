@@ -7,6 +7,7 @@ trigger:
   - A wide load window needs narrowing, and nobody can say how late records really arrive or what a narrower window would miss.
 description: Re-fit an incremental model's window or strategy from measured lateness and an approved bound so a normal run reads less, show what a normal run reads and writes before and after on the same data, name each late record or change, or the row holding it, that the load no longer reaches, and prove the table matches a full rebuild once those are counted, reporting any gap the old loading already had.
 pitch: Re-fit an incremental model whose window has outgrown its data, show what a normal run reads before and after, and name the late data it now misses.
+search_title: Re-fit an incremental model's outgrown load window
 job_category: maintain
 area: transformation
 readiness: supported

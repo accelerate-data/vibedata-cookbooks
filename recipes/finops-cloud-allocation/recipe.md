@@ -8,6 +8,8 @@ trigger:
   - A daily cost spike is noticed only when the invoice arrives.
 description: At the approved grain, assign each billing line to a team, product and environment by its tags, split shared pools by an approved method, keep untagged and unallocated cost visible with its reason, flag daily spikes, and close allocated plus unallocated to each invoice.
 pitch: Show which team drives the cloud bill, with untagged cost kept as untagged and every allocation closing to the invoice.
+search_title: Allocate cloud spend to teams, flag untagged
+search_description: Show which team drives the cloud bill, with untagged cost kept visible as untagged, daily spikes flagged and every allocation closing to the invoice.
 job_category: build
 area: governance-cost
 readiness: supported

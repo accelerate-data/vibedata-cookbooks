@@ -7,6 +7,7 @@ trigger:
   - Incurred is read with today's case reserve instead of the reserve as it stood at each evaluation date, and nobody can say which claim transactions a triangle left out.
 description: Publish paid and incurred loss triangles by accident period and development age, one per segment, each cell as known at its evaluation date, with every claim transaction counted in a cell or set aside with its reason and the totals tied back to the inputs.
 pitch: Reproducible paid and incurred triangles whose older diagonals never move, with every claim transaction counted or explained.
+search_title: Build paid and incurred claims loss triangles
 job_category: build
 area: transformation
 readiness: supported

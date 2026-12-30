@@ -7,6 +7,8 @@ trigger:
   - Earlier periods are restated by late arrivals or corrections, or a period was never run, and nobody has written down what the legacy job does then.
 description: Replace a legacy periodic snapshot load, one row per entity per period, with a dbt model, and prove after every compared run that each period matches the approved legacy result, including the migrated history, a missing period, a rerun, a correction and later runs that change earlier periods.
 pitch: Move a legacy period-by-period snapshot into dbt and show every period still matches after each run.
+search_title: Convert a periodic snapshot load to dbt
+search_description: Move a legacy period-by-period snapshot load into dbt and show that every period still matches the legacy output after each run, with differences listed.
 job_category: re-engineer
 area: transformation
 readiness: supported

@@ -3,6 +3,7 @@
   "title": "dbt performance and maintainability",
   "kind": "curated",
   "description": "Recipes for improving dbt performance and maintainability while preserving required behaviour.",
+  "search_description": "Recipes for improving dbt performance and maintainability while preserving required behaviour, each with proof that consumer output has not changed.",
   "members": [
     "dbt-full-refresh-to-incremental",
     "forecast-deadline-breach-and-fix-top-contributor",

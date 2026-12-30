@@ -7,6 +7,7 @@ trigger:
   - A person must tell a data provider or owner what is late, since when and against what limit, with evidence.
 description: Find, for each stale relation a consumer reads, each stage where its data stops being current (source, load, transform selection or schedule) with evidence at each boundary, fix what the repository owns in an approved non-production run, show each relation current or still stale with the reason, and escalate the rest.
 pitch: Find each stage where stale data starts, fix what the repository owns, show what is then current and hand the rest to its owner with evidence.
+search_title: Trace stale data to the first affected pipeline stage
 job_category: fix
 area: orchestration
 readiness: supported

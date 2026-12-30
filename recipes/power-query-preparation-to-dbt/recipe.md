@@ -7,6 +7,7 @@ trigger:
   - Someone has to show the preparation, rebuilt in the warehouse, returns the same rows as the queries on an agreed window before the workbook is pointed at it.
 description: Move the preparation of selected Power Query outputs into dbt models over landed source tables, with a verdict for every step, each output compared with a reference refresh on an agreed window, the points where M and SQL part ways reported, and a cutover and recovery plan that keeps the workbook untouched.
 pitch: Move a Power Query preparation into tested dbt models, prove each output against a reference refresh, and plan the cutover without touching the workbook.
+search_title: Move a Power Query preparation into dbt
 job_category: re-engineer
 area: transformation
 readiness: supported

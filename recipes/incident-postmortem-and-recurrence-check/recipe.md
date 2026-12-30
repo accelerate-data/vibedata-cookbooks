@@ -7,6 +7,7 @@ trigger:
   - The team wants proof that the new check fails on the incident's own bad data and passes on today's data.
 description: Write the postmortem of a data incident whose fix has shipped, from its records and data, with each cause, the impact found by lineage, exposure, timeline, fix and what remains to do, and add a check for each approved defect at the approved point and severity, shown failing on the incident's state where it can be rebuilt and passing on today's data bar approved flags, in one pull request.
 pitch: Turn a shipped fix into a postmortem and a check that would have caught it, tested on the incident's own bad data where it is kept.
+search_title: Write a postmortem and test for a repeat incident
 job_category: fix
 area: data-quality
 readiness: supported

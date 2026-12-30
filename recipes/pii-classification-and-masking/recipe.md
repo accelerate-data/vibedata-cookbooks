@@ -7,6 +7,7 @@ trigger:
   - An auditor asks to see exactly what a lower-privilege user can read, and whether the clear values can be reached another way.
 description: Classify every column of the governed relations as a kind of personal data or as not personal, serve a lower-privilege audience each kind masked as approved, limit that audience to the approved access, prove the masked outputs correct whether or not grants are applied, and, where applying the grants is approved, verify each role's effective access, including whether clear values can be recovered.
 pitch: Classify personal data by column, mask it by kind for a lower-privilege audience, and verify that audience's access where grants are applied.
+search_title: Classify and mask personal data by column
 job_category: build
 area: governance-cost
 readiness: supported

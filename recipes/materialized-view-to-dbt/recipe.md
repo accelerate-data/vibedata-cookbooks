@@ -7,6 +7,8 @@ trigger:
   - The view's refresh is opaque, and the team wants its refresh rule stated and owned in code before the view is retired.
 description: Bring a materialized view into dbt as a model that publishes the same contract and computes each refresh under the same approved rule, proven against the view's own output after each compared refresh, with view defects reproduced and reported as follow-up work.
 pitch: Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's.
+search_title: Convert a materialized view into a dbt model
+search_description: Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's, including its required refresh behavior.
 job_category: re-engineer
 area: transformation
 readiness: supported

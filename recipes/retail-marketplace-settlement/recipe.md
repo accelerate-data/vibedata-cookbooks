@@ -7,6 +7,7 @@ trigger:
   - A payout does not equal the lines and reserve movements it carries, and no one can say which line, currency or timing difference explains the gap.
 description: At each approved settlement cutoff, publish each order line's sale, refunds, fees, chargebacks and reserve movements, each order's and account's paid, held, adjusted, pending and outstanding amounts, and each payout batch's tie to what it carries, with every difference visible and every unplaceable record listed with its reason.
 pitch: What each marketplace order settled for and what is still owed, with every payout tied to its lines and no fee or refund counted twice.
+search_title: Reconcile marketplace orders to net payouts
 job_category: build
 area: transformation
 readiness: supported

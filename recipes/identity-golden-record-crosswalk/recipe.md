@@ -8,6 +8,8 @@ trigger:
   - Customer ids change from one run to the next when a later record turns out to belong to an existing customer.
 description: Resolve customer records from several source systems into one golden record per customer, with a two-way crosswalk, approved match and survivorship rules held as data, golden ids that stay stable across runs, an unresolved list that accounts for every source record, and an optional comparison with a source system's own merge pointers.
 pitch: One customer, one stable id, every source record traced to it and every unresolved one explained.
+search_title: Deduplicate customers into a golden record
+search_description: One customer, one stable id, every source record traced to it through a crosswalk and every unresolved record explained, so merges can be audited.
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,7 @@ trigger:
   - A report shows an unknown or unassigned line that belongs to real members, and its owner needs proof that totals by member are right again.
 description: Find the in-scope fact rows left on the unknown member after a dimension load was repaired, re-key those whose member now resolves under the fact's own matching and version rules, or adjust or keep them as approved where a period is closed, list the rest with a reason, prove totals by member before and after, and add a check that catches the next case.
 pitch: Re-key fact rows stuck on the unknown member, or adjust or keep them as approved, prove the totals by member, and catch the next one.
+search_title: Reassign fact rows left on the unknown member
 job_category: fix
 area: transformation
 readiness: supported

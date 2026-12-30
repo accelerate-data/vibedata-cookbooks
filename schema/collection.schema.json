@@ -17,6 +17,8 @@
     "id": { "$ref": "#/$defs/id" },
     "title": { "$ref": "#/$defs/line", "maxLength": 120 },
     "description": { "$ref": "#/$defs/line", "maxLength": 400 },
+    "search_title": { "$ref": "#/$defs/line", "minLength": 13, "maxLength": 60 },
+    "search_description": { "$ref": "#/$defs/line", "minLength": 120, "maxLength": 155 },
     "kind": { "enum": ["function", "industry", "platform", "curated", "problem-area"] },
     "members": { "type": "array", "maxItems": 500, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
     "selector": {

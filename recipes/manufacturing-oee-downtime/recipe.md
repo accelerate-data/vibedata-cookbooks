@@ -7,6 +7,8 @@ trigger:
   - Stops with no reason, no end or a shift-change crossing distort availability and leave the downtime ranking unable to tie back to OEE.
 description: Build availability, performance, quality and OEE per machine, shift and day with weighted line and plant roll-ups and a reason-ranked downtime Pareto, with every stop, count and machine accounted for.
 pitch: Show what cost each line its OEE points with every stop, piece and machine accounted for.
+search_title: Build OEE and a downtime Pareto
+search_description: Show what cost each production line its OEE points, with every stop, piece and machine accounted for, plus a downtime Pareto built from the same records.
 job_category: build
 area: transformation
 readiness: supported

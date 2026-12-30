@@ -7,6 +7,7 @@ trigger:
   - Controllers need the journals posted after the soft close listed, and a hard stop when a closed period changes.
 description: Build the trial balance by account and fiscal period, plus entity and currency where more than one is in scope, with opening, debits, credits and closing, roll it up to statement lines, list late postings and invalid journals, and record each period's state at or after its hard close so any later change to it is handled as the approved lock policy says.
 pitch: Rebuild the trial balance and close pack every period, with closed periods recorded, later changes caught and every journal accounted for.
+search_title: Produce the trial balance and close pack
 job_category: build
 area: transformation
 readiness: supported

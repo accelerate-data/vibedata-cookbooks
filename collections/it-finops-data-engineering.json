@@ -3,6 +3,7 @@
   "title": "IT FinOps data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with IT FinOps-domain data and controls.",
+  "search_description": "Recipes for data engineers working with IT FinOps-domain data and controls, such as cloud cost allocation and SaaS licence utilisation.",
   "selector": {
     "function": [
       "it-finops"

@@ -7,6 +7,7 @@ trigger:
   - A corrected file arrived for a delivery whose content was wrong although its counts agreed, and nobody can show the rebuilt reports match it and that nothing else changed.
 description: Fix the reports built on a recurring file drop so a delivery that passed its completeness check but carries wrong content, found by approved content rules or marked by a person, is held out of the approved reports, raised with a report for its sender, and reprocessed once corrected, with proof that the rebuilt figures match the files the approved rules accept and nothing else moved.
 pitch: Hold a delivery with wrong content out of reports, prepare a report for its sender, and reprocess the corrected file with proof that nothing else moved.
+search_title: Quarantine and reprocess a file with wrong content
 job_category: fix
 area: ingestion
 readiness: supported

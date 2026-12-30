@@ -7,6 +7,7 @@ trigger:
   - Young and old customer cohorts are compared at different tenure and look better or worse for the wrong reason.
 description: Compute realised revenue, cost and margin per customer and tenure period under the user's approved rules, roll them up by acquisition cohort as cumulative value, and tie the totals back to source revenue with every order and refund accounted for.
 pitch: One reproducible, cohort-by-tenure customer value built on net revenue and margin, with refunds, unknown cost and unreached months shown honestly.
+search_title: Compute historical customer lifetime value
 job_category: build
 area: transformation
 readiness: supported

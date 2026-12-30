@@ -7,6 +7,7 @@ trigger:
   - The source's owner announced a new API version or response shape that the source now serves, and the load has to take it.
 description: Name each structural change an API made to what a dlt load reads, change the load to take it as approved, prove in an approved non-production run that the records it refused, missed or landed wrongly are recovered within scope and the approved relations built on it return the right rows, hand over the recovery step for a person to run, and leave a per-run check that reports the next change.
 pitch: Find what the source changed, fix the dlt load, prove in an approved non-production run the approved reports are right again and get warned next time.
+search_title: Repair a dlt load after a source schema change
 job_category: fix
 area: ingestion
 readiness: supported

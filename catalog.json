@@ -25,6 +25,7 @@
         "cpg-promotion-lift",
         "cpg-shelf-life-fefo-eligibility"
       ],
+      "search_description": "Recipes for consumer packaged goods data engineering, including trade-promotion lift, gross-to-net revenue and distributor sell-in and sell-out.",
       "selector": {
         "industry": [
           "cpg"
@@ -177,6 +178,7 @@
         "visual-etl-mapping-to-dlt-dbt",
         "watch-pipeline-failures-to-inbox"
       ],
+      "search_title": "Recipes for any data domain",
       "selector": {
         "function": [
           "cross-functional"
@@ -271,6 +273,7 @@
         "versioned-data-contract-cutover",
         "watch-pipeline-failures-to-inbox"
       ],
+      "search_description": "Recipes for pipelines that already run: find and fix what broke, and keep code, sources, semantic models and data contracts healthy and current.",
       "selector": {
         "job_category": [
           "fix",
@@ -322,6 +325,7 @@
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
+      "search_description": "Recipes for improving dbt performance and maintainability while preserving required behaviour, each with proof that consumer output has not changed.",
       "supported_or_proven_count": 16,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
@@ -519,6 +523,8 @@
         "versioned-data-contract-cutover",
         "visual-etl-mapping-to-dlt-dbt"
       ],
+      "search_description": "Recipes that can execute against local DuckDB. Each names the platforms it works with, so you can see what runs where before you start.",
+      "search_title": "Recipes that run on DuckDB",
       "selector": {
         "platforms_any": [
           "duckdb_local"
@@ -575,6 +581,7 @@
         "usage-metering-rated-charges",
         "utilities-meter-to-bill"
       ],
+      "search_description": "Recipes for data engineers working with finance-domain data and controls, from ledger tie-outs and aging to revenue recognition and the close pack.",
       "selector": {
         "function": [
           "finance"
@@ -642,6 +649,7 @@
         "pii-classification-and-masking",
         "row-security-from-entitlement-table"
       ],
+      "search_description": "Recipes for matching and standardising identities and for classifying and masking personal data, with every merge and every masked column traceable.",
       "supported_or_proven_count": 8,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
@@ -715,6 +723,7 @@
         "finops-cloud-allocation",
         "finops-saas-license-utilization"
       ],
+      "search_description": "Recipes for data engineers working with IT FinOps-domain data and controls, such as cloud cost allocation and SaaS licence utilisation.",
       "selector": {
         "function": [
           "it-finops"
@@ -799,6 +808,7 @@
         "validation-procedure-to-dbt-tests",
         "visual-etl-mapping-to-dlt-dbt"
       ],
+      "search_description": "Recipes for moving existing SQL, notebooks, connectors and estates onto dbt, dlt and Fabric, from assessing what a move takes to converting each piece.",
       "supported_or_proven_count": 26,
       "title": "Legacy and platform re-engineering",
       "website_publication_threshold": 1,
@@ -830,6 +840,7 @@
         "operational-state-duration",
         "shift-unit-economics"
       ],
+      "search_description": "Logistics and fleet analytics Recipes, including reusable modelling patterns with operational triggers and domain-specific fleet and shift outcomes.",
       "supported_or_proven_count": 9,
       "title": "Logistics and fleet analytics",
       "website_publication_threshold": 1,
@@ -1081,6 +1092,8 @@
         "visual-etl-mapping-to-dlt-dbt",
         "watch-pipeline-failures-to-inbox"
       ],
+      "search_description": "Recipes that can execute against Microsoft Fabric Lakehouse, Fabric Warehouse, or both. Each names the platforms it works with before you start.",
+      "search_title": "Recipes that run on Microsoft Fabric",
       "selector": {
         "platforms_any": [
           "fabric_lakehouse",
@@ -1468,6 +1481,8 @@
         "visual-etl-mapping-to-dlt-dbt",
         "watch-pipeline-failures-to-inbox"
       ],
+      "search_description": "Recipes that can execute against MotherDuck. Each names the platforms it works with, so you can see what runs where before you start.",
+      "search_title": "Recipes that run on MotherDuck",
       "selector": {
         "platforms_any": [
           "motherduck"
@@ -1547,6 +1562,7 @@
         "people-pay-band-gaps",
         "people-payroll-gl-tieout"
       ],
+      "search_description": "Recipes for data engineers working with people-domain data and controls, such as headcount roll-forward, attrition, pay bands and payroll tie-out.",
       "selector": {
         "function": [
           "people"
@@ -1583,6 +1599,7 @@
         "procurement-supplier-rebate-accrual",
         "procurement-three-way-match"
       ],
+      "search_description": "Recipes for procurement spend, contract compliance, purchase commitments, invoice matching, supplier rebates, realized savings and SaaS renewal evidence.",
       "supported_or_proven_count": 9,
       "title": "Procurement data engineering",
       "website_publication_threshold": 1,
@@ -1634,6 +1651,7 @@
         "sales-quote-order-price-reconciliation",
         "usage-metering-rated-charges"
       ],
+      "search_description": "Recipes for data engineers working with revenue operations-domain data and controls, from pipeline snapshots and quota to bookings, billings and cash.",
       "selector": {
         "function": [
           "revops"
@@ -1695,6 +1713,8 @@
         "reverse-engineer-semantic-model-from-dbt-marts",
         "trace-governed-metric-to-sql-and-sources"
       ],
+      "search_description": "Recipes for defining governed metrics and semantic models that downstream tools query, and for tracing a number back to the SQL and sources behind it.",
+      "search_title": "Semantic layer Recipes",
       "supported_or_proven_count": 10,
       "title": "Semantic layers",
       "website_publication_threshold": 1,
@@ -1707,6 +1727,7 @@
       "resolved_members": [
         "service-ticket-sla"
       ],
+      "search_description": "Data engineering Recipes for customer service: turn ticket history into SLA attainment, backlog age and exceptions that account for every ticket.",
       "selector": {
         "function": [
           "service"
@@ -1746,6 +1767,7 @@
         "retail-sell-through-stockout",
         "shift-unit-economics"
       ],
+      "search_description": "Recipes for data engineers working with supply chain and operations-domain data and controls, such as OTIF, inventory reconciliation and lot traceability.",
       "selector": {
         "function": [
           "supply-chain-ops"
@@ -1798,7 +1820,8 @@
         "access-review-pack",
         "access-regression-gate"
       ],
-      "sha256": "8fe9c22d0596ed09c65e05e376b5e5db7729f19bd8e35f5884267cb758e2f896",
+      "search_title": "Reconcile live data access with what you declared",
+      "sha256": "8bef7b65862ee1fcbe40604472e271bb7fb19885ab3605479dc8e42adc6a8ab2",
       "surfaces": [
         "intent"
       ],
@@ -1865,7 +1888,9 @@
         "pii-classification-and-masking",
         "prove-dbt-change-safe"
       ],
-      "sha256": "d96f1cc6867a481d74041bafe837cfc8e7c7def268008abb94b15efd001380e1",
+      "search_description": "Capture what each test role reads, compare it with the approved reading, and fail any change that moves what a role can see without approval.",
+      "search_title": "Fail a change that moves what a role can see",
+      "sha256": "92888b181007e9d1bcfe459292feace9c40a17ae9219287f1a31c9b59ed51fd9",
       "surfaces": [
         "intent"
       ],
@@ -1928,7 +1953,9 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "be441b6558b4f24f0a457db2b5869404454cb0f7a5af17a85a2148a283a14915",
+      "search_description": "Show reviewers which rows and columns each audience sees, the grant or policy behind it, and who gets past row security, in a pack they can sign.",
+      "search_title": "Build a signable access review pack",
+      "sha256": "b4c4f4359047727fe2ac0a449998bc983e3d67e44b5b5765d7cb881e1933cc0a",
       "surfaces": [
         "intent"
       ],
@@ -1996,7 +2023,9 @@
         "batched-loop-procedure-to-set-based-dbt",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "3c41227d2d1ac6da512a15f8f569a223c489ad06508081042b08b0332260b77f",
+      "search_description": "Retire a hand-rolled milestone-filling load by proving dbt keeps every process row and milestone date after each run, with parity checked per run.",
+      "search_title": "Convert an accumulating snapshot load to dbt",
+      "sha256": "1e8b70a2e9dd0c35f48535a5049035de99219ad7c8bb0c1d8358a05e0155023d",
       "surfaces": [
         "intent"
       ],
@@ -2064,7 +2093,9 @@
         "versioned-data-contract-cutover",
         "publish-boundary-contracts-on-re-engineered-gold"
       ],
-      "sha256": "9b48be65b8006d83fa7ae0ab614d3a649ffe7ad834237d04518ac947d5c67f8b",
+      "search_description": "Draft a contract for each published relation that has none, and queue every business meaning the data cannot show for its owner to answer.",
+      "search_title": "Add data contracts to uncontracted relations",
+      "sha256": "468b7bbf7afc3b0cab4c2cdfb4d96ce5e2841141bc53b3b7c2e7cf4e2ab5fd39",
       "surfaces": [
         "intent"
       ],
@@ -2140,7 +2171,9 @@
         "stored-procedure-to-dbt",
         "managed-connector-to-dlt"
       ],
-      "sha256": "7ecbe6ef42d54d06aa86d93b447361daa23e138128dd5ca88c63d139f71852f7",
+      "search_description": "Rebuild an exported ADF mapping data flow as dlt and dbt code, then prove sink by sink that it returns what the flow wrote before you cut over.",
+      "search_title": "Convert an ADF data flow to dlt and dbt",
+      "sha256": "81f07f2351b36d4ea9ad3711cd213181f91bc84b32f7bedd366c638f4bd0c845",
       "surfaces": [
         "intent"
       ],
@@ -2204,7 +2237,9 @@
         "incremental-dbt-model-with-contract",
         "consolidate-duplicate-source-extracts"
       ],
-      "sha256": "45e8d43c0b36f7ccb407df0dfcc01e5274c017bf4653419bcd7318d6912f21d1",
+      "search_description": "Give every published and landed relation in scope a stated promise, with open questions queued and a CI gate that flags a contract changing silently.",
+      "search_title": "Adopt data contracts on an existing dbt repo",
+      "sha256": "7a2d57d454dd3922151adbc15e05a8528b850eb3d09ae5cb000f357cfac1d567",
       "surfaces": [
         "intent"
       ],
@@ -2261,7 +2296,9 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "89fc9ddb7699a6fc6c42c1b672d635b9d76fa571e4da300d72796fceb4ab0869",
+      "search_description": "Review each pull request in CI against your team's own guide, post findings and a verdict, and approve clean changes as the one required approval.",
+      "search_title": "Add an AI pull-request review that can approve",
+      "sha256": "946969714f01d90216f2a44e40d0a93cb33cce9652526912024203891fd78c42",
       "surfaces": [
         "intent"
       ],
@@ -2328,7 +2365,8 @@
       "related": [
         "managed-connector-to-dlt"
       ],
-      "sha256": "19cfbed817fc2815fbbe480536ae0b16ac1150e15ccead3d3944081aabd9e3a2",
+      "search_title": "Land a REST API into bronze incrementally",
+      "sha256": "8dee0cf9f50bd41e2a9117e1b98ca91e7cd0b333f52a66c6b0c61411f129f2ce",
       "surfaces": [
         "intent"
       ],
@@ -2389,7 +2427,9 @@
         "prove-dbt-change-safe",
         "trace-governed-metric-to-sql-and-sources"
       ],
-      "sha256": "482a8d43f5e7156cdd0a3bc195797062feb6a00a84768be98e3a8d476efa47e8",
+      "search_description": "List every reader of a published relation or metric, class the change as breaking or not, and recommend a safe path before anything changes.",
+      "search_title": "Assess consumer impact before changing a relation",
+      "sha256": "75a7714f26274f7def0dc43ab2b486ad059800d4c446f76efee2df2aa89e683a",
       "surfaces": [
         "intent"
       ],
@@ -2452,7 +2492,8 @@
         "stored-procedure-to-dbt",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "09ebc38a67ca9e28ce9477c8008f399fecb9d2dad820bd9a2f6674f1b598edfb",
+      "search_title": "Assess a Synapse or SSIS estate for Fabric",
+      "sha256": "e5f412f4e520e9e033ef84a738938f3c6a78574b43dc227181d80fbea7c75cf1",
       "surfaces": [
         "intent"
       ],
@@ -2524,7 +2565,8 @@
         "versioned-data-contract-cutover",
         "explain-report-number-differences"
       ],
-      "sha256": "a098b59cfc58c5a478fb9df32d9f09d3b3885177399b7f6f5769af565cd14de3",
+      "search_title": "Audit a semantic model against its SQL",
+      "sha256": "a9f1ca48f364041054c52a105bf310478cb41fdd1c614cdb8d02fc3b003ed74c",
       "surfaces": [
         "intent"
       ],
@@ -2600,7 +2642,8 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "a48023a9a9dc775d4728933144056bfb156db79c1c98dadf0a8c31931bf717fe",
+      "search_title": "Build AML monitoring features by account-day",
+      "sha256": "a19b83bb77118233e82df611375e055606ecb05b60f0dc002d426077ecdc3921",
       "surfaces": [
         "intent"
       ],
@@ -2672,7 +2715,8 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "101d6895e205c07e2fc711e75999569a060b74995ee3c87404dbc823acae436e",
+      "search_title": "Build loan delinquency roll rates and vintages",
+      "sha256": "2f2e8e74095b07af6cc3bc9f8176a6ce96988ebfd59045c044780b1d4329c545",
       "surfaces": [
         "intent"
       ],
@@ -2739,7 +2783,8 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "385ce8891d46f28ed0bedbb979d9bedc611b419b20ac6f6ff327b273ba878c95",
+      "search_title": "Build current-state tables from change events",
+      "sha256": "5a548cc4b630b80d9fb34c1d0cc9edcd38cfcb8dab6647cfd7edf81662092543",
       "surfaces": [
         "intent"
       ],
@@ -2818,7 +2863,9 @@
         "plan-legacy-procedure-package-intents",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "9bd04730f079ab71d66ecedc3c3d41e0a740351829d4b2bdec234a6f7aa3e091",
+      "search_description": "Drop the loop from a legacy load and prove one set-based dbt model leaves the same rows, or the differences you approve, after a failed page and a rerun.",
+      "search_title": "Replace a row-loop procedure with set-based dbt",
+      "sha256": "cf7e86bba90d51ebe4484d80dda80bb3a6b95f7b6a5ca076f3eb9f70c8d04cca",
       "surfaces": [
         "intent"
       ],
@@ -2891,7 +2938,8 @@
         "metric-population-and-rollups",
         "file-drop-to-bronze"
       ],
-      "sha256": "aeb65cd2819e9d759a1e92b5dd565482c562f2387bbf93fec03a054aa8a6a344",
+      "search_title": "Rebuild BI calculations as governed metrics",
+      "sha256": "584db9435867a463dd266bf56784a63854834e723d96046101766bda89f34f64",
       "surfaces": [
         "intent"
       ],
@@ -2957,7 +3005,9 @@
         "scd-procedure-to-dbt-snapshot",
         "effective-dated-business-rules"
       ],
-      "sha256": "328b022fd0d3ef39c8eb86d133e53e6468dc04cbce082e1091e29e535c948ae4",
+      "search_description": "Answer what applied on a date and what you knew at a reporting cutoff, from one preserved version ledger that keeps both kinds of history apart.",
+      "search_title": "Keep business history as known at each cutoff",
+      "sha256": "f5f2fe349552dfe59f3d3892d6b219a2f5af94f38149aaa7d96242e3d24b8506",
       "surfaces": [
         "intent"
       ],
@@ -3020,7 +3070,9 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "7275dd74ac81fb6858cbbf9bc8646f87f286f0fb7d70ecec8a417b88cdcec7fa",
+      "search_description": "Restate one date range after a logic change without a full refresh, and prove that nothing outside that range moved because of it, row by row.",
+      "search_title": "Backfill a date range without a full refresh",
+      "sha256": "2f950a19cf1da9ccb6ee036ac72b426786c7c25acb110e53b697cb07aaee6f4f",
       "surfaces": [
         "intent"
       ],
@@ -3072,7 +3124,9 @@
         "access-review-pack",
         "entitlement-table-refresh"
       ],
-      "sha256": "6bd327151e0fdf222c01c993b6ca8359f2e69e4d7cd7aa82d0f8972f0d32ba1d",
+      "search_description": "Update many Vibedata users from one list: preview every addition, role change and removal, then apply only the rows an administrator approves.",
+      "search_title": "Update Vibedata access for many people from one list",
+      "sha256": "3388cb1d5f17f99388424e53f0e60a191580d5dfb0c9a06b09d0f78090ff6ec4",
       "surfaces": [
         "doctor"
       ],
@@ -3111,7 +3165,9 @@
       "path": "recipes/business-event-fact/recipe.md",
       "pitch": "Count business events with a defensible identity rule and an audit trail for every source row.",
       "readiness": "supported",
-      "sha256": "bab4d707402930fb3dfb7d38d78379add6a9cdb1ab0435c7a316197abb2e8b7d",
+      "search_description": "Count business events with a defensible identity rule and an audit trail for every source row, so duplicate handling can be checked line by line.",
+      "search_title": "Build an event fact with audited duplicates",
+      "sha256": "0c64dba008ba75b09301b1acb1aae011c9d5adf4955e2a4016b7cd30401c546e",
       "surfaces": [
         "intent"
       ],
@@ -3185,7 +3241,8 @@
         "source-freshness-sla",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "0355d148fb26c3577a87c7eb054e6074c8827c5fd9b40cab4d77df71fde7f9e4",
+      "search_title": "Catch a change in a source column’s unit or meaning",
+      "sha256": "77139dffd2bdd303972b09a598bb390f95ce8b0de2f6a6d52cae1736776f6dac",
       "surfaces": [
         "intent"
       ],
@@ -3262,7 +3319,8 @@
         "late-arriving-fact-keys-to-dbt",
         "fix-dlt-load-after-source-change"
       ],
-      "sha256": "24f289e883ae652d4563be750ff82f9091298715f8b22ac4b12bd377e54518f4",
+      "search_title": "Recover missing or late files without double counting",
+      "sha256": "539af3db88436395c7d0960ca9e7d52b6a38b06bbf75870a4aa2bc8fa628cf7e",
       "surfaces": [
         "intent"
       ],
@@ -3330,7 +3388,8 @@
         "prove-dbt-change-safe",
         "cost-attribution-by-model-job"
       ],
-      "sha256": "5ebb3e868d09a57dcae3e85425d3b8099a61a62f89b8bd172857428dae6501e1",
+      "search_title": "Reduce query scans by changing the table layout",
+      "sha256": "cb7039e672882c607c4a189ba655b706635a6dc26db03c139c36ee08e2a3d507",
       "surfaces": [
         "intent"
       ],
@@ -3405,7 +3464,9 @@
         "fix-volume-anomaly-after-successful-load",
         "prove-dbt-change-safe"
       ],
-      "sha256": "84a94a462c4e6bb6d5f988e3bfadbe03a4a76a6a1027d284d06aea9a95e7b31c",
+      "search_description": "Find which dbt models lack tests, prove new checks catch bad data and remove checks that duplicate others or no longer apply.",
+      "search_title": "Fill gaps in dbt tests and remove obsolete checks",
+      "sha256": "22bcb78f3b4d0b55628f8f5aca23b8cb3f0047f52f4cded17805ea5c09ee726b",
       "surfaces": [
         "intent"
       ],
@@ -3472,7 +3533,9 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "16992a64abdd333df6f8fb8680a01a515d2577d8086a08d888754e0d11cb55cd",
+      "search_description": "Decide per audience which columns and objects are visible, masked or hidden, write the access policy as code, and show what each audience reads.",
+      "search_title": "Set column and object security per audience",
+      "sha256": "7c86382ad576b3f0909b73f574e687866a8efdbb23c08cc307b730852cd29acd",
       "surfaces": [
         "intent"
       ],
@@ -3519,7 +3582,9 @@
       "related": [
         "cost-attribution-by-model-job"
       ],
-      "sha256": "23aa517e6c9154f752f0e167d37d9d8285cc28f6cfb54d17aed3b344e5027d6e",
+      "search_description": "See what the same agent work costs on each LLM model and whether each result was right, then save the choice where agents will read it.",
+      "search_title": "Compare LLM model costs and save which one to use",
+      "sha256": "5da4dd4bac67190c35e4b767d6b8c8eb8e12231a1fafab4f7611e0c449296049",
       "surfaces": [
         "doctor"
       ],
@@ -3581,7 +3646,8 @@
         "cross-platform-live-reconciliation",
         "batch-cdc-current-state"
       ],
-      "sha256": "3702c3bd8b91e3213a2dc7163fa7e1416757fa6e528e459388c63ab4b169887e",
+      "search_title": "Consolidate overlapping source extracts",
+      "sha256": "16e761f1b8eb6ecd64202d365c6bac279b7aaf5ad77405a44d543d9d60ee2017",
       "surfaces": [
         "intent"
       ],
@@ -3655,7 +3721,8 @@
         "scd-procedure-to-dbt-snapshot",
         "dbt-full-refresh-to-incremental"
       ],
-      "sha256": "dd22ca367420abd5719f117f4cdfb221e71012f59fba3a9abb7e4c0886cd8248",
+      "search_title": "Consolidate legacy table writers into dbt",
+      "sha256": "4745624779ed3d7b0f38ef6d189aaccb173999cb506f9bcbc036f1bc1d0188d1",
       "surfaces": [
         "intent"
       ],
@@ -3729,7 +3796,8 @@
         "file-drop-to-bronze",
         "database-tables-to-bronze"
       ],
-      "sha256": "981f123ca9834691fc4f1ec6b4d86d73980082cb55de43a473b4a8a62927d536",
+      "search_title": "Attribute warehouse spend to models and jobs",
+      "sha256": "7c71b3c5aa7486ddde0c3ec5a30b94d291b6331e74422816f9a3c76867e3f89a",
       "surfaces": [
         "intent"
       ],
@@ -3806,7 +3874,8 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "48f11fd6265f6d62882401c2d8c34b6e0ec70a71982cdc827d513d1c2ee74440",
+      "search_title": "Reconcile distributor sell-in and sell-out",
+      "sha256": "f47c8a53017f122783bc05b00c66169c5bce95f1f3e5c2bd22c6565a8570dc75",
       "surfaces": [
         "intent"
       ],
@@ -3886,7 +3955,8 @@
         "finance-ar-aging-dso",
         "file-drop-to-bronze"
       ],
-      "sha256": "fb8a227a915b1463d24a56f438f4066882f61586662e4942f5b05c4d8b6e4582",
+      "search_title": "Build gross-to-net revenue with trade accruals",
+      "sha256": "5847a1919c6c015608e6f61937a6873a45bb127ef394a69ea1f91b3553cfa9bb",
       "surfaces": [
         "intent"
       ],
@@ -3958,7 +4028,8 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "3e5d27964f4f4444d3a8bab9934c3d3ac6ceb52c83acec4fc0cb5fc9a8a87e30",
+      "search_title": "Measure trade-promotion lift and post-promo dip",
+      "sha256": "f45125f9d924fa2ecee4bc540108401cc034143fa3287619fbf54e5ccbf05df5",
       "surfaces": [
         "intent"
       ],
@@ -4039,7 +4110,9 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "11a8090464125dbeb8595943cdc4c145e3e39f8d899bfa8a90edd2add1de9068",
+      "search_description": "See which lots are ageing out, who each lot can serve and why an order line stays short, with every lot and every order line placed exactly once.",
+      "search_title": "Shelf-life exposure and FEFO allocation by lot",
+      "sha256": "b8653412368eef57131baee5393de553c757e756cfe5e4e26995c2ad51b3c182",
       "surfaces": [
         "intent"
       ],
@@ -4108,7 +4181,9 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "324426dd3caab7d07dbc8778d2973fd3913b6b6ddd412654974830a0b4b961ca",
+      "search_description": "Port one dbt macro to each approved warehouse and prove the output matches, with the models that call it left alone and no caller edits needed.",
+      "search_title": "Port a dbt macro across warehouses",
+      "sha256": "83429d9ddc1b15905504cdb651254863cf0fc6efe0e536fb599be1c20ffe9147",
       "surfaces": [
         "intent"
       ],
@@ -4166,7 +4241,9 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "be57cc2defd05db074e47d0d0f19cef1feff0686924e9314e7c51cbafb4afd94",
+      "search_description": "Show that the old table and the rebuilt table hold the same data, read live from both systems, with every difference explained before you cut over.",
+      "search_title": "Reconcile two live systems before cutover",
+      "sha256": "3e0241d654d82e92014db87b54fe786ebe2c221aca7cfba98332e81f370a72c1",
       "surfaces": [
         "intent"
       ],
@@ -4226,7 +4303,9 @@
         "fabric-data-pipeline-as-code",
         "readiness-gated-orchestration"
       ],
-      "sha256": "2b5761d187339adbec0a8fa5824bff785e855bbd89ebc25448d03175910ca86e",
+      "search_description": "Move a scheduled data job to a new platform and get a per-behavior answer on what held and what could not, before the old platform is switched off.",
+      "search_title": "Move a scheduled data job to another platform",
+      "sha256": "93417ca636cdef032a6ba7b40c128b4881db94cb212ee45eca270f01489ece91",
       "surfaces": [
         "intent"
       ],
@@ -4299,7 +4378,8 @@
         "source-freshness-sla",
         "file-drop-to-bronze"
       ],
-      "sha256": "47a68e4ad0db0770aa729f73da556709808f1afb900fb0b6d0a48dce13aaa75d",
+      "search_title": "Unify customer consent and contact preferences",
+      "sha256": "05a641c8dd14c7e6d4d28dc45c5050acbef93ab9a398ff04f1936adffa66b48f",
       "surfaces": [
         "intent"
       ],
@@ -4372,7 +4452,8 @@
         "identity-golden-record-crosswalk",
         "finance-revenue-recognition"
       ],
-      "sha256": "bf5591ca4f131d2b677e2d78a438eb0abb435474b668c21e694f967717800cc8",
+      "search_title": "Compute historical customer lifetime value",
+      "sha256": "31a85b7a5923f4844bfd124f344f433965f50efee4eeb1cd14880d54ea976653",
       "surfaces": [
         "intent"
       ],
@@ -4447,7 +4528,8 @@
         "customer-rfm-segmentation",
         "customer-historical-ltv"
       ],
-      "sha256": "70e2eb99b2b206d4ef16a272d4e31e8e00fdfc0dd8961ad805f08a764ba2742a",
+      "search_title": "Build retention cohorts and churn features",
+      "sha256": "afdab6d2ffb2db8d3721b23278f0902931d89e3dd05016b4957687f2b6d03fc8",
       "surfaces": [
         "intent"
       ],
@@ -4516,7 +4598,9 @@
         "dbt-full-refresh-to-incremental",
         "revops-pipeline-snapshots"
       ],
-      "sha256": "bfdded08b281aed8a5b120ab917ce8663c34610efbcba72c99728c2fd0eaf566",
+      "search_description": "Repeatable RFM customer segments that stay current as data arrives, equal a rebuild from zero, and say why each customer moved from one segment to another.",
+      "search_title": "Score customers with RFM and explain each move",
+      "sha256": "2f5ad782da8c95de42223a50c2c88e0294abc47496f0fa3069f97da592256e9d",
       "surfaces": [
         "intent"
       ],
@@ -4589,7 +4673,8 @@
         "source-freshness-sla",
         "incident-postmortem-and-recurrence-check"
       ],
-      "sha256": "f2947aa29f757f41743124fdb9dc14dfa33607c692520ed213e54cb3ddbb0ef5",
+      "search_title": "Cut data alert noise and give every check an owner",
+      "sha256": "b47e91756570c386493d782e289947a5d9e9e558c79cad178e6a271c02b9533b",
       "surfaces": [
         "intent"
       ],
@@ -4663,7 +4748,8 @@
         "dbt-refactor-output-identical",
         "prove-dbt-change-safe"
       ],
-      "sha256": "0dbd3233fd1f3ee5f51730d62a66d35906144f95de4929ea3f4804a7efa55738",
+      "search_title": "Cut the build cost of your costliest dbt models",
+      "sha256": "c37bd9c4a5c47fe4953869750f508cb802e857a20b3a3a4b0a7797e6f6ad3cad",
       "surfaces": [
         "intent"
       ],
@@ -4730,7 +4816,8 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "d969c0936cf120267cc7e2592f8be52ca92eef847b5b1d959cc566a4351ce08b",
+      "search_title": "Load a database table set into bronze",
+      "sha256": "844f791c4c2fcc1cf3d9416e070e6da62c1a92caff5d11ac6355ca4e7ce9dbb7",
       "surfaces": [
         "intent"
       ],
@@ -4792,7 +4879,9 @@
       "related": [
         "prove-dbt-change-safe"
       ],
-      "sha256": "5588d8a9d0bf7fbf409dc27fa3a5a2993d71f63126a23fd883d0a8204bf6e5f6",
+      "search_description": "Make a slow full-refresh dbt model incremental, prove its output still matches the full refresh, and measure the runtime change on your own platform.",
+      "search_title": "Convert a dbt full refresh to incremental",
+      "sha256": "57391767a9078316523bceddb7ab18aa4e4d4a3041c8f7c12fd7a6be9bd67c70",
       "surfaces": [
         "intent"
       ],
@@ -4853,7 +4942,9 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "014a091f77d903081742ec70f5fffeadf072292dbdf184d6bd1d0430d5ab1faa",
+      "search_description": "Clean up tangled dbt models and prove that nothing your consumers read has changed, by comparing outputs before and after the refactor on real data.",
+      "search_title": "Refactor dbt models with identical output",
+      "sha256": "a172921717d98c5bc3193d3daad9f6795a092387b1a400ebe21076ec923153a0",
       "surfaces": [
         "intent"
       ],
@@ -4911,7 +5002,9 @@
         "Complete snapshot outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
       ],
       "readiness": "supported",
-      "sha256": "67992feaf970212a4ae485c04fb02d83100718fb5daaf120f99960401d667d0b",
+      "search_description": "Preserve recorded dimension changes with a dbt snapshot and prove that each historical event selects the dimension version that applied on its date.",
+      "search_title": "Add dimension history with dbt snapshots",
+      "sha256": "90e4c59da4500298046578b98ed9a8890ba685be0afd109b4ef09c031739606d",
       "surfaces": [
         "intent"
       ],
@@ -4982,7 +5075,9 @@
         "effective-dated-business-rules",
         "ops-inventory-reconciliation"
       ],
-      "sha256": "b198051cef2b8397e0128003f51efa7c157bc968e226be8a18919ed853b1c27a",
+      "search_description": "Calculate component demand from the bill-of-materials revision in force on each date, with every broken or ambiguous BOM listed and explained.",
+      "search_title": "Explode an effective-dated bill of materials",
+      "sha256": "4ff1efaadf2333fa8e40172c967c6bba5cefbb7f97927d2a068afbe00ad8b947",
       "surfaces": [
         "intent"
       ],
@@ -5037,7 +5132,8 @@
       "path": "recipes/effective-dated-business-rules/recipe.md",
       "pitch": "Calculate historical amounts from the rules that apply to each event, with visible exceptions and independent amount checks.",
       "readiness": "supported",
-      "sha256": "bcf3653111f2b428f6dbc98e49a328c5ec91c2d9b4b936ddfbb93989f536ce02",
+      "search_title": "Apply effective-dated business rules to events",
+      "sha256": "3aa59512a358e5f99a3b5fb9ca3c20107716a77ba1a8697ea09f40b4d121ce93",
       "surfaces": [
         "intent"
       ],
@@ -5109,7 +5205,9 @@
       "related": [
         "source-freshness-sla"
       ],
-      "sha256": "154ee183d984044eee26cd657c3d249d03a2f00626628b8ceff7b1f7eb699183",
+      "search_description": "Rebuild who may see what from the HR extract, list each access gain or loss, hold a refresh that changes too much, and fail closed when HR is stale.",
+      "search_title": "Refresh the entitlement table from HR",
+      "sha256": "9b28f971b276acc3254f99f856a919aa090e159f9a6478ff13e224626b9738bb",
       "surfaces": [
         "intent"
       ],
@@ -5175,7 +5273,8 @@
         "pii-classification-and-masking",
         "customer-consent-preferences"
       ],
-      "sha256": "5ec5ae596f6a0299aee8c0ebef6005c981e39d7c24d2e4e597123450a09062a5",
+      "search_title": "Verify an erasure request across every data layer",
+      "sha256": "afe728431e4ce519521c13b623ebd2fb2923ada6a72c4c26d9b3193e60a9e7af",
       "surfaces": [
         "intent"
       ],
@@ -5230,7 +5329,9 @@
       "path": "recipes/event-resource-attribution/recipe.md",
       "pitch": "Explain who or what is responsible for each event, with evidence and totals that survive attribution joins.",
       "readiness": "supported",
-      "sha256": "3c9ce3d14613ac20f72b5954cea610d20c4a667d224da85c302616c3b8cb970a",
+      "search_description": "Explain who or what is responsible for each event, with evidence on every row and totals that survive the attribution joins without double counting.",
+      "search_title": "Build auditable event-to-resource attribution",
+      "sha256": "948eccbdddd0228d087a0669ce25161efc767ebf18bb2fb0a3e737e0f448b7bd",
       "surfaces": [
         "intent"
       ],
@@ -5305,7 +5406,9 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill"
       ],
-      "sha256": "b80ec658f2a1a0991b0949772b891e62d922380d7d48d011bc953751bb5a1381",
+      "search_description": "Trace a revised figure to changes in the data or calculation. Measure how much each change contributed and correct the errors.",
+      "search_title": "Explain why a metric changed for a past period",
+      "sha256": "08ed783dcb4323e4d616ba6f30a7a81c9d6e29492ffd90cb85f849f3d7d93f62",
       "surfaces": [
         "intent"
       ],
@@ -5371,7 +5474,9 @@
         "bi-calculations-to-governed-metrics",
         "metric-population-and-rollups"
       ],
-      "sha256": "2a4bdb712109f7203f359c46b399c1505960db293603356dd9dd6f1b466b8670",
+      "search_description": "Show which filter, definition or grain makes two reports disagree on one measure, with every cause measured and the causes adding up to the full gap.",
+      "search_title": "Explain why two reports disagree on a number",
+      "sha256": "0e336977d6cd8a4899c95377614e4e2d93e0086d248222d2727a3964016d4c0e",
       "surfaces": [
         "intent"
       ],
@@ -5432,7 +5537,8 @@
         "motherduck-flight-scheduling",
         "source-freshness-sla"
       ],
-      "sha256": "a40d9023b02c02b6c0d946915df1286e25b130c907121f15aafeeff601623f61",
+      "search_title": "Author a Fabric Data Pipeline as code",
+      "sha256": "d04f373a3e72b6381aa2517de63aee7803be87a49e1be8636ec2cf4b0dc51bfe",
       "surfaces": [
         "intent"
       ],
@@ -5496,7 +5602,8 @@
       "related": [
         "metric-population-and-rollups"
       ],
-      "sha256": "91771eef5eebe46a3da0fa2eb65f65b2b0908c91bf96291123c01bab91541e2b",
+      "search_title": "Author a Direct Lake semantic model as code",
+      "sha256": "c40bd10574cae8d6fba7161189510e674ffcabac6fafe22e19e3cf14ec4f7022",
       "surfaces": [
         "intent"
       ],
@@ -5560,7 +5667,8 @@
         "api-to-bronze-incremental-contract",
         "managed-connector-to-dlt"
       ],
-      "sha256": "d54419a8bd2c18e8f1f236a6e89205cbc2bc297737c1cc4817a82b3d4c2032de",
+      "search_title": "Load a recurring file drop into bronze",
+      "sha256": "b322e7b8d3799d0b34c63665cd4f9454220cb0baad8e6b35a7dac58d84dee306",
       "surfaces": [
         "intent"
       ],
@@ -5632,7 +5740,9 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "assess-consumer-impact-before-relation-change"
       ],
-      "sha256": "686a7ade0c6d97ed1c1693457ae905d7273f0b789a7d3f9f50841504f73fc1f2",
+      "search_description": "Find published dbt models with missing owners or descriptions. Check each description against the SQL and correct the differences.",
+      "search_title": "Update dbt model owners and descriptions",
+      "sha256": "1684adb8c10a973b5e93c9b4b2a5a6fcb7160246900d9a284799ff403d31ab32",
       "surfaces": [
         "intent"
       ],
@@ -5704,7 +5814,8 @@
         "finance-gl-subledger-tieout",
         "dbt-snapshot-history"
       ],
-      "sha256": "63475d8748c6ca343fee94bc2a588454f1e7ac4b2fec7d9d257cb0823d01fec9",
+      "search_title": "Age payables as of any date and reconcile",
+      "sha256": "ffa9e3a76e3e4daa07608dea19eb0396e952bc8f5819f8c902646d9795125b7a",
       "surfaces": [
         "intent"
       ],
@@ -5772,7 +5883,8 @@
       "related": [
         "dbt-snapshot-history"
       ],
-      "sha256": "6650f5e30f0b9badbc15b89f86c613dd1fe22fba96be271266ae18671ebc514c",
+      "search_title": "Age receivables and compute DSO as of a date",
+      "sha256": "b4bb46724e9dcf264107e470d021046cd04afe36e8a4198090de1dd2957e01df",
       "surfaces": [
         "intent"
       ],
@@ -5846,7 +5958,8 @@
         "metric-population-and-rollups",
         "dbt-snapshot-history"
       ],
-      "sha256": "6093210e90e2e623d64777fa791d9dd37be110832e65ce76268367a319e7867b",
+      "search_title": "Compare budget and forecast to actuals",
+      "sha256": "3f65e29a0f591502c72d6df61e3ddfc4d975b9be2528653bfb1b865b56f71945",
       "surfaces": [
         "intent"
       ],
@@ -5918,7 +6031,8 @@
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses"
       ],
-      "sha256": "6e3da181dce5823f1405ec08cc829017f44ef288c5159eae8f035f334c4f8c11",
+      "search_title": "Detect duplicate supplier invoices before payment",
+      "sha256": "d9bce9ca0a9ca45b89187389d5647eea1563c473a70d79b4d80606cf52aff17d",
       "surfaces": [
         "intent"
       ],
@@ -5987,7 +6101,8 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "43c119213964fb487a9dbafa12186dd58b81bb0b4efd5c8eedfcd63e7f74fe35",
+      "search_title": "Build a fixed-asset register and roll-forward",
+      "sha256": "4aa421604d4064c593f9c251ed6bdf3a1efb80e79c5c25d5bbb891096f77e084",
       "surfaces": [
         "intent"
       ],
@@ -6054,7 +6169,9 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "aaf7c5b0d2298510d197c5fc747ec4785ab51848e4868d53dc4b6c87ae42b738",
+      "search_description": "Reconcile every control account to its subledger each period, with each break classified by cause and nothing quietly absorbed into a balancing line.",
+      "search_title": "Tie the general ledger to its subledgers",
+      "sha256": "4ac1889cab583ca7d5dd1183125bbf644eff86f8287da7abee65ba8f6e509d51",
       "surfaces": [
         "intent"
       ],
@@ -6130,7 +6247,8 @@
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion"
       ],
-      "sha256": "fe1dae995d146c0bdad1771daaf7b483047911d545937ee7199c7bc8bf09fb74",
+      "search_title": "Bridge gross-margin change by price and mix",
+      "sha256": "5e7e60c25438b8957b76051240a9a0d9bd74ec06f20fb2c0e00c6576b5b7e83e",
       "surfaces": [
         "intent"
       ],
@@ -6202,7 +6320,8 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "57bb3cddbbaa76b01005602b066781521912e1eb1e141eb43a054d48ec42700e",
+      "search_title": "Build the revenue-recognition schedule",
+      "sha256": "a14671eecd97714876b32a28021a9ee4b9d13f00f6936cc2192516560ff2d8d0",
       "surfaces": [
         "intent"
       ],
@@ -6278,7 +6397,8 @@
         "finance-duplicate-invoice-detection",
         "revops-bookings-billings-cash"
       ],
-      "sha256": "60b17c993d11c41112ccaf2477e4fa1c3e288ab89c30070d835a0f1a5d87eab2",
+      "search_title": "Build a thirteen-week cash plan with scenarios",
+      "sha256": "6e583ea2ba739da2ec276693aab13e7177427c973a87f8d9e948956167f6da43",
       "surfaces": [
         "intent"
       ],
@@ -6346,7 +6466,8 @@
         "dbt-snapshot-history",
         "effective-dated-business-rules"
       ],
-      "sha256": "b4e7b74950ebd03899838da18995c75648e00f96883de0195b1205ab15a8c019",
+      "search_title": "Produce the trial balance and close pack",
+      "sha256": "b59d2bed66b06f0377dff93efee49cfcd44ea2dff7270cce5ac0f14003ed9200",
       "surfaces": [
         "intent"
       ],
@@ -6417,7 +6538,9 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "f907abefc82540f92c1432a0ccba9e12bd4f1765e037788df8e5be6316f75ec6",
+      "search_description": "Show which team drives the cloud bill, with untagged cost kept visible as untagged, daily spikes flagged and every allocation closing to the invoice.",
+      "search_title": "Allocate cloud spend to teams, flag untagged",
+      "sha256": "f3e776d9b0d105171338934c339de87a270a7671795f5a3eaede0e13957165d4",
       "surfaces": [
         "intent"
       ],
@@ -6502,7 +6625,9 @@
         "database-tables-to-bronze",
         "managed-connector-to-dlt"
       ],
-      "sha256": "122f622f62c9fbb61293b808ebaf6e0b47af7e64ba3c87a49990235d2fa57abd",
+      "search_description": "Measure paid SaaS seats against real use, flag shelfware before renewal, check the totals against contracts and invoices, and restrict the idle-user list.",
+      "search_title": "Measure SaaS licence utilisation and shelfware",
+      "sha256": "8ffe019f392f98e3ac1ad491005f89395e1f414868c9a433fbc4e9341ded9570",
       "surfaces": [
         "intent"
       ],
@@ -6577,7 +6702,8 @@
         "add-contracts-to-uncontracted-published-relations",
         "bounded-partition-backfill"
       ],
-      "sha256": "4b7c596c2e207d581a7913736eba985dd250cffba9e76b0f2f9b8454f214e8a7",
+      "search_title": "Fix a data contract violation after a load",
+      "sha256": "7759b20a311def11823542826bfc6f141db4f5aa2bde54cc337df3c9fdf3fc82",
       "surfaces": [
         "intent"
       ],
@@ -6649,7 +6775,8 @@
         "source-freshness-sla",
         "prove-dbt-change-safe"
       ],
-      "sha256": "d76b47e73561bda3fb00b81cf2528056c7de1a07cda63eecc2cae660466f5330",
+      "search_title": "Fix dbt project structure without changing results",
+      "sha256": "cf4938f01e7a76c39e304d0b53d9317e2ca070e9fedb7a4eec8e9158e1a5a38f",
       "surfaces": [
         "intent"
       ],
@@ -6721,7 +6848,8 @@
         "fix-failed-dbt-run",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "5fd4a8f27a011d7b48420e07b8b02dfaa039e5019981f86fc661e75d61d4d552",
+      "search_title": "Repair a dlt load after a source schema change",
+      "sha256": "60dd117ba231d25b442d12a9aa023c3c9e82617b020561f17f06207d4d1ab102",
       "surfaces": [
         "intent"
       ],
@@ -6793,7 +6921,9 @@
         "explain-report-number-differences",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "812d7bef20a40fe3a31d1bac1c1b8f41fe627ff600b789f6b828fe790d22e11b",
+      "search_description": "Trace a failed dbt run to its cause and open a fix pull request whose rerun passes, or hand the cause to its owner with the evidence attached.",
+      "search_title": "Find why a dbt run failed and ship the fix",
+      "sha256": "248acf242da5f8435f4a154257410b14cd638aae6e3e98f814a229651beaf30c",
       "surfaces": [
         "intent"
       ],
@@ -6868,7 +6998,9 @@
         "fix-failed-dbt-run",
         "cost-attribution-by-model-job"
       ],
-      "sha256": "0d04ffa871d1258d786fd9b9829852483903e3a45012c5d6eefb354cfd010b66",
+      "search_description": "Find why a model takes longer to process the same volume of data. Measure the fix against the baseline and compare the results.",
+      "search_title": "Diagnose a slower model against its baseline",
+      "sha256": "df98c16068a46119efaea9748b2ea04149001d2091d66c8802f0643a0ac35004",
       "surfaces": [
         "intent"
       ],
@@ -6943,7 +7075,8 @@
         "motherduck-flight-scheduling",
         "cross-platform-scheduled-job"
       ],
-      "sha256": "f868a2ed4572dccde75c772db2d8b4e0c6d8d01ef754678e73b5d159ee02055e",
+      "search_title": "Trace stale data to the first affected pipeline stage",
+      "sha256": "eab909c55e0c77f195c36c7a281c6e155cb51969903dfc7a2afe674d5d75cb3d",
       "surfaces": [
         "intent"
       ],
@@ -7015,7 +7148,8 @@
         "cross-platform-live-reconciliation",
         "consolidate-duplicate-source-extracts"
       ],
-      "sha256": "80e5ad78a652a0e25c67bb49d1fc3ec823dc2bf855eba8d3ed8e626e509fa789",
+      "search_title": "Reconcile unexpected totals after a successful load",
+      "sha256": "fa2818e9f6e49bad2a813df39c6266e07160e4868b4ab422f0bea35800c4223a",
       "surfaces": [
         "intent"
       ],
@@ -7090,7 +7224,8 @@
         "one-access-rule-across-consumer-channels",
         "fix-volume-anomaly-after-successful-load"
       ],
-      "sha256": "e0ce518aec71e72a9d401f80a259e679e99285dd22606ce1366c4bf7dc621164",
+      "search_title": "Fix wrong or missing rows for a user in row security",
+      "sha256": "e23b75f9e086615bafcdb80a9868bf7a312518a9784c53e33ea0817cb8bfffc8",
       "surfaces": [
         "intent"
       ],
@@ -7162,7 +7297,8 @@
         "dbt-full-refresh-to-incremental",
         "readiness-gated-orchestration"
       ],
-      "sha256": "fa3fa1b60931eef7fc5e87d6ad7a00ae3ab79ce66b535fbe4249317db3a9b218",
+      "search_title": "Find the step putting a pipeline deadline at risk",
+      "sha256": "18788151f279f11e9dc0cb944004030534acb02afc8a6372ad99d4b506ffb445",
       "surfaces": [
         "intent"
       ],
@@ -7232,7 +7368,8 @@
         "access-review-pack",
         "pii-classification-and-masking"
       ],
-      "sha256": "5dfba38b1081ece8f848e622815e06be74c3cf1339ff46d59401e4238b8a81fe",
+      "search_title": "Apply access policies to columns by tag",
+      "sha256": "d80f6671f32de50423b7dbcc2b91e4d1c03c4e51bac87a4366268fa646485032",
       "surfaces": [
         "intent"
       ],
@@ -7295,7 +7432,9 @@
         "bi-calculations-to-governed-metrics",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "8d0ac5692101a8e13a6267fa124e0964efd478be14b67ea82a80ab4eca0eb36e",
+      "search_description": "Define each metric once in the Domain's semantic model, prove its numbers over a gold fact, and size every difference from the agreed reference figures.",
+      "search_title": "Define governed metrics in a semantic model",
+      "sha256": "96101796a85d0bb280e24512659284a8e538574542c9636eaf79e125e0fb4fcd",
       "surfaces": [
         "intent"
       ],
@@ -7365,7 +7504,9 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dlt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "baab6a63c98affabb89f6bbd827e343aded905de4d6519a38f6e619021201f86",
+      "search_description": "Turn the spreadsheet or CSV everyone depends on into a governed, tested table that fails loudly when its structure breaks instead of loading wrong rows.",
+      "search_title": "Turn a spreadsheet into a governed table",
+      "sha256": "9f7f91837f1b1d05af6e6c5ced5a586f55a829522c630d0211dbf380cbdd4276",
       "surfaces": [
         "intent"
       ],
@@ -7438,7 +7579,9 @@
         "finance-duplicate-invoice-detection",
         "finance-ar-aging-dso"
       ],
-      "sha256": "6b41ae3e6dd3dc3f1a69e55014e47132f3f779308e6641a63fbb8d10a0140d9c",
+      "search_description": "Billed to paid, adjusted, denied and open for every claim line and payer, with each remittance line applied or explained and each batch tied to payment.",
+      "search_title": "Reconcile billed claims to payer remittances",
+      "sha256": "bddadabd8c556dd9b03b54feac5d0bdf4b9e288f4aaefc5a3a560c7b2189d52d",
       "surfaces": [
         "intent"
       ],
@@ -7507,7 +7650,9 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "e1e9a74dde8b47e72244a23f035e35534d49489a0225b90ec9a01d00323fa4c1",
+      "search_description": "Build a thirty-day readmission cohort in which every admission is an index, excluded for a stated reason or set aside, and the rate ties back to it.",
+      "search_title": "Build a thirty-day readmission cohort",
+      "sha256": "273caa14d729645beab0ffe25bec3c47a02325021f09c832e94595c09ac04145",
       "surfaces": [
         "intent"
       ],
@@ -7572,7 +7717,9 @@
         "pii-classification-and-masking",
         "people-headcount-rollforward"
       ],
-      "sha256": "89a2739b2c4056a2c736ffdc1254cd7f1f2b2a7f4aea05ec1f07725de7c67e1a",
+      "search_description": "Flatten a management hierarchy so each manager sees their approved subtree, proven level by level, with a loop or a double parent stopping the build.",
+      "search_title": "Build a hierarchy security bridge",
+      "sha256": "6266ef6e27d1713f9bf3f61338045f886696ce42165833fda3743a81cf066289",
       "surfaces": [
         "intent"
       ],
@@ -7648,7 +7795,9 @@
         "governed-metrics-in-semantic-model",
         "shared-fx-conversion"
       ],
-      "sha256": "27fb1282f4dd5eede97f22e4478ea61b02c660becc44053a1d940d41adbd7f6c",
+      "search_description": "One nightly table of occupancy, ADR and RevPAR per property that reconciles to every reservation line and rolls up from sums, with closed nights restated.",
+      "search_title": "Build nightly occupancy, ADR and RevPAR",
+      "sha256": "c32f6acfca424108c8904e61a37ccc6f0b3bf4e84fac4ae97df91338e5bcaf57",
       "surfaces": [
         "intent"
       ],
@@ -7717,7 +7866,9 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "ca1588a2f1d363ab3c0048415427ffbf5d10860df28b7985dcbd1244601eb721",
+      "search_description": "One customer, one stable id, every source record traced to it through a crosswalk and every unresolved record explained, so merges can be audited.",
+      "search_title": "Deduplicate customers into a golden record",
+      "sha256": "83b2ba82869f80bf4466de9437326be4a8ea0bb9c8528761ed509394a99d0721",
       "surfaces": [
         "intent"
       ],
@@ -7779,7 +7930,9 @@
       "related": [
         "business-event-fact"
       ],
-      "sha256": "a9c430f8a57f57eaf47c2fff53dc2cad900084bab961e2c465b30e24ff54b2fd",
+      "search_description": "Give every customer record a clean name, a clean address and a deterministic match key you can explain, ready for deduplication across source systems.",
+      "search_title": "Standardize names and addresses, mint match keys",
+      "sha256": "13379311a6fde2b355e3f0c7e30805fdc7c00ccc08df659fa4d28954f671ebcc",
       "surfaces": [
         "intent"
       ],
@@ -7853,7 +8006,8 @@
         "source-freshness-sla",
         "bounded-partition-backfill"
       ],
-      "sha256": "25715f2830c77afbd40667abe61862b4f8f2040b901a581b96e79b57bcf1da03",
+      "search_title": "Write a postmortem and test for a repeat incident",
+      "sha256": "901070b60e027a94befc73dee88acb57bf24a2378bbc34b9bce82742dcd7042b",
       "surfaces": [
         "intent"
       ],
@@ -7912,7 +8066,8 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "1449cb027925fb694446c6c9f4f1bee43323d9667684be24f85b7d4285ab6285",
+      "search_title": "Author an incremental dbt model with a contract",
+      "sha256": "5985a68beb0fe82bd8baf02452fa754d6489dfaba81488a287969b10ca548674",
       "surfaces": [
         "intent"
       ],
@@ -7986,7 +8141,8 @@
         "business-event-fact",
         "metric-population-and-rollups"
       ],
-      "sha256": "2b94a064a3d8883277f63638ffdda420766a80dc9d76af08bd7c6e61a7d81914",
+      "search_title": "Build paid and incurred claims loss triangles",
+      "sha256": "72fac18511a426c00166b7166c7307a64e66dcb738a05d08a425a207e336d534",
       "surfaces": [
         "intent"
       ],
@@ -8056,7 +8212,9 @@
         "assess-synapse-ssis-for-fabric",
         "database-tables-to-bronze"
       ],
-      "sha256": "f1f7dfddd9462ef047e4f4c9a50d38bb38295c01bd2ee05ad50249a0a4b778ca",
+      "search_description": "Find out what a legacy database holds, who calls and writes what, and what its data looks like, read over MCP. Ends with a saved re-engineering plan.",
+      "search_title": "Inventory a legacy database over MCP",
+      "sha256": "4ba208bfdfdd2c27ca6e407ebdd3a537b2b3aa347ad896b6d5d9ac0d4c310f18",
       "surfaces": [
         "intent"
       ],
@@ -8128,7 +8286,8 @@
         "master-product-sku-hierarchy",
         "file-drop-to-bronze"
       ],
-      "sha256": "03a6e1d1db0b255b84ecb8c53a7a36a8aa44b10b59a29ebc99c770a349cb83d3",
+      "search_title": "Trace a recalled lot to affected shipments",
+      "sha256": "10ba6ed8d0e6a4510c2849229c4b55eeb41abaddcc83a712aae594b7c84f0efa",
       "surfaces": [
         "intent"
       ],
@@ -8205,7 +8364,8 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "5fbace4fe7e0c3e04e7fb2c2a2396434943266a18fb4cf98d15faaeeab403211",
+      "search_title": "Value inventory and cost of goods sold",
+      "sha256": "719589d987bede7832e49f967ccb6f89a6437e1100b68a0fadabd5db97532118",
       "surfaces": [
         "intent"
       ],
@@ -8283,7 +8443,9 @@
         "reverse-engineer-semantic-model-from-dbt-marts",
         "prove-dbt-change-safe"
       ],
-      "sha256": "b445b87fba206b6264cc7d79ff77297bb194966a33046c5dce514ef361686f57",
+      "search_description": "Change a mart with its semantic model, contracts and tests in one change, and prove each metric returns its agreed figures or an approved move.",
+      "search_title": "Keep the semantic model in step with the mart",
+      "sha256": "249405c97082c5d02999e924cbb2ceecac1d74993d55133cbedc44c4d7898854",
       "surfaces": [
         "intent"
       ],
@@ -8339,7 +8501,8 @@
         "retime-colliding-scheduled-jobs",
         "split-build-into-criticality-tiers"
       ],
-      "sha256": "7be72635e9a407b852080cc8753e0d446d5290a97dbd09956584829d299b410f",
+      "search_description": "Review a planned Vibedata doctor Recipe to measure each load, identify capacity overruns and check whether a new schedule fits the budget.",
+      "sha256": "847838dc32ae1a1b4490de245f41df48681a1d9b343b158c25d5fc393d018fd1",
       "surfaces": [
         "doctor"
       ],
@@ -8412,7 +8575,8 @@
         "inventory-legacy-database-over-mcp",
         "plan-legacy-procedure-package-intents"
       ],
-      "sha256": "36df572ab0e21ddab545a0a8151c69e90ef4cd236629c623cb6c8c1822e29c03",
+      "search_title": "Resolve late-arriving facts in a dbt fact",
+      "sha256": "af90618d6084f6287d377a469d450925f3a89fe495cd5ec0e836caa81176e398",
       "surfaces": [
         "intent"
       ],
@@ -8497,7 +8661,9 @@
         "dbt-full-refresh-to-incremental",
         "cross-platform-live-reconciliation"
       ],
-      "sha256": "5e3709ecbeae8eb2c2539991c6453c07900bf5656f64095c4d8a8f02f2ea3ca0",
+      "search_description": "Update only the data each delivery changes. Compare every table in scope with the old job after each delivery to verify the move.",
+      "search_title": "Move a legacy data mart to incremental dbt",
+      "sha256": "935fd743cd5ab3c95ea982b9b242d41d2b85985261d9e3f16a45f27ea32fec23",
       "surfaces": [
         "intent"
       ],
@@ -8576,7 +8742,9 @@
         "inventory-valuation-cogs",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "87e32bb1cdba5e6882959845156d8db5cdb6bbecb6e2e4c95de60b26dddf6434",
+      "search_description": "Move a legacy period-by-period snapshot load into dbt and show that every period still matches the legacy output after each run, with differences listed.",
+      "search_title": "Convert a periodic snapshot load to dbt",
+      "sha256": "95051d9cd5a1388f567ed43fa3a95d73ed7dbcde7ef0b3b8d9823777abb9391a",
       "surfaces": [
         "intent"
       ],
@@ -8650,7 +8818,9 @@
         "prove-dbt-change-safe",
         "dbt-snapshot-history"
       ],
-      "sha256": "65d80423d1797318fe379afe1672c1ee062e66fa0c4e9ab423f8ed2bf5814ff2",
+      "search_description": "Give a legacy lookup table to the dbt project as a seed, and show that the reports reading it change only in the ways you approve before the cutover.",
+      "search_title": "Move a legacy reference table into a dbt seed",
+      "sha256": "9339159f992ee2564b2f47abf90374cfd8ce15448717192f7e61ea3389e132a4",
       "surfaces": [
         "intent"
       ],
@@ -8721,7 +8891,9 @@
         "legacy-sql-to-dbt",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "02083dbb62b394f8b5285656d9588d30d19aad9d47abcf691e7200ecf0972c00",
+      "search_description": "Know what a legacy SQL repository holds and what depends on what, with evidence and honest gaps, before anyone picks the scope of the re-engineering.",
+      "search_title": "Index a legacy SQL repository's objects",
+      "sha256": "a658d33bdbebaa95d2e47974f4d44fa348f222a81f127315a02d9c21dd8b581d",
       "surfaces": [
         "intent"
       ],
@@ -8804,7 +8976,9 @@
         "materialized-view-to-dbt",
         "consolidate-legacy-table-writers-to-dbt"
       ],
-      "sha256": "1339c3b2d6d4a39e370e2f0ee7f39ab492e868b99ea412a0435993623614f1ab",
+      "search_description": "Retire a hand-run SQL script by rebuilding it in dbt and proving the new models return exactly what the old script did, row by row and column by column.",
+      "search_title": "Convert a legacy SQL script into a dbt model",
+      "sha256": "71990e476bf7220a4c55089d2bcf12ac9417ad9288638e2aaeb6d8086657060f",
       "surfaces": [
         "intent"
       ],
@@ -8877,7 +9051,8 @@
         "operational-state-duration",
         "healthcare-readmission-cohort"
       ],
-      "sha256": "477fdf77cf2a89b0d75333ddae8bc611e50241dae9383d121014108882a1b35e",
+      "search_title": "Build clinical-trial enrollment and site models",
+      "sha256": "d10749124f9e5a7f628ee86283d855f9c905153f65302a2102d56dc5349d32bd",
       "surfaces": [
         "intent"
       ],
@@ -8936,7 +9111,8 @@
       "path": "recipes/logistics-fleet-utilization/recipe.md",
       "pitch": "Measure fleet use against defensible available asset time while keeping missing observations and maintenance evidence visible.",
       "readiness": "supported",
-      "sha256": "3c0471b15a89ee53cdc26751f441cb8e68a82cdbf4662ae5368fe393a914c1dd",
+      "search_title": "Build fleet utilisation against availability",
+      "sha256": "9f4b53ad5206ae12f141fd5a9163f5f2e89d0baf7107429855a835230d2f2d8a",
       "surfaces": [
         "intent"
       ],
@@ -9006,7 +9182,8 @@
         "business-event-fact",
         "effective-dated-business-rules"
       ],
-      "sha256": "0c0baf11742e2735fd4881b30a52ad003efadea8e7f748b9662191bb7259d7ca",
+      "search_title": "Build lane-day on-time transport performance",
+      "sha256": "c460ccb8e01c2e7d2f1f6d72103c368a86582a9eff16602877fc1ef39f538d19",
       "surfaces": [
         "intent"
       ],
@@ -9080,7 +9257,9 @@
         "fix-volume-anomaly-after-successful-load",
         "incident-postmortem-and-recurrence-check"
       ],
-      "sha256": "daf1cb0d0953f100d292f88ba361799b2096461fc2e87d755f02ba1b244e4021",
+      "search_description": "Restore pipeline watermarks, source lists and flags after a bad change. Check the next runs for missing or repeated records.",
+      "search_title": "Test recovery of pipeline control tables",
+      "sha256": "334eb79dcda20dd0a4525739e5e6b9e13446ea1ee5a1d4ebd21ee2e3128f196b",
       "surfaces": [
         "intent"
       ],
@@ -9148,7 +9327,9 @@
         "restore-direct-lake-after-directquery-fallback",
         "source-freshness-sla"
       ],
-      "sha256": "18c7233a78096cf737e6a34911c68d21245f0e2f40e28046d3a95995bc1e4500",
+      "search_description": "Add a step after each Fabric load to refresh SQL and Power BI and check that both show the same data as the Fabric Lakehouse.",
+      "search_title": "Verify Fabric loads in SQL and Power BI",
+      "sha256": "4b3c19a66abd30ef9967b9f9bc04be55ab34fb917a3c064bc111bf346834b383",
       "surfaces": [
         "intent"
       ],
@@ -9209,7 +9390,8 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "7a06d4389247e2dd7f766a4bdfc8dd2b651829992cf0f0ded607c7d65b11e1af",
+      "search_title": "Replace a Fivetran or Airbyte connector with dlt",
+      "sha256": "5e14cb7544752868af5cf34858e31baa774f358952f7047f481a0542218acf07",
       "surfaces": [
         "intent"
       ],
@@ -9280,7 +9462,9 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "e325580d33934a07db91de21bc3eb16e4d6a9b88c2df222e319a5e7eab360a56",
+      "search_description": "Show what cost each production line its OEE points, with every stop, piece and machine accounted for, plus a downtime Pareto built from the same records.",
+      "search_title": "Build OEE and a downtime Pareto",
+      "sha256": "b6a044a25df1fbf89d2eef47d3b7a8dc79b915606c09d4f24df396d512ab57e2",
       "surfaces": [
         "intent"
       ],
@@ -9360,7 +9544,8 @@
         "ops-inventory-reconciliation",
         "file-drop-to-bronze"
       ],
-      "sha256": "ef821425d0c7b59fad940864808efd6ec8b77e07e3d9008e27b9a2811f542e13",
+      "search_title": "Reconcile production orders into WIP and yield",
+      "sha256": "e6ed814b0b636ed16dca57cc6a533394e7d96f81b467aad8ab2081a72054a99c",
       "surfaces": [
         "intent"
       ],
@@ -9441,7 +9626,8 @@
         "manufacturing-oee-downtime",
         "file-drop-to-bronze"
       ],
-      "sha256": "2084de0604a24a730b49f59baec2495cc640c493bd3d82206deb1548641caa03",
+      "search_title": "Reconcile standard cost to actual by element",
+      "sha256": "d5d5b10f39a61477b79bc0b6683e6c52ce9c032ca314d8c1a0db42942eb58f8b",
       "surfaces": [
         "intent"
       ],
@@ -9520,7 +9706,8 @@
         "effective-dated-bom-requirements",
         "file-drop-to-bronze"
       ],
-      "sha256": "b0e8f598b3b8c217a17a10ab974cb07998964356aca74c5f0779b6600590fb12",
+      "search_title": "Reconcile components held at a subcontractor",
+      "sha256": "8d80c7feeba8be5a0bace763a1c383b219b707c46ef9ac88715bb5ceaf138a26",
       "surfaces": [
         "intent"
       ],
@@ -9587,7 +9774,9 @@
         "governed-metrics-in-semantic-model",
         "bi-calculations-to-governed-metrics"
       ],
-      "sha256": "63b82856da9242a0a725856c0b01f6ca8482f1f8bba85a61e11c7faded11f5bb",
+      "search_description": "Say which business object every key identifies across a Domain, and name every dataset keyed by an object that nothing in the ontology maps yet.",
+      "search_title": "Map keys to business objects in the ontology",
+      "sha256": "b0977021b0cf01d29808f5b0e854e4697e2fe45d2042974957471b2b0b27c25b",
       "surfaces": [
         "intent"
       ],
@@ -9660,7 +9849,8 @@
         "identity-golden-record-crosswalk",
         "shared-fx-conversion"
       ],
-      "sha256": "17132d02f367ea2e049347a2c3ec1927bb848f345b8d93c66dc334c19e657fa8",
+      "search_title": "Build acquisition cost and payback by cohort",
+      "sha256": "fd1cb92a6646da7dd67d44077cb537afc2661cf0e61e72fb7317c1e3c86989d7",
       "surfaces": [
         "intent"
       ],
@@ -9728,7 +9918,8 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "304985a3f79bc12676e396faf72f09ad5d15e5f499fce69679693a1e5ae77821",
+      "search_title": "Compare marketing attribution models side by side",
+      "sha256": "1f1ed35aa512403c567aef6be17e0c0133b4a5b243a8c21be8b48468351c6ce6",
       "surfaces": [
         "intent"
       ],
@@ -9801,7 +9992,8 @@
         "marketing-attribution-models",
         "marketing-acquisition-cost-payback"
       ],
-      "sha256": "885b869f26531a3234f4079562b4957336e757173d77f473a0245c8f6be081b4",
+      "search_title": "Build a campaign-day budget pacing ledger",
+      "sha256": "cc446c8f5c05dcaeccfcaa753a27a013d41b7e60607be466f9b6008499e91112",
       "surfaces": [
         "intent"
       ],
@@ -9871,7 +10063,8 @@
         "source-freshness-sla",
         "pii-classification-and-masking"
       ],
-      "sha256": "4a2305e3921546de65e26b2676a1179efd4c20bde6a44b2a26ec6cb5080e3129",
+      "search_title": "Decide send eligibility from contact pressure",
+      "sha256": "3cc0d1a96035a0f1c4a449ddbfffed24054173bfb1a9dbac3b40fecfb94f5afe",
       "surfaces": [
         "intent"
       ],
@@ -9938,7 +10131,8 @@
         "dbt-snapshot-history",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "55adf95ed921fc1a4b731b74f2de7774eb8b884e5f94fc8963cde50bcce58345",
+      "search_title": "Resolve B2B account hierarchies to the parent",
+      "sha256": "e7d48e0296b4c060a23cd69aa5d1a607e6a12850b13f99a989cb9bc45b8a3045",
       "surfaces": [
         "intent"
       ],
@@ -10007,7 +10201,8 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "37d500dcc977dc7c362a240ac82d48d0caa30a1aa82d5a01ac257c2842d42cd5",
+      "search_title": "Conform product and SKU hierarchies",
+      "sha256": "4131af044af6fdbd53c5aacc8b093e88552ac3ab7f61db56ef56948fad99f0e5",
       "surfaces": [
         "intent"
       ],
@@ -10074,7 +10269,9 @@
         "dbt-full-refresh-to-incremental",
         "prove-dbt-change-safe"
       ],
-      "sha256": "282592c059c0207f3c798bf04d1e21136b235c77eb8abe1f0f116a76c825f016",
+      "search_description": "Retire a materialized view by rebuilding it in dbt and proving each compared refresh matches the view's, including its required refresh behavior.",
+      "search_title": "Convert a materialized view into a dbt model",
+      "sha256": "37128a4f4a18400abf957f6c06e935a7853b2fd1bcc90bccd43ba97d96ebb639",
       "surfaces": [
         "intent"
       ],
@@ -10124,7 +10321,9 @@
       "path": "recipes/metric-population-and-rollups/recipe.md",
       "pitch": "Make the metric's population and components explicit so its values and supported totals can be checked.",
       "readiness": "supported",
-      "sha256": "70abf614131db755f678b43f2ffe5132011f26340e3702cc48d555fbfd07495b",
+      "search_description": "Make a metric's eligible population and components explicit, so its values and the totals it supports can be checked and reconciled by anyone on the team.",
+      "search_title": "Build a metric with explicit eligibility",
+      "sha256": "89ad3ca4431b00e9e64bf2379fc26f1901e37c251fd1c3dff95e501903993ea2",
       "surfaces": [
         "intent"
       ],
@@ -10188,7 +10387,9 @@
         "readiness-gated-orchestration",
         "source-freshness-sla"
       ],
-      "sha256": "4b4b21391a322219836b0cc8d9a5ba446e72a82dd05ffef839e4a5e3815104b8",
+      "search_description": "Replace the laptop cron with a committed MotherDuck Flight that loads with dlt, builds with dbt and fails loudly on a schedule, with no one watching.",
+      "search_title": "Schedule a dlt and dbt run as a MotherDuck Flight",
+      "sha256": "798f3a83651b367c2137419cd4820da77201d65d09b5dba364ae9eb6906830c6",
       "surfaces": [
         "intent"
       ],
@@ -10246,7 +10447,8 @@
         "prove-dbt-change-safe",
         "database-tables-to-bronze"
       ],
-      "sha256": "98382d0bd49cbf9a5db26311bc3df5de80645c970ddd988674617cd70817e5b0",
+      "search_title": "Move a dbt project to a new destination",
+      "sha256": "c1a56011a65cefcd3c028073b9d7eacf5b8fde1e47d126924dcbdfea4e8aca76",
       "surfaces": [
         "intent"
       ],
@@ -10318,7 +10520,8 @@
         "api-to-bronze-incremental-contract",
         "profile-api-source-from-docs"
       ],
-      "sha256": "5cea58428cc77e3e230930b8cd747bae40b5aa327c216ce7f1321ed3ff5c4ac6",
+      "search_title": "Move a dlt load to a new API version",
+      "sha256": "64e35c8dbec211c59b85d2e361f259b36665cb30e92dbb1a450d4f2f416a6fd8",
       "surfaces": [
         "intent"
       ],
@@ -10382,7 +10585,8 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "7535dd3fa2cf076c457df678931462063a2bf7c8812818e27da7139a80722a27",
+      "search_title": "Convert a notebook transformation into dbt",
+      "sha256": "d844963329cd1a74163ef7ab3a39bdaa077be77e1a0fa90d5698aa5d396c557d",
       "surfaces": [
         "intent"
       ],
@@ -10449,7 +10653,9 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "92e68e2ca9089f012afb620869b7e00a3bb9d97cb0c63f7df893969d2224e4ed",
+      "search_description": "Declare once which rows and columns each role may see, render it to each consuming channel, and fail any channel that shows a role something else.",
+      "search_title": "Enforce one access rule across every channel",
+      "sha256": "404359fbcf5f94a2b9cea5bd8ada5528982cf2112fb8347f3d8e2020e4b21166",
       "surfaces": [
         "intent"
       ],
@@ -10501,7 +10707,8 @@
       "path": "recipes/operational-state-duration/recipe.md",
       "pitch": "Explain how long each entity spent in a state and where, without inventing locations or filling unknown time with activity.",
       "readiness": "supported",
-      "sha256": "2db20cb16e7c60fd84466d687a01bf42fb3b47a47c6768ea625cd9eb8c19d07b",
+      "search_title": "Build state durations by entity and location",
+      "sha256": "f83ae094ea1aae1e8a2b119d21e341997fd7a623b2d135b8768d368d8c2327c7",
       "surfaces": [
         "intent"
       ],
@@ -10573,7 +10780,9 @@
         "file-drop-to-bronze",
         "governed-spreadsheet-table"
       ],
-      "sha256": "7c9e3b1906ff2fc06647fafa31de7ebdd5f505c731aa59d39fec1ba10bafe45a",
+      "search_description": "Put warehouse, ERP and physical-count inventory side by side and give every difference a reason, with nothing quietly absorbed into an adjustment line.",
+      "search_title": "Reconcile inventory across systems and counts",
+      "sha256": "c48609431d673467f41f9027070f84442bfc246d7229051cc2e5da43cac21704",
       "surfaces": [
         "intent"
       ],
@@ -10643,7 +10852,8 @@
         "metric-population-and-rollups",
         "effective-dated-business-rules"
       ],
-      "sha256": "5a80205fb941c362886e44761b6e9ac12ca0b0a34b4ae571d63068c03413fe3a",
+      "search_title": "Measure on-time-in-full delivery",
+      "sha256": "f327843fc6d3ca9b883508e72003b7bae222832604177cdca073f332a7b9d5f2",
       "surfaces": [
         "intent"
       ],
@@ -10718,7 +10928,9 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "588bb9da512e3fa97da6ad355cde24eee3fa805643011e23b5e6ca399071f184",
+      "search_description": "Build one defensible monthly procurement spend cube and see which invoice lines were bought off contract, and why, line by line, against approved terms.",
+      "search_title": "Build the procurement spend cube",
+      "sha256": "d6dd9106e7dd2693df9f19c942c18b1674bbb027d72cf0ce33ecb4a879b0e209",
       "surfaces": [
         "intent"
       ],
@@ -10788,7 +11000,8 @@
         "customer-historical-ltv",
         "retail-sell-through-stockout"
       ],
-      "sha256": "89f1ffe29641254b32102aa6ecb55f859220c287f09e184dcb75e6e41aa7d8bb",
+      "search_title": "Build order-line margin after refunds and returns",
+      "sha256": "70a5c831b2d58bd7cdb3589375bd67cc76df5e9c9c9dbb471e16e0e51f4004e8",
       "surfaces": [
         "intent"
       ],
@@ -10861,7 +11074,8 @@
         "pii-classification-and-masking",
         "dbt-snapshot-history"
       ],
-      "sha256": "b25a4849c8937c9390a55b0d00b43360a4db78de236f15a399c72e4e6abd4ccd",
+      "search_title": "Measure attrition, tenure and hire retention",
+      "sha256": "7fa32cb462893fae6534942dfa3631b87f5fa7277b314b7e24a6a53342a10af8",
       "surfaces": [
         "intent"
       ],
@@ -10935,7 +11149,8 @@
         "metric-population-and-rollups",
         "master-b2b-account-hierarchy"
       ],
-      "sha256": "4891673667f1f6ad06a8b300319eaa37c84a654bc8f13722167205f65bab9145",
+      "search_title": "Build month-end headcount and FTE roll-forward",
+      "sha256": "0ef07456929c961697cffa7aba218dbaf54ca0b2c6809c86c78b61bd5f19149a",
       "surfaces": [
         "intent"
       ],
@@ -11010,7 +11225,8 @@
         "effective-dated-business-rules",
         "dbt-snapshot-history"
       ],
-      "sha256": "48a049d2b03862742e8f1a0b27ad05b9126863cc951f7a02dc47037fe9d2cf98",
+      "search_title": "Check pay against bands and report pay gaps",
+      "sha256": "aa63d80c1cfe71a803f578f8b7197dad511dc64a03293f7bea3b585c059e3302",
       "surfaces": [
         "intent"
       ],
@@ -11082,7 +11298,9 @@
         "finance-gl-subledger-tieout",
         "effective-dated-business-rules"
       ],
-      "sha256": "8f238b04c01b72805d9d90e7b88ba5102b825db7c87f321007ffa7bd986931d6",
+      "search_description": "Reconcile payroll to the general ledger at every cut-off, with each break classified by cause and nothing quietly absorbed into a balancing entry.",
+      "search_title": "Tie payroll to the general ledger",
+      "sha256": "63320486f75e01f02848a46dc2c744c63056300b0a9a7351b7e3213d14d07933",
       "surfaces": [
         "intent"
       ],
@@ -11152,7 +11370,8 @@
         "identity-standardize-names-addresses",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "6b4a770a4c274ff8029729aff28af866111ef69b7fd32d0351af47592bdef2d6",
+      "search_title": "Classify and mask personal data by column",
+      "sha256": "ddb16a53c212ebd79620d8a97605bfe3add7ac05f7c4aa4d9549a0b510345de9",
       "surfaces": [
         "intent"
       ],
@@ -11218,7 +11437,8 @@
         "scalar-sql-function-to-dbt-macro",
         "assess-synapse-ssis-for-fabric"
       ],
-      "sha256": "8d4de44d1bd5434a98d7ef657c9213dff8bfe3830b243452f0a4d8ac8e506fc6",
+      "search_title": "Plan a legacy procedure package as Intents",
+      "sha256": "b7260045db82982808d1fde03144a47677bcf07d69a93d72d0492089f76d8baf",
       "surfaces": [
         "intent"
       ],
@@ -11295,7 +11515,9 @@
         "scd-procedure-to-dbt-snapshot",
         "materialized-view-to-dbt"
       ],
-      "sha256": "11d132d7793e9af453ccc7cdd8e30ebbbef74b973a9ff9d7195884246158475e",
+      "search_description": "Turn a legacy warehouse into a layer-ordered re-engineering plan and requirements-only Intents, one per unit, before anyone converts an object.",
+      "search_title": "Plan a legacy warehouse layer by layer",
+      "sha256": "8592680c10c8fc1365396b1560ed3d4de3331ebe2773a9609ed419fd29ec4097",
       "surfaces": [
         "intent"
       ],
@@ -11370,7 +11592,8 @@
         "effective-dated-business-rules",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "76eddb2ad625358db1eafe6a7d55ae4937ed719426b87aebe7084110e885bc0d",
+      "search_title": "Build a point-in-time training dataset",
+      "sha256": "dd11b8d0ecebf4a2a21c2b6eb27773354cd953c8fe769a9bc14ecad5264623fb",
       "surfaces": [
         "intent"
       ],
@@ -11443,7 +11666,8 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "0ee5dcb05bb153165c407695a097d57da3140504a7bcc32d4313d5588464466e",
+      "search_title": "Move a Power Query preparation into dbt",
+      "sha256": "75ba2e43b221b9d61a7326b7490dc16a386f17e5ea9b945e8046891dd8f0f9fb",
       "surfaces": [
         "intent"
       ],
@@ -11515,7 +11739,8 @@
         "effective-dated-business-rules",
         "shared-fx-conversion"
       ],
-      "sha256": "94d73f78024f2be34c6dddc24bc3ec186549b82588db5c9d2a8385c7366a5cb8",
+      "search_title": "Roll forward open purchase commitments",
+      "sha256": "f18f84924e6ca473b962cee8284433b08a4286bc418d032d3250a3d03698efb5",
       "surfaces": [
         "intent"
       ],
@@ -11585,7 +11810,9 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "96e91cb6c616f6459dd44b276f97a1de4052e8b97b29f7af4ad2f37caa10e315",
+      "search_description": "Show which procurement savings were actually paid and which were only negotiated, and why, line by line, in a ledger that traces to invoice prices.",
+      "search_title": "Reconcile negotiated savings to invoice prices",
+      "sha256": "0daefb2f1c77be34de15036d0979db4916efca93786dd8a2138369d36c39166c",
       "surfaces": [
         "intent"
       ],
@@ -11658,7 +11885,9 @@
         "finance-duplicate-invoice-detection",
         "effective-dated-business-rules"
       ],
-      "sha256": "78dc31c1e48b33dd52cf8d79d728f578bae8f2d8b255323d8bf17ffb11bc84b6",
+      "search_description": "See what each supplier owes you under each approved contract, how the balance moved each period and what suppliers have already credited as settlements.",
+      "search_title": "Accrue supplier rebates and reconcile settlements",
+      "sha256": "e01ec4ea7911cc1625b30990a1f9c04e8f1a4c3b65f527a0f929af2e427b5e4f",
       "surfaces": [
         "intent"
       ],
@@ -11730,7 +11959,8 @@
         "finance-ap-aging",
         "effective-dated-business-rules"
       ],
-      "sha256": "3cb77322c3faf1e4c0a032749c79c49909d7d32a99b4dfe6b61ccb874d540ffc",
+      "search_title": "Match purchase orders, receipts and invoices",
+      "sha256": "bc20ad1e74e7894e8510ceb1418dfc2918dceda50369056b9d687c80e7c8b843",
       "surfaces": [
         "intent"
       ],
@@ -11799,7 +12029,8 @@
         "business-event-fact",
         "identity-golden-record-crosswalk"
       ],
-      "sha256": "30a001d7e3c63e3d9d178efbafd1441d5c165abdc5df8067375f4ffb74df1801",
+      "search_title": "Sessionize event streams and build funnels",
+      "sha256": "fc66e28bd81402d564930a7f3671a2813d9dc113ad202894292233c7aee897c2",
       "surfaces": [
         "intent"
       ],
@@ -11863,7 +12094,9 @@
       "related": [
         "api-to-bronze-incremental-contract"
       ],
-      "sha256": "38dbf2ae9657e47c61051e2bfcdaf718336d9c08983b0152796b986ae904c7f1",
+      "search_description": "Read a new API's documentation, add it as a source, then sample it and profile the sample before you build on it, so surprises surface early.",
+      "search_title": "Add an API source from its docs and profile it",
+      "sha256": "724f076651f2e0ec2612058280b4fe3514a5ebed1cac9d99b058682ffdccb2ad",
       "surfaces": [
         "intent"
       ],
@@ -11915,7 +12148,9 @@
       "path": "recipes/prove-dbt-change-safe/recipe.md",
       "pitch": "Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged.",
       "readiness": "supported",
-      "sha256": "8757bb0465533e034a58beba007eea7d4d0586cb23e0667188dc1745fe4e2499",
+      "search_description": "Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged, so the merge decision rests on proof.",
+      "search_title": "Assess an existing dbt change for safe merge",
+      "sha256": "d93b42a4cd870df9059d1bf65fb295bce54376d38d47c67385cdeeddd5a38f7f",
       "surfaces": [
         "intent"
       ],
@@ -11987,7 +12222,9 @@
         "bi-calculations-to-governed-metrics",
         "versioned-data-contract-cutover"
       ],
-      "sha256": "0111c71059e060abe1ad117e4e1e0f350c776043f04f1b1cc913477c0d9f7ea7",
+      "search_description": "Flag measures nothing reads or a governed metric replaces, remove them once the approved period ends, and prove every kept metric is unchanged.",
+      "search_title": "Prune unused measures from a semantic model",
+      "sha256": "2cb0713a721d414b1dae916a7d5a4e56c6ffbb5f6fc94d9967e6a04e877b27b0",
       "surfaces": [
         "intent"
       ],
@@ -12062,7 +12299,8 @@
         "ops-procurement-spend",
         "file-drop-to-bronze"
       ],
-      "sha256": "4280cd76e8020c6db41ac20c1f7a50db6fc10f57446a2788c64880ca5a4672f2",
+      "search_title": "Track grant funds from award to drawdown",
+      "sha256": "28525ad620bd3ad126a00dacf55a5df069b8b8b0b884e46a2adb6ade73c94d8d",
       "surfaces": [
         "intent"
       ],
@@ -12129,7 +12367,9 @@
         "versioned-data-contract-cutover",
         "incremental-dbt-model-with-contract"
       ],
-      "sha256": "53a616d4c0ee5a549795b0b24ecbd882646bdeb8ee8ca592c18a15c520979a5b",
+      "search_description": "Put a reviewed data contract on each re-engineered gold table in scope, check it against the legacy report and queue what the legacy output leaves open.",
+      "search_title": "Publish data contracts on re-engineered gold",
+      "sha256": "54e6d7689a1919147ba9e034e1c8148c1a8ba2c21d649e2f53b4bb9595261bf6",
       "surfaces": [
         "intent"
       ],
@@ -12206,7 +12446,8 @@
         "source-freshness-sla",
         "readiness-gated-orchestration"
       ],
-      "sha256": "c6317254db492a2bb688cf7a67d6ddddb5f8ca1471feaf1f5d11feebac3bd86c",
+      "search_title": "Quarantine and reprocess a file with wrong content",
+      "sha256": "461d1714969d0733d657784e62fda4f3d7927049b3191ac09aa382fa80755460",
       "surfaces": [
         "intent"
       ],
@@ -12265,7 +12506,8 @@
         "source-freshness-sla",
         "fabric-data-pipeline-as-code"
       ],
-      "sha256": "f5ed3a362a27017b526cd397aa0ca7a1fdcaa9b89cc530a8cbf2386cf9c47ce5",
+      "search_title": "Gate a pipeline on upstream data readiness",
+      "sha256": "e95b097ae0356589a8cfd44ed822238890e05721e271e6cdc261b4dea86167ed",
       "surfaces": [
         "intent"
       ],
@@ -12337,7 +12579,9 @@
         "prove-dbt-change-safe",
         "bi-calculations-to-governed-metrics"
       ],
-      "sha256": "7cc15b90d0f51e9bb07e446a03d886b4c111188507571b5724b2f329ba5abb9f",
+      "search_description": "Record which governed metrics are signed off, lapse a sign-off when a counted change reaches it, and re-check the metric against its reference figures.",
+      "search_title": "Recertify governed metrics after a change",
+      "sha256": "b158238c893c1d765745940ca3daa12c20b4011681c66759df8616db5e82d779",
       "surfaces": [
         "intent"
       ],
@@ -12411,7 +12655,8 @@
         "incremental-dbt-model-with-contract",
         "fix-volume-anomaly-after-successful-load"
       ],
-      "sha256": "b00d4c281d3726aea17e98a35d6cc8b274799ac07fc6ed8709946a15c8345e9c",
+      "search_title": "Recover missing or partial incremental batches",
+      "sha256": "b2aadb3b149c929f697ac27fa090faefade9967b05a08e6ff9111ddcf6cd73e1",
       "surfaces": [
         "intent"
       ],
@@ -12482,7 +12727,8 @@
         "incremental-dbt-model-with-contract",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "77ed1bda384f931f1a28baf39270a51f9a2e42ead7b0d0742d40feb1f2fa3384",
+      "search_title": "Re-fit an incremental model's outgrown load window",
+      "sha256": "7ee46fb9a0b70f6284e604741ff35e72f01137d60633574cd7d4daed867aa403",
       "surfaces": [
         "intent"
       ],
@@ -12557,7 +12803,8 @@
         "fix-failed-dbt-run",
         "triage-failing-dbt-test"
       ],
-      "sha256": "7605648825283813f116e3c0c0f97fbc27f54f4397d84e47cdf4d9d503ced934",
+      "search_title": "Reassign fact rows left on the unknown member",
+      "sha256": "b495aae045ed22689e260fb267b020ad191dde56a47a351e4287203fa1b2102f",
       "surfaces": [
         "intent"
       ],
@@ -12624,7 +12871,9 @@
         "audit-semantic-model-against-sql-and-warehouse",
         "governed-metrics-in-semantic-model"
       ],
-      "sha256": "9c13196745c1080d7094b9fbb7dfbd6ca5e7970b95bcaed95d509a7e0c66a529",
+      "search_description": "Find why a Direct Lake semantic model fell back to DirectQuery, fix the cause, and show its queries running in Direct Lake again with checked values.",
+      "search_title": "Restore Direct Lake after a DirectQuery fallback",
+      "sha256": "b615eada4b4d2566c5bcf8d57a23ccd97b930d0bc9bd84332bf201ba36c96333",
       "surfaces": [
         "intent"
       ],
@@ -12697,7 +12946,8 @@
         "file-drop-to-bronze",
         "source-freshness-sla"
       ],
-      "sha256": "04908f1f7a6823053ca20674c65c13e135308e377233be2eb1048904c12e069f",
+      "search_title": "Restore source access and backfill skipped records",
+      "sha256": "810646b8edda510350537600e80cbc377c70983b9614373a260a75e867726056",
       "surfaces": [
         "intent"
       ],
@@ -12781,7 +13031,8 @@
         "shared-calendar-fiscal-periods",
         "file-drop-to-bronze"
       ],
-      "sha256": "3f4f5dd8f136feeff490dc0ccbfa4b2a3501305f0774f6b01cda9a17a30b5445",
+      "search_title": "Reconcile consignment stock and supplier owed",
+      "sha256": "9640687aaca7f179dbb969ef0d759906828877acb2894e1a4cb634942f74786f",
       "surfaces": [
         "intent"
       ],
@@ -12860,7 +13111,8 @@
         "retail-reservation-availability-ledger",
         "sales-commission-payout-ledger"
       ],
-      "sha256": "206eb6d518650ddc0cf675c1794ddeb16c30ac221e0f12d2f3866fa9355f78c5",
+      "search_title": "Reconcile marketplace orders to net payouts",
+      "sha256": "ccd611b7d5f6abe1d69c13f0fd3acff155e222cac6d234a91c2721c31f789899",
       "surfaces": [
         "intent"
       ],
@@ -12936,7 +13188,8 @@
         "shared-fx-conversion",
         "effective-dated-business-rules"
       ],
-      "sha256": "851e13c26515094d49c94081eb8e00c82c89301d0e7302aaf1be2e5ea3e5964e",
+      "search_title": "Settle store till sessions to counted cash",
+      "sha256": "bf1025df0d196de902ee3c7f174f25f67359ecbb4043878263d28b3e97d3fe71",
       "surfaces": [
         "intent"
       ],
@@ -13010,7 +13263,8 @@
         "effective-dated-business-rules",
         "file-drop-to-bronze"
       ],
-      "sha256": "5373efd5f08334164eb088accba2a732d67d18250a8c32c19fed74fad969a3c8",
+      "search_title": "Build an available-to-promise stock ledger",
+      "sha256": "e34bdeaeb673fdca84c996dc3e223caa275d9e17c344c512b268fe670b4a0715",
       "surfaces": [
         "intent"
       ],
@@ -13087,7 +13341,8 @@
         "effective-dated-business-rules",
         "metric-population-and-rollups"
       ],
-      "sha256": "3ea0d2f89e37f839c48fe31c1a1f5520b448411fb45c78e313a1a2b1f5ae29a9",
+      "search_title": "Build sell-through and stockout risk by store",
+      "sha256": "97729b6b60f4d2f5233ce4d9db4a3d36908eba5445850efc33a6aff092e2728f",
       "surfaces": [
         "intent"
       ],
@@ -13156,7 +13411,8 @@
         "fabric-data-pipeline-as-code",
         "source-freshness-sla"
       ],
-      "sha256": "febb76f06cb6613fd37e33a3ee22c19b56293826016bd3d5c72c1789006442db",
+      "search_title": "Reschedule jobs to avoid overlapping runs",
+      "sha256": "f7643c9e261f005a1ab0962718b8447137f7d2dd3458029eccda1638c585fae5",
       "surfaces": [
         "intent"
       ],
@@ -13216,7 +13472,9 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "a7621ae0fb85171ce1c12473ec84bc4829820f76a5f4e672c8c3e0ca67407b7c",
+      "search_description": "Retire the old version of a contract once each named consumer runs on the new one and a check finds nothing that still reads the old version.",
+      "search_title": "Retire a superseded contract version",
+      "sha256": "18b6bd3876a32fb4464a8dcd8ed62f65d16edde0d69ba293b885ceead2d3f675",
       "surfaces": [
         "intent"
       ],
@@ -13293,7 +13551,8 @@
         "inventory-legacy-database-over-mcp",
         "prove-dbt-change-safe"
       ],
-      "sha256": "59650929abd8e5dc817c693ef95188c65fd594d4a43231f16f2c57cf211e6d43",
+      "search_title": "Retire unused dbt models, sources and exposures",
+      "sha256": "e9c7810fe41fcf2515427f18fc71c2a5f147e8fc1b30c99321b3daafbd20d483",
       "surfaces": [
         "intent"
       ],
@@ -13354,7 +13613,8 @@
       "related": [
         "scheduled-runtime-health-review-to-issues"
       ],
-      "sha256": "5090002d7ebb650fe0e01a29ae515bbe754a694ff4553e3a3979217dbbf5f5be",
+      "search_title": "Find project skills to create from finished Intents",
+      "sha256": "30fe583a4d7ef89c3f0fe4917caa71e9ee11cd5dc0e4d6ed3c241c202c0e2dc3",
       "surfaces": [
         "intent"
       ],
@@ -13419,7 +13679,9 @@
         "metric-population-and-rollups",
         "fabric-direct-lake-semantic-model"
       ],
-      "sha256": "b6716cc1c7bfbaf20e291b30e4162f4454c0c2a5597a38248d36baf0728d73e8",
+      "search_description": "Turn dbt marts nobody has described into a checked semantic model, and name every table that cannot honestly be described from the SQL and the data.",
+      "search_title": "Reverse-engineer a semantic model from dbt marts",
+      "sha256": "bf971aee0d4d4b7e9d9c57c5081f01f78e52ab2259c89e63e34e5a6a3b2817b4",
       "surfaces": [
         "intent"
       ],
@@ -13493,7 +13755,9 @@
         "finance-revenue-recognition",
         "effective-dated-business-rules"
       ],
-      "sha256": "99ee77272f01b16a599734d8f3bc6ce0d7d019f053fecf4e436e89e5c3ee9af9",
+      "search_description": "Reconcile what was booked to what was billed and what was collected, with every gap named and classified and nothing quietly absorbed into a plug.",
+      "search_title": "Tie bookings to billings to cash",
+      "sha256": "b6ba6596460ed9d3b764d818646ff26f92869c1b8196fd4e8fc272b14a956b88",
       "surfaces": [
         "intent"
       ],
@@ -13562,7 +13826,9 @@
         "operational-state-duration",
         "business-event-fact"
       ],
-      "sha256": "210e7ab879d8c103dfe0566b22e88ea1009aa7c1483f44bac6f60c75a6f26a19",
+      "search_description": "Reproduce the opportunity pipeline as it stood at each captured snapshot period, and measure how deals move between stages, convert and slip over time.",
+      "search_title": "Build a periodic opportunity pipeline snapshot",
+      "sha256": "154b96a773b29c568441864313af06a3c2a6a557b60844e208f889c786641532",
       "surfaces": [
         "intent"
       ],
@@ -13629,7 +13895,9 @@
         "metric-population-and-rollups",
         "business-event-fact"
       ],
-      "sha256": "fd9a5e4b41e43d94b1e80635897186f7937e8134e28b06f8c21f4c7845cf2aca",
+      "search_description": "Turn written compensation plan rules into tested, traceable commission-eligible bookings and quota attainment, with each rule's effect visible per rep.",
+      "search_title": "Build commission-eligible bookings and quota",
+      "sha256": "d794c56d648094992d3d822d1789189e231b9b1b225bee54f29e78b74d7baed0",
       "surfaces": [
         "intent"
       ],
@@ -13695,7 +13963,9 @@
       "related": [
         "pii-classification-and-masking"
       ],
-      "sha256": "de4cb29e6e94857f104d558a69fa8075d4c73122d3eb5f2109671491bf20e59f",
+      "search_description": "Write the platform's row policy as code that reads your entitlement table, and show the rows each test person reads. No entitlement means no rows.",
+      "search_title": "Row-level security from an entitlement table",
+      "sha256": "1823fbf3d0ba1c91a48e710fd0c3d56d295e3e42c672585746012051c1c07e65",
       "surfaces": [
         "intent"
       ],
@@ -13771,7 +14041,9 @@
         "effective-dated-business-rules",
         "database-tables-to-bronze"
       ],
-      "sha256": "bd5d35e59da0703e0f5752be43b3f45cc8c61834df7f5f97e381c8c9c2a3d9fa",
+      "search_description": "One agreed definition of monthly recurring revenue, a waterfall that foots every month, and net and gross retention figures the board can trace.",
+      "search_title": "Build the MRR waterfall with NRR and GRR",
+      "sha256": "bc70d421a86155aebcb5bf181999a1dad5940d3d6f515f80bc62eb4a9aa68387",
       "surfaces": [
         "intent"
       ],
@@ -13838,7 +14110,8 @@
         "revops-quota-commission",
         "effective-dated-business-rules"
       ],
-      "sha256": "6be1c7fdaac6dbe901da710e7eeb49b1ea89e1bf45040af57215ea4d05aabf01",
+      "search_title": "Build a sales commission payout ledger",
+      "sha256": "6fbc77af6ed97cf7570c408eec73e78633073b832eb6bd3b39992fce91179a5c",
       "surfaces": [
         "intent"
       ],
@@ -13906,7 +14179,8 @@
         "finance-budget-forecast-actual",
         "metric-population-and-rollups"
       ],
-      "sha256": "ede3a3d7ead17d15174f6f50826e22c0d0fccd7eff22f45a27570e162ed8062d",
+      "search_title": "Score sales forecasts against realized bookings",
+      "sha256": "501e7d307dc687925108bb8f0992f9a94cf1f784d416ee340fe2b5452b181920",
       "surfaces": [
         "intent"
       ],
@@ -13976,7 +14250,9 @@
         "effective-dated-business-rules",
         "marketing-attribution-models"
       ],
-      "sha256": "e7042a178feff5bcb1a9b271d7b1d4492c8c0910a20633b42bfb864e5b5b4568",
+      "search_description": "Show how each lead cycle ended and count every deal and every new customer once, with missing links between lead, account and opportunity left visible.",
+      "search_title": "Build a lead-to-opportunity lifecycle",
+      "sha256": "454d75f6a43f0efe6bc7e8a2a413b74e9184aa8f0d9e660ad779347b8addf92a",
       "surfaces": [
         "intent"
       ],
@@ -14047,7 +14323,8 @@
         "order-return-contribution-margin",
         "procurement-three-way-match"
       ],
-      "sha256": "0844e06e8e2ef8891ed92e85d74b51134ae1f2f3bdd95f2ee583e1c048b43d63",
+      "search_title": "Reconcile accepted quotes to orders and invoices",
+      "sha256": "dee8cd8162bbe8f9d08701c7801ee03bb6f1f6b5c9f5ca5c4c6af246b0fd9961",
       "surfaces": [
         "intent"
       ],
@@ -14112,7 +14389,8 @@
         "prove-dbt-change-safe",
         "file-drop-to-bronze"
       ],
-      "sha256": "289e0bcc794cfb58e11e6356ede9c0c7aff0e27440ce6e503273f7bb7fa867b7",
+      "search_title": "Rebuild a SAS DATA-step batch job in dbt",
+      "sha256": "e06ae8184a7f1a94aec65b1c55784dfd8d5182770153f0ce74947d06be5e58f2",
       "surfaces": [
         "intent"
       ],
@@ -14180,7 +14458,9 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "e18c0b3e13cb974b730822969519c7b07820fb22db5e3399deb4ca763b7333f9",
+      "search_description": "Move a hidden warehouse function into dbt as a macro and prove the SQL it generates returns what the function did, across the cases that matter to you.",
+      "search_title": "Convert a scalar SQL function into a dbt macro",
+      "sha256": "5f2a18c7c8a2528af592ba6dda5e20f13eabb7fff41f39cbe0adcaf9ff011871",
       "surfaces": [
         "intent"
       ],
@@ -14258,7 +14538,9 @@
         "legacy-periodic-snapshot-to-dbt",
         "bitemporal-business-history"
       ],
-      "sha256": "f76bff0ec98068f7321bcba301ac0c436761b7e53bf88f7de9f8faf92f1a2f09",
+      "search_description": "Retire a hand-rolled history routine by proving a dbt snapshot keeps the same versions and effective dates after every batch, so each can be checked.",
+      "search_title": "Convert a history routine into a dbt snapshot",
+      "sha256": "955cef41f992bc323f20ed80627058d1ad7f94e1bc0d1c76cd8d98a610ef13e8",
       "surfaces": [
         "intent"
       ],
@@ -14329,7 +14611,9 @@
         "cost-attribution-by-model-job",
         "readiness-gated-orchestration"
       ],
-      "sha256": "20da6883852bc0b1a304c99d2f7fd5b02341fe1d124f20099b2b60235455ca64",
+      "search_description": "Create a skill that checks Domain runs on a schedule and raises one GitHub Issue per finding with the evidence behind it.",
+      "search_title": "Schedule a review of Domain runs with GitHub Issues",
+      "sha256": "4c3a560ce463a5ed6309d85865b810569e189cc6415a625f14799f49c428ffc0",
       "surfaces": [
         "intent"
       ],
@@ -14397,7 +14681,9 @@
         "business-event-fact",
         "dbt-snapshot-history"
       ],
-      "sha256": "25c8ae738f1a5edecc67e88922ec3554452f7d81fd85f6d3bfd57e0d735b3fca",
+      "search_description": "See how every SLA number is computed outside the vendor dashboard, and how old the open ticket backlog was on any past day, with the rules written down.",
+      "search_title": "Track ticket SLA attainment and backlog age",
+      "sha256": "7fc275e18d3be77843bd022855518a461a9dfd1a295ce8f4cf9dcbdcba63ab01",
       "surfaces": [
         "intent"
       ],
@@ -14470,7 +14756,9 @@
         "customer-retention-churn-features",
         "finance-budget-forecast-actual"
       ],
-      "sha256": "823455ded1b307f4b7564e652ce9fe3248c1911d598dee1b930a51e5b97bfac9",
+      "search_description": "One shared date table that every mart joins, so a day lands in the same fiscal period in every report, with fiscal calendar rules written down once.",
+      "search_title": "Build a shared calendar and fiscal-period table",
+      "sha256": "9625406ffd55541d39bae28e7b53e08fc3fd63672c99b349a47e1f63e2c28580",
       "surfaces": [
         "intent"
       ],
@@ -14539,7 +14827,8 @@
         "ops-procurement-spend",
         "revops-quota-commission"
       ],
-      "sha256": "5e76252d0305dc6909c05f589b4b1f6055678f7e79a5a0b40d78ab31530e41d8",
+      "search_title": "Convert multi-currency amounts with as-of rates",
+      "sha256": "d1aae490c76530456eb7ccbb4f8b821ba10f714eb86d1d4baf68e8b0c806fa45",
       "surfaces": [
         "intent"
       ],
@@ -14598,7 +14887,9 @@
       "path": "recipes/shift-unit-economics/recipe.md",
       "pitch": "Explain shift economics with traceable revenue, complete cost status and allocations that conserve source amounts.",
       "readiness": "supported",
-      "sha256": "ab5b994c61928e7bff1678c663e9e974f7ac061cf4d260608ff046c081bf6041",
+      "search_description": "Explain shift economics with traceable revenue, a complete cost status and allocations that conserve source amounts, so margin per shift can be audited.",
+      "search_title": "Build shift revenue, cost and margin",
+      "sha256": "2dc0beda905dd5df2a38f7652e909ad8a01978f3744bdd7bec452caf9057c764",
       "surfaces": [
         "intent"
       ],
@@ -14660,7 +14951,9 @@
         "Assessed end to end on duckdb_local only; the other listed targets rely on dbt support and are unassessed."
       ],
       "readiness": "supported",
-      "sha256": "a4a07ef09b1320ee3fec619361d5128fa39211a104ecd56a1ddc5c604e81048e",
+      "search_description": "Give every source a freshness limit and stop stale data before downstream models rebuild on it, so a late feed fails loudly instead of misreporting.",
+      "search_title": "Declare source freshness SLAs, fail stale data",
+      "sha256": "8888121f4c902d9dec5505c7eb95aa479263753adcc6a73330c6e30b6b586685",
       "surfaces": [
         "intent"
       ],
@@ -14732,7 +15025,8 @@
         "legacy-sql-to-dbt",
         "prove-dbt-change-safe"
       ],
-      "sha256": "4a8e9cddfd61456b284dc5af2fb1209998c03142acb9d8bc7805dbb9a26a4043",
+      "search_title": "Convert a Spark ingestion notebook to dlt",
+      "sha256": "7f72f8559a4c16fc23b7363a8759af53f6f69306d5cf7296c1d48f3d2dc4cd5d",
       "surfaces": [
         "intent"
       ],
@@ -14801,7 +15095,9 @@
         "cross-platform-scheduled-job",
         "source-freshness-sla"
       ],
-      "sha256": "f68485237bed2f514777c1ee31db6323a0b6d323765aadd04236e432dc5aa5bb",
+      "search_description": "Group jobs by deadline and response needs. Give each group a schedule so a backlog failure leaves the morning reports running.",
+      "search_title": "Schedule pipeline jobs by criticality",
+      "sha256": "bf68af55b53ed9e1176475d45b136eb65daa6d208e9cb9c5e03c74562338d475",
       "surfaces": [
         "intent"
       ],
@@ -14876,7 +15172,9 @@
         "inventory-legacy-database-over-mcp",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "a531cd40865a3c169a545010b45149b49a2af824480399fec1070452c8fb255d",
+      "search_description": "Turn one procedure that loads several tables into one dbt model per table, each with its own parity proof against the output the procedure wrote.",
+      "search_title": "Split a multi-table procedure into dbt models",
+      "sha256": "393f4390e082d8e74c9bdd1b8f17f0063fd5abfa1ec3d78de2214aa0fcc3624b",
       "surfaces": [
         "intent"
       ],
@@ -14947,7 +15245,8 @@
         "legacy-sql-to-dbt",
         "notebook-transformation-to-dbt"
       ],
-      "sha256": "4237d977de6e5974320d30b75575533e6df0b06914b192635f1c8b6675c19b6a",
+      "search_title": "Rebuild a calculation workbook as dbt models",
+      "sha256": "6537ac9b6d716042df6092b910088059b12119d4e02bba4d3b6f3aa24bc80d92",
       "surfaces": [
         "intent"
       ],
@@ -15024,7 +15323,8 @@
         "legacy-sql-to-dbt",
         "cross-platform-scheduled-job"
       ],
-      "sha256": "7201a9c60454a62331ce737aed2adb0a4bfeab5bf4e5c112093871adad910f45",
+      "search_title": "Rebuild an SSIS package as dlt and dbt code",
+      "sha256": "f79cdecd02e652b4e7a23340215cdd0242d5f2510cea1f4818924d575782da57",
       "surfaces": [
         "intent"
       ],
@@ -15105,7 +15405,8 @@
         "legacy-periodic-snapshot-to-dbt",
         "late-arriving-fact-keys-to-dbt"
       ],
-      "sha256": "4079853b85d1acfa371141541cda5ac8d62a24504631cd29bab6dcdbe42d0157",
+      "search_title": "Convert a stored procedure into a dbt model",
+      "sha256": "d96ffd103ded7be1eb028a2e86d01a0d21469be0840f01a283c63cc901c2f50c",
       "surfaces": [
         "intent"
       ],
@@ -15175,7 +15476,9 @@
         "assess-consumer-impact-before-relation-change",
         "inventory-legacy-database-over-mcp"
       ],
-      "sha256": "dbbd9a8cd87558e4a934144c0dd3a57b6d2756537737a6e396f5c1862def3ca2",
+      "search_description": "Trace an undocumented pipeline from its sources to its outputs. Verify the description and add tests that protect the next change.",
+      "search_title": "Document an inherited pipeline and test its behaviour",
+      "sha256": "3c35f1327220263f4e8cd8d2776920c2efac16f51fac8c8c3ef9983a5b6283ed",
       "surfaces": [
         "intent"
       ],
@@ -15251,7 +15554,8 @@
         "business-event-fact",
         "customer-retention-churn-features"
       ],
-      "sha256": "44c213ac96aacc27250c99c492741efe69b911c7afdd221b05434ca9035cf54c",
+      "search_title": "Aggregate call-detail batches into daily usage",
+      "sha256": "6fb1d897e9af033bdbb9e31f067dc41eb3647680943269c9b18dd5f1ed3d5583",
       "surfaces": [
         "intent"
       ],
@@ -15313,7 +15617,8 @@
         "metric-population-and-rollups",
         "explain-report-number-differences"
       ],
-      "sha256": "1a0aa45f4e4021dd6ce8799a9b9afcb12e32f58b7eeb6ddb292126b4c4da9965",
+      "search_title": "Trace a governed metric to its SQL and sources",
+      "sha256": "09510f38186bcd88db792fa80a33d2f26db115739903fd02ec28bb2c025cba4b",
       "surfaces": [
         "intent"
       ],
@@ -15389,7 +15694,8 @@
         "scalar-sql-function-to-dbt-macro",
         "cross-platform-dbt-macro"
       ],
-      "sha256": "7ec2616c748da3c3212ddb697efc83e1f4d9f5089caf4575905810642fff23ae",
+      "search_title": "Translate engine-specific SQL into dbt",
+      "sha256": "6b63d118e1b5fb868663763c73f273b334b5073237d1bee40d2c32b1d944ca93",
       "surfaces": [
         "intent"
       ],
@@ -15463,7 +15769,8 @@
         "source-freshness-sla",
         "bounded-partition-backfill"
       ],
-      "sha256": "df0cc1744c1931cce21b27eac1396c0620c6e967ee62a74ff742c5ce24672192",
+      "search_title": "Find out why a dbt test failed",
+      "sha256": "933609572f2da0310d7e29c1a5ae7a73e645dd3a0922c042562f6b75cb6d4248",
       "surfaces": [
         "intent"
       ],
@@ -15531,7 +15838,8 @@
         "fix-failed-dbt-run",
         "move-dbt-project-destination"
       ],
-      "sha256": "e1461822826cd4a92fdf05805740c446125a70fd445af6f3d7f092990316b3fc",
+      "search_title": "Upgrade dbt and check for changes in output",
+      "sha256": "ffbaa3fe1d7a6796da0751e88fd925cb404d696fc2454055dc4b87818a738ca2",
       "surfaces": [
         "intent"
       ],
@@ -15600,7 +15908,9 @@
         "prove-dbt-change-safe",
         "dbt-refactor-output-identical"
       ],
-      "sha256": "6cdfd282fb5d7d6d3dcfa024f3335dc2fc66f5efd7b202212b4da29ba70e704d",
+      "search_description": "Check that each reader can still open its files after an engine upgrade and compare each output with the previous version.",
+      "search_title": "Check file access and results after an engine upgrade",
+      "sha256": "64576decf3c534115624a566f32751e096e9deb9ce545792f35efa57aa654681",
       "surfaces": [
         "intent"
       ],
@@ -15674,7 +15984,8 @@
         "shared-fx-conversion",
         "file-drop-to-bronze"
       ],
-      "sha256": "ab904536ac8d214bc236262fccadbe388528b3a4d9b3d78bbcf552fec9460ea9",
+      "search_title": "Calculate rated usage charges and corrections",
+      "sha256": "84b93ab8a853b4679bd0e962067645de20510f3fb3ea1b3e3ec1e117d275a932",
       "surfaces": [
         "intent"
       ],
@@ -15748,7 +16059,8 @@
         "effective-dated-business-rules",
         "shared-calendar-fiscal-periods"
       ],
-      "sha256": "afe8816ccb7d9c58243be1a4fbcaa346286b01ddb14254f81b3b487e8e9aac0c",
+      "search_title": "Reconcile meter reads to bills",
+      "sha256": "70ecf1b08cb3ead19fd27aa98f244095739e125f30128400a2fe461671d375ae",
       "surfaces": [
         "intent"
       ],
@@ -15821,7 +16133,8 @@
         "plan-legacy-procedure-package-intents",
         "legacy-sql-to-dbt"
       ],
-      "sha256": "a4c4319c3410db4cfda4239f2a8e1d8e0f931e5addf4e6221527fc4f6f6aa37c",
+      "search_title": "Convert a validation procedure into dbt tests",
+      "sha256": "732790e1d5e5a9ba2ede0e379578c89b1089d49831f4db5368a5d5e1cef789c2",
       "surfaces": [
         "intent"
       ],
@@ -15886,7 +16199,8 @@
         "incremental-dbt-model-with-contract",
         "prove-dbt-change-safe"
       ],
-      "sha256": "be46cd909c714037753ca7752cf877579f72aef9d35bdfe6eac9b162fd60fc8c",
+      "search_title": "Add a breaking contract change as a new version",
+      "sha256": "545f150b9889a082c181197d751d3761021d04faddae0253c49b0667729f83a1",
       "surfaces": [
         "intent"
       ],
@@ -15963,7 +16277,8 @@
         "notebook-transformation-to-dbt",
         "spark-ingestion-notebook-to-dlt"
       ],
-      "sha256": "5792589011f69ffeff9eeffb0fb85885c8ef2629609d456f27794d9d2a875d77",
+      "search_title": "Rebuild a visual ETL mapping as dlt and dbt",
+      "sha256": "9ed114c7b38397f404cce3c2235d7c46d37e749da44a93f940a4ed3157ed7808",
       "surfaces": [
         "intent"
       ],
@@ -16032,7 +16347,8 @@
         "triage-failing-dbt-test",
         "source-freshness-sla"
       ],
-      "sha256": "d150fc19a34be6182ac18116a592b3c5ee69dbaca666435107484b7535f37d1c",
+      "search_title": "Send pipeline failures and proposed fixes to the Inbox",
+      "sha256": "90cd3d0bafc78fc2e6b72bfb8ca2446c5a9804cfbf3a6ccdb81ebe301dfa2882",
       "surfaces": [
         "intent"
       ],

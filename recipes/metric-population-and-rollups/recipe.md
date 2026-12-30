@@ -7,6 +7,8 @@ trigger:
   - Trip tips, vehicle occupancy or delivery service rates depend on eligibility, measurement coverage and weighting.
 description: Implement a metric with approved eligibility, numerator and denominator components, missing-value and zero-denominator policies, weighting, dimension coverage and verified rollups at supported grains.
 pitch: Make the metric's population and components explicit so its values and supported totals can be checked.
+search_title: Build a metric with explicit eligibility
+search_description: Make a metric's eligible population and components explicit, so its values and the totals it supports can be checked and reconciled by anyone on the team.
 job_category: build
 area: transformation
 readiness: supported

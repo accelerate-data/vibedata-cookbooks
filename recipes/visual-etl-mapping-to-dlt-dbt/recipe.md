@@ -7,6 +7,7 @@ trigger:
   - Someone has to show the rebuilt outputs match what the mapping writes, including its rejects, before consumers are moved off it.
 description: Rebuild one exported visual ETL mapping as a dlt pipeline for its source reads and dbt models for its transformation graph, with a verdict for every step, every output including rejects compared with the mapping's reference run, and a specified cutover and recovery path that keeps the old path available.
 pitch: Rebuild a visual ETL mapping as dlt and dbt code, prove each output and reject path against its reference run, and specify the cutover.
+search_title: Rebuild a visual ETL mapping as dlt and dbt
 job_category: re-engineer
 area: transformation
 readiness: supported

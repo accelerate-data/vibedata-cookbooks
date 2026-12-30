@@ -7,6 +7,8 @@ trigger:
   - A failure that used to stop later steps, skip a run or notify someone now passes silently on the new platform.
 description: Record the behavior a scheduled data job must keep, rebuild it as committed code on another platform, and show for each required behavior whether it holds, changed, cannot be kept, or not verifiable, with the evidence and any replacement stated.
 pitch: Move a scheduled job to a new platform and get a per-behavior answer on what held and what could not.
+search_title: Move a scheduled data job to another platform
+search_description: Move a scheduled data job to a new platform and get a per-behavior answer on what held and what could not, before the old platform is switched off.
 job_category: cross-platform
 area: orchestration
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A reviewer asks, for each test person, which rows the rule lets them read and which it keeps from them, and whether someone not listed reads nothing.
 description: Hold a table of who may read which rows of a secured relation, write the platform's own row policy to read it as reviewable code and, where applying is approved, show per test identity the rows read and not read, with a person holding no entitlement or approved bypass reading nothing.
 pitch: Drive row-level security from an entitlement table, write the policy as code and, where applying is approved, show what each test person reads.
+search_title: Row-level security from an entitlement table
+search_description: Write the platform's row policy as code that reads your entitlement table, and show the rows each test person reads. No entitlement means no rows.
 job_category: build
 area: governance-cost
 readiness: planned

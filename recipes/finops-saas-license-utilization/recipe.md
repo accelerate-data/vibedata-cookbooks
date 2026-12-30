@@ -7,6 +7,8 @@ trigger:
   - Finance is asked what the unused seats cost and which applications are shelfware before the renewal date.
 description: For each application and period, compare the seats the contract entitles, the invoice bills and the console assigns with the seats used under an approved activity rule, publish utilisation, unused-seat cost, shelfware and renewal timing, keep person-level idle seats restricted, and account for every record.
 pitch: Measure paid SaaS seats against real use, flag shelfware before renewal, and keep the idle-user list restricted.
+search_title: Measure SaaS licence utilisation and shelfware
+search_description: Measure paid SaaS seats against real use, flag shelfware before renewal, check the totals against contracts and invoices, and restrict the idle-user list.
 job_category: build
 area: governance-cost
 readiness: supported

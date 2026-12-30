@@ -8,6 +8,7 @@ trigger:
   - A trade agreement ends with a balance nobody released or expensed, or a customer is settled beyond what was accrued, and the liability no longer rolls forward.
 description: For an approved cutoff, build a gross-to-net waterfall at the approved customer, product and period grain and a trade-liability roll-forward by agreement and period, both tying under the user's approved rules and rounding, every amount traceable, every input amount placed once or set aside with one reason.
 pitch: Net revenue and the trade liability that tie to the approved rounding, with every amount traced to its invoice, credit, claim and agreement.
+search_title: Build gross-to-net revenue with trade accruals
 job_category: build
 area: transformation
 readiness: supported

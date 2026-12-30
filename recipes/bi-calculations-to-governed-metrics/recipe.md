@@ -8,6 +8,7 @@ trigger:
   - A BI migration needs to know which measures can be governed, which change, and which cannot be expressed in the semantic model at all.
 description: Rebuild a bounded set of existing BI measures, such as Power BI DAX, as governed metrics in the Domain's canonical semantic model, prove each one the model can query matches the source report in every agreed filter context and slice, declare a shape it cannot yet query with independent proof, list gaps, and write cutover and recovery down without running them.
 pitch: Move report-local measures into governed metrics, prove each queryable number in every filter context, and list what cannot move.
+search_title: Rebuild BI calculations as governed metrics
 job_category: re-engineer
 area: semantic-layer
 readiness: supported

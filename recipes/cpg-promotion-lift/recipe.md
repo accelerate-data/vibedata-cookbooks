@@ -9,6 +9,7 @@ trigger:
   - The dip after a promotion is hidden inside the lift, so lifts cannot be compared from one event to the next.
 description: For each approved promotion event, compare actual sales in the event weeks with a baseline built under the user's approved method, show the method and its evidence on every row, report the post-event dip as its own figure, and give each unmeasurable event one reason or fail the run as approved.
 pitch: One lift and dip figure per promotion event, with the baseline method shown and a reason for every event that cannot be measured.
+search_title: Measure trade-promotion lift and post-promo dip
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - Customer service cannot say why an open order line is not covered when stock exists, because of held lots, short life at receipt or earlier lines taking the lot.
 description: At an approved cutoff, publish each lot's shelf-life exposure and usable quantity, a first-expiry allocation of lots to open order lines under each customer's approved minimum life at receipt, a reason for every unmet quantity, and lot and line reconciliations.
 pitch: See which lots are ageing out, who each lot can serve and why a line stays short, with every lot and line placed once.
+search_title: Shelf-life exposure and FEFO allocation by lot
+search_description: See which lots are ageing out, who each lot can serve and why an order line stays short, with every lot and every order line placed exactly once.
 job_category: build
 area: transformation
 readiness: supported

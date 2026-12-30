@@ -8,6 +8,7 @@ trigger:
   - A check passes and fails on the same data, or has warned for weeks and everyone ignores it.
 description: Turn the results of a dbt project's own checks into one incident per problem with one owner, alert again only as approved, and fix or retire checks that flip or warn without meaning, showing alert volume before and after on the same days and that real failures are still raised to their owner, without changing the models or, beyond what approved check changes stop or let through, their data.
 pitch: Turn a flood of check failures into one incident per problem with the team that owns it, and proof that real failures still show.
+search_title: Cut data alert noise and give every check an owner
 job_category: maintain
 area: data-quality
 readiness: supported

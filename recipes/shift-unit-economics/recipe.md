@@ -7,6 +7,8 @@ trigger:
   - Shift margins disagree with driver, vehicle or period totals, or low-exposure shifts dominate a ranking.
 description: Build shift-grain revenue, cost and margin components from defensible event assignments and approved cost allocations, with visible cost completeness and reconciled driver, vehicle and period rollups.
 pitch: Explain shift economics with traceable revenue, complete cost status and allocations that conserve source amounts.
+search_title: Build shift revenue, cost and margin
+search_description: Explain shift economics with traceable revenue, a complete cost status and allocations that conserve source amounts, so margin per shift can be audited.
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A trip or consignment fact must preserve valid similar events and explain conflicting records.
 description: Build an agreed event-grain fact with an evidence-backed identity rule, deterministic duplicate and correction handling, source lineage, explicit exceptions, and reconciled event counts and additive amounts.
 pitch: Count business events with a defensible identity rule and an audit trail for every source row.
+search_title: Build an event fact with audited duplicates
+search_description: Count business events with a defensible identity rule and an audit trail for every source row, so duplicate handling can be checked line by line.
 job_category: build
 area: transformation
 readiness: supported

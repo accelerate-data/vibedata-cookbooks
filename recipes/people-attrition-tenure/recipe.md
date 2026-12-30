@@ -7,6 +7,7 @@ trigger:
   - Nobody can say whether recent hires leave faster than earlier ones, or how long people stay before they go.
 description: Classify every leaver, compute attrition rates for the approved cuts under the user's approved definitions, show how tenure is spread across current staff and how each hire cohort is retained, and reconcile leavers to the headcount roll-forward, while every termination record stays accounted for and small groups stay hidden where the approved policy hides them.
 pitch: One attrition, tenure and retention picture built on the same people the headcount counts, with every leaver accounted for.
+search_title: Measure attrition, tenure and hire retention
 job_category: build
 area: transformation
 readiness: supported

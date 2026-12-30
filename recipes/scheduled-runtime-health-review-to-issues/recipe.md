@@ -7,6 +7,8 @@ trigger:
   - Each run-health problem needs a tracked owner and evidence, once, rather than a fresh alert every time the check runs.
 description: Set up a review that reads the Domain's run record on the approved schedule, judges each in-scope job against the approved health rules, gives each finding one GitHub Issue with its evidence as the approved repeat rule says, raises none when health is clean except an approved gap Issue, and records what each review found.
 pitch: Review the Domain's run health on a schedule and raise one GitHub Issue per finding, with its evidence, and none when the runs are healthy.
+search_title: Schedule a review of Domain runs with GitHub Issues
+search_description: Create a skill that checks Domain runs on a schedule and raises one GitHub Issue per finding with the evidence behind it.
 job_category: maintain
 area: orchestration
 readiness: supported

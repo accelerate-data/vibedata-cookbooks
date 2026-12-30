@@ -7,6 +7,7 @@ trigger:
   - Split, merge, scrap and finished-goods receipt records lose or double count quantity between operations of a production order.
 description: From production orders, material issues and returns, operation completions, scrap, rework, split and merge records and finished-goods receipts, publish a movement ledger, work in progress per order and operation at approved cutoffs that reconciles under the approved identity and tolerance, first-pass and final yield, and every quantity that cannot be placed.
 pitch: Reconcile every production-order movement into work in progress and yield, so a reworked unit counts once and every unplaced quantity stays visible.
+search_title: Reconcile production orders into WIP and yield
 job_category: build
 area: transformation
 readiness: supported

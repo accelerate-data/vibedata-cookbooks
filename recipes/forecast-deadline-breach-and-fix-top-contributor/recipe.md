@@ -7,6 +7,7 @@ trigger:
   - Someone must decide what to fix first before a deadline is missed, with a forecast and evidence rather than a guess.
 description: From recorded run and step times, project, where the trend is proven, when a pipeline's finish or output age will cross its approved deadline, find what drives the slip, a step's growth on the path that sets the finish, a later start or older data, fix it in a non-production run and re-project, escalate it, or leave it as approved, stopping at a pull request, an escalation or the forecast.
 pitch: See when a pipeline will miss its deadline, then fix the step behind the slip and re-project the finish, or escalate it with evidence.
+search_title: Find the step putting a pipeline deadline at risk
 job_category: maintain
 area: orchestration
 readiness: supported

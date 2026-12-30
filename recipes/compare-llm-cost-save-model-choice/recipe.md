@@ -7,6 +7,8 @@ trigger:
   - Agents keep choosing a model that the team suspects is a poor fit for a kind of task.
 description: From the Intent conversations of the same task run on two or more LLM models, compare tokens, cost at one set of prices, time and whether each result was right, then save the approved model choice in LLM profile hints, Domain memory or personal memory, or say that no choice is earned.
 pitch: See what the same agent work costs on each LLM model, then save the choice where agents will read it.
+search_title: Compare LLM model costs and save which one to use
+search_description: See what the same agent work costs on each LLM model and whether each result was right, then save the choice where agents will read it.
 job_category: maintain
 area: governance-cost
 readiness: planned

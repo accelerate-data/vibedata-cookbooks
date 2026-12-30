@@ -7,6 +7,8 @@ trigger:
   - The team wants one macro name that every model keeps calling, whichever warehouse builds it.
 description: Make an existing dbt macro render the right SQL for each approved warehouse behind one name and signature with callers unchanged, prove every target the Intent can run matches the current output apart from approved differences, and report each target it cannot run as unproven.
 pitch: Port one dbt macro to each approved warehouse, with the models that call it left alone.
+search_title: Port a dbt macro across warehouses
+search_description: Port one dbt macro to each approved warehouse and prove the output matches, with the models that call it left alone and no caller edits needed.
 job_category: cross-platform
 area: transformation
 readiness: supported

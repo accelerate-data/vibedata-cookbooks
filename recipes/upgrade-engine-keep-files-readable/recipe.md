@@ -7,6 +7,8 @@ trigger:
   - An engine upgrade is wanted for a fix or a feature, and nobody knows which readers or which numbers it would break.
 description: Move the approved engine, client or runtime version, check each approved reader against every kind of data file the new version creates or changes, and compare each in-scope output built on the old and new versions, reporting every difference, unreadable file and unproven item before anything ships.
 pitch: Upgrade the engine with a reader-by-reader file check and an output-by-output report of what the new version changed.
+search_title: Check file access and results after an engine upgrade
+search_description: Check that each reader can still open its files after an engine upgrade and compare each output with the previous version.
 job_category: maintain
 area: transformation
 readiness: supported

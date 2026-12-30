@@ -7,6 +7,8 @@ trigger:
   - Reviewers approve changes to a secured table but have no check that shows what each role actually reads before and after.
 description: Capture what each approved test role reads from the approved scope of relations, the changed ones and what reads them or an approved list, as the platform answers for that role, with the policies, grants and role memberships behind it; compare it with the approved reading and fail the change when anything the approved rule counts moves without approval; access is left unchanged.
 pitch: Fail a change that changes what a role can see without approval, before a reviewer has to spot it.
+search_title: Fail a change that moves what a role can see
+search_description: Capture what each test role reads, compare it with the approved reading, and fail any change that moves what a role can see without approval.
 job_category: maintain
 area: governance-cost
 readiness: planned

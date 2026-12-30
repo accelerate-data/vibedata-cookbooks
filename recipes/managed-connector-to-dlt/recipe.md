@@ -7,6 +7,7 @@ trigger:
   - Before switching off a managed connector, the team needs proof that its replacement lands the same records, with a reason for every difference.
 description: Replace a managed connector with an owned dlt pipeline landed side by side with the connector's tables, reconciled table by table over parallel runs with a cause for every difference, and stopped short of cutover.
 pitch: Swap a Fivetran or Airbyte connector for a dlt pipeline you own, and prove table by table that it lands what the connector did before you cut over.
+search_title: Replace a Fivetran or Airbyte connector with dlt
 job_category: re-engineer
 area: ingestion
 readiness: supported

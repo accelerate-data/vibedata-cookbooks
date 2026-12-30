@@ -7,6 +7,7 @@ trigger:
   - A data science team wants one row per entity and prediction time with a forward label, and no proof that each feature used only what was known by then.
 description: Build one batch table with one row per approved entity and prediction time, features from only the fact versions known by then, a forward label whose unfinished windows are marked or excluded as approved, and every entity-time and fact version accounted for.
 pitch: Training rows whose features see only what was known at prediction time, and a check that fails when a join looks ahead.
+search_title: Build a point-in-time training dataset
 job_category: build
 area: transformation
 readiness: supported

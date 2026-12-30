@@ -7,6 +7,7 @@ trigger:
   - After an urgent access fix, a rebuild or a restore, live access and the declared access must say the same thing again.
 description: Read the live grants, row policies and column masks on the approved tables, list every difference from the declared access in both directions, have a person decide to undo, declare or leave open each one, give exact statements for a person to run, update the declaration where live access is right, then read live access again and list what still differs. The agent never changes live access itself.
 pitch: Find every grant, row policy and mask that differs from what you declared, decide to undo or declare each, then check they agree again.
+search_title: Reconcile live data access with what you declared
 job_category: maintain
 area: governance-cost
 readiness: supported

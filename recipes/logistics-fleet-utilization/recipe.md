@@ -7,6 +7,7 @@ trigger:
   - Daily and monthly vehicle utilisation disagree because roster, observation and downtime windows differ.
 description: Build fleet utilisation with authoritative asset availability, maintenance-adjusted time, separate observation coverage and traceable numerator and denominator components that reconcile across daily and monthly reporting.
 pitch: Measure fleet use against defensible available asset time while keeping missing observations and maintenance evidence visible.
+search_title: Build fleet utilisation against availability
 job_category: build
 area: transformation
 readiness: supported

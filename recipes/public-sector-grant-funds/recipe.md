@@ -7,6 +7,7 @@ trigger:
   - Program managers and auditors need over-commitment and cash exceptions flagged per award and budget category while every transaction line stays accounted for.
 description: For the approved awards, categories and periods, publish authorized, obligated, expended and drawn amounts with unobligated balance, unliquidated obligations and cash position, dated changes applied as approved, exceptions flagged beside the figures, and every source line counted, de-obligated or set aside with a reason.
 pitch: Show each award's authorized, obligated, expended and drawn position per budget category and period, with flagged exceptions and every line reconciled.
+search_title: Track grant funds from award to drawdown
 job_category: build
 area: transformation
 readiness: supported

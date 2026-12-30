@@ -7,6 +7,7 @@ trigger:
   - Overlapping rate versions or retroactive corrections make historical amounts ambiguous.
 description: Build an event calculation model that selects applicable dated rules, calculates expected amounts and exposes missing or ambiguous matches under approved precedence and correction policies.
 pitch: Calculate historical amounts from the rules that apply to each event, with visible exceptions and independent amount checks.
+search_title: Apply effective-dated business rules to events
 job_category: build
 area: transformation
 readiness: supported

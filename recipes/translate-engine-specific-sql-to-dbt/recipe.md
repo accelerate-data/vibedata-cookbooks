@@ -7,6 +7,7 @@ trigger:
   - A migration plan lists routines with engine-specific constructs, and nobody knows which of them translate exactly.
 description: Rebuild the pivots, subtotals, recursive hierarchies and generated keys of a legacy reporting query in dbt, reading the source over MCP without changing it, with each construct mapped to a target form, shown equal to the legacy result or different only as approved, and legacy defects reported, not fixed.
 pitch: Rebuild a legacy report's pivots, subtotals, hierarchies and keys in dbt and prove each matches the legacy query or differs only as approved.
+search_title: Translate engine-specific SQL into dbt
 job_category: re-engineer
 area: transformation
 readiness: supported

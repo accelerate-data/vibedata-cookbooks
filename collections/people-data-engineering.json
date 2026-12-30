@@ -3,6 +3,7 @@
   "title": "People data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with people-domain data and controls.",
+  "search_description": "Recipes for data engineers working with people-domain data and controls, such as headcount roll-forward, attrition, pay bands and payroll tie-out.",
   "selector": {
     "function": [
       "people"

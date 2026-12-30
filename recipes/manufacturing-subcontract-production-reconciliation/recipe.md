@@ -7,6 +7,7 @@ trigger:
   - A subcontractor reports its own consumption or scrap and nobody can compare it with what the approved bill of material allows for the finished parts received.
 description: From subcontract orders, approved components, transfers, returns, supplier reports, finished receipts and processing invoices, publish what is held at the subcontractor at the approved cutoff, the charge earned on delivered work with invoice lines matched to it, each supplier report compared with the approved quantity, and every exception.
 pitch: Show what sits at the subcontractor, how its reports compare with approved usage, and whether its invoices match delivered work, every input accounted for.
+search_title: Reconcile components held at a subcontractor
 job_category: build
 area: transformation
 readiness: supported

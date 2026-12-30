@@ -8,6 +8,8 @@ trigger:
   - The comments or documents of a running pipeline no longer agree with what it publishes.
 description: Describe what an inherited pipeline does today, from the first input it reads to the outputs people use, with every rule and patch checked against the code and the data, hold the approved behaviours with tests shown to fail when they change, and list what looks wrong or has no known reason, without changing what the pipeline does beyond approved test runs and an approved stop when one fails.
 pitch: Turn a pipeline nobody can explain into one with a checked description and tests that guard its next change.
+search_title: Document an inherited pipeline and test its behaviour
+search_description: Trace an undocumented pipeline from its sources to its outputs. Verify the description and add tests that protect the next change.
 job_category: maintain
 area: data-quality
 readiness: supported

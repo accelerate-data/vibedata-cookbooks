@@ -7,6 +7,7 @@ trigger:
   - A refund is delivered twice, a return is partial, or a refund has no physical return, and the order margin moves the wrong way.
 description: Build order-line economics that separate refund value, returned quantity, recoverable goods cost, fees, fulfilment and return handling into a margin, with order and period rollups that reconcile to the lines and show where margin is unknown.
 pitch: Show what an order actually earned after refunds, returns and recovered stock, with every adjustment counted once and no missing cost hidden as zero.
+search_title: Build order-line margin after refunds and returns
 job_category: build
 area: transformation
 readiness: supported

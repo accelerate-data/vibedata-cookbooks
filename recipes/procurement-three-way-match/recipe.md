@@ -7,6 +7,7 @@ trigger:
   - Receipts reversed, goods returned, credit notes and different units leave the purchase order, receipt and invoice systems disagreeing, and the differences sit in spreadsheets.
 description: For the approved review date, match each purchase order line to its receipts and invoices under the approved quantity, price and unit rules, show what it settles to and what is pending, and keep every source line and every exception visible so nothing is matched beyond what the approved rules allow, lost or counted twice.
 pitch: See what each purchase order line settles to against goods received and invoiced, with every exception listed before anyone pays.
+search_title: Match purchase orders, receipts and invoices
 job_category: build
 area: transformation
 readiness: supported

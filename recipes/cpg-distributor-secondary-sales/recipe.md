@@ -8,6 +8,7 @@ trigger:
   - Distributor feeds arrive separately and are resubmitted, and records with unmapped codes or unconvertible packs drop out with no stated reason.
 description: Per approved distributor, product and fiscal month, publish a stock ledger in the base unit with exact variance, split sell-in into received and in transit, give a market view labelled by feed coverage, and place every input record once or set it aside with a reason.
 pitch: One stock ledger per distributor and product that foots to the unit, a market view that says what feed is missing, and a reason on every record set aside.
+search_title: Reconcile distributor sell-in and sell-out
 job_category: build
 area: transformation
 readiness: supported

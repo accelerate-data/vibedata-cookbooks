@@ -8,6 +8,7 @@ trigger:
   - Cancelled lines, lines not yet due, undelivered lines and shipments matching no order line fall out of the delivery figure with no stated reason.
 description: For each approved as-of date, judge every in-scope order line on time, in full and both under the user's approved promise, tolerance and partial-shipment rules, give each miss one reason, roll the verdicts up by order, customer, carrier and plant from the lines, and keep every excluded record visible with its reason.
 pitch: One delivery figure per order line, order, customer, carrier and plant, with a reason for every miss and nothing dropped.
+search_title: Measure on-time-in-full delivery
 job_category: build
 area: transformation
 readiness: supported

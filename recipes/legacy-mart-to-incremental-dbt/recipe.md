@@ -7,6 +7,8 @@ trigger:
   - Converting the mart object by object would leave open whether late, corrected or re-sent deliveries still give the same result end to end.
 description: Move one legacy mart, written as stored procedures or Spark jobs, into dbt models that change only affected rows, bar approved full rebuilds, with every legacy step mapped, every in-scope table reconciled with the legacy result after every compared delivery, failed and repeated ones included, and each difference listed. Stops at accepted parity, before any cutover or history move.
 pitch: Move a whole legacy mart to dbt that updates what each delivery changes, with every in-scope table checked against the old job after each compared delivery.
+search_title: Move a legacy data mart to incremental dbt
+search_description: Update only the data each delivery changes. Compare every table in scope with the old job after each delivery to verify the move.
 job_category: re-engineer
 area: transformation
 readiness: supported

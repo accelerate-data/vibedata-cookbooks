@@ -7,6 +7,7 @@ trigger:
   - A customer reassigned between campaigns, or a refund after payback, changes the answer and nobody can say whether the cohort has really recovered its cost.
 description: Compute fully loaded acquisition cost, customers acquired and cumulative contribution by acquisition cohort and channel under the user's approved rules, with a payback verdict per cohort and every cost and customer accounted for.
 pitch: One reproducible cohort table that shows what each channel cost, what it has earned back and whether it has paid back, with shared cost counted once.
+search_title: Build acquisition cost and payback by cohort
 job_category: build
 area: transformation
 readiness: supported

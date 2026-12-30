@@ -7,6 +7,7 @@ trigger:
   - A delivery arrived but does not agree with its own control count, or the vendor re-sent it, and reports kept using it as complete.
 description: Fix the reports built on a recurring file drop so a period whose deliveries are missing or fail their completeness check is held as approved and raised as a gap, late deliveries are published as gaps close and the approved hold allows, and every published period is shown to hold each record placed in it exactly once, with periods already published across a gap handled as approved.
 pitch: Unless released, stop reports publishing a missing or incomplete period, raise the gap, and catch up late files with proof nothing was skipped or doubled.
+search_title: Recover missing or late files without double counting
 job_category: fix
 area: ingestion
 readiness: supported

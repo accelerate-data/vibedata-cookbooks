@@ -78,7 +78,9 @@ The Drive folder is open to Accelerate Data accounts only.
 
 ## Frontmatter
 
-Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, `readiness`, `surfaces`, `output`, `function`. Optional keys: `pitch`, `industry`, `domain_objects`, `works_with.platforms`, `works_with.clouds`, `works_with.tools`, `qualifiers`, `related`, `evidence.features`, `evidence.evals`. Every string is one line. [`schema/recipe.schema.json`](schema/recipe.schema.json) holds the exact rules and length caps, and [`templates/recipe.md`](templates/recipe.md) is the starting file.
+Required keys: `id`, `title`, `trigger`, `description`, `job_category`, `area`, `readiness`, `surfaces`, `output`, `function`. Optional keys: `pitch`, `search_title`, `search_description`, `industry`, `domain_objects`, `works_with.platforms`, `works_with.clouds`, `works_with.tools`, `qualifiers`, `related`, `evidence.features`, `evidence.evals`. Every string is one line. [`schema/recipe.schema.json`](schema/recipe.schema.json) holds the exact rules and length caps, and [`templates/recipe.md`](templates/recipe.md) is the starting file.
+
+`search_title` and `search_description` are the text that the website gives to search engines. The page heading and the card keep `title` and `pitch`. Search results need a title of 13 to 60 characters (aim for 30 or more) and a description of 120 to 155. Without these keys the website uses `title`, and `pitch` or, when there is no pitch, `description`. Add a key when the text the website would use does not fit; `build_catalog.py` fails and names the key to add. A Collection takes the same two keys, and falls back to its `title` and `description`.
 
 `surfaces` names where the Recipe is followed. List every surface where the whole job can be done:
 

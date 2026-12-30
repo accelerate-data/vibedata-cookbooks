@@ -7,6 +7,7 @@ trigger:
   - HR is asked for pay gaps between groups and cannot tell whether publishing a number could reveal a small group.
 description: For the approved review date, place each counted worker's pay against the band in force, keep that worker-level result apart from the published outputs, and publish only approved aggregates, such as unadjusted pay gaps, with the approved small-group hiding, while every record is accounted for.
 pitch: Check pay against salary bands and publish approved pay gaps by group, with approved small-group hiding and its remaining limits stated.
+search_title: Check pay against bands and report pay gaps
 job_category: build
 area: governance-cost
 readiness: supported

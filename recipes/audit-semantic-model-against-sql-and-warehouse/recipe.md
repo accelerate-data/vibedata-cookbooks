@@ -7,6 +7,7 @@ trigger:
   - The model's code checks pass, but nobody has compared what its metrics return with the figures the business already trusts.
 description: Check a semantic model against its marts' SQL, the built warehouse and the agreed reference figures, report each finding with its evidence, fix what the evidence settles, move each touched contract's version by the approved rule, and leave findings that change what a number means open with their question; code only.
 pitch: Find where a semantic model no longer matches its marts, warehouse and contracts, fix what the evidence settles, and put the rest to the owner.
+search_title: Audit a semantic model against its SQL
 job_category: maintain
 area: semantic-layer
 readiness: supported

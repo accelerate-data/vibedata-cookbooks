@@ -7,6 +7,7 @@ trigger:
   - A data science team wants a customer-by-period table of features and a churn label, but has no agreed definition and no way to show the features cannot see the future.
 description: Place each customer in one cohort, publish a retention table by cohort and elapsed period, and a customer-by-period feature table with a forward churn label under approved definitions, with every record counted or set aside and labels the data cannot yet settle marked unobservable.
 pitch: One agreed definition of active and lost, a cohort retention table, and features with a churn label that only looks forward.
+search_title: Build retention cohorts and churn features
 job_category: build
 area: transformation
 readiness: supported

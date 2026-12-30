@@ -8,6 +8,8 @@ trigger:
   - A breach must be traceable to the business hours, pauses and policy version that applied to that ticket.
 description: Build per-ticket response and resolution SLA outcomes from ticket status, priority, team and reply history under approved targets, calendars, pauses, reopens and policy versions, then derive attainment by period, priority and team, a daily open-backlog age view and an exceptions list that accounts for every ticket, with an optional vendor comparison when ticket-level vendor results exist.
 pitch: See how every SLA number is computed and how old the open backlog was on any past day.
+search_title: Track ticket SLA attainment and backlog age
+search_description: See how every SLA number is computed outside the vendor dashboard, and how old the open ticket backlog was on any past day, with the rules written down.
 job_category: build
 area: transformation
 readiness: supported

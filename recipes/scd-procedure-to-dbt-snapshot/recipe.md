@@ -7,6 +7,8 @@ trigger:
   - A migration moves a history table's upkeep into dbt before the old routine can be retired.
 description: Move a hand-written Type 2 history routine into a dbt snapshot with a published history relation, and prove after every replayed batch that versions, effective-from and effective-to dates and the current flag match the approved baseline, apart from keys left out as approved.
 pitch: Prove a dbt snapshot keeps a hand-rolled history routine's versions and dates after every batch, bar keys left out as approved, before any retirement.
+search_title: Convert a history routine into a dbt snapshot
+search_description: Retire a hand-rolled history routine by proving a dbt snapshot keeps the same versions and effective dates after every batch, so each can be checked.
 job_category: re-engineer
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - The HR feed stopped or came back incomplete and the entitlement table was rebuilt on it anyway, or kept serving old grants as if current.
 description: Rebuild the table that says which entitlement each person holds from the HR extract and the approved rules, list each person's gain or loss with its approved reason, set aside people the extract cannot place, hold a refresh that changes too much, and serve what the approved fail-closed rule says when the extract is stale.
 pitch: Keep who-may-see-what in step with HR, show every access change, hold oversized refreshes and fail closed when the HR feed is stale.
+search_title: Refresh the entitlement table from HR
+search_description: Rebuild who may see what from the HR extract, list each access gain or loss, hold a refresh that changes too much, and fail closed when HR is stale.
 job_category: maintain
 area: governance-cost
 readiness: supported

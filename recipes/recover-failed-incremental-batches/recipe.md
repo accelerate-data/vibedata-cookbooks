@@ -7,6 +7,7 @@ trigger:
   - A failed incremental run was retried, and nobody can show each period now holds every record once, none skipped and none doubled.
 description: Find every batch a failed incremental or microbatch run left missing, partly written or doubled, judged from the relations against the source, not the run's status; prove off production that rerunning those batches, any batch an approved rule adds and, as approved, what is built on them leaves each holding its records once and other batches as they were; hand a person the recovery step.
 pitch: Find the batches a failed incremental run left short, rerun them without a full refresh, and prove each holds its records once.
+search_title: Recover missing or partial incremental batches
 job_category: fix
 area: transformation
 readiness: supported

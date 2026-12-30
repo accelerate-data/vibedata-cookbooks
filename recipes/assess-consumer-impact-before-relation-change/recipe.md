@@ -8,6 +8,8 @@ trigger:
   - A new name for a column or metric may already mean something else in the project.
 description: Before a change to a published relation or governed metric is made, list every reader of it the project can show, classify each change as breaking or non-breaking and each reader as loud, silent, harmless or not checked, say what the project's own checks would report, and recommend a safe path, changing nothing in the project.
 pitch: Know which readers in the project a change to a published relation reaches, how it breaks them and the safe path, before it is made.
+search_title: Assess consumer impact before changing a relation
+search_description: List every reader of a published relation or metric, class the change as breaking or not, and recommend a safe path before anything changes.
 job_category: maintain
 area: transformation
 readiness: planned

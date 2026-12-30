@@ -7,6 +7,7 @@ trigger:
   - Dataframe code (merges, group-bys, fills, de-duplication, pivots) has to move into dbt models without changing what the notebook published.
 description: Bring a hand-run notebook transformation into dbt as models that publish the same contract, proven against what the unchanged notebook writes on the same inputs, with its implicit dataframe behaviour and defects reproduced and reported as follow-up work.
 pitch: Retire a hand-run notebook by rebuilding its dataframe logic in dbt and proving the new models publish what the notebook did.
+search_title: Convert a notebook transformation into dbt
 job_category: re-engineer
 area: transformation
 readiness: supported
