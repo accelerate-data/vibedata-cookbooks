@@ -7,6 +7,7 @@ trigger:
   - Several upstream teams land data at different times, and the build must start only when the feeds it needs are ready, and fail loudly when one misses its deadline.
 description: Author a consumer pipeline as committed code that starts each period's build only when the required upstream feeds meet the approved readiness signal, handles missed, late and restated periods as the approved rules say, and fails explicitly without building when a required feed misses its deadline.
 pitch: Start the build when the data is ready, not when the clock says so, and fail loudly instead of building on partial data.
+search_title: Gate a pipeline on upstream data readiness
 job_category: build
 area: orchestration
 readiness: supported

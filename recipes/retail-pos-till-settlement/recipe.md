@@ -7,6 +7,7 @@ trigger:
   - A store deposit differs from what the tills dropped and nobody can say whether cash is missing or simply not yet banked.
 description: For approved store till sessions, reconcile POS sales, refunds and voids, tender lines and cash movements to the counted close, publish each session's expected cash, tender mix and over or short in the approved sign, and compare each store day's expected deposit with its slips, with every record placed, listed or counted with its reason.
 pitch: One row per till session shows expected cash, the count and the difference, with tenders apart and every deposit gap shown as in transit or a variance.
+search_title: Settle store till sessions to counted cash
 job_category: build
 area: transformation
 readiness: supported

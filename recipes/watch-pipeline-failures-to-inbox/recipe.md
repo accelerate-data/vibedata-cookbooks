@@ -7,6 +7,7 @@ trigger:
   - The orchestrator's alerts say that a run failed, once for every run, but not why or what to change.
 description: Set up a skill and an Automation that check the Domain's production pipelines on the approved schedule, send one Inbox message for each pipeline with new failed runs, naming the runs, the likely causes and the proposed fixes, stay silent when nothing new failed, and never report pipelines they could not read as healthy.
 pitch: Get one Inbox message for each failing pipeline, with the failed runs, the likely cause and a proposed fix, and none when nothing new failed.
+search_title: Send pipeline failures and proposed fixes to the Inbox
 job_category: maintain
 area: orchestration
 readiness: supported

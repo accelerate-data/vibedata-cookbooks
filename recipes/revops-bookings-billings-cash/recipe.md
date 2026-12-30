@@ -7,6 +7,8 @@ trigger:
   - Cash arrives that nobody can match to an invoice, or an invoice is part paid, and the gap between billed and collected has no stated reason.
 description: For each approved as-of date, tie every in-scope booking line to what was scheduled, billed after credit memos and collected, split each gap into breaks classed under the user's approved rules, show any residual as unexplained, and keep every unplaceable record visible with its reason.
 pitch: Reconcile what was booked to what was billed and what was collected, with every gap named and nothing quietly absorbed.
+search_title: Tie bookings to billings to cash
+search_description: Reconcile what was booked to what was billed and what was collected, with every gap named and classified and nothing quietly absorbed into a plug.
 job_category: build
 area: transformation
 readiness: supported

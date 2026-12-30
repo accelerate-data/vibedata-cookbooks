@@ -8,6 +8,8 @@ trigger:
   - A catalog, an assistant or a new analyst relies on descriptions nobody has checked since the models changed.
 description: Give each published dbt model in the approved scope an owner with evidence of where it came from, or list it as open where approved, give it a description, describe its in-scope columns, correct the text its SQL no longer matches, and raise any agreed rule the model breaks instead of hiding it, without changing the models, their tests or the data they publish.
 pitch: Give the published dbt models in scope an owner and a description people can trust, with each correction proven.
+search_title: Update dbt model owners and descriptions
+search_description: Find published dbt models with missing owners or descriptions. Check each description against the SQL and correct the differences.
 job_category: maintain
 area: data-quality
 readiness: supported

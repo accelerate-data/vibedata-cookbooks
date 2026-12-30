@@ -7,6 +7,7 @@ trigger:
   - The payables system only catches an exact repeat of the invoice number, so re-keyed numbers and invoices entered under a second supplier record slip through.
 description: Compare in-scope supplier invoices under the user's approved matching rules, list every candidate duplicate pair with the rules that matched, list every invoice once with whether it is a candidate and whether it is held for review and why, and keep every record that cannot be checked visible, as an exception or in an explicit run failure, so no invoice is lost, counted twice or silently cleared.
 pitch: Catch suspected duplicate supplier invoices before they are paid, with the rule behind every match and a hold list the team can act on.
+search_title: Detect duplicate supplier invoices before payment
 job_category: build
 area: data-quality
 readiness: supported

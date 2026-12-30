@@ -7,6 +7,8 @@ trigger:
   - Someone must remove a published measure and needs to show who reads it, what replaces it, and that the remaining metrics still return the same figures.
 description: List every measure of a semantic model with the readers found, flag deprecated the ones the approved rules allow removing and, once the approved period has passed, re-check and remove them, keep and explain the rest, and prove each kept metric unchanged; code only, unseen readers are stated.
 pitch: Remove semantic-model measures nothing in the searched scope reads or a governed metric replaces, after flagging them, and prove every kept metric unchanged.
+search_title: Prune unused measures from a semantic model
+search_description: Flag measures nothing reads or a governed metric replaces, remove them once the approved period ends, and prove every kept metric is unchanged.
 job_category: build
 area: semantic-layer
 readiness: supported

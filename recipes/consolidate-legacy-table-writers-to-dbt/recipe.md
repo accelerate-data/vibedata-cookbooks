@@ -7,6 +7,7 @@ trigger:
   - An inventory of a legacy SQL Server, Oracle or PostgreSQL warehouse shows a table with two or more writers that has to move to dbt.
 description: Replace every legacy writer and load mode of one table with one incremental dbt model, reading the legacy database over MCP without changing it unless approved, with each approved mode mapped to one way of running the model, parity per mode on the same inputs, writer disagreements and legacy defects reported, and retirement only as approved.
 pitch: Replace the routines that write one table with one incremental dbt model, proven against the approved legacy logic for each load mode.
+search_title: Consolidate legacy table writers into dbt
 job_category: re-engineer
 area: transformation
 readiness: planned

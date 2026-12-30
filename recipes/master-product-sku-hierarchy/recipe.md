@@ -7,6 +7,7 @@ trigger:
   - Category reporting needs one taxonomy with each product in exactly one place, and duplicate or reused SKUs and GTINs make product counts untrustworthy.
 description: Bind every source item to at most one conformed product and SKU or list why not, map each source category into the approved conformed hierarchy with each product placed at most once per view or listed unplaced, and tie item counts and units to each source at every level with every difference explained or marked not tied.
 pitch: One conformed catalog, every item bound or explained, every product rolled up once, and totals that tie back to each source.
+search_title: Conform product and SKU hierarchies
 job_category: build
 area: transformation
 readiness: supported

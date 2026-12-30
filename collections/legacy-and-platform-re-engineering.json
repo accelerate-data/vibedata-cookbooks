@@ -3,6 +3,7 @@
   "title": "Legacy and platform re-engineering",
   "kind": "curated",
   "description": "Recipes for moving existing SQL, notebooks, connectors and estates onto dbt, dlt and Fabric, from assessing what a move would take to converting each piece.",
+  "search_description": "Recipes for moving existing SQL, notebooks, connectors and estates onto dbt, dlt and Fabric, from assessing what a move takes to converting each piece.",
   "members": [
     "adf-mapping-data-flow-to-dlt-dbt",
     "assess-synapse-ssis-for-fabric",

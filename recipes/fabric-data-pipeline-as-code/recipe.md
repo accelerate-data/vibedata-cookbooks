@@ -7,6 +7,7 @@ trigger:
   - Production runs on Fabric, and the sequence, its retries and its schedule have to be reviewed and deployed from the repository.
 description: Author a Fabric Data Pipeline and its schedule as committed code that runs the approved loads, the dbt build and a downstream refresh in order under approved failure, retry and overlap rules, prove its order and failure paths against the committed definition, and run it where an ephemeral Fabric run is approved.
 pitch: Turn a clicked-together Fabric pipeline into committed code whose order, failure rules and schedule are proven against its definition.
+search_title: Author a Fabric Data Pipeline as code
 job_category: build
 area: orchestration
 readiness: supported

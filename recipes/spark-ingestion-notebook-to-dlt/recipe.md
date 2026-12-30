@@ -7,6 +7,7 @@ trigger:
   - Models read the tables a Spark notebook lands, so a replacement has to land data they can keep using and account for every difference before anyone switches.
 description: Convert a Spark ingestion notebook into an owned dlt pipeline that lands beside the notebook's tables, reloads an already-loaded, unchanged file without duplicating, losing or changing a record beyond its load-time and bookkeeping columns, accounts for every source record and every notebook step, and is reconciled table by table with a cause for every difference.
 pitch: Turn a Spark ingestion notebook into a dlt pipeline you own, and prove table by table what it lands and why any row differs.
+search_title: Convert a Spark ingestion notebook to dlt
 job_category: re-engineer
 area: ingestion
 readiness: supported

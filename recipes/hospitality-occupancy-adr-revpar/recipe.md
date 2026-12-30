@@ -7,6 +7,8 @@ trigger:
   - A reservation amended after a night closed quietly changes a morning figure that revenue management already acted on.
 description: Publish rooms available, sold and occupied, room revenue, occupancy, ADR and RevPAR per property and night from reservation lines and room inventory, with every line counted or set aside with a reason and amendments to closed nights handled visibly as approved.
 pitch: One nightly table of occupancy, ADR and RevPAR that reconciles to every reservation line and rolls up from sums.
+search_title: Build nightly occupancy, ADR and RevPAR
+search_description: One nightly table of occupancy, ADR and RevPAR per property that reconciles to every reservation line and rolls up from sums, with closed nights restated.
 job_category: build
 area: transformation
 readiness: supported

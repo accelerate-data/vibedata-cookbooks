@@ -7,6 +7,7 @@ trigger:
   - Someone proposes a cluster key, sort key or partition, and nobody has shown which queries gain and which lose.
 description: From the queries that matter on one table, show how much each reads today, compare candidate layouts on the same data, apply in the repository the one that earns the change under the approved rules, and show scanned data and query time before and after for every named query, with results unchanged, or leave the table as it is and say why.
 pitch: Store a table to match how it is queried, and show what every named query scans and takes before and after, with the same results.
+search_title: Reduce query scans by changing the table layout
 job_category: maintain
 area: transformation
 readiness: supported

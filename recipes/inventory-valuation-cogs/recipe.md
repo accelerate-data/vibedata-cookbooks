@@ -7,6 +7,7 @@ trigger:
   - The books are about to close and a missing cost, a return or an issue beyond stock on hand has quietly become zero in the valuation.
 description: Under one approved costing policy and reporting currency, value each stock movement in a ledger, publish closing stock and cost of goods sold by approved period, keep quantity and value conserved, and list what cannot be valued instead of costing it at zero.
 pitch: Value every stock movement and cost of goods sold under one approved costing policy, with no missing cost quietly becoming zero.
+search_title: Value inventory and cost of goods sold
 job_category: build
 area: transformation
 readiness: supported

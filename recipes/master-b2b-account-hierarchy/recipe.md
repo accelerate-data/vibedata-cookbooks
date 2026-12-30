@@ -8,6 +8,7 @@ trigger:
   - Named-account or territory rules apply at the ultimate-parent level and need each account mapped to its parent and ultimate parent.
 description: Resolve accounts to their parent and ultimate parent under approved precedence and parent rules, keep accounts the rules cannot place explicitly unresolved unless an approved fallback places them, roll measures up every level of each corporate family for the approved periods, and list every hierarchy anomaly with its reason, never double counting an account or inventing hierarchy.
 pitch: See every corporate family's total, with every account placed or explicitly unresolved and every broken parent link explained.
+search_title: Resolve B2B account hierarchies to the parent
 job_category: build
 area: transformation
 readiness: supported

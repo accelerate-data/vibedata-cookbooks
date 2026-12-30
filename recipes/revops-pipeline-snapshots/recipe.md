@@ -7,6 +7,8 @@ trigger:
   - Forecast reviews need to know which deals slipped their close date, shrank or grew, and between which snapshots it happened.
 description: Capture one row per opportunity per user-confirmed snapshot period, such as hourly, daily, weekly or monthly, in an append-only snapshot, then derive stage transitions, conversion rates and close-date slippage with explicit handling of missed periods, reopened and deleted opportunities.
 pitch: Reproduce the pipeline as it stood at each captured snapshot period and measure how deals move, convert and slip.
+search_title: Build a periodic opportunity pipeline snapshot
+search_description: Reproduce the opportunity pipeline as it stood at each captured snapshot period, and measure how deals move between stages, convert and slip over time.
 job_category: build
 area: transformation
 readiness: supported

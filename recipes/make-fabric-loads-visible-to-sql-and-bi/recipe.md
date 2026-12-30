@@ -8,6 +8,8 @@ trigger:
   - A model refresh step reports success as soon as the refresh is requested, whatever happens to it afterwards.
 description: Add a last step to a Fabric pipeline that syncs the Lakehouse's SQL analytics endpoint for the tables a run wrote, refreshes the named Direct Lake models, compares approved proof tables in both with the Lakehouse, and names whatever is still behind under the approved retry and failure rules.
 pitch: End each Fabric run with a step that brings SQL and Power BI up to date and proves both match the Lakehouse.
+search_title: Verify Fabric loads in SQL and Power BI
+search_description: Add a step after each Fabric load to refresh SQL and Power BI and check that both show the same data as the Fabric Lakehouse.
 job_category: maintain
 area: orchestration
 readiness: supported

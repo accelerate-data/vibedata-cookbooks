@@ -3,6 +3,7 @@
   "title": "Supply chain and operations data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with supply chain and operations-domain data and controls.",
+  "search_description": "Recipes for data engineers working with supply chain and operations-domain data and controls, such as OTIF, inventory reconciliation and lot traceability.",
   "selector": {
     "function": [
       "supply-chain-ops"

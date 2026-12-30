@@ -7,6 +7,7 @@ trigger:
   - An adapter release is due, and nobody knows whether it also moves the database engine or packages underneath it.
 description: Clear dbt deprecation warnings at their source, reporting any the approved choice leaves, pin the approved dbt Core, adapter, engine or driver library and package versions, and compare each in-scope relation built on the old and new versions, reporting every difference and every unproven relation instead of editing models to match.
 pitch: Move to a newer dbt with deprecations fixed at their source or reported, and a relation-by-relation report of what the upgrade changed.
+search_title: Upgrade dbt and check for changes in output
 job_category: maintain
 area: transformation
 readiness: supported

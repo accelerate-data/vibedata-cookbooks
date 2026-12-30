@@ -7,6 +7,8 @@ trigger:
   - Trip or delivery reporting needs defensible driver, vehicle or garage attribution, including shared responsibility.
 description: Build event-to-resource relationships with source provenance, approved cardinality and temporal rules, visible unresolved cases, and count and amount reconciliation for observed assignments or approved allocations.
 pitch: Explain who or what is responsible for each event, with evidence and totals that survive attribution joins.
+search_title: Build auditable event-to-resource attribution
+search_description: Explain who or what is responsible for each event, with evidence on every row and totals that survive the attribution joins without double counting.
 job_category: build
 area: transformation
 readiness: supported

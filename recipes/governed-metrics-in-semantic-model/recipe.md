@@ -8,6 +8,8 @@ trigger:
   - Analysts need agreed metrics they can slice by agreed dimensions and periods without knowing the joins.
 description: Define the approved metrics once in a governed Ossie semantic model over a gold fact mart, prove that what the model returns for each metric it can compile equals an independent computation of the approved definition, keep a refused shape as an independent value, and reconcile to the agreed reference figures, every difference named and sized; code only.
 pitch: Define each metric once, prove its numbers, and name and size every difference from the agreed reference figures.
+search_title: Define governed metrics in a semantic model
+search_description: Define each metric once in the Domain's semantic model, prove its numbers over a gold fact, and size every difference from the agreed reference figures.
 job_category: build
 area: semantic-layer
 readiness: supported

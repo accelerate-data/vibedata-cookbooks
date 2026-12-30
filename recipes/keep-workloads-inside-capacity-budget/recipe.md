@@ -6,6 +6,7 @@ trigger:
   - Compute use is close to the agreed limit and the next batch of loads may push it over budget.
 description: Measure what each load uses, find which windows exceed the shared budget and show a schedule that fits. Apply only approved platform changes, hand load changes to an Intent and report any shortfall.
 pitch: See which loads push a shared capacity over budget and whether they can meet their deadlines without a scale-up.
+search_description: Review a planned Vibedata doctor Recipe to measure each load, identify capacity overruns and check whether a new schedule fits the budget.
 job_category: maintain
 area: data-platform
 readiness: planned

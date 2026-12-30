@@ -7,6 +7,8 @@ trigger:
   - The team wants to retire a warehouse function, but its callers need proof that the SQL the dbt version generates gives the same values.
 description: Bring a scalar warehouse function into the dbt project as a macro, switch the agreed callers to it, and prove that the SQL the macro generates matches the unchanged function and that each switched caller keeps its approved output, with its quirks reproduced and reported as follow-up work.
 pitch: Move a hidden warehouse function into dbt as a macro and prove the SQL it generates gives what the function did.
+search_title: Convert a scalar SQL function into a dbt macro
+search_description: Move a hidden warehouse function into dbt as a macro and prove the SQL it generates returns what the function did, across the cases that matter to you.
 job_category: re-engineer
 area: transformation
 readiness: supported

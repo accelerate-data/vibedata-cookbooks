@@ -8,6 +8,8 @@ trigger:
   - The totals agree but a month, region or service slice does not, or the other way round.
 description: Re-derive each report's value for one measure from its sources where its logic can be read, align both to one grain, and name each cause of the gap with its amount, record count and re-runnable query, closing causes, residual and unexplained to the measured gap to the approved precision.
 pitch: Show which filter, definition or grain makes two reports disagree, with every cause measured and closed to the gap.
+search_title: Explain why two reports disagree on a number
+search_description: Show which filter, definition or grain makes two reports disagree on one measure, with every cause measured and the causes adding up to the full gap.
 job_category: explain
 area: data-quality
 readiness: supported

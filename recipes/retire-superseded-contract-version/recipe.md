@@ -8,6 +8,8 @@ trigger:
   - A removal that breaks a forgotten reader would show up as a wrong or missing number in a report, not as a failed build.
 description: Show that each named consumer reads and returns its expected results on the new version, mark the old version deprecated in its contract, list every other reference to it as unknown, and remove it only when the contract keeps that state and a check finds nothing that still names it.
 pitch: Retire the old version of a contract only when each named consumer is shown on the new one and nothing is left that still reads the old one.
+search_title: Retire a superseded contract version
+search_description: Retire the old version of a contract once each named consumer runs on the new one and a check finds nothing that still reads the old version.
 job_category: maintain
 area: transformation
 readiness: planned

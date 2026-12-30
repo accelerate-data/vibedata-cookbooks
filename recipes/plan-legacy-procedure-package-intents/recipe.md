@@ -7,6 +7,7 @@ trigger:
   - Each object needs agreed requirements, the dbt model and the tests, before anyone builds it.
 description: Plan the procedures, views, materialized views and other objects that one legacy routine runs, read over MCP without changing anything, with each object's type, the writers of each table, its callers and what it becomes in dbt, then open, or reuse where approved, one Intent per object that stops at approved requirements naming the dbt models and the agreed tests.
 pitch: Turn a legacy procedure package into a measured plan and one requirements-only Intent per object, before anyone converts a line.
+search_title: Plan a legacy procedure package as Intents
 job_category: re-engineer
 area: re-engineering
 readiness: planned

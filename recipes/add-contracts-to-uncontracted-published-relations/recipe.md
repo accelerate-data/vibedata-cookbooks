@@ -8,6 +8,8 @@ trigger:
   - Readers of a newly published relation have no stated grain, key, nullability or allowed values until a contract is written.
 description: On each run, find the published relations that have no contract by their published name, draft one contract per uncovered relation in the approved scope from its data, queue each business meaning neither the data nor the repository shows with its owner, and report what was left alone.
 pitch: Keep contract coverage current as a project grows, with open business questions queued for their owners instead of guessed.
+search_title: Add data contracts to uncontracted relations
+search_description: Draft a contract for each published relation that has none, and queue every business meaning the data cannot show for its owner to answer.
 job_category: build
 area: data-quality
 readiness: supported

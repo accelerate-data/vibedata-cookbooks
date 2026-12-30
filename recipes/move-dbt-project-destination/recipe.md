@@ -8,6 +8,7 @@ trigger:
   - The team needs a go or no-go for cutover, with the open items named.
 description: Port an existing dbt project to a new destination and compare each relation in the approved scope with the unchanged project over identical inputs, within approved equality rules, with every destination-specific construct accounted for and a cutover recommendation that names what is still open.
 pitch: Find out whether a dbt project returns the same results on its new destination, within rules you approve, before anyone cuts over.
+search_title: Move a dbt project to a new destination
 job_category: cross-platform
 area: transformation
 readiness: planned

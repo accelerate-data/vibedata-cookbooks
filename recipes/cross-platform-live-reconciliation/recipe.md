@@ -7,6 +7,8 @@ trigger:
   - A cutover decision needs a ready, blocked or unproven verdict per table, with the differences behind it listed.
 description: Compare each approved table across two live systems in place, read-only, and give per-table and overall cutover verdicts with every difference counted exactly and examples shown as approved.
 pitch: Show that the old and the rebuilt table hold the same data, read live from both, before you cut over.
+search_title: Reconcile two live systems before cutover
+search_description: Show that the old table and the rebuilt table hold the same data, read live from both systems, with every difference explained before you cut over.
 job_category: cross-platform
 area: data-quality
 readiness: supported

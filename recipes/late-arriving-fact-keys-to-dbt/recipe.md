@@ -7,6 +7,7 @@ trigger:
   - A SQL Server, Oracle or PostgreSQL fact load moves to dbt, and a line set aside for a missing member must be placed once it arrives, with loaded rows undisturbed.
 description: Move one legacy fact load's dimension-key resolution into dbt, read over MCP without changing the legacy unless approved, with late and unseen-member lines landing as the approved rule gives, every staged line published or listed once with its approved reason, and a set-aside line placed once its member arrives.
 pitch: Prove a dbt fact puts late and unseen-member lines where the legacy load did, with each line it cannot place listed with its reason.
+search_title: Resolve late-arriving facts in a dbt fact
 job_category: re-engineer
 area: transformation
 readiness: supported

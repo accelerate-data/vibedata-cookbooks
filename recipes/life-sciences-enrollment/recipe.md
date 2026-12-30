@@ -8,6 +8,7 @@ trigger:
   - A site that enrolled nobody in a month has no row, and a changed enrollment target is applied in the wrong period.
 description: Classify every loaded screening record as an enrolled subject, a screen failure with one named reason or a record set aside or left out of scope with its reason, and publish study, site and month enrollment against the approved target in force, with the approved screen-failure rate and time to first enrollment, tied back to the subjects.
 pitch: Every screening record is enrolled, failed for a stated reason, set aside or left out of scope, and site performance ties back to the subjects.
+search_title: Build clinical-trial enrollment and site models
 job_category: build
 area: transformation
 readiness: supported

@@ -3,6 +3,7 @@
   "title": "Finance data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with finance-domain data and controls.",
+  "search_description": "Recipes for data engineers working with finance-domain data and controls, from ledger tie-outs and aging to revenue recognition and the close pack.",
   "selector": {
     "function": [
       "finance"

@@ -7,6 +7,8 @@ trigger:
   - The critical outputs cannot be refreshed earlier or more often without rebuilding everything else with them.
 description: Split one scheduled build into approved criticality tiers derived from lineage, each with its own schedule, failure handling and response route, show that a failure in a lower tier leaves higher tiers on schedule and that lower tiers handle a higher-tier failure as approved, stopping at a pull request.
 pitch: Split one all-or-nothing build into tiers, so a broken backlog table no longer stops or pages for the morning reports.
+search_title: Schedule pipeline jobs by criticality
+search_description: Group jobs by deadline and response needs. Give each group a schedule so a backlog failure leaves the morning reports running.
 job_category: maintain
 area: orchestration
 readiness: supported

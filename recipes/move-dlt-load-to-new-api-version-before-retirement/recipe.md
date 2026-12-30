@@ -6,6 +6,7 @@ trigger:
   - A load must move to a successor API version that serves the same records in a new shape before a deadline.
 description: Move a running dlt load to a new source API version while the old one still serves, land the same window through both into non-production, name every difference and explain it or report it unexplained, and hand over a pull request with the cutover for a person to run.
 pitch: Move a dlt load to the new API version before the deadline, with every difference in what lands named and explained or flagged.
+search_title: Move a dlt load to a new API version
 job_category: maintain
 area: ingestion
 readiness: supported

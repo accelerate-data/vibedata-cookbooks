@@ -7,6 +7,8 @@ trigger:
   - A cut-off or segment definition is about to change and the owner must see who moves, and why, before it goes live.
 description: Score each customer's recency, frequency and spend as of a date from approved transactions, assign one approved segment or an explicit reason, keep every as-of's cut-offs and definitions, and maintain it so each result equals a rebuild for that date, with every segment move explained.
 pitch: Repeatable RFM segments that stay current as data arrives, equal a rebuild from zero, and say why a customer moved.
+search_title: Score customers with RFM and explain each move
+search_description: Repeatable RFM customer segments that stay current as data arrives, equal a rebuild from zero, and say why each customer moved from one segment to another.
 job_category: build
 area: transformation
 readiness: supported

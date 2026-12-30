@@ -7,6 +7,8 @@ trigger:
   - A rebated amount is counted in a savings figure and again in a rebate figure, and nobody can say which.
 description: For the approved period, compare approved baseline prices with the quantities and prices actually invoiced to build a ledger that classifies each claimed saving under the approved classes, such as realized, negotiated but not realized, cost avoidance, currency effect, price increase or unsupported, with every invoice line accounted for.
 pitch: Show which procurement savings were actually paid, which were only negotiated, and why, line by line.
+search_title: Reconcile negotiated savings to invoice prices
+search_description: Show which procurement savings were actually paid and which were only negotiated, and why, line by line, in a ledger that traces to invoice prices.
 job_category: build
 area: transformation
 readiness: supported

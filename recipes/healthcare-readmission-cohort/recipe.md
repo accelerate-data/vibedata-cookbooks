@@ -7,6 +7,8 @@ trigger:
   - Deaths, transfers, discharges against medical advice and discharges too recent to have had a full follow-up window sit in the rate, or vanish from it without a trace.
 description: Classify every loaded admission as an eligible index admission, an admission excluded for one named reason, or an admission set aside as unusable, link each eligible index to the admission that readmits it, and publish a readmission rate by facility and month that ties back to the cohort.
 pitch: Every admission is an index, excluded for a stated reason or set aside, and the readmission rate ties back to it.
+search_title: Build a thirty-day readmission cohort
+search_description: Build a thirty-day readmission cohort in which every admission is an index, excluded for a stated reason or set aside, and the rate ties back to it.
 job_category: build
 area: transformation
 readiness: supported

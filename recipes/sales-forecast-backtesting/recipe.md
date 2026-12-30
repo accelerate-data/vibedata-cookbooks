@@ -7,6 +7,7 @@ trigger:
   - Forecast and bookings totals disagree because deals slipped, were never forecast or were cancelled, and nobody can say how much of the gap each explains.
 description: For each approved forecast period, score every submission as it stood at its cutoff against the bookings that landed, with signed error by approved forecast horizon split into named components, every in-scope deal accounted for, and each submission that cannot be scored kept visible with its reason.
 pitch: Show how accurate each submitted forecast was and why it missed, without a later revision ever improving an earlier score.
+search_title: Score sales forecasts against realized bookings
 job_category: build
 area: transformation
 readiness: supported

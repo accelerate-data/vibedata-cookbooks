@@ -7,6 +7,7 @@ trigger:
   - Jobs that read each other's output start on their own clocks, and on long nights a reader starts before the writer it needs has finished.
 description: From each job's committed schedule and recorded run times, lay every run over an approved full cycle, name each collision, make only approved changes so no budgeted run, started where the scheduler puts it, overlaps its next run, a run it needs, a protected window or a shared limit, prove it on every day of the cycle, and report what no allowed change can fit, stopping at a pull request.
 pitch: Re-time scheduled jobs so no run overlaps its next run, a run it needs, a protected window or a shared limit, over a full cycle, or say what won't fit.
+search_title: Reschedule jobs to avoid overlapping runs
 job_category: maintain
 area: orchestration
 readiness: supported

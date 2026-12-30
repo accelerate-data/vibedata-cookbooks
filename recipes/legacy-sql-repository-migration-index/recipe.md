@@ -7,6 +7,8 @@ trigger:
   - The repository holds duplicate definitions, objects with no definition, string-built SQL or files that do not parse, and the team needs them listed, not guessed.
 description: Scan the SQL files of a legacy repository at a named revision without changing them, index its tables, views, procedures and functions and the reads, writes and calls between them with source evidence, and report what cannot be resolved, the dependency order, blockers and candidate migration scopes.
 pitch: Know what a legacy SQL repository holds and what depends on what, with evidence and honest gaps, before anyone picks a migration scope.
+search_title: Index a legacy SQL repository's objects
+search_description: Know what a legacy SQL repository holds and what depends on what, with evidence and honest gaps, before anyone picks the scope of the re-engineering.
 job_category: re-engineer
 area: re-engineering
 readiness: planned

@@ -7,6 +7,7 @@ trigger:
   - A loader resends or corrects records, and the table must stay correct when the same batch is delivered twice.
 description: Author a new incremental dbt model with an enforced output contract, then prove that a rerun and a re-delivery of records already applied leave it unchanged under the approved definition, with records the approved rules set aside kept visible.
 pitch: Build an incremental dbt model with an enforced contract and show that a rerun or a re-delivery of records already applied leaves it unchanged.
+search_title: Author an incremental dbt model with a contract
 job_category: build
 area: transformation
 readiness: supported

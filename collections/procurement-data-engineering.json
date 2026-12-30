@@ -3,6 +3,7 @@
   "title": "Procurement data engineering",
   "kind": "curated",
   "description": "Recipes for procurement spend and contract compliance, purchase commitments, invoice matching and payment checks, supplier rebates, realized savings and SaaS renewal evidence.",
+  "search_description": "Recipes for procurement spend, contract compliance, purchase commitments, invoice matching, supplier rebates, realized savings and SaaS renewal evidence.",
   "members": [
     "ops-procurement-spend",
     "procurement-open-commitment-rollforward",

@@ -7,6 +7,7 @@ trigger:
   - Consumers need to know which tables are trustworthy now, and why one stopped, when part of a transaction is missing or an event cannot be applied.
 description: Load exported database change events into a ledger, rebuild each table's current state by source position, and publish every invalid event and incomplete transaction with its reason, with each affected table's state published as approved and checked against independently derived expected tables.
 pitch: Rebuild current state from exported change events by source position, with every gap and unusable event listed and affected tables blocked as approved.
+search_title: Build current-state tables from change events
 job_category: build
 area: ingestion
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A contract expires or is renegotiated and the team cannot see how much spend still flows to it after the end date, above its price or beyond its cap.
 description: For the approved periods, roll invoice lines up to a spend cube, match each line to the contract that governs it and flag it on or off contract with the approved reason, keeping every line, credit and unmatched record visible so no spend is lost, counted twice or silently cleared.
 pitch: Build one defensible monthly spend cube and see which lines were bought off contract, and why, line by line.
+search_title: Build the procurement spend cube
+search_description: Build one defensible monthly procurement spend cube and see which invoice lines were bought off contract, and why, line by line, against approved terms.
 job_category: build
 area: transformation
 readiness: supported

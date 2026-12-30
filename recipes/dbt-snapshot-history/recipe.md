@@ -7,6 +7,8 @@ trigger:
   - A vehicle, driver or delivery zone changes classification and logistics reporting must select the version valid for each event.
 description: Record dimension changes with dbt snapshots and build a bounded historical consumer that selects the agreed version for each fact, with controlled changes, boundary tests and reconciliation.
 pitch: Preserve recorded dimension changes and prove that historical events select the right version.
+search_title: Add dimension history with dbt snapshots
+search_description: Preserve recorded dimension changes with a dbt snapshot and prove that each historical event selects the dimension version that applied on its date.
 job_category: build
 area: transformation
 readiness: supported

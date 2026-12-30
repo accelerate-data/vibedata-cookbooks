@@ -7,6 +7,7 @@ trigger:
   - Teams define a visit or a conversion differently, and a funnel step cannot be traced back to events.
 description: Resolve landed batch event exports to identities and visits, build a funnel from configured steps, account for every event, and reproduce a reference figure with each difference attributed to a named cause.
 pitch: Rebuild visits and funnels from landed event exports so every conversion figure traces to events and differences from the vendor are explained.
+search_title: Sessionize event streams and build funnels
 job_category: build
 area: transformation
 readiness: supported

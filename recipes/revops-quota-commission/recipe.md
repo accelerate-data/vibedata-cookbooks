@@ -7,6 +7,8 @@ trigger:
   - A rep moved territory, a deal was cancelled or a plan changed mid-year, and nobody can say which bookings counted in a closed period.
 description: Credit each booking to the reps and periods the user's approved plan rules name, flag commission eligibility, roll credit against quota, and keep every booking or quota that cannot be credited visible as an exception.
 pitch: Turn written compensation plan rules into tested, traceable commission-eligible bookings and quota attainment.
+search_title: Build commission-eligible bookings and quota
+search_description: Turn written compensation plan rules into tested, traceable commission-eligible bookings and quota attainment, with each rule's effect visible per rep.
 job_category: build
 area: transformation
 readiness: supported

@@ -3,6 +3,7 @@
   "title": "Day 2: fix and maintain",
   "kind": "problem-area",
   "description": "Recipes for pipelines that already run, and the platform and Vibedata setup under them: find and fix what broke, and keep code, sources, platforms, access, semantic models and data contracts healthy and current.",
+  "search_description": "Recipes for pipelines that already run: find and fix what broke, and keep code, sources, semantic models and data contracts healthy and current.",
   "selector": {
     "job_category": [
       "fix",

@@ -7,6 +7,7 @@ trigger:
   - The team is about to loosen, disable or work around a failing test, or let its failing rows through, to get a green run.
 description: Take one failing dbt test and decide for each group of failing rows or values whether the data is bad or not yet arrived, the test is out of date, the model logic is wrong, the difference is environmental or the cause is unproven, with evidence; ship the change that evidence supports and escalate what the repository cannot fix.
 pitch: Decide whether a failing dbt test is catching bad data or is itself wrong, then fix the test or model, or handle and escalate the rows, with evidence.
+search_title: Find out why a dbt test failed
 job_category: fix
 area: data-quality
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A mart change must ship with the model change in one reviewable change, with proof that each metric still returns the agreed figures.
 description: Change a mart and bring the Ossie semantic model, the contracts, the access declarations, the report definitions in the repository and the tests that state its shape into line in the same change, then prove each metric returns its agreed figures or, where the change moves one, that the move is named, sized and approved; code only.
 pitch: Make the mart change and the semantic model change as one change, and prove each metric returns its agreed figures or that each move is approved.
+search_title: Keep the semantic model in step with the mart
+search_description: Change a mart with its semantic model, contracts and tests in one change, and prove each metric returns its agreed figures or an approved move.
 job_category: maintain
 area: semantic-layer
 readiness: supported

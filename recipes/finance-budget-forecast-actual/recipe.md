@@ -7,6 +7,7 @@ trigger:
   - Department heads dispute their variances because the GL accounts and cost centers do not line up with the lines they budgeted.
 description: For each period the approved rules compare, set GL actuals beside the approved budget and the selected forecast per cost center and budgeted account, with variance, percentage and large-variance flags, rolled up the approved hierarchy and year to date, while every GL and plan line that cannot be placed stays visible with its reason, so no amount is lost, double counted or read as a real zero.
 pitch: Compare GL actuals with the approved budget and selected forecast per cost center, account and period, with flagged variances and every line reconciled.
+search_title: Compare budget and forecast to actuals
 job_category: build
 area: transformation
 readiness: supported

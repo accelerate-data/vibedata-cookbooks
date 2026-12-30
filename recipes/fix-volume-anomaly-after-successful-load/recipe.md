@@ -7,6 +7,7 @@ trigger:
   - The movement must be reconciled, with before and after counts that add up where a before figure is readable, and fixed where the cause is in the project.
 description: Attribute each movement of a published table's counts and named totals to named causes such as a source, filter, join fan-out, duplicate load, late arrival or real business change, reconcile it from each approved before figure, open a fix pull request where the approved boundary lets a fix ship, and escalate the rest with evidence.
 pitch: Trace a count or total that moved after green loads to its cause where evidence allows, reconcile it, and open a fix or hand it to its owner.
+search_title: Reconcile unexpected totals after a successful load
 job_category: fix
 area: data-quality
 readiness: supported

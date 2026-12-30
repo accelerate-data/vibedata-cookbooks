@@ -8,6 +8,7 @@ trigger:
   - Failed, cancelled, retried and re-sent log rows change the answer and nobody can explain how.
 description: Within each billed interval, share the billed cost among the queries that ran in it under an approved driver, publish it by model and by job run, keep idle and untied cost visible with reasons, and close attributed, idle and unattributed to each bill within the approved tolerance.
 pitch: Show which models and job runs drive the warehouse bill, with idle and untied cost visible and each interval closing to its bill as approved.
+search_title: Attribute warehouse spend to models and jobs
 job_category: explain
 area: governance-cost
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - Facts dated outside the date table, or with no date, silently drop out of the reports that join it.
 description: Publish one date table, one row per day without gaps over an approved window, carrying calendar attributes, fiscal year, period, quarter and week, a business-day flag and a prior-year pointer under approved rules, with unplaceable dates handled as approved.
 pitch: One date table every mart joins, so a day lands in the same fiscal period in every report.
+search_title: Build a shared calendar and fiscal-period table
+search_description: One shared date table that every mart joins, so a day lands in the same fiscal period in every report, with fiscal calendar rules written down once.
 job_category: build
 area: transformation
 readiness: supported

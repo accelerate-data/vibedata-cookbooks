@@ -8,6 +8,8 @@ trigger:
   - Missing or conflicting conversion links are guessed or dropped, so the funnel cannot be audited back to its source rows.
 description: Derive one row per lead qualification cycle ending in an accepted, recycled, disqualified or unresolved path, link each lead to its account, contact and opportunity, and count opportunity value and new customers once under approved rules.
 pitch: Show how each lead cycle ended and count every deal and new customer once, with missing links left visibly unresolved.
+search_title: Build a lead-to-opportunity lifecycle
+search_description: Show how each lead cycle ended and count every deal and every new customer once, with missing links between lead, account and opportunity left visible.
 job_category: build
 area: transformation
 readiness: supported

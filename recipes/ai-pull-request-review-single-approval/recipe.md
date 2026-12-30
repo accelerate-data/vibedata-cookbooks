@@ -7,6 +7,8 @@ trigger:
   - A repository should merge on one approval, given by an automatic review, while people can still block a change.
 description: Add a CI review to a Domain repository that judges each pull request against the team's review guide, posts a review for each commit with findings and a verdict, and approves only clean changes, so they can merge on that single approval where the approved settings make it the only one required.
 pitch: Review each in-scope pull request against your own guide and let a clean change merge on one automatic approval.
+search_title: Add an AI pull-request review that can approve
+search_description: Review each pull request in CI against your team's own guide, post findings and a verdict, and approve clean changes as the one required approval.
 job_category: build
 area: data-quality
 readiness: planned

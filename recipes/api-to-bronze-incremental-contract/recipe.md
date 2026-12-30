@@ -7,6 +7,7 @@ trigger:
   - The team has to know which of an API's records landed in bronze, which were refused and why, and which it can show were missed.
 description: Build a dlt pipeline that lands a SaaS or REST API into bronze incrementally under an approved cursor, enforces an approved schema contract for new fields and changed types, keeps refused records visible, and accounts for each load's records by outcome and by extraction, completely where the API offers an independent, enumerable view of what it holds.
 pitch: Land an API into bronze incrementally, with a schema contract for changed fields and an account of every record it can see.
+search_title: Land a REST API into bronze incrementally
 job_category: build
 area: ingestion
 readiness: supported

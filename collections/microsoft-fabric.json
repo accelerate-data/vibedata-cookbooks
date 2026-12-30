@@ -3,6 +3,8 @@
   "title": "Microsoft Fabric",
   "kind": "platform",
   "description": "Recipes that can execute against Microsoft Fabric Lakehouse, Fabric Warehouse, or both.",
+  "search_title": "Recipes that run on Microsoft Fabric",
+  "search_description": "Recipes that can execute against Microsoft Fabric Lakehouse, Fabric Warehouse, or both. Each names the platforms it works with before you start.",
   "selector": {
     "platforms_any": [
       "fabric_lakehouse",

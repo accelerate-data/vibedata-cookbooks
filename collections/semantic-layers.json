@@ -3,6 +3,8 @@
   "title": "Semantic layers",
   "kind": "problem-area",
   "description": "Recipes for defining governed metrics and semantic models that downstream tools query.",
+  "search_title": "Semantic layer Recipes",
+  "search_description": "Recipes for defining governed metrics and semantic models that downstream tools query, and for tracing a number back to the SQL and sources behind it.",
   "members": [
     "audit-semantic-model-against-sql-and-warehouse",
     "bi-calculations-to-governed-metrics",

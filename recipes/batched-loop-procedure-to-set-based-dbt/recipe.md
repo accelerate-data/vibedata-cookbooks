@@ -7,6 +7,8 @@ trigger:
   - A SQL Server, Oracle or PostgreSQL estate is moving to dbt, and its procedures loop, page or commit in batches where a set-based model should do the work.
 description: Replace the looping, paging or batching of one legacy load procedure with one set-based dbt model, reading it over MCP without changing it unless approved, with every loop construct mapped, parity with the procedure on each branch the comparison can reach, and failed pages, loop bounds, iteration state and reruns reported against the approved rule.
 pitch: Drop the loop from a legacy load and prove one set-based model leaves the same rows, or the differences you approve, including after a failed page and a rerun.
+search_title: Replace a row-loop procedure with set-based dbt
+search_description: Drop the loop from a legacy load and prove one set-based dbt model leaves the same rows, or the differences you approve, after a failed page and a rerun.
 job_category: re-engineer
 area: transformation
 readiness: supported

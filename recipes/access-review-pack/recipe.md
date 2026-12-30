@@ -7,6 +7,8 @@ trigger:
   - Row security is in place, but nobody has listed who gets past it, such as workspace administrators, owners or principals that ignore the policy.
 description: For each approved data product, produce a pack a reviewer can sign showing which rows and columns each audience can see, the role, grant, policy, ownership or workspace role behind each, and its approved reason or an undeclared mark, with everyone who gets past row security, as approved, listed apart and the limits of the evidence stated; access is left unchanged.
 pitch: Show reviewers who can see which rows and columns, why, and who gets past row security, in a pack they can sign.
+search_title: Build a signable access review pack
+search_description: Show reviewers which rows and columns each audience sees, the grant or policy behind it, and who gets past row security, in a pack they can sign.
 job_category: prove
 area: governance-cost
 readiness: planned

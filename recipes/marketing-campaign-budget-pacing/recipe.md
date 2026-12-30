@@ -7,6 +7,7 @@ trigger:
   - Platform spend is restated after the day and billed credits arrive late, and marketing finance cannot tell provisional cost from settled cost.
 description: Build a campaign-day plan and actual ledger as of each approved reporting cutoff, with the approved budget revision at that cutoff, provisional and settled cost kept apart, remaining budget and eligible delivery days left, and campaign totals that reconcile to the portfolio at every cutoff.
 pitch: A point-in-time pacing ledger where each cutoff keeps its own approved plan and every cost, credit and set-aside reconciles to the portfolio.
+search_title: Build a campaign-day budget pacing ledger
 job_category: build
 area: transformation
 readiness: supported

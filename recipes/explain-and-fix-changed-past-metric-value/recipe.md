@@ -8,6 +8,8 @@ trigger:
   - A past figure moved after a release, and someone proposes to undo the whole release or put the old number back.
 description: Rebuild one governed metric's value for one past period at an earlier and a later reading, name each cause of the move (changed definition or model, restated or late source rows) with its amount, records and evidence, judge each against the approved rules, and open a change that fixes only what was wrong, with the corrected value.
 pitch: Find what moved a past figure of a governed metric, measure each cause, and fix only the changes that were wrong.
+search_title: Explain why a metric changed for a past period
+search_description: Trace a revised figure to changes in the data or calculation. Measure how much each change contributed and correct the errors.
 job_category: fix
 area: semantic-layer
 readiness: supported

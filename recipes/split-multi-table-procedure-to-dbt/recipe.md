@@ -7,6 +7,8 @@ trigger:
   - Part of a procedure's work is hidden in dynamic SQL or routines it calls, and splitting it into models first needs every table it writes.
 description: Split a legacy procedure that writes several tables into one dbt model per table, reading the legacy database without changing it, with every table it writes found, shared logic defined once, parity shown for each table separately, run order and failure behaviour recorded, and each table's cutover and the procedure's retirement handled as approved.
 pitch: Turn one procedure that loads several tables into one dbt model per table, each with its own parity proof.
+search_title: Split a multi-table procedure into dbt models
+search_description: Turn one procedure that loads several tables into one dbt model per table, each with its own parity proof against the output the procedure wrote.
 job_category: re-engineer
 area: transformation
 readiness: planned

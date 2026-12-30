@@ -7,6 +7,7 @@ trigger:
   - A measured number is needed for how many source reads one shared feed saves, and a written, bounded plan for moving each team over.
 description: Land one shared feed of the source table through one row pass per run, build one explicit projection per team that reproduces that team's approved baseline per key and column, prove replay, measure the source reads before and after, and plan each team's cutover and recovery in writing.
 pitch: Consolidate overlapping extracts into one shared feed and per-team projections that match each baseline, with reads counted and cutover planned.
+search_title: Consolidate overlapping source extracts
 job_category: re-engineer
 area: ingestion
 readiness: supported

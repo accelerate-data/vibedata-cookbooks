@@ -7,6 +7,7 @@ trigger:
   - Vehicle or equipment events have missing closes or observation gaps that could inflate operational duration totals.
 description: Build evidence-backed state and location intervals, split them across agreed reporting boundaries, and reconcile durations with explicit unknown periods, missing closes and source lineage.
 pitch: Explain how long each entity spent in a state and where, without inventing locations or filling unknown time with activity.
+search_title: Build state durations by entity and location
 job_category: build
 area: transformation
 readiness: supported

@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from build_catalog import build_catalog, main
+from build_catalog import build_catalog, check_search_text, main
 from recipe_format import CookbookError
-from samples import REPO_ROOT, VALID_META, VALID_RECIPE, write_recipe
+from samples import REPO_ROOT, VALID_META, VALID_RECIPE, load_schema, write_recipe
 
+FITTING_DESCRIPTION = "Build one sample model in a small project, prove its output with tests, and leave a record that a reviewer can check later."
 COLLECTION = {"id": "sample", "title": "Sample", "kind": "curated", "description": "A sample collection."}
 RECIPE_REL = "recipes/sample-recipe/recipe.md"
 
@@ -59,8 +60,15 @@ def test_recipe_with_no_works_with_builds_and_joins_a_platform_collection(cookbo
 def make_findable(cookbook: Path) -> None:
     """Tag the sample Recipe cross-functional and add the function Collection that lists it."""
     path = cookbook / RECIPE_REL
-    path.write_bytes(VALID_RECIPE.replace("readiness: supported\n", "readiness: supported\nfunction:\n  - cross-functional\n").encode("utf-8"))
-    collection = {**COLLECTION, "id": "any", "kind": "function", "selector": {"function": ["cross-functional"]}}
+    path.write_bytes(VALID_RECIPE.replace("readiness: supported\n", f"readiness: supported\nfunction:\n  - cross-functional\nsearch_description: {FITTING_DESCRIPTION}\n").encode("utf-8"))
+    collection = {
+        **COLLECTION,
+        "id": "any",
+        "title": "Sample Collection",
+        "kind": "function",
+        "description": FITTING_DESCRIPTION,
+        "selector": {"function": ["cross-functional"]},
+    }
     (cookbook / "collections/any.json").write_text(json.dumps(collection), encoding="utf-8")
 
 
@@ -69,6 +77,47 @@ def test_recipe_in_no_function_collection_is_rejected_by_main(cookbook, capsys):
     assert "no function Collection lists this Recipe" in capsys.readouterr().err
     make_findable(cookbook)
     assert main(["--validate"], root=cookbook) == 0
+
+
+LONG_TITLE = "Build a sample model and prove its output against every approved control total"
+
+
+@pytest.mark.parametrize(
+    ("extra", "error"),
+    [
+        ({}, None),
+        ({"title": "x" * 13}, None),
+        ({"title": "x" * 12}, "title is 12 characters"),
+        ({"title": LONG_TITLE}, "title is 78 characters, but search results need 13 to 60; keep title as it is and add search_title"),
+        ({"title": LONG_TITLE, "search_title": "Build and prove a sample model"}, None),
+        ({"description": "Too short."}, "add search_description"),
+        ({"description": "Too short.", "search_description": FITTING_DESCRIPTION}, None),
+        # The website prefers the pitch, so a fitting description does not rescue a short pitch.
+        ({"pitch": "Too short."}, "pitch is 10 characters"),
+        ({"description": "Too short.", "pitch": FITTING_DESCRIPTION}, None),
+    ],
+)
+def test_search_text_must_fit_the_text_the_website_prints(extra, error):
+    meta = {"title": "Build a sample model", "description": FITTING_DESCRIPTION, **extra}
+    if error is None:
+        check_search_text("x", meta, load_schema("recipe"))
+    else:
+        with pytest.raises(CookbookError, match=error):
+            check_search_text("x", meta, load_schema("recipe"))
+
+
+@pytest.mark.parametrize("target", ["recipe", "collection"])
+def test_main_rejects_search_text_that_does_not_fit(cookbook, capsys, target):
+    make_findable(cookbook)
+    if target == "recipe":
+        replace_in_recipe(f"search_description: {FITTING_DESCRIPTION}\n", "")(cookbook)
+        rel = RECIPE_REL
+    else:
+        rel = "collections/any.json"
+        path = cookbook / rel
+        path.write_text(path.read_text(encoding="utf-8").replace("Sample Collection", "Sample"), encoding="utf-8")
+    assert main(["--validate"], root=cookbook) == 1
+    assert f"{rel}: " in capsys.readouterr().err
 
 
 def test_build_catalog_does_not_require_a_function_collection(cookbook):

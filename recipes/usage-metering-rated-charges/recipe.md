@@ -7,6 +7,7 @@ trigger:
   - Billing or finance needs each customer's charge per period and meter with every usage event rated or set aside, and a change to an earlier period shown as a restatement.
 description: Turn usage events, with repeats and revisions resolved under approved rules, and approved contract terms into charge lines per customer, period, meter and currency with allowance, tier method and credits applied, every event accounted for, and corrections restated for only the affected scope.
 pitch: Rate usage under approved allowances, tiers and credits so every event is accounted for and a correction restates only what it touches.
+search_title: Calculate rated usage charges and corrections
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - Some targets are empty or already ported elsewhere, so the team needs to know what each layer can be checked against and who owns the overlap.
 description: Plan a legacy warehouse from the layer the owner names as its entry through its reports, read over MCP without changing anything, with each object's type, writers, readers and dbt target in layer order and how each layer is checked, then open one Intent per approved unit that stops at approved requirements.
 pitch: Turn a legacy warehouse into a layer-ordered migration plan and requirements-only Intents, before anyone converts an object.
+search_title: Plan a legacy warehouse layer by layer
+search_description: Turn a legacy warehouse into a layer-ordered re-engineering plan and requirements-only Intents, one per unit, before anyone converts an object.
 job_category: re-engineer
 area: re-engineering
 readiness: planned

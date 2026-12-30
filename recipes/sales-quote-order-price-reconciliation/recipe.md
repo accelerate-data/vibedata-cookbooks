@@ -7,6 +7,7 @@ trigger:
   - A quoted line was split across orders, bundled, substituted or ordered in another unit, and nobody can show that quantity and value still add back to the quote.
 description: For each accepted quote line, trace the orders and invoice lines that came from it, add quantity and value back to the quote, and publish a ledger of each price departure the approved rules count, with its amount and source records.
 pitch: Show what became of each accepted quote and each price departing from the approved one under approved rules, with no approval inferred from invoices.
+search_title: Reconcile accepted quotes to orders and invoices
 job_category: build
 area: transformation
 readiness: supported

@@ -8,6 +8,7 @@ trigger:
   - Deleting a person's rows would change published figures, so nobody knows what may be removed.
 description: List every place one person's data is kept, delete it or strip it of personal details as approved, deal with history, old versions and retained files, make later loads treat the person as approved, and prove with a search that worked before the erasure that only the approved exceptions remain.
 pitch: Take one erasure request through every layer, settle what later loads do with the person, and prove what is gone and what is not.
+search_title: Verify an erasure request across every data layer
 job_category: maintain
 area: governance-cost
 readiness: supported

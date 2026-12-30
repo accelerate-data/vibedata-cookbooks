@@ -7,6 +7,7 @@ trigger:
   - Access to an API source is back, but the records from the days it was broken never landed.
 description: Name why a dlt API load lost access and each window its saved positions moved past without landing records, hand the access fix to a person, prove in an approved non-production run that the approved recovery lands every record the source still serves for those windows without duplicates, make the next access failure visible without moving a position, and hand over the recovery.
 pitch: Find why the API load lost access and which records it silently skipped, recover them with no duplicates, and make the next break visible.
+search_title: Restore source access and backfill skipped records
 job_category: fix
 area: ingestion
 readiness: supported

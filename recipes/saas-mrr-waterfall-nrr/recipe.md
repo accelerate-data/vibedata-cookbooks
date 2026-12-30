@@ -7,6 +7,8 @@ trigger:
   - Nobody can say how much of a month's change came from new customers, upgrades, downgrades, losses and returns.
 description: Turn subscription records into monthly recurring revenue per customer under approved rules, a monthly waterfall of new, expansion, contraction, churn and reactivation that foots, and net and gross revenue retention, with every record counted or set aside.
 pitch: One agreed definition of monthly recurring revenue, a waterfall that foots, and retention figures the board can trace.
+search_title: Build the MRR waterfall with NRR and GRR
+search_description: One agreed definition of monthly recurring revenue, a waterfall that foots every month, and net and gross retention figures the board can trace.
 job_category: build
 area: transformation
 readiness: supported

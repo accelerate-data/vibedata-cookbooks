@@ -3,6 +3,7 @@
   "title": "Revenue operations data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with revenue operations-domain data and controls.",
+  "search_description": "Recipes for data engineers working with revenue operations-domain data and controls, from pipeline snapshots and quota to bookings, billings and cash.",
   "selector": {
     "function": [
       "revops"

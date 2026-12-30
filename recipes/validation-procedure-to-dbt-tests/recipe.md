@@ -7,6 +7,7 @@ trigger:
   - A procedure that only validates, writing no table, has to move into the dbt project before it can be retired.
 description: Replace a legacy validation procedure with dbt tests and source checks, read from the legacy database over MCP without changing it unless approved, with every check mapped to a replacement, the approved failure policy kept, each check shown to pass on good data and fail on bad, and retirement only as approved.
 pitch: Move a staging-data validation procedure into dbt so bad input fails the build and stops the work that reads it, or warns where you approve.
+search_title: Convert a validation procedure into dbt tests
 job_category: re-engineer
 area: data-quality
 readiness: supported

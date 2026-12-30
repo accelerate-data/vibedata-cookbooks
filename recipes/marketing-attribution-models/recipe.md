@@ -7,6 +7,7 @@ trigger:
   - A lookback, conversion or model setting is about to change and the owner must see which channels gain or lose, and why, before the numbers move.
 description: Split the value of each qualifying conversion across the marketing touches before it under several approved attribution models side by side, with each model's credit adding back to the conversion value, every touch and conversion accounted for, and channels compared across models.
 pitch: One reproducible attribution whose credit under every model adds back to booked value, so teams can see exactly where they differ.
+search_title: Compare marketing attribution models side by side
 job_category: build
 area: transformation
 readiness: supported
