@@ -58,7 +58,7 @@ Set up a skill in the Domain's repository and an Automation without resources th
 
 - The Automation starts a check on the approved schedule as the approved user, with nobody starting it, and each result names, for every pipeline with a message that counts, the Intent opened, the runs sent to an open one, nothing new, or why it was skipped.
 - The pipelines and failed runs acted on equal those in the messages that count under the approved scope, period and filing rule, less those an earlier Intent keeps under the approved rule; each one held back by an approved rule, skipped or not opened is named in the result with its reason.
-- Several messages or failed runs for one pipeline in one check never lead to more than one Intent, each pipeline acted on has its own, and pipelines with similar names, or the same name in two workspaces, are never mixed.
+- Several messages or failed runs for one pipeline in one check lead to one Intent at most; each pipeline acted on has its own; similar names, or one name in two workspaces, are never mixed; a cause shared by several pipelines never has two open pull requests, and other Intents name where it is fixed.
 - A later check with no new failure, and none still due under the approved rules, opens no Intent and sends nothing; a run that is due goes to the pipeline's open Intent, or to a new one where the approved rule says so, and carries only the runs still due.
 - Each stated cause agrees with the failed run's own error in the orchestrator and with the pipeline's definition or code; an error, input or definition that could not be read is named as not read, and a cause they do not settle is reported unproven.
 - The approval request alone lets a person decide: it holds each cause, the exact change, the error, where the change goes and how it will be tested; until a clear approval, and after a refusal or no answer, no code, branch or pull request changes.
@@ -67,37 +67,38 @@ Set up a skill in the Domain's repository and an Automation without resources th
 - A cause the repository cannot or may not fix, that stays unproven, or that needs a business decision no documented rule settles, ends in a report with the evidence, the places searched and the choices or next step; no value is picked and no pull request opened for it until its owner decides.
 - Each pull request or report says what the failed runs may have left missing, partly written or duplicated and which rerun or backfill a person would need, or that this could not be told; no recovery is run.
 - When the Inbox cannot be read in full, the check opens and messages no Intent and says why as approved; a pipeline whose earlier Intents cannot be read is skipped and named; a message whose pipeline or runs cannot be read, or that says it leaves runs out, is named with what is missing.
-- Production is unchanged by every check and every opened Intent: no pipeline, schedule, code or data was run, cancelled or edited there.
+- Production is unchanged by every check and every opened Intent: no pipeline, schedule, code or data was run, cancelled or edited there. No sandbox test wrote or sent anything else outside the sandbox unless approved, and each step replaced or left out for that is named.
 
 ## Agent guidance
 
 ### Instructions
 
-First show, from an Intent without resources and as the user the check will run as, that the failure messages, archived and deleted ones too where they count, and earlier Intents with their conversations can be read, and that an Intent opened from there gets a branch and a sandbox and can read the failed runs. If not, stop and name what is missing. Agree the open choices before building. Keep the grouping and the rule for a new run in a tested script. Decide which runs an Intent was given from that Intent's own record, never from memory, and give each Intent a fixed key for its pipeline, so that a later check finds it whatever its state; search again before retrying an Intent that failed to open. Write into the skill the full instructions each opened Intent receives, because it knows nothing else: read the run itself and not only the message, search the whole repository for a documented rule before calling a cause a business decision, look for an open pull request or an undeployed fix on the same item before proposing one, give the findings before asking, and state the expected result before the test. Where a run's input cannot be read, test with one that fails the same way and with the normal input, and say so. Before declaring the work done, and with approval for any failure planted on purpose, show one failure that goes from message to approved pull request, one that ends in a report, and a check with nothing new that opens no Intent.
+First show, as the check's user in an Intent without resources, that the failure messages, archived and deleted ones too if they count, and earlier Intents with their conversations can be read, and that an Intent opened there gets a branch and a sandbox and can read the failed runs; if not, stop and name the gap. Keep the grouping and new-run rules in a tested script. Take the runs an Intent was given from its own record, not memory, and give each Intent a fixed key for its pipeline, so later checks find it in any state; search again before retrying one that failed to open. Write into the skill all an opened Intent must do, as it knows nothing else: read the run itself, not only the message; search the whole repository for a documented rule before calling a cause a business decision; look for another Intent, an open pull request or an undeployed fix on the same cause or item before proposing one; go on to an approved fix for a pipeline or notebook fault, where diagnosing alone stops at a report; give the findings before asking; before any sandbox run, the unfixed one too, repoint or switch off each step that writes or sends outside unapproved; and state the expected result first. Where a run's input cannot be read, test with one that fails the same way and the normal one, and say so. Before finishing, with approval for any planted failure, show one failure taken from message to approved pull request, one ending in a report, and a check with nothing new that opens no Intent.
 
 ### Compose
 
 - writing-skills
 - diagnosing
+- generating-orchestration
 - verifying
 - shipping
 
 ### Ask first
 
 - If unresolved, which pipelines and environments are picked up, and which are left out and why; how far back messages count; and whether an archived or deleted message, a failure that a later run recovered, or one already there at the first check still counts?
-- If unresolved, how often the check runs, as each one costs money even with nothing new; how many Intents one check may open and what happens to the rest; and what a check does while an earlier one is still running?
+- If unresolved, how often the check runs, as each one costs money; how many Intents one check may open and what happens to the rest; what a check does while an earlier one still runs; and where one cause fails several pipelines, such as a parent and one it calls, which Intent proposes the fix?
 - If unresolved, which states count as an open Intent, such as archived or waiting for an answer; and does a new failure go to it or to a new one, also where the pipeline was renamed, or a fix was refused, or merged but not yet deployed?
 - If unresolved, which user owns the Automation and gives the approvals; what counts as a clear approval; how that person learns that one is waiting; and what happens to an Intent, and its runs, when nobody answers or it stops with no report or pull request?
 - If unresolved, which causes may the repository fix and how far may a fix reach, also in an item several pipelines share; who owns the others, such as access, capacity, source data or a business rule; and where is a report delivered?
-- If unresolved, which inputs and data may a sandbox test use, may production data be copied there and for how long, and which result shows that the fix is right?
+- If unresolved, which inputs and data may a sandbox test use, may production data be copied there and for how long, and which result shows that the fix is right; and is a step that writes or sends outside the sandbox, such as an export, an email or an API call, replaced, left out or allowed?
 - If unresolved, what error text, data values or code may be copied from a message or a run into an Intent, an approval request or a pull request?
 - If unresolved, which actions may a check and an opened Intent take with nobody watching; who changes that permission if the current setting refuses them; and who is told when a check fails or cannot read the Inbox?
 
 ### Guardrails
 
 - Do not change code, push a branch or open a pull request before a clear approval of that change; silence, a timeout or an unclear answer is not approval.
-- Let no check or opened Intent merge a pull request, deploy, or run, cancel or edit anything in production.
-- Do not open a second Intent for a pipeline whose open Intent should take the run under the approved rule, or act when the search for earlier Intents was cut short.
+- Let no check or opened Intent merge a pull request, deploy, or run, cancel or edit anything in production; and start no sandbox test while a step in it would still write there, or write or send anything else outside the sandbox without approval.
+- Do not open a second Intent for a pipeline whose open Intent should take the run under the approved rule, act when the search for earlier Intents was cut short, or open a second pull request for a cause that already has one open.
 - Do not open a pull request for a fix whose sandbox run failed, gave a wrong result or could not be made; checking the text of a change is not a test.
 - Do not make a run pass by weakening or removing a check, test or contract, or dropping records that differ, unless its owner approved that exact change; never edit source data.
 - Do not pick a value for a business decision that no documented rule settles; give the choices and what each one does.
