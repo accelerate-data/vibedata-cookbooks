@@ -1,0 +1,11 @@
+{
+  "id": "run-and-improve-vibedata",
+  "title": "Run and improve Vibedata",
+  "kind": "problem-area",
+  "description": "Recipes for running Vibedata itself: manage who has access, choose which LLM models agents use, and learn from finished Intents what to improve.",
+  "members": [
+    "bulk-update-vibedata-users",
+    "compare-llm-cost-save-model-choice",
+    "retro-completed-intents-for-project-skills"
+  ]
+}
