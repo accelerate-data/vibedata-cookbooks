@@ -11,7 +11,7 @@ search_title: Clean up a Domain's shared memory in Vibedata
 search_description: Merge duplicate facts, retire the ones later work proved wrong and delete old retired ones in a Domain's shared memory, with your approval.
 job_category: maintain
 area: governance-cost
-readiness: planned
+readiness: supported
 surfaces:
   - intent
 output: action
@@ -26,18 +26,18 @@ qualifiers:
   - Covers Domain memory only. Your own memory and other Domains' memory stay as they are.
   - A running session keeps the memory it started with. Changes reach the next session.
   - A one-time clean-up. It does not set up a schedule.
-  - Planned until a Vibedata release includes the consolidate-domain-memory command.
+  - Needs a Vibedata release that includes the consolidate-domain-memory command.
 related:
   - retro-completed-intents-for-project-skills
 ---
 
 ## Prompt
 
-Consolidate this Domain's memory, the facts it shares with everyone who works here. Read every active fact in full and check each one against later work in this Domain. Then show me one proposal before you change anything. For each fact, give its record id, what you found, whether later work contradicts it, supports it, leaves it unclear or says nothing about it, and how sure you are. List the facts to retire because later work disproved them, the duplicate or replaced facts to merge with the exact text of each merged fact and anything it leaves out, and the retired facts old enough to delete for good. Leave unclear facts active and tell me why, so I can decide. Say which facts you could not check properly. Change nothing until I approve that proposal, then make only the approved changes. Do not save a new claim in place of a disproved fact unless I give you the wording, and never touch my own memory. Finish by reading the memory again and telling me what was merged, retired, deleted and left alone.
+Consolidate this Domain's memory, the facts it shares with everyone who works here. Read every active fact in full and check each one against later work in this Domain. Then show me one proposal before you change anything. For each fact, give its record id, the exact words you searched for, what you found, whether later work contradicts it, supports it, leaves it unclear or says nothing about it, and how sure you are. List the facts to retire because later work disproved them, the duplicate or replaced facts to merge with the exact text of each merged fact and anything it leaves out, and the retired facts old enough to delete for good. Leave unclear facts active and tell me why, so I can decide. Say which facts you could not check properly. Change nothing until I approve that proposal, then make only the approved changes. Do not save a new claim in place of a disproved fact unless I give you the wording, and never touch my own memory. Finish by reading the memory again and telling me what was merged, retired, deleted and left alone.
 
 ## Verified by
 
-- The proposal lists every fact that was active when the run started, each once, with its record id, evidence, verdict and confidence. A fact that was not checked is named as such.
+- The proposal lists every fact that was active when the run started, each once, with its record id, searches, evidence, verdict and confidence. Where a fact names a file, command or object, at least one search used that name in full, as the fact writes it. Unchecked facts are named as such.
 - Each fact called contradicted or supported names what shows it: a later event, or the state of the repository where the person accepted that as evidence. A reader who opens it sees the same thing.
 - A search for the exact names in a kept fact turns up no work from before the run started, and visible to it, that plainly disproves the fact, unless the fact is reported as not proven because the record was incomplete, or the proposal shows that work and the person chose to keep the fact.
 - The event that saved a fact, and this run's own reading, searching and proposing, are never counted as evidence for or against it.
@@ -54,7 +54,7 @@ Consolidate this Domain's memory, the facts it shares with everyone who works he
 
 ### Instructions
 
-Follow the memory guidance behind the consolidate-domain-memory command, and where it would act without asking, wait for the approved proposal instead. List all active facts first and work from that list, not from the facts already in the session. Check every fact, not a sample. Search for the exact names a fact uses, as the fact writes them, such as a full file path, and separately for what people would have seen if the fact were no longer true. A search that repeats the claim mostly finds the moment it was saved. Keep searches short: every word must match one event. When a hit is in another conversation, read what happened there afterwards before deciding. Look at the index status and last update of every check. New work takes a while to be searchable, and a complete status can still miss it. If it is not complete, or was last updated before this run started, wait and check again as approved. Work done minutes after a fact was saved counts. One clean run does not disprove a fact about an occasional failure. Merge only facts about the same decision, list the names, numbers, dates and exceptions of each original beside the merged text, and point out where they differ. Pin a merged fact only as approved, and compare the number and total size of all pinned facts with what one session loads. Read the list again just before changing anything, and leave facts saved since then alone. Save the merged facts first, then retire the approved facts, then delete the approved old ones.
+Follow the memory guidance behind the consolidate-domain-memory command, and where it would act without asking, wait for the approved proposal instead. List all active facts first and work from that list, not from the facts already in the session. Check every fact. Search for each exact name on its own, copied in full from the fact: a file path counts as one word, so part of it finds nothing. Search separately for what people would have seen if the fact were no longer true. A search that repeats the claim mostly finds the moment it was saved. Keep searches short: all words must match one event. When a hit is in another conversation, read what happened there afterwards before deciding. Look at the index status and last update of every check. New work takes a while to be searchable, and a complete status can still miss it. If it is not complete, or was last updated before this run started, wait and check again as approved. Work done minutes after a fact was saved counts. One clean run does not disprove a fact about an occasional failure. Merge only facts about the same decision, list the names, numbers, dates and exceptions of each original beside the merged text, and point out where they differ. Pin a merged fact only as approved, and compare all pinned facts with what one session loads. Read the list again just before changing anything, and leave facts saved since then alone. Save the merged facts first, then retire the approved facts, then delete the approved old ones.
 
 ### Compose
 
