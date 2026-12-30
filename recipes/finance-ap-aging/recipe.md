@@ -7,6 +7,7 @@ trigger:
   - Treasury or an auditor asks what was owed to which supplier at a past date, how overdue it was and how much was on hold.
 description: For each approved as-of date, list every in-scope supplier bill open then with its open amount, days past due, aging bucket and hold status, total it at the approved grain and reconcile the total to the previous date through its movements, keeping every unprocessable record visible so no amount is lost, counted twice or settled early.
 pitch: Rebuild aged payables and a reconciling roll-forward for any approved as-of date from dated supplier bills, credits, payments and applications.
+search_title: Age payables as of any date and reconcile
 job_category: build
 area: transformation
 readiness: supported

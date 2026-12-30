@@ -7,6 +7,8 @@ trigger:
   - A tree with a loop, a node with two parents or mismatched ids has quietly given someone too much or too little access.
 description: Flatten an approved parent-child hierarchy into a bridge from each person to the scoped units the approved rules give them from their subtree, serve the facts through it for a given person, account for every fact row no one is served, prove with an independent derivation that every level sees exactly its approved scope, and fail the build on a loop, a node with two parents or an id type mismatch.
 pitch: Show every manager their whole subtree within the approved rules, proven level by level, with a loop, a double parent or mismatched ids stopping the build.
+search_title: Build a hierarchy security bridge
+search_description: Flatten a management hierarchy so each manager sees their approved subtree, proven level by level, with a loop or a double parent stopping the build.
 job_category: build
 area: governance-cost
 readiness: supported

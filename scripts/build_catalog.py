@@ -214,6 +214,22 @@ def check_findable(recipes: list[Recipe], collections: list[dict[str, Any]]) -> 
             )
 
 
+def check_search_text(label: str, meta: dict[str, Any], schema: dict[str, Any]) -> None:
+    """The text the website prints in search results must fit; the fallback order here is the website's."""
+    for field, source in (
+        ("search_title", "title"),
+        ("search_description", "pitch" if "pitch" in meta else "description"),
+    ):
+        used = field if field in meta else source
+        limits = schema["properties"][field]
+        low, high, length = limits["minLength"], limits["maxLength"], len(meta[used])
+        if not low <= length <= high:
+            raise CookbookError(
+                f"{label}: {used} is {length} characters, but search results need {low} to {high}; "
+                f"keep {source} as it is and add {field} with a text that fits"
+            )
+
+
 def build_catalog(root: Path = ROOT, require_findable: bool = False) -> tuple[dict[str, Any], str]:
     schemas = load_schemas(root)
     recipes = load_recipes(root, schemas["recipe"])
@@ -221,6 +237,10 @@ def build_catalog(root: Path = ROOT, require_findable: bool = False) -> tuple[di
     check_functions(recipes, collections)
     if require_findable:
         check_findable(recipes, collections)
+        for recipe in recipes:
+            check_search_text(recipe.path, recipe.meta, schemas["recipe"])
+        for collection in collections:
+            check_search_text(f"collections/{collection['id']}.json", collection, schemas["collection"])
     catalog = {
         "source": REPO_URL,
         "schema_versions": {name: schemas[name]["version"] for name in SCHEMA_NAMES},

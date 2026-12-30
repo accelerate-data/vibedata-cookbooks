@@ -7,6 +7,7 @@ trigger:
   - An auditor asks whether a column added last week is protected and what each test person reads.
 description: Author column tags and the policies bound to them as approved, hold a record of each column's tags, reaching policies and test-person treatment, report tag defects as approved, and show a newly tagged column covered by an unchanged policy where applying is approved.
 pitch: Tag columns once, bind policies to the tags and, where applying is approved, show a new tagged column is covered with no new policy.
+search_title: Apply access policies to columns by tag
 job_category: build
 area: governance-cost
 readiness: planned

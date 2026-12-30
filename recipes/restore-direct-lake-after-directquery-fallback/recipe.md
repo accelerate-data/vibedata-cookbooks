@@ -8,6 +8,8 @@ trigger:
   - Data growth pushed a table past a capacity limit and the model now reads through DirectQuery.
 description: Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with independently checked values.
 pitch: Name why a Direct Lake model fell back to DirectQuery, fix it, and show its queries running in Direct Lake again with independently checked values.
+search_title: Restore Direct Lake after a DirectQuery fallback
+search_description: Find why a Direct Lake semantic model fell back to DirectQuery, fix the cause, and show its queries running in Direct Lake again with checked values.
 job_category: fix
 area: semantic-layer
 readiness: planned

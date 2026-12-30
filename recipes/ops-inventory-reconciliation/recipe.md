@@ -7,6 +7,8 @@ trigger:
   - Finance asks why book inventory differs from what is on the shelf before the books close.
 description: At the approved grain and count date, set warehouse, ERP and count quantities side by side in one unit, give each pair of systems its own difference and reason under approved rules, keep what no rule explains visible, and account for every record of every input.
 pitch: Put three inventory systems side by side and give every difference a reason, with nothing quietly absorbed.
+search_title: Reconcile inventory across systems and counts
+search_description: Put warehouse, ERP and physical-count inventory side by side and give every difference a reason, with nothing quietly absorbed into an adjustment line.
 job_category: build
 area: transformation
 readiness: supported

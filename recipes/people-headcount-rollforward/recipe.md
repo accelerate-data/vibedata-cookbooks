@@ -7,6 +7,7 @@ trigger:
   - Leadership asks how many people a team had at a past month-end, under the org structure that applied then.
 description: From effective-dated job history, place every worker in the approved population at each reporting date, publish headcount and FTE at the approved grain with org roll-ups, explain each period's change through approved movement classes, and keep every excluded or unprocessable record visible so no worker is lost or counted twice.
 pitch: Turn effective-dated HR job history into one month-end headcount and FTE everyone can use, with a roll-forward that ties every period.
+search_title: Build month-end headcount and FTE roll-forward
 job_category: build
 area: transformation
 readiness: supported

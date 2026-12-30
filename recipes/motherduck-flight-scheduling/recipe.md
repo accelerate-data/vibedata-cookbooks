@@ -7,6 +7,8 @@ trigger:
   - A scheduled run reports success while the load or the build behind it actually failed.
 description: Author a MotherDuck Flight as committed code that runs the approved load and then the dbt build of an approved selection on a schedule, under approved failure, recovery and overlap rules, prove its order, failure paths and carried project against the committed program, and run it in a MotherDuck sandbox where approved.
 pitch: Replace the laptop cron with a committed MotherDuck Flight that loads, builds and fails loudly on a schedule.
+search_title: Schedule a dlt and dbt run as a MotherDuck Flight
+search_description: Replace the laptop cron with a committed MotherDuck Flight that loads with dlt, builds with dbt and fails loudly on a schedule, with no one watching.
 job_category: build
 area: orchestration
 readiness: supported

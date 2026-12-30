@@ -7,6 +7,8 @@ trigger:
   - A reviewer asks, for each audience, which columns and objects it reads clear, changed or not at all, and what that was checked against.
 description: Hold an approved matrix of what each audience reads for every governed column and object (visible, a changed form or hidden), write the platform's access policy to match it as reviewable code and, where applying is approved, show per test identity what each audience reads.
 pitch: Decide per audience what is visible, masked or hidden, write the access policy as code and, where applying is approved, show what each reads.
+search_title: Set column and object security per audience
+search_description: Decide per audience which columns and objects are visible, masked or hidden, write the access policy as code, and show what each audience reads.
 job_category: build
 area: governance-cost
 readiness: planned

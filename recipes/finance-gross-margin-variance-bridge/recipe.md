@@ -7,6 +7,7 @@ trigger:
   - New products, discontinued products, returns or a zero base quantity distort the volume and mix effect and nobody can see by how much.
 description: Explain the gross-margin change between two periods under the user's approved method as price, unit cost, volume and mix components plus any new, discontinued, no-quantity, interaction, translation, period-length or late-change components the approved rules define, adding up to the observed change when the bridge closes, with any rounding shown and every line left out accounted for.
 pitch: Show why gross margin moved between two periods, with every component adding up to the change when it closes and nothing hidden in a plug.
+search_title: Bridge gross-margin change by price and mix
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - An auditor asks what an accrual, an off-cycle run or a misposting did to a period, and someone has to rebuild the answer.
 description: At the approved reconciliation grain, set the payroll register total, mapped to GL accounts, beside what the ledger posted, explain the difference as breaks classed under approved rules, leave any residual visible as unexplained, and account for every register line and ledger posting.
 pitch: Reconcile payroll to the ledger at every cut-off with each break classified and nothing quietly absorbed.
+search_title: Tie payroll to the general ledger
+search_description: Reconcile payroll to the general ledger at every cut-off, with each break classified by cause and nothing quietly absorbed into a balancing entry.
 job_category: build
 area: transformation
 readiness: supported

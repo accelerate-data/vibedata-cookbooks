@@ -7,6 +7,8 @@ trigger:
   - A build is blocked because nobody knows the API's grain, field behaviour or data quirks.
 description: Read an API's current documentation through Context7 or the approved documentation, add it as a source, land a bounded sample and profile it, so the team knows what the source offers, how it behaves and what to watch before any build. Stops before loading, modelling or scheduling.
 pitch: Read a new API's docs, sample it and profile the sample before you build on it.
+search_title: Add an API source from its docs and profile it
+search_description: Read a new API's documentation, add it as a source, then sample it and profile the sample before you build on it, so surprises surface early.
 job_category: explain
 area: ingestion
 readiness: supported

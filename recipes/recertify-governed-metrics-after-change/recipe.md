@@ -8,6 +8,8 @@ trigger:
   - Readers cannot tell whether a governed metric they use is still signed off.
 description: Record which governed metrics are signed off and what each rests on, and show readers each metric's status. On each run, lapse the sign-off of a metric a signalled change the approved rule counts reaches, re-check each metric due against the approved reference figures, and re-sign it, hold it for approval or record it matched, flag it with each difference sized as permitted, or leave it unproven.
 pitch: Keep a record of which governed metrics are signed off, show readers their status, lapse a sign-off a signalled counted change reached, and re-check the metric.
+search_title: Recertify governed metrics after a change
+search_description: Record which governed metrics are signed off, lapse a sign-off when a counted change reaches it, and re-check the metric against its reference figures.
 job_category: maintain
 area: semantic-layer
 readiness: planned

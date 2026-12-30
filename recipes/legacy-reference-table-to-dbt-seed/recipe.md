@@ -8,6 +8,8 @@ trigger:
   - A table proposed as a seed may be too large or change too often, and needs a suitability decision before any file is made.
 description: Turn one approved small, static legacy reference table into a version-controlled dbt seed from an approved extract with a stated boundary, with typed columns, keys, tests and an ownership record, and prove the dbt consumers' output unchanged or changed only as approved; unsuitable tables are reported, not seeded.
 pitch: Give a legacy lookup table to the dbt project as a seed, and show the reports that read it change only as you approve.
+search_title: Move a legacy reference table into a dbt seed
+search_description: Give a legacy lookup table to the dbt project as a seed, and show that the reports reading it change only in the ways you approve before the cutover.
 job_category: re-engineer
 area: transformation
 readiness: supported

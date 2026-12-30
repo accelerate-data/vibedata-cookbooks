@@ -7,6 +7,7 @@ trigger:
   - Someone proposes to give a user wider access to end a complaint, and nobody has shown which rule or record is wrong.
 description: Trace a user's wrong or missing rows to the row policy, the entitlement, membership or hierarchy record, or the route past the policy behind them, compare the rows approved access gives with those the policy gives before and after a fix, list everyone else in scope it changes, and open a fix pull request or escalate the cause with evidence; the user confirms their own view.
 pitch: Trace a user's wrong or missing rows to the rule or record behind them, then open a fix for review or hand the cause to its owner.
+search_title: Fix wrong or missing rows for a user in row security
 job_category: fix
 area: governance-cost
 readiness: supported

@@ -7,6 +7,7 @@ trigger:
   - Plan rates changed mid-year and the team cannot say which version priced which booking.
 description: Price each rep's approved booking credit under the plan version, tier and cap rules the user approves, apply holds, cancellations and payments, and publish an earned, held, payable, paid and clawed-back ledger per rep and period that rolls forward and keeps every unpriced input visible.
 pitch: Turn approved booking credit and plan rules into a rep-period payout ledger that rolls forward and shows every clawback.
+search_title: Build a sales commission payout ledger
 job_category: build
 area: transformation
 readiness: supported

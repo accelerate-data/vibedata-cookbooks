@@ -3,6 +3,7 @@
   "title": "Service data engineering",
   "kind": "function",
   "description": "Recipes for data engineers working with service-domain data and controls.",
+  "search_description": "Data engineering Recipes for customer service: turn ticket history into SLA attainment, backlog age and exceptions that account for every ticket.",
   "selector": {
     "function": [
       "service"

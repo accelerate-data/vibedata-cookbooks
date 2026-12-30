@@ -7,6 +7,7 @@ trigger:
   - An auditor asks what was open at a past date and how overdue it was, and someone has to rebuild the answer by hand.
 description: For each approved as-of date, list every in-scope receivable open on that date with its open amount, days past due and aging bucket, total it at the approved grain, and compute DSO under the user's approved rules, while every record that cannot be processed stays visible, as an exception or in an explicit run failure, so no amount is lost, counted twice or settled early.
 pitch: Rebuild aged receivables and DSO for each approved as-of date from dated receivable documents, payments and, where recorded, cash applications.
+search_title: Age receivables and compute DSO as of a date
 job_category: build
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A team keeps editing a sheet and re-exporting it, and wants a warehouse table of it that is checked on every new export.
 description: Build a dlt pipeline and a governed table that load each new export of a hand-maintained spreadsheet under an approved structure contract, keep the last accepted version live when an export breaks it, set aside bad rows with reasons, retain accepted versions as approved, and document every column with its owner.
 pitch: Turn the spreadsheet everyone depends on into a governed table that fails loudly when its structure breaks.
+search_title: Turn a spreadsheet into a governed table
+search_description: Turn the spreadsheet or CSV everyone depends on into a governed, tested table that fails loudly when its structure breaks instead of loading wrong rows.
 job_category: build
 area: ingestion
 readiness: supported

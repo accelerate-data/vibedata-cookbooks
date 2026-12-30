@@ -7,6 +7,7 @@ trigger:
   - Finance asks how much energy was delivered but never billed, and the answer changes with every join, because a period with no read or no bill looks like zero.
 description: Set metered energy beside billed energy for every in-scope service point and billing period, give each period one verdict under approved tolerance rules, quantify unbilled energy to an approved as-of date, and account for every read and bill line, with no missing read treated as zero.
 pitch: Match metered to billed energy for every in-scope period and quantify what was never billed, with nothing silently dropped.
+search_title: Reconcile meter reads to bills
 job_category: build
 area: transformation
 readiness: supported

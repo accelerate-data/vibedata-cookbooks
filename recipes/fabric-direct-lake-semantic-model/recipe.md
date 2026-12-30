@@ -7,6 +7,7 @@ trigger:
   - A Direct Lake model built straight on the gold tables shows blank members, missing dates or totals that disagree with the gold layer.
 description: Author a Fabric Direct Lake semantic model as code over the governed gold tables, make the gold layer fit for it, define each approved KPI once as a measure, and prove its tables and relationships on the data it reads and in the platform's model parser, with each measure's expected values computed independently over gold and checked against the deployed model where deploying it is approved.
 pitch: Author one Direct Lake model as code over governed gold, each approved KPI defined once with independently computed expected values.
+search_title: Author a Direct Lake semantic model as code
 job_category: build
 area: semantic-layer
 readiness: supported

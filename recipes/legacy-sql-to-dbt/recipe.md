@@ -7,6 +7,8 @@ trigger:
   - Transformation logic written as step-by-step SQL (temp tables, updates, deletes) has to move into the dbt project.
 description: Bring a legacy SQL script, view or procedure that rebuilds its whole output each run into dbt as models that publish the same contract, proven against the legacy logic's own output on the same inputs, with legacy defects reproduced and reported as follow-up work.
 pitch: Retire a legacy SQL script, view or full-rebuild procedure by rebuilding it in dbt and proving the new models return what it did, at the approved precision.
+search_title: Convert a legacy SQL script into a dbt model
+search_description: Retire a hand-run SQL script by rebuilding it in dbt and proving the new models return exactly what the old script did, row by row and column by column.
 job_category: re-engineer
 area: transformation
 readiness: supported

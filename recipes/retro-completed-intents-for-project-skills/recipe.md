@@ -7,6 +7,7 @@ trigger:
   - The team wants project skills built from what really went wrong in its work, not from guesses about what might help.
 description: Read every Intent in an approved set of completed ones, find what repeats across them, and deliver one written retrospective that gives each finding its evidence and a single route, and lists the project skills to create, if any, with what each must hold and the decision on it.
 pitch: Turn a set of finished Intents into a short, evidenced list of the project skills worth creating, or a clear answer that none is.
+search_title: Find project skills to create from finished Intents
 job_category: explain
 area: governance-cost
 readiness: supported

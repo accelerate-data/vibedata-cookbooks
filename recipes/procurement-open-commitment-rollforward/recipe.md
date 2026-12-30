@@ -7,6 +7,7 @@ trigger:
   - An invoice, a receipt reversal or a return arrives and the open balance is relieved twice or not at all.
 description: From purchase order line history, build each line's outstanding quantity and value at each approved reporting cutoff under the approved discharge rule, explain every movement from the previous cutoff, show received-not-invoiced goods as approved, and account for every record that moves nothing, shown or counted with its reason as approved.
 pitch: See what is still committed on every open purchase order line at each cutoff, with a roll-forward that ties or shows its gap and every exception kept.
+search_title: Roll forward open purchase commitments
 job_category: build
 area: transformation
 readiness: supported

@@ -8,6 +8,8 @@ trigger:
   - Bills of materials contain loops, overlapping revisions or missing unit conversions that silently drop or distort component demand.
 description: Explode approved demand into component requirements through the BOM revisions in force under approved date, unit, scrap and yield rules, with gross beside adjusted quantities, the paths behind totals published as approved, cycles, ambiguous revisions and missing conversions handled as approved, and every input row accounted for.
 pitch: Component demand from the BOM revision in force, with every broken BOM explained.
+search_title: Explode an effective-dated bill of materials
+search_description: Calculate component demand from the bill-of-materials revision in force on each date, with every broken or ambiguous BOM listed and explained.
 job_category: build
 area: transformation
 readiness: supported

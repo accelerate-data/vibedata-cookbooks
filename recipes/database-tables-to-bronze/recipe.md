@@ -7,6 +7,7 @@ trigger:
   - Downstream teams need a table-by-table reconciliation of what landed in bronze against the source database before they build on it.
 description: Build a dlt pipeline that lands a set of database tables into bronze, each loaded under its own approved strategy, with deletes and schema changes handled as approved, every run safe to repeat even after a part-way failure, and a table-by-table reconciliation of each approved run over the approved scope in which every difference found has an allowed cause.
 pitch: Land a database's tables into bronze, each the way it changes, and reconcile each approved run against the source with a cause for every difference found.
+search_title: Load a database table set into bronze
 job_category: build
 area: ingestion
 readiness: supported

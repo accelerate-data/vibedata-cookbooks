@@ -7,6 +7,7 @@ trigger:
   - Someone has to show the rebuilt sinks match what the package writes, and that a failed run restarted, or a successful run repeated, never writes a row twice or loses a committed effect.
 description: Rebuild one exported SSIS package as a dlt pipeline for its external reads, dbt models for its data flow and committed control-flow code that publishes, restarts and reruns as approved, with a verdict for every package region, each sink proven against the package's approved reference output and recovery proven by injected failure.
 pitch: Rebuild an SSIS package as dlt, dbt and runnable control-flow code, then prove each sink matches the package and that a failed run restarts cleanly.
+search_title: Rebuild an SSIS package as dlt and dbt code
 job_category: re-engineer
 area: transformation
 readiness: supported

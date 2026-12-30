@@ -8,6 +8,8 @@ trigger:
   - A test exists in the project, but no scheduled job runs it.
 description: Map which published relations, keys and money columns in a dbt project are checked by a test or monitor that is set to run and can fail, close the approved gaps with new checks each shown to fail on bad data, and repair or remove those that no longer apply, each with its evidence, without changing the models or, beyond what an approved blocking check holds back, the data they publish.
 pitch: Know what your dbt checks cover, close the gaps that matter with checks proven to catch bad data, and remove the ones shown to be redundant, dead or outdated.
+search_title: Fill gaps in dbt tests and remove obsolete checks
+search_description: Find which dbt models lack tests, prove new checks catch bad data and remove checks that duplicate others or no longer apply.
 job_category: maintain
 area: data-quality
 readiness: supported

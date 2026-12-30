@@ -7,6 +7,7 @@ trigger:
   - A procedure that maintains a table in place has to move into the dbt project before it can be retired.
 description: Move a stored procedure that maintains a table run after run into dbt, with each procedural step that shapes the table mapped to a dbt equivalent or an approved listed difference, parity with the unchanged procedure shown after every compared run or stated unproven where the baseline is not its output, defects reproduced where the model can and reported, and retirement only as approved.
 pitch: Retire a stored procedure by rebuilding it in dbt and checking the table after every compared run, proven where the baseline is the procedure's own output.
+search_title: Convert a stored procedure into a dbt model
 job_category: re-engineer
 area: transformation
 readiness: supported

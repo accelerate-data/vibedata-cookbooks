@@ -8,6 +8,8 @@ trigger:
   - Reviewers need evidence that what consumers see is identical before and after a structural change.
 description: Restructure existing dbt models so that, within an approved scope, repeated logic has one owner and long models read as named steps, with evidence that every relation a consumer reads keeps its approved contract against a baseline of the unchanged code.
 pitch: Clean up tangled dbt models and prove that nothing your consumers read has changed.
+search_title: Refactor dbt models with identical output
+search_description: Clean up tangled dbt models and prove that nothing your consumers read has changed, by comparing outputs before and after the refactor on real data.
 job_category: re-engineer
 area: transformation
 readiness: supported

@@ -7,6 +7,8 @@ trigger:
   - A contract tool can draft contracts from the data, but the open business questions behind them must be answered and recorded rather than guessed.
 description: Draft one data contract per relation in the approved scope, work the review queue so each answer becomes a description, a rule or a written no-rule reason, add dbt enforcement and a CI diff gate, and report every gate that could not run.
 pitch: Give every published and landed relation in the approved scope a stated promise, with open questions queued and a gate that flags a contract changing silently.
+search_title: Adopt data contracts on an existing dbt repo
+search_description: Give every published and landed relation in scope a stated promise, with open questions queued and a CI gate that flags a contract changing silently.
 job_category: build
 area: data-quality
 readiness: supported

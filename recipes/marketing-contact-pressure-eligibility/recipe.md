@@ -8,6 +8,7 @@ trigger:
   - A planned contact has no consent record or no identifiable person, and it is sent or silently dropped with no reason.
 description: Decide, for each planned contact at a reporting cutoff, whether it is included or suppressed under the user's approved caps, window, priority and consent rules, with a reason when suppressed, the contacts already used against each cap, its rank where ranked, and every input row accounted for.
 pitch: One auditable send-eligibility table that counts each delivery once, ranks competing contacts the same way every run and says why a contact was held back.
+search_title: Decide send eligibility from contact pressure
 job_category: build
 area: transformation
 readiness: supported

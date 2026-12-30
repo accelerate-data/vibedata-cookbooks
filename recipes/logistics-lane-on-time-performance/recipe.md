@@ -8,6 +8,7 @@ trigger:
   - Repeated or corrected events, cancelled trips and trips with no usable plan change the rate with no stated reason.
 description: Build, for each approved lane and day, the transport trips due and how many arrived on time, early or late or remain open or overdue, with an on-time rate and lateness derived from trip events under the user's approved rules, and every unmeasurable record listed once with a reason as approved.
 pitch: A lane-by-day on-time view built from trip events, with open trips, quiet lanes and unmeasurable records shown as approved.
+search_title: Build lane-day on-time transport performance
 job_category: build
 area: transformation
 readiness: supported

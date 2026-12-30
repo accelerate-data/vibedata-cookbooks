@@ -7,6 +7,7 @@ trigger:
   - Overhead is absorbed by hand, the amounts charged to orders never tie back to the cost-centre pool, and a missing labour rate or conversion factor quietly becomes zero.
 description: From production orders, standard versions with their bills of material and routings, material issues, labour and machine time, other order costs, rates, overhead pools and good receipts, publish standard and actual cost per order and element at the approved cutoff, the approved variance effects, overhead absorbed so each pool ties, and every incomplete element or set-aside record.
 pitch: Reconcile each production order's standard cost to actual by element, with every difference a named effect or a labelled exception and no rate made zero.
+search_title: Reconcile standard cost to actual by element
 job_category: build
 area: transformation
 readiness: supported

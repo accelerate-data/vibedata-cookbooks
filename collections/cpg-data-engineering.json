@@ -3,6 +3,7 @@
   "title": "CPG data engineering",
   "kind": "industry",
   "description": "Recipes for consumer packaged goods data engineering, including trade-promotion lift, gross-to-net revenue and distributor sell-in, sell-out and channel stock.",
+  "search_description": "Recipes for consumer packaged goods data engineering, including trade-promotion lift, gross-to-net revenue and distributor sell-in and sell-out.",
   "selector": {
     "industry": [
       "cpg"

@@ -8,6 +8,7 @@ trigger:
   - A month that was already reported changes when late or backdated payments arrive, and nobody can say which version a published figure came from.
 description: For each approved month-end, place every in-scope term loan in a delinquency bucket, show where each bucket's loans and balance went by the end of the approved roll interval including exits, and show how each origination cohort turns delinquent as it ages, with every record left out or unplaceable listed with its reason.
 pitch: Month-end buckets, roll rates and vintage curves for a term-loan book that add up, keep currencies apart by default and never invent a cure.
+search_title: Build loan delinquency roll rates and vintages
 job_category: build
 area: transformation
 readiness: supported

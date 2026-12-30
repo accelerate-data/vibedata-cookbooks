@@ -7,6 +7,7 @@ trigger:
   - Manual overrides are typed into the workbook with no record of who changed a number, when or why.
 description: Rebuild one frozen workbook version's calculation as governed input tables and dbt models that publish its output range, keep every manual override as its own record, register what was not carried over, and compare it cell by cell with a fresh recalculation, with a written cutover plan.
 pitch: Rebuild a hand-edited calculation workbook as governed inputs and models, compared cell by cell with its own recalculation.
+search_title: Rebuild a calculation workbook as dbt models
 job_category: re-engineer
 area: transformation
 readiness: supported

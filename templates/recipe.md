@@ -6,6 +6,8 @@ trigger:
   - <situation_that_calls_for_this_recipe>
 description: <one_line_outcome_and_scope>
 pitch: <one_sentence_for_the_hero_card>
+# search_title: only when title is not 13 to 60 characters; aim for 30 or more
+# search_description: only when pitch is not 120 to 155 characters
 job_category: build  # get-running, re-engineer, build, prove, explain, cross-platform, fix or maintain
 area: transformation  # kebab-case, for example ingestion, transformation, orchestration, cloud-resources, data-platform
 readiness: supported  # proven, supported or planned; proven needs at least one evidence.evals entry

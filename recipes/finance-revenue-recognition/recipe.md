@@ -7,6 +7,7 @@ trigger:
   - An auditor asks how much of a contract was recognised in each period and why, including after it was upsold, repriced or cancelled part way through.
 description: Schedule each contract line's allocated price by period under the approved recognition rules, net billing against it into deferred revenue or the approved asset or receivable at the approved netting level, roll the positions forward at the approved grain, and keep every unprocessable contract or billing line visible, so no amount is lost, counted twice or recognised early.
 pitch: Turn contracts and invoices into a revenue schedule and a deferred-revenue roll-forward that tie to each other and to every invoice line.
+search_title: Build the revenue-recognition schedule
 job_category: build
 area: transformation
 readiness: supported

@@ -8,6 +8,8 @@ trigger:
   - A review found that losing one control table would stop a pipeline or force a full reload.
 description: List the tables and columns that steer the approved pipelines and who changes each, make each recoverable by the approved method, and prove off production that after a bad change the approved state comes back and the next runs skip nothing and load nothing twice, or name what cannot be recovered or shown. A person runs the production restore.
 pitch: Put a pipeline's watermarks, source lists and flags back after a bad change, and show the next runs skip and repeat nothing, or name what cannot be recovered.
+search_title: Test recovery of pipeline control tables
+search_description: Restore pipeline watermarks, source lists and flags after a bad change. Check the next runs for missing or repeated records.
 job_category: maintain
 area: orchestration
 readiness: supported

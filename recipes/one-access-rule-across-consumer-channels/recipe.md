@@ -7,6 +7,8 @@ trigger:
   - A reviewer asks for one place that says who sees what, and proof that every channel obeys it.
 description: Declare once, per role, which rows and columns it may see; render each consuming channel's rule from it, such as the views an application and an agent read and the semantic model's roles; read the warehouse and each channel that can be read as a role, and fail naming the channel and role when one differs from the declaration.
 pitch: Write the access rule once and fail any readable channel that shows a role different rows or columns.
+search_title: Enforce one access rule across every channel
+search_description: Declare once which rows and columns each role may see, render it to each consuming channel, and fail any channel that shows a role something else.
 job_category: build
 area: governance-cost
 readiness: planned

@@ -7,6 +7,8 @@ trigger:
   - A dataset is keyed by an object that no mapping names, and the gap shows only when someone asks where that object lives.
 description: Declare the business objects behind the keys of the approved Ossie documents, each identified by its natural code, and map each key to the object it identifies. Leave version surrogates and derived hashes unmapped and named, and report every dataset keyed by an object no mapping names. Declaration only; no model changes.
 pitch: Say which object every key identifies, and name every dataset keyed by an object nothing maps.
+search_title: Map keys to business objects in the ontology
+search_description: Say which business object every key identifies across a Domain, and name every dataset keyed by an object that nothing in the ontology maps yet.
 job_category: explain
 area: semantic-layer
 readiness: supported

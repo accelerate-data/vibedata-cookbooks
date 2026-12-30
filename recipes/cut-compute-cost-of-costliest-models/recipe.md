@@ -7,6 +7,7 @@ trigger:
   - A model's cost grows every week with its history, and the team wants it cheaper without changing what consumers read.
 description: From landed per-model cost history, rank models by current cost and cost growth under approved rules, pick the approved few, change each that can safely build cheaper and leave the rest with a reason, prove what consumers read is unchanged, and show dbt build time before and after, measured the same way.
 pitch: Find the dbt models that cost most or grow fastest, make the picked ones cheaper to build, and prove output unchanged with build time before and after.
+search_title: Cut the build cost of your costliest dbt models
 job_category: maintain
 area: governance-cost
 readiness: supported

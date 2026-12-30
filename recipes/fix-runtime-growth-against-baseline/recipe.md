@@ -7,6 +7,8 @@ trigger:
   - A slowdown must be traced to its cause, such as a dropped filter, a join fan-out or a lost partition prune, and fixed without changing what consumers read.
 description: From recorded run times, find the models that run slower than their approved baseline without matching input growth, name each cause with evidence, fix what the approved boundary gives the repository with consumer output unchanged apart from approved differences and run time measured against the baseline, escalate the rest, and report growth the design explains.
 pitch: Find the model that slowed down without more data, fix the cause with output unchanged as approved and measure its run time against baseline, or escalate it.
+search_title: Diagnose a slower model against its baseline
+search_description: Find why a model takes longer to process the same volume of data. Measure the fix against the baseline and compare the results.
 job_category: maintain
 area: orchestration
 readiness: supported

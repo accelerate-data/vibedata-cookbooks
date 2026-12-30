@@ -7,6 +7,7 @@ trigger:
   - A customer return or a stock count lands against a store and SKU holding several owners' stock and nobody can say whose stock or whose obligation it changes.
 description: At the approved dates and grains, publish stock by owner at each store and SKU with owned and consigned stock kept apart, the supplier obligation the approved liability event creates, reverses and settles, one movement ledger tying units and amounts to both, and every input record accounted for.
 pitch: Know whose stock is on each shelf and what each supplier is owed, with nothing owed on receipt and every unit and amount tied back.
+search_title: Reconcile consignment stock and supplier owed
 job_category: build
 area: transformation
 readiness: supported

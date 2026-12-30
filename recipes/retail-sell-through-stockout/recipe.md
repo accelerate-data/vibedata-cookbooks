@@ -8,6 +8,7 @@ trigger:
   - Stock counts are missing, negative, duplicated or conflicting, and nobody can say whether a shelf was empty or the count was wrong.
 description: For each approved store, SKU and day, publish units sold, sellable stock on hand, the sell-through rate, and out-of-stock and at-risk states under the approved definitions, each flag with its reason, unknown where the stock position cannot be trusted, and every input record placed or listed with why not.
 pitch: One row per store, SKU and day that says what sold, what is left and what is about to run out, with a reason on every flag and nothing dropped.
+search_title: Build sell-through and stockout risk by store
 job_category: build
 area: transformation
 readiness: supported

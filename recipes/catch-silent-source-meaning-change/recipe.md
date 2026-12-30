@@ -8,6 +8,7 @@ trigger:
   - Readers may have used figures for weeks that were wrong without any alert.
 description: Show from the landed data that a source column's unit, code set or meaning changed while it still passed its tests, name the column and the load it began, trace each model and figure it reached, ship the approved handling, restate what was wrong for the approved scope, and give what the data cannot settle the approved treatment.
 pitch: Catch a source column whose unit or meaning changed while it passed validation, fix its handling and restate the figures in scope.
+search_title: Catch a change in a source column’s unit or meaning
 job_category: fix
 area: data-quality
 readiness: supported

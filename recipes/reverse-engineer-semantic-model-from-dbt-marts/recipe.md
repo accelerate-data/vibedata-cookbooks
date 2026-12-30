@@ -7,6 +7,8 @@ trigger:
   - A semantic layer has to start from marts that already exist, without definitions copied by hand that then drift from the SQL.
 description: Describe the approved existing dbt marts as a governed Ossie semantic model, with each table's row grain and how its numbers roll up. Prove each aggregate described as a rollup matches its SQL and the detail and each field matches the warehouse, and name every mart that cannot honestly be described, with the reason. No mart is changed.
 pitch: Turn marts nobody has described into a checked semantic model, and name every table that cannot honestly be described.
+search_title: Reverse-engineer a semantic model from dbt marts
+search_description: Turn dbt marts nobody has described into a checked semantic model, and name every table that cannot honestly be described from the SQL and the data.
 job_category: explain
 area: semantic-layer
 readiness: supported

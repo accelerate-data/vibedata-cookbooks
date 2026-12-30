@@ -3,6 +3,8 @@
   "title": "DuckDB",
   "kind": "platform",
   "description": "Recipes that can execute against local DuckDB.",
+  "search_title": "Recipes that run on DuckDB",
+  "search_description": "Recipes that can execute against local DuckDB. Each names the platforms it works with, so you can see what runs where before you start.",
   "selector": {
     "platforms_any": [
       "duckdb_local"

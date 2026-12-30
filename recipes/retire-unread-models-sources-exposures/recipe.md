@@ -8,6 +8,7 @@ trigger:
   - Someone proposes deleting old models and has to show that no report, script, extract or analyst still reads them.
 description: List every in-scope model, snapshot, source and exposure with the readers found in the code and in usage evidence, retire from the project those the approved rules show nothing reads, keep the rest with a reason, prove what remains builds and the compared outputs return the same rows in the approved scope, and show the way back; deployed tables are not dropped.
 pitch: Remove the dbt models, sources and exposures nothing in the searched scope reads, with evidence for each and proof that the compared outputs are unchanged.
+search_title: Retire unused dbt models, sources and exposures
 job_category: maintain
 area: transformation
 readiness: supported

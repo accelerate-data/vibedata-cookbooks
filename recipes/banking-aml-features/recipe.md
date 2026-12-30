@@ -7,6 +7,7 @@ trigger:
   - Analysts and model builders each count cash near the reporting threshold, pass-through and velocity differently, and cannot say which transactions were left out.
 description: Publish one row per account and day with approved monitoring features computed under an approved time basis so no later transaction changes a published row, every transaction counted, set aside with its reason or listed as not counted, uncomputable features shown as unknown with a reason, and reference data read as now recorded stated as able to restate rows.
 pitch: One reproducible feature row per account and day under a stated time basis, with every transaction counted or explained.
+search_title: Build AML monitoring features by account-day
 job_category: build
 area: transformation
 readiness: supported

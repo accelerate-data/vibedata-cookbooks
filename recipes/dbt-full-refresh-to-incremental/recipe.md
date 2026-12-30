@@ -7,6 +7,8 @@ trigger:
   - A full-refresh model needs to become incremental without changing what its consumers see.
 description: Convert an existing full-refresh dbt model to incremental with a strategy chosen from source behaviour and the approved requirements, prove that consumers still see what a full refresh would show under the approved contract, and record the run time before and after.
 pitch: Make a slow full-refresh dbt model incremental, prove its output still matches, and measure the runtime change.
+search_title: Convert a dbt full refresh to incremental
+search_description: Make a slow full-refresh dbt model incremental, prove its output still matches the full refresh, and measure the runtime change on your own platform.
 job_category: re-engineer
 area: transformation
 readiness: supported

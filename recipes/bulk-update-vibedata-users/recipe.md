@@ -7,6 +7,8 @@ trigger:
   - A list of people who left or moved on must lose their Vibedata access.
 description: Compare a list of people with their current Vibedata access, preview every addition, role change and removal, apply only the rows an administrator approves and report each row as changed, skipped or failed.
 pitch: Update many Vibedata users from one list, with a full preview before anything changes.
+search_title: Update Vibedata access for many people from one list
+search_description: "Update many Vibedata users from one list: preview every addition, role change and removal, then apply only the rows an administrator approves."
 job_category: maintain
 area: governance-cost
 readiness: planned

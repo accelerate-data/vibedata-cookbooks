@@ -7,6 +7,7 @@ trigger:
   - Downstream teams need to know, for every delivery the team expected, whether it arrived complete before they build on it.
 description: Build a dlt pipeline that lands a recurring file drop into bronze so a rerun over an unchanged drop duplicates no delivery's records, reports a delivery complete only when it passes the approved completeness and layout checks, keeps what fails visible with its reason, recovers a part-way failure without loss or duplication, and reports the status of every expected delivery after each run.
 pitch: Land a recurring file drop into bronze so a rerun duplicates nothing, with completeness checks, a schema contract and a status for each expected delivery.
+search_title: Load a recurring file drop into bronze
 job_category: build
 area: ingestion
 readiness: supported

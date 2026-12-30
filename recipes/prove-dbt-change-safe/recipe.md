@@ -7,6 +7,8 @@ trigger:
   - A reviewer must distinguish an implementation defect from missing data, missing relationships or insufficient test coverage.
 description: Produce an independent assessment of an existing dbt change against approved requirements and baselines, with semantic checks, evidence gaps and a merge recommendation while preserving the reviewed implementation.
 pitch: Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged.
+search_title: Assess an existing dbt change for safe merge
+search_description: Review the business answers behind a dbt change with independent evidence and leave its implementation unchanged, so the merge decision rests on proof.
 job_category: prove
 area: data-quality
 readiness: supported

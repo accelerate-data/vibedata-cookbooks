@@ -7,6 +7,8 @@ trigger:
   - A run fails for a reason that may sit outside the project, such as a credential, the platform or an upstream system.
 description: Trace a failed dbt run from its failure evidence to each cause, classed as code, data, environment or upstream; open a fix pull request whose rerun on the fixed revision passes, or whose remaining failures and unrun nodes are each named and allowed as approved; and escalate to its owner, with the evidence, each cause the repository may not fix.
 pitch: Trace a failed dbt run to its cause and open a fix pull request for review, or hand the cause to its owner with the evidence.
+search_title: Find why a dbt run failed and ship the fix
+search_description: Trace a failed dbt run to its cause and open a fix pull request whose rerun passes, or hand the cause to its owner with the evidence attached.
 job_category: fix
 area: orchestration
 readiness: supported

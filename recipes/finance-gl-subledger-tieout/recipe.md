@@ -7,6 +7,8 @@ trigger:
   - An auditor asks why a control account differed from its subledger at a past period end, and someone has to rebuild the explanation by hand.
 description: At the approved reconciliation grain, including legal entity and currency where relevant, set the general-ledger balance beside its subledger balance, explain the difference as breaks classed under approved rules, leave any residual visible as unexplained, and keep unprocessable records visible as exceptions, so no amount is lost, counted twice or absorbed.
 pitch: Reconcile every control account to its subledger with each break classified and nothing quietly absorbed.
+search_title: Tie the general ledger to its subledgers
+search_description: Reconcile every control account to its subledger each period, with each break classified by cause and nothing quietly absorbed into a balancing line.
 job_category: build
 area: transformation
 readiness: supported

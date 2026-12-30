@@ -7,6 +7,8 @@ trigger:
   - A migration must keep the legacy fill, cancel and correction behaviour exactly before anyone improves it.
 description: Move a legacy accumulating snapshot load into dbt, with later milestone dates filled in place, and prove after every run that process rows, milestone dates, statuses and duration measures match the approved baseline.
 pitch: Retire a hand-rolled milestone-filling load by proving dbt keeps every process row and milestone date after each run.
+search_title: Convert an accumulating snapshot load to dbt
+search_description: Retire a hand-rolled milestone-filling load by proving dbt keeps every process row and milestone date after each run, with parity checked per run.
 job_category: re-engineer
 area: transformation
 readiness: supported

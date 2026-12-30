@@ -8,6 +8,8 @@ trigger:
   - Match results must be reproducible from run to run, without depending on run order or an external service.
 description: Standardize every source record's name and postal address under approved, editable rules, keep the original values beside the standardized ones, mint deterministic match keys that agree exactly when the standardized values agree, and account for every record as standardized or excluded with a reason, without merging records.
 pitch: Give every customer record a clean name, a clean address and a match key you can explain.
+search_title: Standardize names and addresses, mint match keys
+search_description: Give every customer record a clean name, a clean address and a deterministic match key you can explain, ready for deduplication across source systems.
 job_category: build
 area: transformation
 readiness: supported

@@ -8,6 +8,7 @@ trigger:
   - Someone silenced evaluator findings, and nobody can say which ones, why, or who agreed.
 description: Run the dbt_project_evaluator source-read, model-dependency and public-contract rules over an approved set of models, fix in code the findings the approved rule says matter, keep what consumers read unchanged, and give each finding left an exact exception with a reason and owner, an open question with who decides it, or evidence that an approved setting or a false report explains it.
 pitch: Turn a wall of dbt structure warnings into fixes that change no published number, and a short list of findings someone owns.
+search_title: Fix dbt project structure without changing results
 job_category: maintain
 area: transformation
 readiness: supported

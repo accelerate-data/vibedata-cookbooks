@@ -8,6 +8,7 @@ trigger:
   - Consumers may already have used figures from a relation that broke its contract and need to know what to correct.
 description: For a published relation that broke its data contract on a load, decide for each group of violating rows whether the data, the model or the contract is wrong, fix what the evidence supports, prepare a notice for each named consumer with what changes in its figures, and prove the contract holds on that load and the next.
 pitch: Settle each contract violation as wrong data, wrong model or outdated contract, fix it, warn the consumers and prove the next load holds.
+search_title: Fix a data contract violation after a load
 job_category: fix
 area: data-quality
 readiness: supported
