@@ -10,7 +10,7 @@ Open the [source freshness Recipe](recipes/source-freshness-sla/recipe.md). **Pr
 
 ## Use a Recipe
 
-Each Recipe names where you follow it. Work on a data product happens in an Intent, where the agent has your repository, your sources and an isolated workspace for the change. Work on the cloud resources and data platform underneath belongs to Vibedata doctor. A Recipe marked `planned` cannot run yet. Start in either place.
+Each Recipe names where you follow it. Work on a data product happens in an Intent, where the agent has your repository, your sources and an isolated workspace for the change. Work on the cloud resources and data platform underneath belongs to Vibedata doctor. A Recipe marked `planned` still waits for a capability that its file names. Start in either place.
 
 - **In Vibedata.** Describe the problem. The agent searches the Recipes published for your data platform, names a match and shows its outcome and checks. Vibedata can also suggest a Recipe as your next prompt. The agent asks before it adds a Recipe to your change. An Intent offers only the Recipes written for an Intent.
 - **On the site.** [Search the Cookbook](https://www.getvibedata.ai/cookbook), or browse it by job, data platform or Collection. Copy the short instruction from a Recipe's page and paste it into Vibedata.

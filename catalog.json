@@ -40,6 +40,7 @@
       "id": "cross-functional",
       "kind": "function",
       "resolved_members": [
+        "access-drift-reconciliation",
         "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
@@ -57,6 +58,7 @@
         "bi-calculations-to-governed-metrics",
         "bitemporal-business-history",
         "bounded-partition-backfill",
+        "bulk-update-vibedata-users",
         "business-event-fact",
         "catch-silent-source-meaning-change",
         "catch-up-missing-or-late-file-drop",
@@ -71,6 +73,7 @@
         "customer-consent-preferences",
         "customer-retention-churn-features",
         "customer-rfm-segmentation",
+        "cut-alert-noise-and-give-every-check-an-owner",
         "database-tables-to-bronze",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
@@ -92,6 +95,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "fix-wrong-or-missing-rows-for-a-user",
         "forecast-deadline-breach-and-fix-top-contributor",
         "governance-tag-driven-access-policies",
         "governed-metrics-in-semantic-model",
@@ -135,15 +139,18 @@
         "prove-dbt-change-safe",
         "prune-unused-measures-from-semantic-model",
         "publish-boundary-contracts-on-re-engineered-gold",
+        "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
         "recover-failed-incremental-batches",
+        "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
+        "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "row-security-from-entitlement-table",
         "sas-data-step-to-dbt",
@@ -167,14 +174,15 @@
         "upgrade-engine-keep-files-readable",
         "validation-procedure-to-dbt-tests",
         "versioned-data-contract-cutover",
-        "visual-etl-mapping-to-dlt-dbt"
+        "visual-etl-mapping-to-dlt-dbt",
+        "watch-pipeline-failures-to-inbox"
       ],
       "selector": {
         "function": [
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 109,
+      "supported_or_proven_count": 116,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -207,18 +215,23 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for pipelines that already run: find and fix what broke, and keep their code, sources, platforms, semantic models and data contracts healthy and current.",
+      "description": "Recipes for pipelines that already run, and the platform and Vibedata setup under them: find and fix what broke, and keep code, sources, platforms, access, semantic models and data contracts healthy and current.",
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "resolved_members": [
+        "access-drift-reconciliation",
         "access-regression-gate",
         "assess-consumer-impact-before-relation-change",
         "audit-semantic-model-against-sql-and-warehouse",
         "bounded-partition-backfill",
+        "bulk-update-vibedata-users",
         "catch-silent-source-meaning-change",
         "catch-up-missing-or-late-file-drop",
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
+        "compare-llm-cost-save-model-choice",
+        "cut-alert-noise-and-give-every-check-an-owner",
+        "cut-compute-cost-of-costliest-models",
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
         "explain-and-fix-changed-past-metric-value",
@@ -230,6 +243,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "fix-wrong-or-missing-rows-for-a-user",
         "forecast-deadline-breach-and-fix-top-contributor",
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
@@ -237,8 +251,10 @@
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
+        "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
         "recover-failed-incremental-batches",
+        "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
@@ -252,7 +268,8 @@
         "triage-failing-dbt-test",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
-        "versioned-data-contract-cutover"
+        "versioned-data-contract-cutover",
+        "watch-pipeline-failures-to-inbox"
       ],
       "selector": {
         "job_category": [
@@ -260,7 +277,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 36,
+      "supported_or_proven_count": 43,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -273,8 +290,10 @@
         "dbt-full-refresh-to-incremental",
         "forecast-deadline-breach-and-fix-top-contributor",
         "fix-runtime-growth-against-baseline",
+        "refit-outgrown-incremental-window",
         "change-table-layout-to-cut-scans",
         "dbt-refactor-output-identical",
+        "cut-compute-cost-of-costliest-models",
         "take-over-undocumented-pipeline",
         "cross-platform-dbt-macro",
         "fill-missing-owners-and-fix-stale-descriptions",
@@ -289,6 +308,7 @@
         "bounded-partition-backfill",
         "change-table-layout-to-cut-scans",
         "cross-platform-dbt-macro",
+        "cut-compute-cost-of-costliest-models",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
         "fill-missing-owners-and-fix-stale-descriptions",
@@ -296,12 +316,13 @@
         "fix-runtime-growth-against-baseline",
         "forecast-deadline-breach-and-fix-top-contributor",
         "incremental-dbt-model-with-contract",
+        "refit-outgrown-incremental-window",
         "retire-unread-models-sources-exposures",
         "take-over-undocumented-pipeline",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
-      "supported_or_proven_count": 14,
+      "supported_or_proven_count": 16,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -327,11 +348,13 @@
         "bi-calculations-to-governed-metrics",
         "bitemporal-business-history",
         "bounded-partition-backfill",
+        "bulk-update-vibedata-users",
         "business-event-fact",
         "catch-silent-source-meaning-change",
         "catch-up-missing-or-late-file-drop",
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
+        "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -345,6 +368,8 @@
         "customer-historical-ltv",
         "customer-retention-churn-features",
         "customer-rfm-segmentation",
+        "cut-alert-noise-and-give-every-check-an-owner",
+        "cut-compute-cost-of-costliest-models",
         "database-tables-to-bronze",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
@@ -442,8 +467,10 @@
         "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
+        "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
         "recover-failed-incremental-batches",
+        "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
@@ -454,6 +481,7 @@
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
+        "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -496,7 +524,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 168,
+      "supported_or_proven_count": 173,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -583,11 +611,13 @@
       "id": "identity-and-data-protection",
       "kind": "problem-area",
       "members": [
+        "access-drift-reconciliation",
         "access-regression-gate",
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
+        "fix-wrong-or-missing-rows-for-a-user",
         "governance-tag-driven-access-policies",
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
@@ -597,11 +627,13 @@
         "row-security-from-entitlement-table"
       ],
       "resolved_members": [
+        "access-drift-reconciliation",
         "access-regression-gate",
         "access-review-pack",
         "column-and-object-security-by-audience",
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
+        "fix-wrong-or-missing-rows-for-a-user",
         "governance-tag-driven-access-policies",
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
@@ -610,7 +642,7 @@
         "pii-classification-and-masking",
         "row-security-from-entitlement-table"
       ],
-      "supported_or_proven_count": 6,
+      "supported_or_proven_count": 8,
       "title": "Identity and data protection",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -637,6 +669,7 @@
         "governed-spreadsheet-table",
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
+        "quarantine-and-reprocess-bad-delivery",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
@@ -659,13 +692,14 @@
         "managed-connector-to-dlt",
         "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
+        "quarantine-and-reprocess-bad-delivery",
         "restore-source-access-and-backfill-cursor-gap",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 21,
+      "supported_or_proven_count": 22,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -675,7 +709,9 @@
       "id": "it-finops-data-engineering",
       "kind": "function",
       "resolved_members": [
+        "compare-llm-cost-save-model-choice",
         "cost-attribution-by-model-job",
+        "cut-compute-cost-of-costliest-models",
         "finops-cloud-allocation",
         "finops-saas-license-utilization"
       ],
@@ -684,7 +720,7 @@
           "it-finops"
         ]
       },
-      "supported_or_proven_count": 3,
+      "supported_or_proven_count": 4,
       "title": "IT FinOps data engineering",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -847,6 +883,7 @@
       "id": "microsoft-fabric",
       "kind": "platform",
       "resolved_members": [
+        "access-drift-reconciliation",
         "access-regression-gate",
         "access-review-pack",
         "accumulating-snapshot-procedure-to-dbt",
@@ -865,11 +902,13 @@
         "bi-calculations-to-governed-metrics",
         "bitemporal-business-history",
         "bounded-partition-backfill",
+        "bulk-update-vibedata-users",
         "business-event-fact",
         "catch-silent-source-meaning-change",
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
+        "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -883,6 +922,8 @@
         "customer-historical-ltv",
         "customer-retention-churn-features",
         "customer-rfm-segmentation",
+        "cut-alert-noise-and-give-every-check-an-owner",
+        "cut-compute-cost-of-costliest-models",
         "database-tables-to-bronze",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
@@ -916,6 +957,7 @@
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
+        "fix-wrong-or-missing-rows-for-a-user",
         "forecast-deadline-breach-and-fix-top-contributor",
         "governed-metrics-in-semantic-model",
         "governed-spreadsheet-table",
@@ -989,6 +1031,7 @@
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
         "recover-failed-incremental-batches",
+        "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
@@ -999,6 +1042,7 @@
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
+        "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1034,7 +1078,8 @@
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
         "versioned-data-contract-cutover",
-        "visual-etl-mapping-to-dlt-dbt"
+        "visual-etl-mapping-to-dlt-dbt",
+        "watch-pipeline-failures-to-inbox"
       ],
       "selector": {
         "platforms_any": [
@@ -1066,7 +1111,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 170,
+      "supported_or_proven_count": 177,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1249,11 +1294,13 @@
         "bi-calculations-to-governed-metrics",
         "bitemporal-business-history",
         "bounded-partition-backfill",
+        "bulk-update-vibedata-users",
         "business-event-fact",
         "catch-silent-source-meaning-change",
         "catch-up-missing-or-late-file-drop",
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
+        "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "cost-attribution-by-model-job",
@@ -1268,6 +1315,8 @@
         "customer-historical-ltv",
         "customer-retention-churn-features",
         "customer-rfm-segmentation",
+        "cut-alert-noise-and-give-every-check-an-owner",
+        "cut-compute-cost-of-costliest-models",
         "database-tables-to-bronze",
         "dbt-full-refresh-to-incremental",
         "dbt-refactor-output-identical",
@@ -1366,9 +1415,11 @@
         "prune-unused-measures-from-semantic-model",
         "public-sector-grant-funds",
         "publish-boundary-contracts-on-re-engineered-gold",
+        "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
         "recover-failed-incremental-batches",
+        "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
@@ -1379,6 +1430,7 @@
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
+        "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
@@ -1413,14 +1465,15 @@
         "utilities-meter-to-bill",
         "validation-procedure-to-dbt-tests",
         "versioned-data-contract-cutover",
-        "visual-etl-mapping-to-dlt-dbt"
+        "visual-etl-mapping-to-dlt-dbt",
+        "watch-pipeline-failures-to-inbox"
       ],
       "selector": {
         "platforms_any": [
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 170,
+      "supported_or_proven_count": 176,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1433,10 +1486,12 @@
         "readiness-gated-orchestration",
         "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
+        "watch-pipeline-failures-to-inbox",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "triage-failing-dbt-test",
+        "cut-alert-noise-and-give-every-check-an-owner",
         "fix-contract-violation-after-load",
         "catch-silent-source-meaning-change",
         "cross-platform-scheduled-job",
@@ -1456,6 +1511,7 @@
         "catch-silent-source-meaning-change",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "cross-platform-scheduled-job",
+        "cut-alert-noise-and-give-every-check-an-owner",
         "fabric-data-pipeline-as-code",
         "fix-contract-violation-after-load",
         "fix-failed-dbt-run",
@@ -1473,9 +1529,10 @@
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "triage-failing-dbt-test",
-        "validation-procedure-to-dbt-tests"
+        "validation-procedure-to-dbt-tests",
+        "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 21,
+      "supported_or_proven_count": 23,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1588,6 +1645,25 @@
       "website_visible": true
     },
     {
+      "description": "Recipes for running Vibedata itself: manage who has access, choose which LLM models agents use, and learn from finished Intents what to improve.",
+      "id": "run-and-improve-vibedata",
+      "kind": "problem-area",
+      "members": [
+        "bulk-update-vibedata-users",
+        "compare-llm-cost-save-model-choice",
+        "retro-completed-intents-for-project-skills"
+      ],
+      "resolved_members": [
+        "bulk-update-vibedata-users",
+        "compare-llm-cost-save-model-choice",
+        "retro-completed-intents-for-project-skills"
+      ],
+      "supported_or_proven_count": 1,
+      "title": "Run and improve Vibedata",
+      "website_publication_threshold": 1,
+      "website_visible": true
+    },
+    {
       "description": "Recipes for defining governed metrics and semantic models that downstream tools query.",
       "id": "semantic-layers",
       "kind": "problem-area",
@@ -1682,6 +1758,69 @@
     }
   ],
   "recipes": [
+    {
+      "area": "governance-cost",
+      "description": "Read the live grants, row policies and column masks on the approved tables, list every difference from the declared access in both directions, have a person decide to undo, declare or leave open each one, give exact statements for a person to run, update the declaration where live access is right, then read live access again and list what still differs. The agent never changes live access itself.",
+      "domain_objects": [
+        "declared_access",
+        "access_difference",
+        "access_role",
+        "row_security_policy",
+        "column_mask"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "access-drift-reconciliation",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/access-drift-reconciliation/recipe.md",
+      "pitch": "Find every grant, row policy and mask that differs from what you declared, decide to undo or declare each, then check they agree again.",
+      "qualifiers": [
+        "Needs the declared access in the repository, naming tables and roles and the grants, row policies and masks it covers.",
+        "Needs a login that can read the platform's access catalog for the tables in scope.",
+        "Needs a person with the right to change access to run the statements; the agent never runs them.",
+        "On Redshift, policy views are empty without a superuser or security-admin login, so empty is not read as none.",
+        "On Fabric only SQL access is compared, not workspace, OneLake or Spark; a Lakehouse needs delegated identity mode.",
+        "DuckDB and MotherDuck have no roles, grants or row policies, so they are excluded.",
+        "A signable pack of who sees what is access-review-pack; gating a change on access is access-regression-gate.",
+        "Designing new access rules, and testing access by signing in as each role, are outside this Recipe.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "access-review-pack",
+        "access-regression-gate"
+      ],
+      "sha256": "8fe9c22d0596ed09c65e05e376b5e5db7729f19bd8e35f5884267cb758e2f896",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Reconcile live grants, row policies and masks with the declared access, a person deciding to undo or declare each drift",
+      "trigger": [
+        "Someone granted access by hand in the warehouse, and nobody knows whether it should be removed or written down.",
+        "A grant, row policy or column mask the repository declares is missing live, or works differently from what was approved.",
+        "After an urgent access fix, a rebuild or a restore, live access and the declared access must say the same thing again."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "sql"
+        ]
+      }
+    },
     {
       "area": "governance-cost",
       "description": "Capture what each approved test role reads from the approved scope of relations, the changed ones and what reads them or an approved list, as the platform answers for that role, with the policies, grants and role memberships behind it; compare it with the approved reading and fail the change when anything the approved rule counts moves without approval; access is left unchanged.",
@@ -2907,6 +3046,44 @@
       }
     },
     {
+      "area": "governance-cost",
+      "description": "Compare a list of people with their current Vibedata access, preview every addition, role change and removal, apply only the rows an administrator approves and report each row as changed, skipped or failed.",
+      "domain_objects": [
+        "user",
+        "platform_role",
+        "domain_role"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "bulk-update-vibedata-users",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/bulk-update-vibedata-users/recipe.md",
+      "pitch": "Update many Vibedata users from one list, with a full preview before anything changes.",
+      "qualifiers": [
+        "Needs an administrator whose own role allows each change. Vibedata refuses the other rows.",
+        "A one-time update. It does not stay in sync with your identity provider or its groups.",
+        "Changes Vibedata access only, not access in the identity provider, data platform, cloud account or repository.",
+        "Planned until a Vibedata release keeps Doctor Recipes out of Intents."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "entitlement-table-refresh"
+      ],
+      "sha256": "6bd327151e0fdf222c01c993b6ca8359f2e69e4d7cd7aa82d0f8972f0d32ba1d",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Add, change or remove Vibedata access for many people from one list",
+      "trigger": [
+        "A team is joining and many people need Vibedata roles at the same time.",
+        "A reorganisation moves many people to other Domains or roles.",
+        "A list of people who left or moved on must lose their Vibedata access."
+      ]
+    },
+    {
       "area": "transformation",
       "description": "Build an agreed event-grain fact with an evidence-backed identity rule, deterministic duplicate and correction handling, source lineage, explicit exceptions, and reconciled event counts and additive amounts.",
       "domain_objects": [
@@ -3312,6 +3489,46 @@
           "databricks"
         ]
       }
+    },
+    {
+      "area": "governance-cost",
+      "description": "From the Intent conversations of the same task run on two or more LLM models, compare tokens, cost at one set of prices, time and whether each result was right, then save the approved model choice in LLM profile hints, Domain memory or personal memory, or say that no choice is earned.",
+      "domain_objects": [
+        "intent",
+        "llm_profile",
+        "token_usage",
+        "agent_memory"
+      ],
+      "function": [
+        "it-finops"
+      ],
+      "id": "compare-llm-cost-save-model-choice",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/compare-llm-cost-save-model-choice/recipe.md",
+      "pitch": "See what the same agent work costs on each LLM model, then save the choice where agents will read it.",
+      "qualifiers": [
+        "Needs finished runs of the same task on two or more LLM models, in Intents the user may read.",
+        "Covers what the agent's LLM calls cost, not data platform compute.",
+        "Saves guidance that agents weigh when they choose a model. It does not force a model or change the default profile.",
+        "Only a Vibedata Owner can change profile hints.",
+        "Memory is saved through an Intent, because Vibedata doctor cannot write it.",
+        "Planned until a Vibedata release keeps Doctor Recipes out of Intents and this Recipe passes a doctor test."
+      ],
+      "readiness": "planned",
+      "related": [
+        "cost-attribution-by-model-job"
+      ],
+      "sha256": "23aa517e6c9154f752f0e167d37d9d8285cc28f6cfb54d17aed3b344e5027d6e",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Compare what the same agent work costs on different LLM models and save which one to use",
+      "trigger": [
+        "The same kind of work runs on more than one LLM model and nobody knows which one costs less.",
+        "LLM spend is rising and someone proposes a cheaper model for part of the work.",
+        "Agents keep choosing a model that the team suspects is a poor fit for a kind of task."
+      ]
     },
     {
       "area": "ingestion",
@@ -4308,6 +4525,153 @@
         "Marketing segment lists come from a spreadsheet or BI export nobody can reproduce, and the same customer lands in different segments depending on who pulled the list.",
         "Segments must stay current as transactions arrive without rescoring everyone from scratch, yet match a rebuild from zero for the same date.",
         "A cut-off or segment definition is about to change and the owner must see who moves, and why, before it goes live."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Turn the results of a dbt project's own checks into one incident per problem with one owner, alert again only as approved, and fix or retire checks that flip or warn without meaning, showing alert volume before and after on the same days and that real failures are still raised to their owner, without changing the models or, beyond what approved check changes stop or let through, their data.",
+      "domain_objects": [
+        "check_result",
+        "alert",
+        "incident",
+        "check_owner",
+        "alert_routing",
+        "dbt_test",
+        "check_evidence"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "running-dbt-in-sandbox",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "cut-alert-noise-and-give-every-check-an-owner",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/cut-alert-noise-and-give-every-check-an-owner/recipe.md",
+      "pitch": "Turn a flood of check failures into one incident per problem with the team that owns it, and proof that real failures still show.",
+      "qualifiers": [
+        "Needs a dbt project whose checks run in a build or job you can read, and past days it can replay.",
+        "Needs someone who can say which team owns each kind of problem and which results are normal.",
+        "Covers the project's own checks; it traces alerts to problems but does not find their root cause or fix them.",
+        "Delivers owned incidents as project output; sending them to a chat or paging tool is a separate step.",
+        "One failing test, or a decision about its rows, belongs to triage-failing-dbt-test.",
+        "Missing coverage, and pruning checks that add no noise, belong to close-check-coverage-gaps-and-prune-stale-checks.",
+        "Freshness limits on declared sources belong to source-freshness-sla.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "close-check-coverage-gaps-and-prune-stale-checks",
+        "triage-failing-dbt-test",
+        "source-freshness-sla",
+        "incident-postmortem-and-recurrence-check"
+      ],
+      "sha256": "f2947aa29f757f41743124fdb9dc14dfa33607c692520ed213e54cb3ddbb0ef5",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Cut alert noise by grouping duplicate alerts, giving each one owner, and fixing or retiring flaky checks",
+      "trigger": [
+        "A pipeline's checks send so many alerts that people stop reading them, and a real failure was missed.",
+        "One bad load sets off several checks at once, and the same known problem alerts again every night.",
+        "A check fails, and nobody can say which team should act on it.",
+        "A check passes and fails on the same data, or has warned for weeks and everyone ignores it."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "From landed per-model cost history, rank models by current cost and cost growth under approved rules, pick the approved few, change each that can safely build cheaper and leave the rest with a reason, prove what consumers read is unchanged, and show dbt build time before and after, measured the same way.",
+      "domain_objects": [
+        "model",
+        "dbt_model",
+        "job_run",
+        "cost_attribution",
+        "consumer_contract",
+        "approved_baseline",
+        "runtime_measurement",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "profiling-source-data",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "it-finops"
+      ],
+      "id": "cut-compute-cost-of-costliest-models",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/cut-compute-cost-of-costliest-models/recipe.md",
+      "pitch": "Find the dbt models that cost most or grow fastest, make the picked ones cheaper to build, and prove output unchanged with build time before and after.",
+      "qualifiers": [
+        "Needs cost history by model as a landed table; attributing a bill to models is cost-attribution-by-model-job.",
+        "Before and after are dbt-recorded build times of both versions; a billed saving waits for the changed model's cost rows.",
+        "Converting one chosen model with no ranking belongs to the dbt-full-refresh-to-incremental Recipe.",
+        "A model that slowed without matching input growth belongs to fix-runtime-growth-against-baseline.",
+        "A pipeline nearing its deadline belongs to forecast-deadline-breach-and-fix-top-contributor.",
+        "Schedules, freshness, warehouse sizing, budgets and table layout are separate outcomes.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "cost-attribution-by-model-job",
+        "dbt-full-refresh-to-incremental",
+        "dbt-refactor-output-identical",
+        "prove-dbt-change-safe"
+      ],
+      "sha256": "0dbd3233fd1f3ee5f51730d62a66d35906144f95de4929ea3f4804a7efa55738",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Cut the build cost of the costliest and fastest-growing dbt models, output unchanged, with build time before and after",
+      "trigger": [
+        "Cost by model is reported and the nightly build keeps costing more, but nobody has ranked the models or acted on it.",
+        "A cost report names the models that cost the most, but nobody has changed them or shown what a change saves.",
+        "A model's cost grows every week with its history, and the team wants it cheaper without changing what consumers read."
       ],
       "works_with": {
         "platforms": [
@@ -6671,6 +7035,81 @@
           "databricks"
         ],
         "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Trace a user's wrong or missing rows to the row policy, the entitlement, membership or hierarchy record, or the route past the policy behind them, compare the rows approved access gives with those the policy gives before and after a fix, list everyone else in scope it changes, and open a fix pull request or escalate the cause with evidence; the user confirms their own view.",
+      "domain_objects": [
+        "row_security_policy",
+        "entitlement_table",
+        "group_membership",
+        "hierarchy_node",
+        "secured_relation",
+        "root_cause",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-wrong-or-missing-rows-for-a-user",
+      "job_category": "fix",
+      "output": "action",
+      "path": "recipes/fix-wrong-or-missing-rows-for-a-user/recipe.md",
+      "pitch": "Trace a user's wrong or missing rows to the rule or record behind them, then open a fix for review or hand the cause to its owner.",
+      "qualifiers": [
+        "Needs row security already defined for the relation, with its policy text and entitlement records readable.",
+        "Needs approved access stated outside the policy and the grants it reads; the user may supply it during the run.",
+        "Where a login cannot read the policies or their text, as on Redshift without a privileged role, use an export.",
+        "The affected user must check their own view; the agent does not sign in or query as them.",
+        "Stops at a pull request or a prepared escalation; a person lands it and applies any policy that builds do not.",
+        "Rows missing for everyone after a load belong to fix-volume-anomaly-after-successful-load.",
+        "Building row security belongs to row-security-from-entitlement-table; a new hierarchy, to hierarchy-security-bridge.",
+        "Keeping entitlements in step with HR belongs to entitlement-table-refresh; masked or hidden columns are out.",
+        "DuckDB and MotherDuck have no row policies, so they are excluded.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "row-security-from-entitlement-table",
+        "hierarchy-security-bridge",
+        "entitlement-table-refresh",
+        "access-regression-gate",
+        "access-review-pack",
+        "one-access-rule-across-consumer-channels",
+        "fix-volume-anomaly-after-successful-load"
+      ],
+      "sha256": "e0ce518aec71e72a9d401f80a259e679e99285dd22606ce1366c4bf7dc621164",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Find why row security gives a user too few, too many or no rows, and open a fix pull request or escalate the cause",
+      "trigger": [
+        "A user says a report or query shows too few rows, too many or none, and the load and tests behind it are green.",
+        "A manager or analyst sees another team's rows, or misses their own, after a move, a reorganisation or a policy change.",
+        "Someone proposes to give a user wider access to end a complaint, and nobody has shown which rule or record is wrong."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "sql",
           "dbt"
         ]
       }
@@ -11716,6 +12155,80 @@
       }
     },
     {
+      "area": "ingestion",
+      "description": "Fix the reports built on a recurring file drop so a delivery that passed its completeness check but carries wrong content, found by approved content rules or marked by a person, is held out of the approved reports, raised with a report for its sender, and reprocessed once corrected, with proof that the rebuilt figures match the files the approved rules accept and nothing else moved.",
+      "domain_objects": [
+        "bronze_table",
+        "delivery_status_report",
+        "reporting_period",
+        "dbt_model",
+        "reconciliation_report",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing",
+          "planning",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "verifying",
+          "shipping"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "quarantine-and-reprocess-bad-delivery",
+      "job_category": "fix",
+      "output": "action",
+      "path": "recipes/quarantine-and-reprocess-bad-delivery/recipe.md",
+      "pitch": "Hold a delivery with wrong content out of reports, prepare a report for its sender, and reprocess the corrected file with proof that nothing else moved.",
+      "qualifiers": [
+        "Needs the drop's existing load, its delivery statuses and a record of each file version it landed.",
+        "Needs a Vibedata dlt file route for the drop, which only the listed platforms have today; cloud buckets have none.",
+        "Needs the fields the approved content rules read, such as a record key, landed or addable to the load as a new column.",
+        "Needs the relations built on the drop that consumers read, or the approved new ones to be held.",
+        "Stops at a fix pull request and a reprocess step a person runs; production is not rerun.",
+        "A missing or incomplete delivery, or counting a repeated record once, belongs to catch-up-missing-or-late-file-drop.",
+        "A column whose unit, code set or meaning changed belongs to catch-silent-source-meaning-change.",
+        "Finding why a count moved belongs to fix-volume-anomaly-after-successful-load; this starts at a known bad delivery.",
+        "Covers file drops; wrong data from an API or a database is outside this Recipe.",
+        "Complete outcome assessed for duckdb_local only; motherduck and redshift remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "file-drop-to-bronze",
+        "fix-volume-anomaly-after-successful-load",
+        "triage-failing-dbt-test",
+        "bounded-partition-backfill",
+        "source-freshness-sla",
+        "readiness-gated-orchestration"
+      ],
+      "sha256": "c6317254db492a2bb688cf7a67d6ddddb5f8ca1471feaf1f5d11feebac3bd86c",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Hold a wrong-content file delivery out of reports, prepare its sender report, and reprocess the correction with proof",
+      "trigger": [
+        "A delivery in a recurring file drop passed its own control count but repeated an earlier delivery's records, or carried another period's, and reports published it as that period's figures.",
+        "The sender says a delivery was cut short or wrong at source although its own counts agree, and reports already used it.",
+        "A corrected file arrived for a delivery whose content was wrong although its counts agreed, and nobody can show the rebuilt reports match it and that nothing else changed."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "redshift"
+        ],
+        "tools": [
+          "dbt",
+          "dlt"
+        ]
+      }
+    },
+    {
       "area": "orchestration",
       "description": "Author a consumer pipeline as committed code that starts each period's build only when the required upstream feeds meet the approved readiness signal, handles missed, late and restated periods as the approved rules say, and fails explicitly without building when a required feed misses its deadline.",
       "domain_objects": [
@@ -11907,6 +12420,77 @@
         "An incremental or microbatch dbt run failed part-way, leaving some batches written, one partly written and the rest missing.",
         "Reports show a missing or short day after a catch-up or backfill run that failed part-way, although every run since has been green.",
         "A failed incremental run was retried, and nobody can show each period now holds every record once, none skipped and none doubled."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Re-fit an incremental model's window or strategy from measured lateness and an approved bound so a normal run reads less, show what a normal run reads and writes before and after on the same data, name each late record or change, or the row holding it, that the load no longer reaches, and prove the table matches a full rebuild once those are counted, reporting any gap the old loading already had.",
+      "domain_objects": [
+        "dbt_model",
+        "incremental_strategy",
+        "late_arrival",
+        "consumer_contract",
+        "restatement_window",
+        "follow_up"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dbt-model",
+          "dbt-unit-testing",
+          "generating-orchestration",
+          "running-dbt-in-sandbox",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "refit-outgrown-incremental-window",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/refit-outgrown-incremental-window/recipe.md",
+      "pitch": "Re-fit an incremental model whose window has outgrown its data, show what a normal run reads before and after, and name the late data it now misses.",
+      "qualifiers": [
+        "Lateness is measured only where the source records when each record arrived; otherwise the bound is unverified.",
+        "Converting a full-refresh model to incremental belongs to the dbt-full-refresh-to-incremental Recipe.",
+        "Restating a date range after a logic change belongs to the bounded-partition-backfill Recipe.",
+        "Downstream incremental models may miss a restated or late row; they are listed, and fixing them is separate work.",
+        "A filter or prune lost in a change is fix-runtime-growth-against-baseline; this re-fits a window that works as designed.",
+        "Ranking models by cost to choose which to change belongs to cut-compute-cost-of-costliest-models.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "dbt-full-refresh-to-incremental",
+        "bounded-partition-backfill",
+        "incremental-dbt-model-with-contract",
+        "dbt-refactor-output-identical"
+      ],
+      "sha256": "77ed1bda384f931f1a28baf39270a51f9a2e42ead7b0d0742d40feb1f2fa3384",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Re-fit an incremental model's outgrown load window and name the late data it no longer reaches",
+      "trigger": [
+        "An incremental model is correct, but each normal run re-reads far more history than it writes, and the gap has grown with the data.",
+        "A lookback, scan window or merge was sized at launch to catch late records, and now costs more each run than those records justify.",
+        "A wide load window needs narrowing, and nobody can say how late records really arrive or what a narrower window would miss."
       ],
       "works_with": {
         "platforms": [
@@ -12732,6 +13316,63 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Read every Intent in an approved set of completed ones, find what repeats across them, and deliver one written retrospective that gives each finding its evidence and a single route, and lists the project skills to create, if any, with what each must hold and the decision on it.",
+      "domain_objects": [
+        "intent",
+        "conversation",
+        "retrospective",
+        "project_skill"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "running-a-retro"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "retro-completed-intents-for-project-skills",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/retro-completed-intents-for-project-skills/recipe.md",
+      "pitch": "Turn a set of finished Intents into a short, evidenced list of the project skills worth creating, or a clear answer that none is.",
+      "qualifiers": [
+        "Needs completed Intents whose Conversations the user can still open; a deleted Intent cannot be read.",
+        "Runs from an active Intent in the same Domain with its own branch and a ready workspace, not from a completed one.",
+        "A long Conversation costs more to read, and splitting a large set can hide a pattern that spans the parts.",
+        "Stops at the decided list; writing each accepted skill is separate work.",
+        "Covers how the work in Intents went; job run health belongs to scheduled-runtime-health-review-to-issues.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "scheduled-runtime-health-review-to-issues"
+      ],
+      "sha256": "5090002d7ebb650fe0e01a29ae515bbe754a694ff4553e3a3979217dbbf5f5be",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Run a retro on completed Intents and list the project skills to create",
+      "trigger": [
+        "People keep giving the agent the same instructions in one Intent after another, and nobody has written them down.",
+        "Several Intents have finished, and the team wants to know what to change before the next ones start.",
+        "The team wants project skills built from what really went wrong in its work, not from guesses about what might help."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ]
       }
     },
@@ -15345,6 +15986,68 @@
         "tools": [
           "dlt",
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "Set up a skill and an Automation that check the Domain's production pipelines on the approved schedule, send one Inbox message for each pipeline with new failed runs, naming the runs, the likely causes and the proposed fixes, stay silent when nothing new failed, and never report pipelines they could not read as healthy.",
+      "domain_objects": [
+        "scheduled_job",
+        "job_run",
+        "failed_run",
+        "root_cause",
+        "inbox_message"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "watch-pipeline-failures-to-inbox",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/watch-pipeline-failures-to-inbox/recipe.md",
+      "pitch": "Get one Inbox message for each failing pipeline, with the failed runs, the likely cause and a proposed fix, and none when nothing new failed.",
+      "qualifiers": [
+        "Needs read access, as the check's user, to the production pipelines' runs, errors and definitions.",
+        "Runs unattended, so reading the runs and the Inbox and sending the message must be allowed without a person.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Messages reach only the Inbox of the user who owns the Automation; paging, chat and email are outside it.",
+        "Each check opens a new Intent, so frequent checks cost more; failures older than the look-back stay unreported.",
+        "Snowflake needs a role that may monitor the tasks; MotherDuck needs the Flight's owner or an organization admin.",
+        "Databricks jobs, MWAA Serverless workflows and Airflow are outside it; none was assessed.",
+        "Stops at the message; fixing a failed dbt run belongs to fix-failed-dbt-run.",
+        "Late or never-started runs, run health and GitHub Issues belong to scheduled-runtime-health-review-to-issues.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "scheduled-runtime-health-review-to-issues",
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
+        "source-freshness-sla"
+      ],
+      "sha256": "d150fc19a34be6182ac18116a592b3c5ee69dbaca666435107484b7535f37d1c",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Watch scheduled pipelines and send each failing pipeline's cause and proposed fix to the Inbox",
+      "trigger": [
+        "A scheduled pipeline fails overnight and nobody knows until a report is late or a user complains.",
+        "Someone opens the orchestration tool and reads the logs of every failed run to learn why it failed.",
+        "The orchestrator's alerts say that a run failed, once for every run, but not why or what to change."
+      ],
+      "works_with": {
+        "platforms": [
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake"
         ]
       }
     }
