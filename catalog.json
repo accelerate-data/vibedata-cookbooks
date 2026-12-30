@@ -215,7 +215,7 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for pipelines that already run: find and fix what broke, and keep their code, sources, platforms, semantic models and data contracts healthy and current.",
+      "description": "Recipes for pipelines that already run, and the platform and Vibedata setup under them: find and fix what broke, and keep code, sources, platforms, access, semantic models and data contracts healthy and current.",
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "resolved_members": [
@@ -1642,6 +1642,25 @@
       "supported_or_proven_count": 17,
       "title": "Revenue operations data engineering",
       "website_publication_threshold": 3,
+      "website_visible": true
+    },
+    {
+      "description": "Recipes for running Vibedata itself: manage who has access, choose which LLM models agents use, and learn from finished Intents what to improve.",
+      "id": "run-and-improve-vibedata",
+      "kind": "problem-area",
+      "members": [
+        "bulk-update-vibedata-users",
+        "compare-llm-cost-save-model-choice",
+        "retro-completed-intents-for-project-skills"
+      ],
+      "resolved_members": [
+        "bulk-update-vibedata-users",
+        "compare-llm-cost-save-model-choice",
+        "retro-completed-intents-for-project-skills"
+      ],
+      "supported_or_proven_count": 1,
+      "title": "Run and improve Vibedata",
+      "website_publication_threshold": 1,
       "website_visible": true
     },
     {
