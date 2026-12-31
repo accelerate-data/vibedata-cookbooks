@@ -9,5 +9,8 @@
       "fix",
       "maintain"
     ]
-  }
+  },
+  "members": [
+    "list-runtimes-near-end-of-support"
+  ]
 }
