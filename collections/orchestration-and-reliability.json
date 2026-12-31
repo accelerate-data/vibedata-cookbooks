@@ -26,6 +26,7 @@
     "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla",
     "recover-failed-incremental-batches",
+    "run-restore-drill-for-unrebuildable-tables",
     "make-control-tables-recoverable"
   ]
 }
