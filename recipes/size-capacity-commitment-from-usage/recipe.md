@@ -1,0 +1,95 @@
+---
+id: size-capacity-commitment-from-usage
+title: Size a capacity or credit commitment from measured usage
+trigger:
+  - A capacity reservation or credit contract is up for renewal, and nobody knows how much of it was used.
+  - The vendor offers a discount for a one or three year commitment, and someone must say how much to buy.
+  - Finance asks what a commitment saves and what it costs if usage falls.
+description: Measure usage hour by hour over at least 90 days, or name what is missing, and price it on the customer's terms or a dated vendor page. Recommend an amount to commit to, or none, with the expected use, the saving, the break-even point and the loss if usage falls. A person decides and buys.
+pitch: See how much capacity or credit to commit to, what it saves, where it breaks even and what you would lose if usage falls.
+job_category: explain
+area: governance-cost
+readiness: planned
+surfaces:
+  - doctor
+output: action
+function:
+  - it-finops
+domain_objects:
+  - capacity
+  - usage_hour
+  - capacity_commitment
+  - price_term
+works_with:
+  platforms:
+    - fabric_lakehouse
+    - fabric_warehouse
+    - snowflake
+    - redshift
+    - databricks
+qualifiers:
+  - Needs an operator whose own sign-in can read the platform's usage or billing records.
+  - Negotiated prices, rollover and expiry come from the customer's own contract; public pages show list prices only.
+  - Fabric Capacity Metrics and hourly AWS Cost Explorer show 14 days; 90 days by hour may need a kept record.
+  - Stops at the recommendation; it never buys, renews, changes or cancels a commitment.
+  - Fitting loads under a limit is keep-workloads-inside-capacity-budget; sharing out the bill is finops-cloud-allocation.
+  - Planned until a release has the Doctor surface check and Snowflake commands, and a test on measured usage passes.
+  - Complete outcome assessed on no listed platform yet.
+related:
+  - keep-workloads-inside-capacity-budget
+  - finops-cloud-allocation
+  - cut-compute-cost-of-costliest-models
+---
+
+## Prompt
+
+Work out how much of <resource_in_scope> to commit to for <commitment_term>. Change nothing and buy nothing. First find the commitment on offer, what it is measured against, and its price next to the price without it, from my own terms or a dated vendor page. From those prices alone, show the break-even point and the loss at lower usage, meaning how much more I would pay than without the commitment. Then measure hourly usage over at least the last 90 days. Try each source of usage that the platform offers for it, and list each one as read, refused, empty, not available or not tried, with the period it covers. Name every missing hour or period. Take out what I say will not continue, and show what you left out and how you count its hours. Take out what another commitment covers while it stays in force; keep the use under one that is up for renewal. Recommend an amount, or none, with the expected use, the saving, the break-even point and the loss if usage falls. If missing usage could change the answer and I have not approved an estimate, make no recommendation: say what is missing, who can supply it and what is already certain. I decide and buy.
+
+## Verified by
+
+- The baseline covers at least 90 days by hour, or names each missing or unknown period. A charge that the platform records only by day is shown by day and said to be so. No missing hour is counted as zero, filled in or averaged away without a label and my approval.
+- Each usage source is listed with the call made, its real answer, the period and the time step it covers and its delay. A source with no call made is shown as not tried, never as refused or unavailable.
+- Each estimate is labelled, was approved, and names what it rests on: answers read in full, or what I said. None rests on an empty, partial or timed-out answer.
+- Usage is in the unit that the commitment is charged against. Where the running size is billed, its size and hours are used and the use by jobs is shown apart, or called unknown. Use billed on a separate meter is shown apart, and counted only if the vendor's page says the commitment covers it.
+- Each price has its source, read date, currency, region, unit and term, and is labelled as the customer's own or a list price. A whole-term price also shows the price per unit, by the hour where hours are sold. With no price read, the break-even point, saving and loss are reported as unknown.
+- The break-even point follows from the committed price and the price without it, and is shown with its working, for each amount if the discount depends on it. A vendor's rule of thumb is labelled as guidance and never stands in for it.
+- For a commitment that is lost each hour, the saving at each amount compares hour by hour what the commitment covers with its full cost. For one drawn down over the term, it compares the total use with the committed amount, under the contract rules for a remainder and for use above it.
+- The loss is the commitment's cost less what the same use would cost without it, in money over the term, for each approved fall and a stop, from the first day unless I give a date. Refund rights and the cost of unused units are shown apart. It covers the recommended amount, or one unit if none.
+- Every figure can be recalculated from the saved usage and prices. A second route gives the same saving, break-even point and loss within rounding. The usage total is set against the billed quantity, with any gap shown, or is said to be unchecked.
+- A recommended amount states the expected use and where it comes from, the usage left out and how its hours are counted, the assumptions on growth and planned changes, the other amounts and terms compared, and the usage at which it stops paying. It stays within the loss that I accept for each case.
+- Where the evidence cannot support an amount, the report says so and names what is missing and who can supply it. A result of "commit to nothing" names its basis: measured or approved usage, the price, my plans or the loss I accept, never missing data.
+- Usage is left out only if I said not to count it, or while another commitment in force covers it, with its end date; use under one up for renewal counts. What else shares the resource is named, or called partial or unknown. Nothing was bought, renewed, cancelled, resized, installed or granted.
+
+## Agent guidance
+
+### Instructions
+
+Work in this order. Before each report, check that no step was skipped. Step 1: find the resource in every account or subscription you can see. Step 2: read my own prices if I gave them, else list prices, then open the vendor's pages on how the commitment is applied and refunded: unused hours, use above the amount, refund or exchange. Step 3: call every usage source at least once and save each answer in full to a file. An answer that was cut short or timed out is partial: split the period and repeat. Not Found is not an empty list. Step 4: make every table and count with one saved script, also when you recommend no amount. Where unused hours are lost, at one price per unit, an added unit pays only when its share of hours is above the break-even point. Step 5: ask what is still open, then size. On Fabric, the pay-as-you-go price is the consumption price with the reservation's meter ID, whatever its name; the sources are billing data, the Azure activity log, existing reservations and the Capacity Metrics app. Read the log with az rest, filtered by resourceUri, for the 90 days it keeps, to the last page (not az monitor activity-log list). GET /v1/workspaces lists the workspaces you belong to: search their names for Capacity Metrics. On Snowflake, read hourly metering, the contract balance and the rates. On Databricks, read billing usage net of corrections, list prices and, where switched on, the cost table. On Redshift, read hourly cost data and treat nodes and serverless apart.
+
+### Compose
+
+- capturing-requirements
+- verifying
+
+### Ask first
+
+- Which resources and regions are in scope, and may the commitment be shared with others?
+- Which commitments exist now, what do they cover, and when do they end?
+- Do you have your own price sheet or contract that I may read, and in which currency, at which exchange rate, should I report? If not, may I use list prices?
+- Which terms and payment options should I compare, and may a right to refund or exchange count against the loss?
+- What will change in the term, such as growth, a planned shutdown, a move to another platform or region, or a schedule that pauses the resource? Which past events should not count?
+- How far could usage fall, and from when? How much more than paying without the commitment would you accept over the whole term, at that fall and in a full stop?
+- If part of the 90 days is missing, can someone supply it, may I estimate it with a label, or should I wait? Is a season missing from those 90 days that matters?
+- Who decides, by when, who may see the prices and usage, and how long may saved answers stay in this chat or in another place that you name?
+
+### Guardrails
+
+- Never buy, renew, exchange or cancel a commitment, and never open a purchase, resize or pause the resource, even when asked to act on the recommendation: hand the figures to the person who buys.
+- Never give yourself or anyone else access, install an app or switch on an export to fill a gap. Name what is needed and stop there.
+- Never copy prices or usage outside this chat's own files unless I approve the place. Say in the report what is saved, where, and when to delete it.
+- Never report a break-even point, discount or price from memory. If no price can be read, say so and ask for it.
+- Never size from an average or a peak alone, and never treat a refused, empty, partial, delayed or timed-out answer as low usage, as no change or as proof that the resource kept running. An hour with no record, or an empty answer, counts as idle only when a second source read in full agrees.
+- Never recommend the running size without saying how much of it the jobs use, or that this is unknown. Where they use far less, show the amount at a smaller size too, if one is sold, and leave the resize to me.
+- Never present a list price as what the customer pays, or mix currencies, regions, terms or units in one figure.
+- Never call a saving certain. It holds only for the usage assumed, and that assumption is shown next to it.
+- Never recommend a longer term for its discount alone: show its price per year next to the shorter one and the extra time locked in.
