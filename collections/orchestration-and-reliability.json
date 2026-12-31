@@ -8,6 +8,7 @@
     "forecast-deadline-breach-and-fix-top-contributor",
     "scheduled-runtime-health-review-to-issues",
     "watch-pipeline-failures-to-inbox",
+    "reconcile-source-and-landed-counts-to-issues",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "fix-stale-data-at-its-source-stage",
