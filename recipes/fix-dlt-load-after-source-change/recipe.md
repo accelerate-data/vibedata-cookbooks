@@ -72,15 +72,15 @@ Find what changed in the structure of <source_name>, an API, a database or files
 - Each structural change between what the source serves and the load last landed, even a whole table, is named by place and kind with evidence: added, removed, renamed, retyped, reformatted, or reordered if read by position; one not shown is inconclusive, and a field out of view is not claimed absent.
 - A rename is reported as one only on the approved evidence, such as values agreeing on shared keys after any approved conversion, or the source owner's documentation; otherwise it is a removal plus an addition, and no mapping is applied unless approved.
 - Each change follows the approved rule: an added field lands, waits or is refused; a removed one is nulled and flagged, carried forward labelled or stops the load, never invented; a value that cannot convert stays visible, never silently nulled, rounded or coerced, even before the recovery step runs.
-- Where a removed field is nulled, or an added one is unfilled on rows landed before it, that null can be told from a null the source sent, by a record of the field, the first run that lacked or had it and evidence; rows and values landed before the change stay readable unless their loss is approved.
-- In the approved run, each in-scope record or file refused, missed or landed wrongly since the change ends landed correctly, held, refused or removed as approved, or shown unrecoverable, with reason; none is lost or duplicated bar an approved version; others are counted with reason or unproven.
+- Where a removed field is nulled, or an added one is unfilled on rows landed before it, that null can be told from a null the source sent, by a record of the field, the first run that lacked or had it and evidence; what landed before stays readable unless an existing rule or approval removes it.
+- In the approved run, each in-scope record or file refused, missed or landed wrongly since the change ends landed, held, refused or removed as approved, or unrecoverable, with reason; none is lost, or duplicated bar an approved version; the approved version is current; others are counted or unproven.
 - That run starts from what the old code landed, refused and saved, or an approved copy or a replay made with the old code, never emptied tables or earlier data reloaded by the fix; a rebuild is only an approved recovery step, and the step handed over is the one that ran. Else recovery is unproven.
 - In that run, rerunning the fixed load with the source's data and structure unchanged leaves landed rows and refusals as they were, bar load identifiers, times and repeat counts; a change not yet absorbed is reported as still open, not as new; a run with no open or new change reports none.
 - Where the source still serves it, or older files can still arrive, the fixed load reads the previous structure by its existing rules, and what they refused stays refused, unless a change to either is approved; it accepts no unapproved value form, and the outcome states which structures it reads.
 - In the approved run, the approved relations keep published columns, types and grain bar an approved compatible change, and their rows equal values derived from the source, kept pre-change values and approved rules, not the fixed load, exclusions counted by reason; others are named unverified.
 - A change that only hides the symptom is not a fix: dropping or renaming a published column, relaxing a published relation's contract or a test, or leaving records out of a report fails unless that exact compatible change is approved; a breaking one goes to versioned-data-contract-cutover.
 - Any later structural change a run can see, even to a field the fix absorbed, tried on changes this incident lacked, is reported where chosen with field and run until settled, even if the load is green, fails or refuses a file; with no approved rule it stops, or lands no new field and blanks nothing.
-- The pull request where approved, else a written handover, states each change, its evidence, fix, recovery step, downstream results and every check here as met, failed or unproven. A change the repository may not absorb gets no workaround; its escalation is raised or ready. Production is unchanged.
+- The pull request where approved, else a written handover, states each change, evidence, fix, recovery, downstream results and each check as met, failed or unproven. A change the repository may not absorb gets no workaround; its escalation, with evidence, is raised or ready. Production is unchanged.
 
 ## Agent guidance
 
@@ -93,6 +93,7 @@ Inherit the Intent's repository, platform, Domain and sources. Start from the fa
 - diagnosing
 - designing
 - generating-dlt-pipeline
+- generating-dbt-model
 - verifying
 - shipping
 
@@ -101,7 +102,7 @@ Inherit the Intent's repository, platform, Domain and sources. Start from the fa
 - If not given, which tables, resources or files are in scope; what counts as the current structure, by nested path, and its evidence; from which run or date to look; and what share of records makes a field removed or retyped rather than bad rows?
 - For an added field or table: land, wait or refuse; are rows landed before it filled; who may see personal or sensitive data in which consumer-facing relations? For a removed one: null and flagged, or stop and escalate; are landed values kept, and where; may any be carried forward to later records?
 - Is a rename or changed value form mapped, on what evidence and rule; is a value that cannot convert refused visibly, held aside, landed empty with a flag and its original kept, or escalated; and must the load keep reading the previous structure, for how long?
-- Which records or files does recovery cover, from which point; may it reach ones the load never saw before the change; in which non-production environment and from which copy of the landed state; and does an earlier refusal of one that now lands stay as history?
+- Which records or files does recovery cover, from which point, even ones never seen before; which version wins where several exist or one has landed; in which non-production environment, from which copy of the landed state; and does an earlier refusal of one that now lands stay as history?
 - Which relations define correct again, from which independent source of truth, and which records or periods are outside that check, listed or counted; may a compatible published column, type, test or contract change be made here (a breaking one goes to versioned-data-contract-cutover)?
 - May a landed column's type change in place or its table be rebuilt, given rows the source no longer serves; is a row landed wrongly replaced, kept as a labelled version or removed; and if a changed field is the key or cursor, or there is no key, how are identity, saved position and dedup kept?
 - Where will a person see the per-run check's report, and who; is a run log or a table enough; does a change with no approved rule stop the load before it lands, or let it land with no new field and no landed value blanked; and does an existing rule that lands new fields stay?
@@ -112,10 +113,10 @@ Inherit the Intent's repository, platform, Domain and sources. Start from the fa
 - Do not map one field to another because their names look alike; a mapping needs the approved evidence.
 - Do not null, coerce, default or carry forward a value to get records through; each follows the approved disposition and stays visible; do not widen what the load accepts beyond the approved change.
 - Do not drop or rename a published column, relax a published relation's contract or a test, or leave records out of a report to make it match, unless that exact compatible change is approved; a breaking one goes to versioned-data-contract-cutover.
-- Do not move the load's saved position, clear a refusal, empty or rebuild a landed table, or re-read more than the approved recovery covers; a recovery lands only the records the approved scope includes.
+- Do not move the load's saved position, clear a refusal, empty or rebuild a landed table, or re-read more than the approved recovery covers; a recovery lands only what the approved scope includes, and replaces a landed version only by the approved rule.
 - Do not change the source: write nothing to its database, and do not edit, rename, move, delete or re-drop its files to make the load take them; the approved run may use an approved copy.
-- Do not land a new field, on this change or a later one, unless it is approved or falls under an existing rule the user chose to keep; do not expose personal or sensitive data to consumer-facing relations unless approved.
+- Do not land a new field, on this change or a later one, unless it is approved or falls under an existing rule the user chose to keep; do not newly expose personal or sensitive data to consumer-facing relations unless approved.
 - Do not ship a speculative fix for a change that was not established, and do not claim the per-run check proves absent a change the load cannot see.
 - Do not copy record values, refused-record payloads or captured source copies into the repository, change record or pull request unless approved, and keep any approved copy to its approved place and duration.
 - Never commit or post a credential or secret, including one quoted in a log.
-- Do not land the fix, rerun or change production, or run the recovery against it, and do not claim the next scheduled run passes; the pull request or the escalation is the stop-line.
+- Do not land the fix, rerun or change production, or run the recovery against it, and do not claim the next scheduled run passes; the pull request, handover or escalation is the stop-line.
