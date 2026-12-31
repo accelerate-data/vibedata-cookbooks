@@ -24,6 +24,7 @@ domain_objects:
   - github_issue
 works_with:
   platforms:
+    - duckdb_local
     - motherduck
     - fabric_lakehouse
     - fabric_warehouse

@@ -2,6 +2,7 @@
   "readiness": "supported",
   "output": "skill",
   "platforms": [
+    "duckdb_local",
     "motherduck",
     "fabric_lakehouse",
     "fabric_warehouse",
