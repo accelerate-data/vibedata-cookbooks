@@ -37,7 +37,7 @@ qualifiers:
   - Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.
   - Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.
   - Names the people inside directory groups only where a membership export is supplied.
-  - Takes the list-platform-roles-and-grants list and counts files; a layer not checked or partly read is missing evidence.
+  - Takes the list-platform-roles-and-grants files; a layer not checked or partly read, or an identity left out, is a gap.
   - DuckDB and MotherDuck are excluded; DuckDB has no grants, and MotherDuck filters rows only in secure views on shares.
   - Correcting grants, policies or declarations the review finds is outside this Recipe.
   - Testing access by querying as each user or role is outside this Recipe.
