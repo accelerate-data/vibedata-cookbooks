@@ -47,7 +47,7 @@ Consolidate this Domain's memory, the facts it shares with everyone who works he
 - Nothing was saved, retired or deleted before the person approved the proposal, and every change made is in the approved proposal.
 - Every fact approved for merging or retirement is retired, and no new claim was saved in place of a disproved fact unless the person gave its wording.
 - Only retired facts older than the approved age were deleted. Facts retired in this run keep their full text, so they can be saved again.
-- Memory read back after the run matches the approved proposal. The run changed no other fact, including any saved while it was going on, and nobody's own memory.
+- Memory read back after the run matches the approved proposal. No two checked facts left active say the same thing or disagree, unless the proposal shows them together and the person chose to keep both. The run changed no other fact, including any saved while it was going on, and nobody's own memory.
 - The closing report counts the active facts before and after, lists what was merged, retired and deleted by record id, and names the unclear and unproven facts that remain.
 
 ## Agent guidance
