@@ -60,13 +60,13 @@ Land the billing records and query history of <platform_scope>, with run history
 ## Verified by
 
 - Each approved record type is a table at its approved grain, and no approved key occurs twice, including after the same window is loaded again.
-- For each closed period the source still holds, current rows still listed there match it: ids for history, lines and totals per unit and currency for billing, against the approved figure. A gap above tolerance is listed and the period reported as not agreed, or the load fails, as approved.
+- For each closed period the source still holds and retention keeps, every id it lists is saved, and current billing lines and totals per unit and currency match the approved figure. A missing id, or a gap above tolerance, is listed and the period reported not agreed, or the load fails, as approved.
 - A period is closed only after the approved delay, and an open one is never reported as agreed. One whose source expired before it was checked is unproven; an earlier agreement stands with the date it was checked.
 - A record that arrives late or changes inside the approved re-read window, such as a run that finishes or a restated charge, is right after the next complete load, under the approved restatement rule, with no duplicate; what a later change would miss is stated.
 - A record that first appears, changes or is withdrawn in a period already agreed is reported against that period, and the report survives a load that later fails.
 - Where records may have expired or been cut off by the source's limits before they were read, the load reports a possible gap with its scope and period; a first load is marked as such, and a quiet source alone is not a gap.
 - A failed or refused read is recorded with its scope and never counts as coverage; whether it fails the whole load follows the approved rule. The next successful load covers all since the last complete one that the source still holds, a part-finished load included, with no loss or duplicate.
-- Records past the approved retention, query text included, are gone from every table that holds them, or listed as awaiting the approved removal; none inside the period is removed because the platform stopped listing it. Older table versions or backups that still hold them are named.
+- Records past the approved retention, query text included, are gone from every table or listed as awaiting removal. Inside the retention period, none is removed because its source expired it, and a withdrawn one follows the approved rule. Older table versions or backups still holding them are named.
 - Query text, user names and cost are returned to the approved audience and refused to others, checked as each role on each read path in scope; a role or path that could not be checked is reported as not proven.
 - The load definition carries the approved cadence, and the outcome shows that no source limit is reached between two loads at the observed peak rate, or names each scope where one could be; whether the schedule is on is stated.
 - The tables carry the fields the approved consumers need, such as ids, times, amounts, unit, currency, account or workspace, resource, tags, invoice reference and job or model references, or the outcome names each one the source does not provide.
@@ -91,7 +91,7 @@ Inherit the Intent's context and approved requirements. Read each source before 
 
 - If unresolved, which record types are kept (billing, invoices, query, run or object-access history), for which accounts, workspaces or warehouses, whether new ones join automatically, how renamed or deleted ones are shown, and which consumers must be able to use them?
 - If unresolved, how long each record type is kept, from which date the period counts, whether query text and user names have a shorter period, and whether removal needs a separate approval?
-- If unresolved, who may read query text, user names and cost, on which read paths, and whether text is kept in full, masked or left out?
+- If unresolved, who may read query text, user names and cost, on which read paths, in which region or workspace each is stored, and whether text is kept in full, masked or left out?
 - If unresolved, when a period counts as closed for each source, in which time zone, and how far back each load re-reads for late records?
 - If unresolved, which platform figure billing must agree with (metered usage, billed cost, invoice), at what grain, currency and tolerance, and how credits, tax and adjustments are treated?
 - If unresolved, whether a restated, changed or withdrawn record is replaced, marked or kept in versions, which version counts in totals, what identifies a record where the source's id is missing or repeats, and what the load does when the platform adds, renames or retypes a field?
