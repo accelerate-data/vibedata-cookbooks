@@ -16,6 +16,7 @@
     "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
+    "run-production-jobs-as-service-identity",
     "retime-colliding-scheduled-jobs",
     "split-build-into-criticality-tiers",
     "validation-procedure-to-dbt-tests",

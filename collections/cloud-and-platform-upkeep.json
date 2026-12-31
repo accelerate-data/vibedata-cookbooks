@@ -4,6 +4,7 @@
   "kind": "curated",
   "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure and apply approved changes.",
   "members": [
-    "keep-workloads-inside-capacity-budget"
+    "keep-workloads-inside-capacity-budget",
+    "run-production-jobs-as-service-identity"
   ]
 }
