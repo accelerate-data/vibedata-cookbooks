@@ -5,8 +5,8 @@ trigger:
   - A report counts orders, bookings or payments that the source system no longer has, while every load finished green.
   - Row counts in an incrementally loaded table keep running ahead of the source, and a full reload would bring them back in line.
   - The source erases rows outright, and the load only picks up rows that are new or changed.
-description: Find the rows an incremental database load kept after the source deleted them, tell them apart from rows the source archived or never sent, correct the table and the approved downstream relations as approved, and change the load so later deletes arrive, a failed source read never deletes anything, and an abnormal drop deletes nothing unless released.
-pitch: Correct the rows an incremental load kept after the source deleted them, and carry later deletes without letting a bad source read wipe good data.
+description: Find the rows an incremental database load kept after the source deleted them, tell them apart from rows the source archived or never sent, correct the table and the approved downstream relations as approved, and change the load so later deletes arrive, a source read found to have failed deletes nothing, and an abnormal drop deletes nothing unless released.
+pitch: Correct the rows an incremental load kept after the source deleted them, and carry later deletes without acting on a source read found to be bad.
 search_title: Fix an incremental load that misses source deletes
 job_category: fix
 area: ingestion
@@ -61,7 +61,7 @@ evidence:
 
 ## Prompt
 
-Fix <load_name>, the incremental load of <source_tables>, so rows the source deleted stop counting in <downstream_relations>, starting from <wrong_result_evidence>. Inherit the Intent's context and approved requirements, and resolve only what they leave open. Before changing anything, compare landed keys with every place the source still holds them, and class each extra row as deleted, held elsewhere, aged out, outside the approved scope, or unexplained. Correct the deleted rows as approved, removed or kept and marked, including child rows deleted alone. Change the load so later deletes and returned rows arrive under the approved timing rule, still incrementally unless a full reload is approved, and so a failed or incomplete source read never deletes, and a refused drop only with an approved release. Carry each correction to the approved downstream relations, treat closed periods as approved, and list every changed period and amount. Prove it in an approved non-production run that starts from the tables as the old load left them, and hand over ordered production steps for a person, with a pull request where approved. If evidence shows another cause, report it instead.
+Fix <load_name>, the incremental load of <source_tables>, so rows the source deleted stop counting in <downstream_relations>, starting from <wrong_result_evidence>. Inherit the Intent's context and approved requirements, and resolve only what they leave open. Before changing anything, compare landed keys with every place the source still holds them, and class each extra row as deleted, held elsewhere, aged out, outside the approved scope, or unexplained. Correct the deleted rows as approved, removed or kept and marked, including child rows deleted alone. Change the load so later deletes and returned rows arrive under the approved timing rule, still incrementally unless a full reload is approved, and so a source read found failed or incomplete never deletes, and a refused drop only with an approved release. Carry each correction to the approved downstream relations, treat closed periods as approved, and list every changed period and amount. Prove it in an approved non-production run that starts from the tables as the old load left them, and hand over ordered production steps for a person, with a pull request where approved. If evidence shows another cause, report it instead.
 
 ## Verified by
 
@@ -69,7 +69,7 @@ Fix <load_name>, the incremental load of <source_tables>, so rows the source del
 - After the correction, landed keys compared with the source both ways, over the approved scope and as of the same read, leave only differences the approved rules allow, any unexplained one listed; a row kept after its delete is marked as approved.
 - Each deleted row is removed or kept and marked as approved, including a child row deleted while its parent stays; a row the source holds elsewhere or aged out is treated as approved, and a row that moved during the read is not classed as deleted.
 - A row deleted at the source after the fix leaves or is marked in the table by the run the approved timing rule names, or the first accepted run after it if that one is refused, and routine runs still load incrementally unless a full reload was approved.
-- A failed, missing or incomplete read never removes or marks a row, even if released; any other refused read, such as an empty table or a drop above the limit, does so only if released as approved. Each refusal names the table and reason, with a drop's count; the rest of the run is as approved.
+- A read found failed, missing or incomplete never removes or marks a row, even if released; any other refused read, such as an empty table or a drop above the limit, does so only if released as approved. Each refusal names the table and reason, with a drop's count; the rest of the run is as approved.
 - A refused large delete goes ahead only under the approved release rule, for the read, tables and rows the release covers, and leaves the record that rule asks for; a later read is judged by the normal rule again.
 - A key that returns to the source is handled as approved, under the approved timing rule, and, where it counts again, carries the values the source holds now, even if its change marker is older than the last load.
 - Each approved downstream relation equals figures derived independently from the approved rules, the source and any landed rows approved to count after leaving it, including where only a child row was deleted or a row returned.
@@ -109,7 +109,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 ### Guardrails
 
 - Do not class a row as deleted only because the live table lacks it; check every approved place the source holds rows and any rule by which it ages them out.
-- Do not remove or mark any row from a failed, missing or incomplete read, or from any other refused read without an approved release.
+- Do not remove or mark any row from a read found failed, missing or incomplete, or from any other refused read without an approved release.
 - Do not measure the drop against a total, such as one that includes a growing archive, that can hide missing live rows, unless that basis is approved.
 - Do not replace the incremental load with a full reload without approval.
 - Do not choose removing or marking, the drop limit, a release or the treatment of closed periods yourself.
