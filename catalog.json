@@ -5,10 +5,12 @@
       "id": "cloud-and-platform-upkeep",
       "kind": "curated",
       "members": [
+        "set-landing-lifecycle-rules-safely",
         "keep-workloads-inside-capacity-budget"
       ],
       "resolved_members": [
-        "keep-workloads-inside-capacity-budget"
+        "keep-workloads-inside-capacity-budget",
+        "set-landing-lifecycle-rules-safely"
       ],
       "supported_or_proven_count": 0,
       "title": "Cloud and platform upkeep",
@@ -160,6 +162,7 @@
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "source-freshness-sla",
         "spark-ingestion-notebook-to-dlt",
@@ -267,6 +270,7 @@
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "take-over-undocumented-pipeline",
@@ -503,6 +507,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1078,6 +1083,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1469,6 +1475,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -14833,6 +14840,59 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "cloud-resources",
+      "description": "Show each landing path with its size, the tables and loads that read it and a proposed rule to move or delete old files. After approval, set the rules on the storage account or bucket, then check that the active rules match, the stored data changed as expected and every live table still has all its files.",
+      "domain_objects": [
+        "storage_account",
+        "landing_path",
+        "lifecycle_rule",
+        "table"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "set-landing-lifecycle-rules-safely",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/set-landing-lifecycle-rules-safely/recipe.md",
+      "pitch": "Cut the cost of old landing files without archiving or deleting a file that a live table still needs.",
+      "qualifiers": [
+        "Needs a sign-in that can list the files and change lifecycle rules on the storage account or bucket.",
+        "Needs read access to the platforms that read the storage; a path with unchecked readers gets no rule.",
+        "Covers Azure Blob Storage, Data Lake Storage Gen2 and Amazon S3. Fabric OneLake counts only as a reader.",
+        "Archiving or cleaning up a live table's own old files is a different job and is not covered.",
+        "Both clouds apply rules with a delay, on S3 sometimes days or weeks, so the final check needs a later visit.",
+        "Planned until a release has the Doctor's Snowflake and MotherDuck commands and keeps Doctor Recipes out of Intents.",
+        "The handoff from the Doctor to an Intent still needs testing on a real installation.",
+        "Complete outcome assessed on neither listed cloud yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "file-drop-to-bronze",
+        "catch-up-missing-or-late-file-drop",
+        "upgrade-engine-keep-files-readable",
+        "keep-workloads-inside-capacity-budget"
+      ],
+      "search_description": "Review a planned Vibedata doctor Recipe: see which tables read each landing path, then approve rules that archive or delete only files nothing needs.",
+      "search_title": "Set safe lifecycle rules on landing storage",
+      "sha256": "6455ea6227b7fc28d9bc87bedee12fce876e452075c73f42fae6b18f4d0968f0",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Set storage lifecycle rules on landing data with proof that no live table loses a file",
+      "trigger": [
+        "Landing storage keeps growing because every delivered file stays in the most expensive tier forever.",
+        "Someone wants to archive or delete old landing files, but nobody knows which tables still read them.",
+        "A lifecycle rule based on file age is already active, and a table that reads the same storage has started to fail."
+      ],
+      "works_with": {
+        "clouds": [
+          "azure",
+          "aws"
         ]
       }
     },
