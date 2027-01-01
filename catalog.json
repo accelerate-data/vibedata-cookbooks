@@ -146,6 +146,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -258,6 +259,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -631,6 +633,7 @@
         "identity-standardize-names-addresses",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
       "resolved_members": [
@@ -647,6 +650,7 @@
         "identity-standardize-names-addresses",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
       "search_description": "Recipes for matching and standardising identities and for classifying and masking personal data, with every merge and every masked column traceable.",
@@ -1044,6 +1048,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-marketplace-settlement",
@@ -1434,6 +1439,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
@@ -12826,6 +12832,62 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List the roles, grants, group memberships and tokens a leaver holds and the jobs, schedules and objects they own. Give each item an approved new owner or retire it, prove that what stays still runs, then remove the access, in that order unless an earlier cut-off is approved. Read it back and name anything that could not be checked.",
+      "domain_objects": [
+        "user",
+        "platform_role",
+        "access_token",
+        "job",
+        "schedule"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "remove-leaver-access-keep-jobs",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/remove-leaver-access-keep-jobs/recipe.md",
+      "pitch": "Find everything a leaver owns and can reach on the data platform, hand over their jobs first, then remove the access and check it is gone.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read and change access and ownership on each platform in scope.",
+        "Needs each new owner to be available, because some platforms let only that person take an item over.",
+        "Blocking the person's sign-in belongs to the team that runs the identity provider, not to this Recipe.",
+        "Vibedata access is bulk-update-vibedata-users; a Domain's entitlement table is entitlement-table-refresh.",
+        "A change to pipeline code, or to a deployment that sets the owner, goes to an Intent.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "No run on any listed platform has yet handed over a job and removed the access end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "bulk-update-vibedata-users",
+        "entitlement-table-refresh",
+        "access-review-pack",
+        "access-drift-reconciliation"
+      ],
+      "search_title": "Remove a leaver's access without stopping their jobs",
+      "sha256": "3a52f2425c5b3103b9a51105fed855b56809ef779a257295787480cee33a6db5",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Remove a leaver's platform access without stopping the jobs they own",
+      "trigger": [
+        "Someone is leaving, and their access to the data platform must go.",
+        "Someone has left, and nobody knows which jobs, schedules or tables still run under their name.",
+        "A nightly job stopped after a person's account was closed, and the rest of what they owned is still at risk."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
         ]
       }
     },
