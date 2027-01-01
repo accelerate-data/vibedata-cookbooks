@@ -37,11 +37,13 @@ qualifiers:
   - Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.
   - Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.
   - Names the people inside directory groups only where a membership export is supplied.
-  - DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.
+  - Takes the list-platform-roles-and-grants files; a layer not checked or partly read, or an identity left out, is a gap.
+  - DuckDB and MotherDuck are excluded; DuckDB has no grants, and MotherDuck filters rows only in secure views on shares.
   - Correcting grants, policies or declarations the review finds is outside this Recipe.
   - Testing access by querying as each user or role is outside this Recipe.
   - Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end.
 related:
+  - list-platform-roles-and-grants
   - pii-classification-and-masking
 evidence:
   features:
@@ -53,7 +55,7 @@ evidence:
 
 ## Prompt
 
-For each data product in <data_products>, produce an access-review pack a reviewer can sign off: which rows and which columns each audience can see, through which role membership, grant, row-security policy, ownership or workspace role, and why, citing the approved reason, such as the declaration in <declared_access> that grants it, or marking it undeclared. Read the platform's access catalog read-only, and take what it cannot expose, such as workspace roles or directory group members, from <supplied_exports> where they are supplied. List apart everyone who gets past row security under the approved definition, with the mechanism, its basis and the tables it reaches, and each in-scope route to a table's data through another object or engine. Unless the review stops as approved, deliver the readable pack with a sign-off block per data product, a machine-readable register with one row per access path that reconciles to the pack, the findings where the catalog and the declarations disagree, left uncorrected, the evidence dates, and what the evidence cannot prove.
+For each data product in <data_products>, produce an access-review pack a reviewer can sign off: which rows and which columns each audience can see, through which role membership, grant, row-security policy, ownership or workspace role, and why, citing the approved reason, such as the declaration in <declared_access> that grants it, or marking it undeclared. Read the platform's access catalog read-only, and take what it cannot expose, such as workspace roles or directory group members, from <supplied_exports> where they are supplied, which may include the list and counts files from list-platform-roles-and-grants. List apart everyone who gets past row security under the approved definition, with the mechanism, its basis and the tables it reaches, and each in-scope route to a table's data through another object or engine. Unless the review stops as approved, deliver the readable pack with a sign-off block per data product, a machine-readable register with one row per access path that reconciles to the pack, the findings where the catalog and the declarations disagree, left uncorrected, the evidence dates, and what the evidence cannot prove.
 
 ## Verified by
 
@@ -66,7 +68,7 @@ For each data product in <data_products>, produce an access-review pack a review
 - A bypass entry's basis is the catalog, a policy definition, a supplied export or cited platform behaviour; one resting only on the approved definition is marked unproven, and an owner's entry claims no read path the evidence does not show.
 - Each in-scope route to a table's data through another object or engine, such as an owner-rights view or function, impersonation, a storage or Spark read or a share, is its own path with the reach it gives past denies, masks or row policy; routes left out are named not reviewed.
 - Every access path cites the approved reason that covers its whole reach, or is marked undeclared or wider than declared with its catalog evidence; each such path, and each declared access or control the catalog lacks, is a finding or a stated gap, as the approved rule says.
-- What the agent cannot read, such as workspace roles, group members or the person behind a principal, comes from a supplied export with its date and supplier within the approved age, or is unproven or stops the review as approved; a read the credential sees empty or only in part is never complete.
+- What the agent cannot read, such as workspace roles, group members or the person behind a principal, comes from an export with its date and supplier within the approved age, or is unproven or stops the review as approved; a read seen empty or in part, or a layer not checked, is never complete.
 - Each data product's section carries the product, its owner or approved signer, the evidence dates and the approved sign-off fields, and the pack states in one place what it could not prove.
 - If the approved rule stops the review for missing evidence, the outcome names what is missing and the data products it affects, and no pack is issued for sign-off.
 

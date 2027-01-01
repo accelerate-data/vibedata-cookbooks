@@ -10,6 +10,8 @@ A candidate is a **Recipe** when it is one recognizable engineering requirement 
 
 ## The shape of a Recipe
 
+When writing Recipe text, follow [Say only what the reader needs](https://github.com/accelerate-data/vibedata-gtm/blob/main/docs/gtm/copy-rules.md#say-only-what-the-reader-needs).
+
 - **Title:** the literal deliverable, the thing the engineer ends up with, not a slogan.
 - **Trigger:** one or more situations, written separately from the title, in which an engineer would reach for the Recipe.
 - **Description and pitch:** the bounded outcome in one line, and an optional one-sentence pitch for hero cards.
