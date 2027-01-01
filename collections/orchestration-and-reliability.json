@@ -8,7 +8,7 @@
     "forecast-deadline-breach-and-fix-top-contributor",
     "scheduled-runtime-health-review-to-issues",
     "watch-pipeline-failures-to-inbox",
-    "reconcile-source-and-landed-counts-to-issues",
+    "fix-pipeline-failures-from-inbox",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "fix-stale-data-at-its-source-stage",
@@ -26,7 +26,9 @@
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla",
+    "reconcile-source-and-landed-counts-to-issues",
     "recover-failed-incremental-batches",
+    "run-restore-drill-for-unrebuildable-tables",
     "make-control-tables-recoverable"
   ]
 }
