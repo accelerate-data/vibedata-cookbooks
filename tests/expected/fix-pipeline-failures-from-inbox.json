@@ -1,0 +1,10 @@
+{
+  "readiness": "supported",
+  "output": "skill",
+  "platforms": [
+    "motherduck",
+    "fabric_lakehouse",
+    "fabric_warehouse",
+    "snowflake"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "readiness": "supported",
+  "output": "skill",
+  "platforms": [
+    "snowflake"
+  ]
+}
