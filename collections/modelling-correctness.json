@@ -14,6 +14,7 @@
     "accumulating-snapshot-procedure-to-dbt",
     "legacy-periodic-snapshot-to-dbt",
     "bitemporal-business-history",
+    "lock-closed-periods-show-late-changes",
     "retail-marketplace-settlement",
     "retail-reservation-availability-ledger",
     "operational-state-duration",
