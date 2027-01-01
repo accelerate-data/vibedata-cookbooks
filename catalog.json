@@ -118,6 +118,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
@@ -631,6 +632,7 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "remove-leaver-access-keep-jobs",
@@ -648,6 +650,7 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "remove-leaver-access-keep-jobs",
@@ -997,6 +1000,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1390,6 +1394,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1950,18 +1955,20 @@
         "Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.",
         "Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.",
         "Names the people inside directory groups only where a membership export is supplied.",
-        "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
+        "Takes the list-platform-roles-and-grants files; a layer not checked or partly read, or an identity left out, is a gap.",
+        "DuckDB and MotherDuck are excluded; DuckDB has no grants, and MotherDuck filters rows only in secure views on shares.",
         "Correcting grants, policies or declarations the review finds is outside this Recipe.",
         "Testing access by querying as each user or role is outside this Recipe.",
         "Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end."
       ],
       "readiness": "planned",
       "related": [
+        "list-platform-roles-and-grants",
         "pii-classification-and-masking"
       ],
       "search_description": "Show reviewers which rows and columns each audience sees, the grant or policy behind it, and who gets past row security, in a pack they can sign.",
       "search_title": "Build a signable access review pack",
-      "sha256": "b4c4f4359047727fe2ac0a449998bc983e3d67e44b5b5765d7cb881e1933cc0a",
+      "sha256": "f69ce820cfcefa8ae4b1e5ddcbec1c866eaf68c5394c7e7d73734957757e1aa5",
       "surfaces": [
         "intent"
       ],
@@ -9081,6 +9088,64 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List each person, group and service identity that can reach the data on the platforms in scope, with the role, grant, share or group behind each access. Expand groups to people or name them as not expanded, list apart the administrators and others the platform lets past row security, and say which layers could not be checked. Nothing on the platform changes.",
+      "domain_objects": [
+        "user",
+        "service_identity",
+        "directory_group",
+        "platform_role",
+        "access_path",
+        "row_security_bypass"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-platform-roles-and-grants",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-platform-roles-and-grants/recipe.md",
+      "pitch": "See who can reach your data, through which role, grant or group, whom the platform lets past row security, and which layers nobody could check.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read roles and grants; what it cannot read is listed as not checked.",
+        "Needs directory read access, or a dated export, to name people inside groups and tenant administrators.",
+        "Fabric item shares need a Fabric administrator; Fabric SQL grants need a SQL login or an export.",
+        "Which rows and columns each audience sees, with approved reasons and sign-off, is access-review-pack.",
+        "Comparing live access with declared access is access-drift-reconciliation; removing a leaver is a separate job.",
+        "People let through by a policy's own rule, or who can only change it, are for access-review-pack, on its platforms.",
+        "Whether anyone used their access, and Vibedata's own users and roles, are outside this Recipe.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users"
+      ],
+      "search_title": "List who holds which role and grant on your platform",
+      "sha256": "4b86f58cd9905293da12472c29d45c2cd23a6e78ec12ef778d759fe28d7f1701",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List who holds which role and grant on the data platform",
+      "trigger": [
+        "Someone asks who can get to the data, and nobody has one list of the people, groups and service identities that can.",
+        "An access review needs the workspace roles, administrators or group members that a pipeline's own login cannot read.",
+        "A new platform owner takes over and must know who the administrators are and what each service identity can reach."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
         ]
       }
     },
