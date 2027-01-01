@@ -9,5 +9,9 @@
       "fix",
       "maintain"
     ]
-  }
+  },
+  "members": [
+    "list-credentials-near-expiry",
+    "list-runtimes-near-end-of-support"
+  ]
 }
