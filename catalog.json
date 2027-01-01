@@ -90,6 +90,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -199,7 +200,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 122,
+      "supported_or_proven_count": 123,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -256,6 +257,7 @@
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
         "explain-and-fix-changed-past-metric-value",
+        "extend-dated-objects-before-new-period",
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-contract-violation-after-load",
         "fix-dbt-project-structure-violations",
@@ -307,7 +309,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 48,
+      "supported_or_proven_count": 49,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -415,6 +417,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -563,7 +566,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 176,
+      "supported_or_proven_count": 177,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -990,6 +993,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -1177,7 +1181,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 182,
+      "supported_or_proven_count": 183,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1395,6 +1399,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -1550,7 +1555,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 180,
+      "supported_or_proven_count": 181,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1563,6 +1568,7 @@
         "readiness-gated-orchestration",
         "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
+        "extend-dated-objects-before-new-period",
         "watch-pipeline-failures-to-inbox",
         "fix-pipeline-failures-from-inbox",
         "fix-failed-dbt-run",
@@ -1592,6 +1598,7 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "cross-platform-scheduled-job",
         "cut-alert-noise-and-give-every-check-an-owner",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fix-contract-violation-after-load",
         "fix-failed-dbt-run",
@@ -1615,7 +1622,7 @@
         "validation-procedure-to-dbt-tests",
         "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 26,
+      "supported_or_proven_count": 27,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -5615,6 +5622,80 @@
           "redshift",
           "databricks",
           "snowflake"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Set up a skill that lists, on the approved schedule, every in-scope dated object with the day it runs out, extends those an approved rule covers through one pull request, raises one GitHub Issue with an owner for each that needs a decision, and never invents a value.",
+      "domain_objects": [
+        "calendar_date",
+        "fiscal_period",
+        "holiday_calendar",
+        "table_partition",
+        "business_rule",
+        "quota",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "writing-skills",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "extend-dated-objects-before-new-period",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/extend-dated-objects-before-new-period/recipe.md",
+      "pitch": "Find what runs out before the new period starts, extend the date tables by an approved rule, and give every missing target or rate an owner.",
+      "qualifiers": [
+        "Needs read access, as the check's user, to every in-scope object, in the repository or the warehouse.",
+        "Needs GitHub access, as the check's user, to read and create branches, pull requests and Issues.",
+        "Runs unattended, so those reads and writes must be allowed without a person.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Stops at the open pull request and the raised Issues; a person merges, and an owner supplies each missing value.",
+        "Extends only what the repository defines; an object kept only in the warehouse gets an Issue.",
+        "Building the first calendar or changing its fiscal rules belongs to shared-calendar-fiscal-periods.",
+        "Building the model that applies dated rules belongs to effective-dated-business-rules.",
+        "Failed, late or slow runs belong to scheduled-runtime-health-review-to-issues.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "shared-calendar-fiscal-periods",
+        "effective-dated-business-rules",
+        "scheduled-runtime-health-review-to-issues",
+        "close-check-coverage-gaps-and-prune-stale-checks"
+      ],
+      "search_title": "Extend date tables before the new period starts",
+      "sha256": "c7c0587e917d66d03085b09f27952812839e67dd14b8f855066057bad5c07d00",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Extend date tables before a new period starts and raise an issue for each rule or target that runs out",
+      "trigger": [
+        "Reports go blank or tests fail on the first day of a year, quarter or month because a date table, target or rule ended the day before.",
+        "Someone extends the calendar by hand each year when they remember to, and finds the missing targets and rates only after the period has started.",
+        "Nobody can list which date tables, partitions, targets, rates and caps run out next, or who has to decide each one."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "github"
         ]
       }
     },
