@@ -88,10 +88,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 
 - diagnosing
 - generating-dlt-pipeline
-- dlt-unit-testing
-- running-dlt-in-sandbox
 - generating-dbt-model
-- running-dbt-in-sandbox
 - verifying
 - shipping
 
