@@ -64,7 +64,7 @@ Set up a skill in the Domain's repository and an Automation that runs it on <che
 - The Automation starts a check on the approved schedule as the approved user, with nobody starting it, and the check leaves its result.
 - For the same pairs, periods and rules, the figures and drifts a check reports equal those derived independently from the source and the landed table, with no drift missing and none extra.
 - A drift in any approved deciding figure is found even when the others agree, such as an equal row count with a different total; a figure approved for information only is shown and raises nothing.
-- A landing difference the approved rules permit, such as repeats kept once, is not raised as a drift, and the result shows it as approved; any other beyond tolerance is a drift, and one within it is shown with its size.
+- A landing difference the approved rules permit, such as repeats kept once, is no drift only as far as the figures read account for it or an approved limit allows, and is shown as approved with its size; in a deciding figure the rest is a drift if beyond tolerance, else shown with its size.
 - Only periods closed under the approved rule are judged; rows in a period still open raise nothing, and a period with rows on one side only is a drift unless an approved rule says otherwise; a source change the last load could not have landed is treated as the approved rule says.
 - Each drift gets one Issue under the approved grouping, so figures moved by the same missing rows do not each raise their own where the rule groups them, unless the repository refuses or cannot be reached.
 - A later check handles a drift whose Issue is open or closed, whose figures changed or that has cleared as the approved repeat rule says, and opens a second Issue only where that rule does.
@@ -94,7 +94,7 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, which column and time zone place a row in a period, how long after its end a period is closed, how far back each check looks, how a source change made after the last load counts, and how rows with no period and periods empty on one or both sides are treated?
 - If unresolved, which figures decide a drift and which are shown for information, such as row counts, summed quantities or amounts, or distinct keys, and in which unit or currency?
 - If unresolved, what tolerance each figure has, absolute or relative, and whether a value on the limit is a drift?
-- If unresolved, which differences the landing makes on purpose, such as repeats, rejected, filtered or deleted rows, and are they allowed for, shown or raised?
+- If unresolved, which differences the landing makes on purpose, such as repeats, rejected, filtered or deleted rows, are they allowed for, shown or raised, and what accounts for or limits each allowed one?
 - If unresolved, what counts as one drift, such as a table and period or each figure, and what does a later check do while its Issue is open, when the figures change, after it is closed, or when the drift clears?
 - If unresolved, does a table that could not be checked stay in the result only, or raise an Issue or alert, and who is told when a check fails or cannot raise an Issue?
 - If unresolved, when does the check run and as whom, which actions may it take unattended, what may an Issue show given who can read the repository, and where may test Issues be raised?
