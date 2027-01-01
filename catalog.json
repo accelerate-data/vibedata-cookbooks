@@ -98,6 +98,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -198,7 +199,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 121,
+      "supported_or_proven_count": 122,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -260,6 +261,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -305,7 +307,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 47,
+      "supported_or_proven_count": 48,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -431,6 +433,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -560,7 +563,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 175,
+      "supported_or_proven_count": 176,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -705,6 +708,7 @@
         "late-arriving-fact-keys-to-dbt",
         "cross-platform-live-reconciliation",
         "database-tables-to-bronze",
+        "fix-incremental-load-missing-source-deletes",
         "explain-report-number-differences",
         "file-drop-to-bronze",
         "catch-up-missing-or-late-file-drop",
@@ -731,6 +735,7 @@
         "explain-report-number-differences",
         "file-drop-to-bronze",
         "fix-dlt-load-after-source-change",
+        "fix-incremental-load-missing-source-deletes",
         "governed-spreadsheet-table",
         "late-arriving-fact-keys-to-dbt",
         "legacy-reference-table-to-dbt-seed",
@@ -745,7 +750,7 @@
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 23,
+      "supported_or_proven_count": 24,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1004,6 +1009,7 @@
         "fix-contract-violation-after-load",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -1171,7 +1177,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 181,
+      "supported_or_proven_count": 182,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1407,6 +1413,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -1543,7 +1550,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 179,
+      "supported_or_proven_count": 180,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -7056,6 +7063,79 @@
           "snowflake"
         ],
         "tools": [
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "ingestion",
+      "description": "Find the rows an incremental database load kept after the source deleted them, tell them apart from rows the source archived or never sent, correct the table and the approved downstream relations as approved, and change the load so later deletes arrive, a source read found to have failed deletes nothing, and an abnormal drop deletes nothing unless released.",
+      "domain_objects": [
+        "dlt_pipeline",
+        "bronze_table",
+        "incremental_model",
+        "deleted_row",
+        "reconciliation_report",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dlt-pipeline",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-incremental-load-missing-source-deletes",
+      "job_category": "fix",
+      "output": "action",
+      "path": "recipes/fix-incremental-load-missing-source-deletes/recipe.md",
+      "pitch": "Correct the rows an incremental load kept after the source deleted them, and carry later deletes without acting on a source read found to be bad.",
+      "qualifiers": [
+        "Needs an existing dlt load of a source database, read access to the keys it holds now, and a non-production target.",
+        "Needs a stable key per table; a table without one is reported, not matched on guessed columns.",
+        "Stops at a tested fix and ordered steps; a person runs the production correction.",
+        "Building a new database load belongs to database-tables-to-bronze.",
+        "A total that moved after green loads for another cause belongs to fix-volume-anomaly-after-successful-load.",
+        "Applying exported change events belongs to batch-cdc-current-state.",
+        "Erasing a person's data with proof belongs to erase-person-from-every-layer-with-proof.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-volume-anomaly-after-successful-load",
+        "database-tables-to-bronze",
+        "batch-cdc-current-state",
+        "dbt-full-refresh-to-incremental",
+        "erase-person-from-every-layer-with-proof"
+      ],
+      "search_title": "Fix an incremental load that misses source deletes",
+      "sha256": "af22dddc3a5f63ad8f72776d7b10316b5143e61e25220c3396ae86a1ee1e62dd",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Fix an incremental load that misses source deletes, and correct the tables and reports it feeds",
+      "trigger": [
+        "A report counts orders, bookings or payments that the source system no longer has, while every load finished green.",
+        "Row counts in an incrementally loaded table keep running ahead of the source, and a full reload would bring them back in line.",
+        "The source erases rows outright, and the load only picks up rows that are new or changed."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dlt",
           "dbt"
         ]
       }
