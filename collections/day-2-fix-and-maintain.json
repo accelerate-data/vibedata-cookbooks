@@ -11,6 +11,7 @@
     ]
   },
   "members": [
+    "list-credentials-near-expiry",
     "size-capacity-commitment-from-usage",
     "list-runtimes-near-end-of-support"
   ]
