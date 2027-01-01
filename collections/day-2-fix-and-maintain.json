@@ -9,5 +9,8 @@
       "fix",
       "maintain"
     ]
-  }
+  },
+  "members": [
+    "size-capacity-commitment-from-usage"
+  ]
 }
