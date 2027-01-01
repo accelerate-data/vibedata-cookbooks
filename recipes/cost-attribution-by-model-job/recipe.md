@@ -42,6 +42,7 @@ qualifiers:
   - Cost follows the model and job tags the log carries; a wrong but valid tag is not detectable.
   - Allocating the whole cloud bill to teams and tags is a separate outcome.
 related:
+  - platform-billing-and-query-history-to-bronze
   - finops-cloud-allocation
   - finops-saas-license-utilization
   - source-freshness-sla

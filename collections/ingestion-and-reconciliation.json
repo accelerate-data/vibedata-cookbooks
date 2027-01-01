@@ -6,6 +6,7 @@
   "members": [
     "adf-mapping-data-flow-to-dlt-dbt",
     "api-to-bronze-incremental-contract",
+    "platform-billing-and-query-history-to-bronze",
     "move-dlt-load-to-new-api-version-before-retirement",
     "profile-api-source-from-docs",
     "batch-cdc-current-state",
@@ -13,6 +14,7 @@
     "late-arriving-fact-keys-to-dbt",
     "cross-platform-live-reconciliation",
     "database-tables-to-bronze",
+    "fix-incremental-load-missing-source-deletes",
     "explain-report-number-differences",
     "file-drop-to-bronze",
     "catch-up-missing-or-late-file-drop",
@@ -22,6 +24,7 @@
     "legacy-reference-table-to-dbt-seed",
     "managed-connector-to-dlt",
     "quarantine-and-reprocess-bad-delivery",
+    "reconcile-source-and-landed-counts-to-issues",
     "spark-ingestion-notebook-to-dlt",
     "ssis-package-to-versioned-pipeline",
     "telecom-cdr-usage",

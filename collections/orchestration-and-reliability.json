@@ -7,7 +7,9 @@
     "readiness-gated-orchestration",
     "forecast-deadline-breach-and-fix-top-contributor",
     "scheduled-runtime-health-review-to-issues",
+    "extend-dated-objects-before-new-period",
     "watch-pipeline-failures-to-inbox",
+    "fix-pipeline-failures-from-inbox",
     "fix-failed-dbt-run",
     "fix-runtime-growth-against-baseline",
     "fix-stale-data-at-its-source-stage",
@@ -16,6 +18,7 @@
     "fix-contract-violation-after-load",
     "catch-silent-source-meaning-change",
     "cross-platform-scheduled-job",
+    "run-production-jobs-as-service-identity",
     "retime-colliding-scheduled-jobs",
     "split-build-into-criticality-tiers",
     "validation-procedure-to-dbt-tests",
@@ -25,7 +28,9 @@
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla",
+    "reconcile-source-and-landed-counts-to-issues",
     "recover-failed-incremental-batches",
+    "run-restore-drill-for-unrebuildable-tables",
     "make-control-tables-recoverable"
   ]
 }

@@ -1,14 +1,22 @@
 {
   "collections": [
     {
-      "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure and apply approved changes.",
+      "description": "Use Vibedata doctor to keep cloud resources and data platforms healthy: capacity, commitments, storage rules, runtimes, credentials and run identities.",
       "id": "cloud-and-platform-upkeep",
       "kind": "curated",
       "members": [
-        "keep-workloads-inside-capacity-budget"
+        "list-credentials-near-expiry",
+        "set-landing-lifecycle-rules-safely",
+        "keep-workloads-inside-capacity-budget",
+        "run-production-jobs-as-service-identity",
+        "list-runtimes-near-end-of-support"
       ],
       "resolved_members": [
-        "keep-workloads-inside-capacity-budget"
+        "keep-workloads-inside-capacity-budget",
+        "list-credentials-near-expiry",
+        "list-runtimes-near-end-of-support",
+        "run-production-jobs-as-service-identity",
+        "set-landing-lifecycle-rules-safely"
       ],
       "supported_or_proven_count": 0,
       "title": "Cloud and platform upkeep",
@@ -66,8 +74,10 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cross-platform-dbt-macro",
         "cross-platform-live-reconciliation",
         "cross-platform-scheduled-job",
@@ -85,6 +95,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -93,6 +104,8 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -118,6 +131,9 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
+        "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
@@ -143,9 +159,12 @@
         "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -154,10 +173,13 @@
         "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "row-security-from-entitlement-table",
+        "run-production-jobs-as-service-identity",
+        "run-restore-drill-for-unrebuildable-tables",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "source-freshness-sla",
         "spark-ingestion-notebook-to-dlt",
@@ -168,6 +190,7 @@
         "stored-procedure-to-dbt",
         "take-over-undocumented-pipeline",
         "telecom-cdr-usage",
+        "test-vendor-changes-before-switch-on",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
@@ -184,7 +207,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 116,
+      "supported_or_proven_count": 124,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -220,6 +243,10 @@
       "description": "Recipes for pipelines that already run, and the platform and Vibedata setup under them: find and fix what broke, and keep code, sources, platforms, access, semantic models and data contracts healthy and current.",
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
+      "members": [
+        "list-credentials-near-expiry",
+        "list-runtimes-near-end-of-support"
+      ],
       "resolved_members": [
         "access-drift-reconciliation",
         "access-regression-gate",
@@ -232,16 +259,21 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
+        "consolidate-user-memory",
         "cut-alert-noise-and-give-every-check-an-owner",
         "cut-compute-cost-of-costliest-models",
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
         "explain-and-fix-changed-past-metric-value",
+        "extend-dated-objects-before-new-period",
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-contract-violation-after-load",
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -250,23 +282,31 @@
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
         "keep-workloads-inside-capacity-budget",
+        "list-credentials-near-expiry",
+        "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
         "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
+        "run-production-jobs-as-service-identity",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "take-over-undocumented-pipeline",
+        "test-vendor-changes-before-switch-on",
         "triage-failing-dbt-test",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
@@ -280,7 +320,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 43,
+      "supported_or_proven_count": 50,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -303,6 +343,7 @@
         "incremental-dbt-model-with-contract",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
+        "test-vendor-changes-before-switch-on",
         "bounded-partition-backfill",
         "fix-dbt-project-structure-violations",
         "retire-unread-models-sources-exposures"
@@ -322,11 +363,12 @@
         "refit-outgrown-incremental-window",
         "retire-unread-models-sources-exposures",
         "take-over-undocumented-pipeline",
+        "test-vendor-changes-before-switch-on",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
       "search_description": "Recipes for improving dbt performance and maintainability while preserving required behaviour, each with proof that consumer output has not changed.",
-      "supported_or_proven_count": 16,
+      "supported_or_proven_count": 17,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -359,8 +401,10 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -385,6 +429,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -403,6 +448,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -473,6 +519,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -500,6 +547,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -530,7 +578,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 173,
+      "supported_or_proven_count": 178,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -629,8 +677,11 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-unused-platform-access",
+        "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
       "resolved_members": [
@@ -645,8 +696,11 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "row-security-from-entitlement-table"
       ],
       "search_description": "Recipes for matching and standardising identities and for classifying and masking personal data, with every merge and every masked column traceable.",
@@ -662,6 +716,7 @@
       "members": [
         "adf-mapping-data-flow-to-dlt-dbt",
         "api-to-bronze-incremental-contract",
+        "platform-billing-and-query-history-to-bronze",
         "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
         "batch-cdc-current-state",
@@ -669,6 +724,7 @@
         "late-arriving-fact-keys-to-dbt",
         "cross-platform-live-reconciliation",
         "database-tables-to-bronze",
+        "fix-incremental-load-missing-source-deletes",
         "explain-report-number-differences",
         "file-drop-to-bronze",
         "catch-up-missing-or-late-file-drop",
@@ -678,6 +734,7 @@
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
         "quarantine-and-reprocess-bad-delivery",
+        "reconcile-source-and-landed-counts-to-issues",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
@@ -694,20 +751,23 @@
         "explain-report-number-differences",
         "file-drop-to-bronze",
         "fix-dlt-load-after-source-change",
+        "fix-incremental-load-missing-source-deletes",
         "governed-spreadsheet-table",
         "late-arriving-fact-keys-to-dbt",
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
         "move-dlt-load-to-new-api-version-before-retirement",
+        "platform-billing-and-query-history-to-bronze",
         "profile-api-source-from-docs",
         "quarantine-and-reprocess-bad-delivery",
+        "reconcile-source-and-landed-counts-to-issues",
         "restore-source-access-and-backfill-cursor-gap",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 22,
+      "supported_or_proven_count": 25,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -721,7 +781,8 @@
         "cost-attribution-by-model-job",
         "cut-compute-cost-of-costliest-models",
         "finops-cloud-allocation",
-        "finops-saas-license-utilization"
+        "finops-saas-license-utilization",
+        "platform-billing-and-query-history-to-bronze"
       ],
       "search_description": "Recipes for data engineers working with IT FinOps-domain data and controls, such as cloud cost allocation and SaaS licence utilisation.",
       "selector": {
@@ -729,7 +790,7 @@
           "it-finops"
         ]
       },
-      "supported_or_proven_count": 4,
+      "supported_or_proven_count": 5,
       "title": "IT FinOps data engineering",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -920,8 +981,10 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -946,6 +1009,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -965,6 +1029,8 @@
         "fix-contract-violation-after-load",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -993,6 +1059,9 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
+        "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1027,6 +1096,7 @@
         "pii-classification-and-masking",
         "plan-legacy-procedure-package-intents",
         "plan-legacy-warehouse-layers-to-dbt-intents",
+        "platform-billing-and-query-history-to-bronze",
         "point-in-time-training-dataset",
         "power-query-preparation-to-dbt",
         "procurement-open-commitment-rollforward",
@@ -1041,9 +1111,12 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-marketplace-settlement",
@@ -1059,6 +1132,8 @@
         "revops-pipeline-snapshots",
         "revops-quota-commission",
         "row-security-from-entitlement-table",
+        "run-production-jobs-as-service-identity",
+        "run-restore-drill-for-unrebuildable-tables",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -1069,6 +1144,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1124,7 +1200,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 177,
+      "supported_or_proven_count": 185,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1314,8 +1390,10 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -1341,6 +1419,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -1359,6 +1438,8 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-incremental-load-missing-source-deletes",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -1385,6 +1466,9 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
+        "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1416,6 +1500,7 @@
         "people-payroll-gl-tieout",
         "plan-legacy-procedure-package-intents",
         "plan-legacy-warehouse-layers-to-dbt-intents",
+        "platform-billing-and-query-history-to-bronze",
         "point-in-time-training-dataset",
         "power-query-preparation-to-dbt",
         "procurement-open-commitment-rollforward",
@@ -1431,9 +1516,12 @@
         "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
@@ -1448,6 +1536,7 @@
         "revops-bookings-billings-cash",
         "revops-pipeline-snapshots",
         "revops-quota-commission",
+        "run-production-jobs-as-service-identity",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -1458,6 +1547,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1488,7 +1578,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 176,
+      "supported_or_proven_count": 183,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1501,7 +1591,9 @@
         "readiness-gated-orchestration",
         "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
+        "extend-dated-objects-before-new-period",
         "watch-pipeline-failures-to-inbox",
+        "fix-pipeline-failures-from-inbox",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -1510,6 +1602,7 @@
         "fix-contract-violation-after-load",
         "catch-silent-source-meaning-change",
         "cross-platform-scheduled-job",
+        "run-production-jobs-as-service-identity",
         "retime-colliding-scheduled-jobs",
         "split-build-into-criticality-tiers",
         "validation-procedure-to-dbt-tests",
@@ -1519,7 +1612,9 @@
         "motherduck-flight-scheduling",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "source-freshness-sla",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
+        "run-restore-drill-for-unrebuildable-tables",
         "make-control-tables-recoverable"
       ],
       "resolved_members": [
@@ -1527,9 +1622,11 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "cross-platform-scheduled-job",
         "cut-alert-noise-and-give-every-check-an-owner",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fix-contract-violation-after-load",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "forecast-deadline-breach-and-fix-top-contributor",
@@ -1538,8 +1635,11 @@
         "make-fabric-loads-visible-to-sql-and-bi",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "retime-colliding-scheduled-jobs",
+        "run-production-jobs-as-service-identity",
+        "run-restore-drill-for-unrebuildable-tables",
         "scheduled-runtime-health-review-to-issues",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
@@ -1547,7 +1647,7 @@
         "validation-procedure-to-dbt-tests",
         "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 23,
+      "supported_or_proven_count": 27,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1663,20 +1763,24 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for running Vibedata itself: manage who has access, choose which LLM models agents use, and learn from finished Intents what to improve.",
+      "description": "Recipes for running Vibedata itself: manage who has access, choose LLM models for agents, keep shared memory current, and learn from finished Intents.",
       "id": "run-and-improve-vibedata",
       "kind": "problem-area",
       "members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
+        "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
       "resolved_members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
+        "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
-      "supported_or_proven_count": 1,
+      "supported_or_proven_count": 3,
       "title": "Run and improve Vibedata",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1944,18 +2048,20 @@
         "Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.",
         "Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.",
         "Names the people inside directory groups only where a membership export is supplied.",
-        "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
+        "Takes the list-platform-roles-and-grants files; a layer not checked or partly read, or an identity left out, is a gap.",
+        "DuckDB and MotherDuck are excluded; DuckDB has no grants, and MotherDuck filters rows only in secure views on shares.",
         "Correcting grants, policies or declarations the review finds is outside this Recipe.",
         "Testing access by querying as each user or role is outside this Recipe.",
         "Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end."
       ],
       "readiness": "planned",
       "related": [
+        "list-platform-roles-and-grants",
         "pii-classification-and-masking"
       ],
       "search_description": "Show reviewers which rows and columns each audience sees, the grant or policy behind it, and who gets past row security, in a pack they can sign.",
       "search_title": "Build a signable access review pack",
-      "sha256": "b4c4f4359047727fe2ac0a449998bc983e3d67e44b5b5765d7cb881e1933cc0a",
+      "sha256": "f69ce820cfcefa8ae4b1e5ddcbec1c866eaf68c5394c7e7d73734957757e1aa5",
       "surfaces": [
         "intent"
       ],
@@ -3596,6 +3702,52 @@
       ]
     },
     {
+      "area": "governance-cost",
+      "description": "Check every active fact in a Domain's memory against later work in that Domain, then merge duplicates, retire disproved facts and delete old retired ones, but only the changes a person approves.",
+      "domain_objects": [
+        "domain_memory",
+        "conversation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "consolidate-domain-memory"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "consolidate-domain-memory",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/consolidate-domain-memory/recipe.md",
+      "pitch": "Keep the memory your whole Domain shares short, current and free of facts that later work proved wrong.",
+      "qualifiers": [
+        "Needs an Intent in this Domain that you can manage, with memory turned on.",
+        "Later work means conversations in this Domain that you can see. Those of a deleted Intent cannot be read.",
+        "Covers Domain memory only. Your own memory and other Domains' memory stay as they are.",
+        "A running session keeps the memory it started with. Changes reach the next session.",
+        "A one-time clean-up. It does not set up a schedule.",
+        "Needs a Vibedata release that includes the consolidate-domain-memory command."
+      ],
+      "readiness": "supported",
+      "related": [
+        "retro-completed-intents-for-project-skills"
+      ],
+      "search_description": "Merge duplicate facts, retire the ones later work proved wrong and delete old retired ones in a Domain's shared memory, with your approval.",
+      "search_title": "Clean up a Domain's shared memory in Vibedata",
+      "sha256": "b30abfd7b666cc574b3056264b16d4d2c65839f0e03506df2a745903f8f69509",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Clean up a Domain's shared memory by merging duplicate facts and retiring disproved ones",
+      "trigger": [
+        "The agent repeats something as current that later work in the Domain has shown to be wrong.",
+        "The Domain's memory holds several versions of the same decision, and nobody knows which one counts.",
+        "Memory has grown so long that useful facts no longer reach new sessions."
+      ]
+    },
+    {
       "area": "ingestion",
       "description": "Land one shared feed of the source table through one row pass per run, build one explicit projection per team that reproduces that team's approved baseline per key and column, prove replay, measure the source reads before and after, and plan each team's cutover and recovery in writing.",
       "domain_objects": [
@@ -3752,6 +3904,53 @@
     },
     {
       "area": "governance-cost",
+      "description": "Check the facts the agent keeps for you, those for this Domain and those for every Domain, against later work here, then merge duplicates, retire disproved facts and delete old retired ones, but only the changes you approve.",
+      "domain_objects": [
+        "agent_memory",
+        "conversation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "consolidate-my-memory"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "consolidate-user-memory",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/consolidate-user-memory/recipe.md",
+      "pitch": "Keep what the agent remembers for you short and free of facts that later work proved wrong, and approve every change before it is made.",
+      "qualifiers": [
+        "Needs an Intent in this Domain that you are driving, with memory turned on.",
+        "Needs a Vibedata release that includes the consolidate-my-memory command.",
+        "Reading and proposing puts your private facts in this Intent, where anyone who can open it may read them.",
+        "Later work means conversations in this Domain that you can see. Those of a deleted Intent cannot be read.",
+        "Covers your facts for this Domain and for every Domain. Facts for another Domain need a run in that Domain.",
+        "Covers your own memory only. The memory a Domain shares and other people's memory stay as they are.",
+        "A running session keeps the memory it started with. Changes reach the next session.",
+        "A one-time clean-up. It does not set up a schedule."
+      ],
+      "readiness": "supported",
+      "related": [
+        "retro-completed-intents-for-project-skills"
+      ],
+      "search_title": "Clean up your own agent memory in Vibedata",
+      "sha256": "7de7d2ec0aba6c81236f9ac1b2648b9e08a3d25c45139ad7f562c0483171beb3",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Clean up your own agent memory by merging duplicate facts and retiring disproved ones",
+      "trigger": [
+        "The agent keeps acting on something it remembers for you that later work has shown to be wrong.",
+        "Your memory holds several versions of the same preference or lesson, and the agent follows an old one.",
+        "You have so many saved facts that the ones you rely on no longer reach a new session."
+      ]
+    },
+    {
+      "area": "governance-cost",
       "description": "Within each billed interval, share the billed cost among the queries that ran in it under an approved driver, publish it by model and by job run, keep idle and untied cost visible with reasons, and close attributed, idle and unattributed to each bill within the approved tolerance.",
       "domain_objects": [
         "warehouse_bill_interval",
@@ -3790,6 +3989,7 @@
       ],
       "readiness": "supported",
       "related": [
+        "platform-billing-and-query-history-to-bronze",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
         "source-freshness-sla",
@@ -3797,7 +3997,7 @@
         "database-tables-to-bronze"
       ],
       "search_title": "Attribute warehouse spend to models and jobs",
-      "sha256": "7c71b3c5aa7486ddde0c3ec5a30b94d291b6331e74422816f9a3c76867e3f89a",
+      "sha256": "55501263e88c8b9c9c40c8e63502dc00e105ecff727bb18348949f336449c2aa",
       "surfaces": [
         "intent"
       ],
@@ -5500,6 +5700,80 @@
       }
     },
     {
+      "area": "transformation",
+      "description": "Set up a skill that lists, on the approved schedule, every in-scope dated object with the day it runs out, extends those an approved rule covers through one pull request, raises one GitHub Issue with an owner for each that needs a decision, and never invents a value.",
+      "domain_objects": [
+        "calendar_date",
+        "fiscal_period",
+        "holiday_calendar",
+        "table_partition",
+        "business_rule",
+        "quota",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "writing-skills",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "extend-dated-objects-before-new-period",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/extend-dated-objects-before-new-period/recipe.md",
+      "pitch": "Find what runs out before the new period starts, extend the date tables by an approved rule, and give every missing target or rate an owner.",
+      "qualifiers": [
+        "Needs read access, as the check's user, to every in-scope object, in the repository or the warehouse.",
+        "Needs GitHub access, as the check's user, to read and create branches, pull requests and Issues.",
+        "Runs unattended, so those reads and writes must be allowed without a person.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Stops at the open pull request and the raised Issues; a person merges, and an owner supplies each missing value.",
+        "Extends only what the repository defines; an object kept only in the warehouse gets an Issue.",
+        "Building the first calendar or changing its fiscal rules belongs to shared-calendar-fiscal-periods.",
+        "Building the model that applies dated rules belongs to effective-dated-business-rules.",
+        "Failed, late or slow runs belong to scheduled-runtime-health-review-to-issues.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "shared-calendar-fiscal-periods",
+        "effective-dated-business-rules",
+        "scheduled-runtime-health-review-to-issues",
+        "close-check-coverage-gaps-and-prune-stale-checks"
+      ],
+      "search_title": "Extend date tables before the new period starts",
+      "sha256": "c7c0587e917d66d03085b09f27952812839e67dd14b8f855066057bad5c07d00",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Extend date tables before a new period starts and raise an issue for each rule or target that runs out",
+      "trigger": [
+        "Reports go blank or tests fail on the first day of a year, quarter or month because a date table, target or rule ended the day before.",
+        "Someone extends the calendar by hand each year when they remember to, and finds the missing targets and rates only after the period has started.",
+        "Nobody can list which date tables, partitions, targets, rates and caps run out next, or who has to decide each one."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "github"
+        ]
+      }
+    },
+    {
       "area": "orchestration",
       "description": "Author a Fabric Data Pipeline and its schedule as committed code that runs the approved loads, the dbt build and a downstream refresh in order under approved failure, retry and overlap rules, prove its order and failure paths against the committed definition, and run it where an ephemeral Fabric run is approved.",
       "domain_objects": [
@@ -6532,6 +6806,7 @@
       ],
       "readiness": "supported",
       "related": [
+        "platform-billing-and-query-history-to-bronze",
         "shift-unit-economics",
         "finance-gl-subledger-tieout",
         "file-drop-to-bronze",
@@ -6540,7 +6815,7 @@
       ],
       "search_description": "Show which team drives the cloud bill, with untagged cost kept visible as untagged, daily spikes flagged and every allocation closing to the invoice.",
       "search_title": "Allocate cloud spend to teams, flag untagged",
-      "sha256": "f3e776d9b0d105171338934c339de87a270a7671795f5a3eaede0e13957165d4",
+      "sha256": "451fdbfc774d319493699118d8d0cc49fd7af4111081b44c5d7574ff00346dac",
       "surfaces": [
         "intent"
       ],
@@ -6945,6 +7220,142 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "ingestion",
+      "description": "Find the rows an incremental database load kept after the source deleted them, tell them apart from rows the source archived or never sent, correct the table and the approved downstream relations as approved, and change the load so later deletes arrive, a source read found to have failed deletes nothing, and an abnormal drop deletes nothing unless released.",
+      "domain_objects": [
+        "dlt_pipeline",
+        "bronze_table",
+        "incremental_model",
+        "deleted_row",
+        "reconciliation_report",
+        "fix_pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "diagnosing",
+          "generating-dlt-pipeline",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-incremental-load-missing-source-deletes",
+      "job_category": "fix",
+      "output": "action",
+      "path": "recipes/fix-incremental-load-missing-source-deletes/recipe.md",
+      "pitch": "Correct the rows an incremental load kept after the source deleted them, and carry later deletes without acting on a source read found to be bad.",
+      "qualifiers": [
+        "Needs an existing dlt load of a source database, read access to the keys it holds now, and a non-production target.",
+        "Needs a stable key per table; a table without one is reported, not matched on guessed columns.",
+        "Stops at a tested fix and ordered steps; a person runs the production correction.",
+        "Building a new database load belongs to database-tables-to-bronze.",
+        "A total that moved after green loads for another cause belongs to fix-volume-anomaly-after-successful-load.",
+        "Applying exported change events belongs to batch-cdc-current-state.",
+        "Erasing a person's data with proof belongs to erase-person-from-every-layer-with-proof.",
+        "On Snowflake a credentialed source loads only in a scheduled SPCS task graph using the Domain's image, pool and secrets.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-volume-anomaly-after-successful-load",
+        "database-tables-to-bronze",
+        "batch-cdc-current-state",
+        "dbt-full-refresh-to-incremental",
+        "erase-person-from-every-layer-with-proof"
+      ],
+      "search_title": "Fix an incremental load that misses source deletes",
+      "sha256": "af22dddc3a5f63ad8f72776d7b10316b5143e61e25220c3396ae86a1ee1e62dd",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Fix an incremental load that misses source deletes, and correct the tables and reports it feeds",
+      "trigger": [
+        "A report counts orders, bookings or payments that the source system no longer has, while every load finished green.",
+        "Row counts in an incrementally loaded table keep running ahead of the source, and a full reload would bring them back in line.",
+        "The source erases rows outright, and the load only picks up rows that are new or changed."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dlt",
+          "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "Set up a skill and an Automation that read the pipeline failure messages in the Inbox on the approved schedule and keep one Intent, within the approved limits, on each failing pipeline, which finds each cause, waits for approval, tests the fix in its sandbox and opens a pull request, or reports the cause with evidence where the repository cannot fix it.",
+      "domain_objects": [
+        "failed_run",
+        "inbox_message",
+        "root_cause",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-pipeline-failures-from-inbox",
+      "job_category": "fix",
+      "output": "skill",
+      "path": "recipes/fix-pipeline-failures-from-inbox/recipe.md",
+      "pitch": "Turn each failing pipeline in your Inbox into one Intent that finds the cause, waits for your approval, and opens a tested fix or a report.",
+      "qualifiers": [
+        "Needs pipeline failure messages that name the pipeline and its failed runs, as watch-pipeline-failures-to-inbox sends.",
+        "The same user must own the Automation that sends the messages and this one, because a check reads only its user's Inbox.",
+        "Runs unattended, so reading the Inbox and opening and messaging Intents must be allowed without a person.",
+        "Needs that user's read access to production runs, errors and definitions, and a sandbox for each opened Intent.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Each check and each opened Intent has a model cost, even when a check finds nothing new.",
+        "Ships a fix only for a pipeline, notebook or model held in the Domain's repository; every other cause ends in a report.",
+        "Stops at the pull request or the report; merging, deploying and rerunning production are outside it.",
+        "A dbt failure that a person brings with its evidence belongs to fix-failed-dbt-run.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "watch-pipeline-failures-to-inbox",
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
+        "scheduled-runtime-health-review-to-issues"
+      ],
+      "search_title": "Turn pipeline failures into fix pull requests",
+      "sha256": "3075b577f8b144529e389a308dccbde74ea5a1bc5548426a972af3069865c67e",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Turn pipeline failures in the Inbox into one Intent for each pipeline that ends in a fix pull request or a report",
+      "trigger": [
+        "Pipeline failure messages arrive in the Inbox, and someone still opens an Intent by hand and pastes in the error for each one.",
+        "A pipeline keeps failing overnight, and nobody can say whether anyone is already working on it.",
+        "The same failure is picked up twice, or a proposed fix in a message is never tried."
+      ],
+      "works_with": {
+        "platforms": [
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake"
         ]
       }
     },
@@ -9075,6 +9486,176 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "cloud-resources",
+      "description": "Map each pipeline and connection in scope to the credential it signs in with, and give that credential's expiry date, last rotation and owner, each with the record it came from. Mark what has expired, falls inside the warning period, has no expiry or was not checked, and give a next step for each one due, with its owner where one is found. No secret value is read or shown, and nothing changes.",
+      "domain_objects": [
+        "credential",
+        "certificate",
+        "access_key",
+        "expiry_date",
+        "source_connection",
+        "pipeline",
+        "secret_store"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-credentials-near-expiry",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-credentials-near-expiry/recipe.md",
+      "pitch": "See which passwords, keys and certificates your data pipelines depend on, when each one expires and who has to renew it.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read the places in scope; what it cannot read is listed as not checked.",
+        "On Fabric, a pipeline's definition and connections need read and write permission on that pipeline.",
+        "Microsoft Entra expiry dates need a directory read permission an administrator may have to grant, or stay not checked.",
+        "A credential issued outside the platform, such as a vendor's API key, may have no readable expiry date.",
+        "Renewing a credential is done by its owner; this Recipe names the owner and the next step.",
+        "Recovering a load whose access already broke is restore-source-access-and-backfill-cursor-gap.",
+        "Planned until a release has Snowflake and MotherDuck Doctor commands, longer replies and no Doctor Recipes in Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "restore-source-access-and-backfill-cursor-gap",
+        "access-review-pack"
+      ],
+      "search_title": "List pipeline credentials close to expiry",
+      "sha256": "5bf022be395638b8d6adabac98602fc5de46ee6153ac8ca1283864a076a58b01",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List every credential, certificate and key your pipelines depend on, with its expiry date and owner",
+      "trigger": [
+        "A secret expired, a load failed, and nobody can say which credential is the next one to go.",
+        "A platform owner wants every credential behind the pipelines renewed before it expires, with a named owner for each.",
+        "Someone takes over a data platform and needs to know which stored passwords, keys and tokens its loads rely on."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "databricks",
+          "snowflake",
+          "redshift",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List each person, group and service identity that can reach the data on the platforms in scope, with the role, grant, share or group behind each access. Expand groups to people or name them as not expanded, list apart the administrators and others the platform lets past row security, and say which layers could not be checked. Nothing on the platform changes.",
+      "domain_objects": [
+        "user",
+        "service_identity",
+        "directory_group",
+        "platform_role",
+        "access_path",
+        "row_security_bypass"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-platform-roles-and-grants",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-platform-roles-and-grants/recipe.md",
+      "pitch": "See who can reach your data, through which role, grant or group, whom the platform lets past row security, and which layers nobody could check.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read roles and grants; what it cannot read is listed as not checked.",
+        "Needs directory read access, or a dated export, to name people inside groups and tenant administrators.",
+        "Fabric item shares need a Fabric administrator; Fabric SQL grants need a SQL login or an export.",
+        "Which rows and columns each audience sees, with approved reasons and sign-off, is access-review-pack.",
+        "Comparing live access with declared access is access-drift-reconciliation; removing a leaver is a separate job.",
+        "People let through by a policy's own rule, or who can only change it, are for access-review-pack, on its platforms.",
+        "Whether anyone used their access, and Vibedata's own users and roles, are outside this Recipe.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users"
+      ],
+      "search_title": "List who holds which role and grant on your platform",
+      "sha256": "4b86f58cd9905293da12472c29d45c2cd23a6e78ec12ef778d759fe28d7f1701",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List who holds which role and grant on the data platform",
+      "trigger": [
+        "Someone asks who can get to the data, and nobody has one list of the people, groups and service identities that can.",
+        "An access review needs the workspace roles, administrators or group members that a pipeline's own login cannot read.",
+        "A new platform owner takes over and must know who the administrators are and what each service identity can reach."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List each runtime, engine and client version that the platforms in scope are set to use or have used, with the vendor's end-of-support date, the page that states it and the workloads on it. Mark what is past its date, out of support, inside the warning period, without a published date or not checked, and offer to hand an upgrade to an Intent. Nothing on the platform changes.",
+      "domain_objects": [
+        "runtime_version",
+        "end_of_support_date",
+        "workspace",
+        "compute_cluster",
+        "workload"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-runtimes-near-end-of-support",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-runtimes-near-end-of-support/recipe.md",
+      "pitch": "See which runtimes on your data platform are close to losing vendor support, the date for each one, and which jobs and notebooks still depend on it.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read the places in scope; what it cannot read is listed as not checked.",
+        "Run history covers only what the platform keeps, so a job that has not run lately may show only its setting.",
+        "On Fabric, a notebook's Python version or environment needs read and write permission on that notebook.",
+        "MotherDuck client versions need its Business plan and a role that can read the organization's query history.",
+        "Upgrades go to upgrade-engine-keep-files-readable; it does not list Snowflake or Redshift.",
+        "Versions pinned only in a repository, such as dbt or a local DuckDB, are checked in an Intent, not here.",
+        "Fabric Warehouse is not listed, because Microsoft's documentation shows no engine version that a customer manages.",
+        "Planned until a release adds Snowflake and MotherDuck commands and the surface check, and a doctor run passes.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "upgrade-engine-keep-files-readable",
+        "upgrade-dbt-and-clear-deprecations"
+      ],
+      "search_title": "List runtimes close to their end of support",
+      "sha256": "640939ce647e1a5f0f43816ed946713995a9e00a6b4e169d00a97eb27492e952",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List every runtime close to its end of support, with the date and what runs on it",
+      "trigger": [
+        "A vendor announces that a runtime version is ending, and nobody knows which workspaces, clusters or jobs still use it.",
+        "A platform owner wants to plan this year's upgrades before a runtime stops being patched or stops running jobs.",
+        "Someone takes over a data platform and needs to know which versions it runs and how long each one is supported."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "databricks",
+          "snowflake",
+          "redshift",
+          "motherduck"
         ]
       }
     },
@@ -11546,6 +12127,72 @@
       }
     },
     {
+      "area": "ingestion",
+      "description": "Load the platform's billing records and query history, with run or object-access history where approved, into tables on an approved cadence, pick up late and restated records, keep them for the approved period, agree each closed period with the platform's own record, and report every period that cannot be shown complete.",
+      "domain_objects": [
+        "billing_line",
+        "query_log_entry",
+        "job_run",
+        "bronze_table",
+        "load_log",
+        "reconciliation_report"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "generating-orchestration",
+          "verifying"
+        ]
+      },
+      "function": [
+        "it-finops"
+      ],
+      "id": "platform-billing-and-query-history-to-bronze",
+      "job_category": "build",
+      "output": "action",
+      "path": "recipes/platform-billing-and-query-history-to-bronze/recipe.md",
+      "pitch": "Keep billing and query history as tables for as long as you approve, with each closed period checked against the platform and every gap reported.",
+      "qualifiers": [
+        "Needs an identity that can read the platform's billing records and query history; the two often need separate access.",
+        "Records the platform dropped before the first load cannot be recovered.",
+        "Billing that arrives only as exported files belongs to file-drop-to-bronze.",
+        "Stops at the landed tables; attribution, allocation, budgets and tuning are separate outcomes.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "cost-attribution-by-model-job",
+        "finops-cloud-allocation",
+        "api-to-bronze-incremental-contract",
+        "database-tables-to-bronze",
+        "file-drop-to-bronze",
+        "retire-unread-models-sources-exposures"
+      ],
+      "search_title": "Keep platform billing and query history as tables",
+      "sha256": "3da28a4607db3dab1909202bedc89e987af1929477f8a6befe1d5f5a304a652d",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Land platform billing and query history as tables, kept for the approved period and checked against the platform",
+      "trigger": [
+        "A cost or usage question reaches back further than the platform still keeps its query history.",
+        "Cost attribution or cloud cost allocation needs billing lines and a query log as tables, and nothing loads them.",
+        "Billing lines are restated and queries are logged late, so a one-time export no longer agrees with the platform.",
+        "Nobody can say whether the usage history already saved has gaps."
+      ],
+      "works_with": {
+        "platforms": [
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Build one batch table with one row per approved entity and prediction time, features from only the fact versions known by then, a forward label whose unfinished windows are marked or excluded as approved, and every entity-time and fact version accounted for.",
       "domain_objects": [
@@ -12609,6 +13256,75 @@
       }
     },
     {
+      "area": "data-quality",
+      "description": "Set up a skill and an Automation that compare each approved source table with its landed table for every closed period in scope, on row counts and the approved control totals, raise one GitHub Issue for each drift outside the approved tolerance as the approved repeat rule says, and report a table they could not read as not checked, never as a match.",
+      "domain_objects": [
+        "source_table",
+        "bronze_table",
+        "control_total",
+        "reconciliation_difference",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "reconcile-source-and-landed-counts-to-issues",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/reconcile-source-and-landed-counts-to-issues/recipe.md",
+      "pitch": "Compare each source table with its landed copy on a schedule, and get one GitHub Issue for each count or total that drifts, with the figures.",
+      "qualifiers": [
+        "Needs read-only access to each source and its landed table from an unattended run, with secrets in the Domain's store.",
+        "Needs a date or other column on both sides that places rows in the same period.",
+        "Needs GitHub access, as the check's user, to list, read and create Issues, and to update them if the repeat rule does.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Stops at the Issue; finding the cause and fixing it belongs to fix-volume-anomaly-after-successful-load.",
+        "Failed, late or slow runs belong to scheduled-runtime-health-review-to-issues.",
+        "A one-off comparison of two live systems, by key and value, belongs to cross-platform-live-reconciliation.",
+        "Matching counts and totals do not prove that every row or value is right.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-volume-anomaly-after-successful-load",
+        "scheduled-runtime-health-review-to-issues",
+        "database-tables-to-bronze",
+        "cross-platform-live-reconciliation"
+      ],
+      "search_title": "Reconcile source and landed row counts on a schedule",
+      "sha256": "761919c9d34e4f3f422c67474035ccd55ef314f0bc950a273e7e026377943350",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Compare source and landed counts and totals on a schedule and raise one GitHub Issue for each drift",
+      "trigger": [
+        "Loads finish green while rows are missing from a landed table, and nobody knows until a report is wrong.",
+        "Someone compares a source table's count with its landed copy by hand, and only after a complaint.",
+        "A count can match while an amount does not, because one row was lost and another was loaded twice."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "github"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Find every batch a failed incremental or microbatch run left missing, partly written or doubled, judged from the relations against the source, not the run's status; prove off production that rerunning those batches, any batch an approved rule adds and, as approved, what is built on them leaves each holding its records once and other batches as they were; hand a person the recovery step.",
       "domain_objects": [
@@ -12826,6 +13542,122 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List the roles, grants, group memberships and tokens a leaver holds and the jobs, schedules and objects they own. Give each item an approved new owner or retire it, prove that what stays still runs, then remove the access, in that order unless an earlier cut-off is approved. Read it back and name anything that could not be checked.",
+      "domain_objects": [
+        "user",
+        "platform_role",
+        "access_token",
+        "job",
+        "schedule"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "remove-leaver-access-keep-jobs",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/remove-leaver-access-keep-jobs/recipe.md",
+      "pitch": "Find everything a leaver owns and can reach on the data platform, hand over their jobs first, then remove the access and check it is gone.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read and change access and ownership on each platform in scope.",
+        "Needs each new owner to be available, because some platforms let only that person take an item over.",
+        "Blocking the person's sign-in belongs to the team that runs the identity provider, not to this Recipe.",
+        "Vibedata access is bulk-update-vibedata-users; a Domain's entitlement table is entitlement-table-refresh.",
+        "A change to pipeline code, or to a deployment that sets the owner, goes to an Intent.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "No run on any listed platform has yet handed over a job and removed the access end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "bulk-update-vibedata-users",
+        "entitlement-table-refresh",
+        "access-review-pack",
+        "access-drift-reconciliation"
+      ],
+      "search_title": "Remove a leaver's access without stopping their jobs",
+      "sha256": "3a52f2425c5b3103b9a51105fed855b56809ef779a257295787480cee33a6db5",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Remove a leaver's platform access without stopping the jobs they own",
+      "trigger": [
+        "Someone is leaving, and their access to the data platform must go.",
+        "Someone has left, and nobody knows which jobs, schedules or tables still run under their name.",
+        "A nightly job stopped after a person's account was closed, and the rest of what they owned is still at risk."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "Take a dated list of who holds which role and grant, add the tokens, and give each line a last-use date or mark it not recorded. Where a complete record shows no use in the agreed period, ask its owner to keep or remove it, then remove what the owner approves and read it back. Yearly and emergency access never goes by the time rule alone, and a record shorter than the period is never proof.",
+      "domain_objects": [
+        "user",
+        "service_identity",
+        "access_token",
+        "platform_role",
+        "access_grant",
+        "last_use"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "remove-unused-platform-access",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/remove-unused-platform-access/recipe.md",
+      "pitch": "Check who still uses the access on a dated list, ask each owner to keep or remove what nobody used, and take away only what they approve.",
+      "qualifiers": [
+        "Needs a dated list of roles and grants, made separately; accounts and tokens with no grant are not on it or covered.",
+        "Needs an operator whose own sign-in can read use records and remove access on each platform in scope.",
+        "No use found needs a complete use record as long as the period; on Fabric and Redshift, usually kept audit logs.",
+        "No listed platform was found to record a grant's last use; it is judged by its holder's use of what the grant reaches.",
+        "Which rows and columns each audience sees, with sign-off, is access-review-pack.",
+        "Removing one leaver's access, and handing over the jobs they own, is a separate job.",
+        "Vibedata's own users are bulk-update-vibedata-users; a Domain's entitlement table is entitlement-table-refresh.",
+        "Access that code or a deployment grants again goes to an Intent.",
+        "Planned until a release has Snowflake and MotherDuck Doctor commands, longer replies and no Doctor Recipes in Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users",
+        "entitlement-table-refresh"
+      ],
+      "search_title": "Remove unused data platform accounts, tokens and grants",
+      "sha256": "66b0411af843559152bcca5b268482b397ff5950d802c2dc87fb01dc210e7c2f",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Remove platform access that nobody has used, each with its owner's decision",
+      "trigger": [
+        "Access to the data platform only grows, and reviews end with a report but nothing is removed.",
+        "Old accounts and tokens still work, and nobody can say when each one was last used.",
+        "A security review asks for proof that unused accounts, tokens and grants are taken away."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
         ]
       }
     },
@@ -13987,6 +14819,127 @@
       }
     },
     {
+      "area": "data-platform",
+      "description": "Find each production schedule, item and connection in scope that runs with a person's sign-in. Move each approved one to a service identity that has only the access its work needs, naming any that must be wider, and prove a run under that identity. Whatever stays with a person is listed with its owner and reason, and whatever could not be read is named.",
+      "domain_objects": [
+        "service_identity",
+        "scheduled_job",
+        "schedule",
+        "source_connection",
+        "job_run"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "run-production-jobs-as-service-identity",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/run-production-jobs-as-service-identity/recipe.md",
+      "pitch": "Find every production job that runs as a person, move it to a service identity with the least access the platform allows, and prove that it still runs.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read jobs, run identities and access on each platform in scope.",
+        "Needs someone who may create service identities and grant access; Fabric tenant settings must also allow them.",
+        "Some moves must be made while signed in as the service identity, by a person or automation that already holds it.",
+        "Items that cannot move are recreated under the service identity or stay as approved exceptions.",
+        "A change to pipeline code, or to a deployment that sets the run identity, goes to an Intent.",
+        "Removing a person's own access is a separate job; this Recipe takes no access away from people.",
+        "Vibedata's own automations are outside this Recipe; its users are bulk-update-vibedata-users.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "No run on any listed platform has yet moved a job and proven it end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users"
+      ],
+      "search_title": "Run production jobs as a service identity",
+      "sha256": "67a40e514d7869c562c6c9d69a84e21295451d0ba499bff1fa438e96bbea0630",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Move production jobs from people's sign-ins to service identities",
+      "trigger": [
+        "Production jobs run under the name of the engineer who built them, and would stop if that person left.",
+        "A schedule stopped because its owner had not signed in, and nobody knows how many others could do the same.",
+        "An audit asks for proof that no production job, item or connection depends on a person's sign-in."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Mark each table in scope as rebuildable from source, not rebuildable or not shown, check that the state before a mistake stays restorable for the approved time to notice it, and time one restore into a separate copy checked against an agreed state, or name what cannot be restored or shown. A person changes retention and restores live tables.",
+      "domain_objects": [
+        "table_inventory",
+        "table_history",
+        "retention_setting",
+        "restore_procedure",
+        "pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "run-restore-drill-for-unrebuildable-tables",
+      "job_category": "prove",
+      "output": "action",
+      "path": "recipes/run-restore-drill-for-unrebuildable-tables/recipe.md",
+      "pitch": "Find the tables you could not rebuild, see whether each could be put back after a mistake, and time one restore into a separate, checked copy.",
+      "qualifiers": [
+        "Needs read access to the tables, their history and retention settings, and to the code that builds them.",
+        "Needs an approved place for the restored copy, and approval before any real data is copied there.",
+        "A state is restorable only while the platform or an approved saved copy still holds it.",
+        "Tables that steer a pipeline, such as watermarks, belong to make-control-tables-recoverable.",
+        "Building row history from now on belongs to dbt-snapshot-history.",
+        "Stops at a pull request; a person changes retention settings and restores live tables.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "make-control-tables-recoverable",
+        "dbt-snapshot-history",
+        "bounded-partition-backfill",
+        "erase-person-from-every-layer-with-proof",
+        "incident-postmortem-and-recurrence-check"
+      ],
+      "search_description": "Find tables that cannot be rebuilt from source, check how far back each can be restored, and time one restore into a separate, checked copy.",
+      "search_title": "Restore drill for tables you cannot rebuild",
+      "sha256": "aef181519a2582b150c9adc6dad0d51c26c067fb030e813aea1a8d7a9a139793",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Run a restore drill for the tables that cannot be rebuilt from source",
+      "trigger": [
+        "A table is the only copy of its data, and nobody has shown that an earlier state of it can be brought back.",
+        "The source has since deleted or overwritten the records that a table was loaded from.",
+        "A mistake in a table may go unnoticed for weeks, and nobody knows how many days of its history are kept.",
+        "An audit or a recovery plan asks for a timed restore, and the only evidence is a retention setting."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "databricks",
+          "snowflake"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Turn subscription records into monthly recurring revenue per customer under approved rules, a monthly waterfall of new, expansion, contraction, churn and reactivation that foots, and net and gross revenue retention, with every record counted or set aside.",
       "domain_objects": [
@@ -14706,6 +15659,59 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "cloud-resources",
+      "description": "Show each landing path with its size, the tables and loads that read it and a proposed rule to move or delete old files. After approval, set the rules on the storage account or bucket, then check that the active rules match, the stored data changed as expected and every live table still has all its files.",
+      "domain_objects": [
+        "storage_account",
+        "landing_path",
+        "lifecycle_rule",
+        "table"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "set-landing-lifecycle-rules-safely",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/set-landing-lifecycle-rules-safely/recipe.md",
+      "pitch": "Cut the cost of old landing files without archiving or deleting a file that a live table still needs.",
+      "qualifiers": [
+        "Needs a sign-in that can list the files and change lifecycle rules on the storage account or bucket.",
+        "Needs read access to the platforms that read the storage; a path with unchecked readers gets no rule.",
+        "Covers Azure Blob Storage, Data Lake Storage Gen2 and Amazon S3. Fabric OneLake counts only as a reader.",
+        "Archiving or cleaning up a live table's own old files is a different job and is not covered.",
+        "Both clouds apply rules with a delay, on S3 sometimes days or weeks, so the final check needs a later visit.",
+        "Planned until a release has the Doctor's Snowflake and MotherDuck commands and keeps Doctor Recipes out of Intents.",
+        "The handoff from the Doctor to an Intent still needs testing on a real installation.",
+        "Complete outcome assessed on neither listed cloud yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "file-drop-to-bronze",
+        "catch-up-missing-or-late-file-drop",
+        "upgrade-engine-keep-files-readable",
+        "keep-workloads-inside-capacity-budget"
+      ],
+      "search_description": "Review a planned Vibedata doctor Recipe: see which tables read each landing path, then approve rules that archive or delete only files nothing needs.",
+      "search_title": "Set safe lifecycle rules on landing storage",
+      "sha256": "6455ea6227b7fc28d9bc87bedee12fce876e452075c73f42fae6b18f4d0968f0",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Set storage lifecycle rules on landing data with proof that no live table loses a file",
+      "trigger": [
+        "Landing storage keeps growing because every delivered file stays in the most expensive tier forever.",
+        "Someone wants to archive or delete old landing files, but nobody knows which tables still read them.",
+        "A lifecycle rule based on file age is already active, and a table that reads the same storage has started to fail."
+      ],
+      "works_with": {
+        "clouds": [
+          "azure",
+          "aws"
         ]
       }
     },
@@ -15578,6 +16584,71 @@
         "tools": [
           "dlt",
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Set up a skill that, on the approved schedule, builds the in-scope models away from production from fixed inputs, keeps the results for each Snowflake behaviour change bundle switched on and off, raises one GitHub Issue per approved group of differences, and names every pending change it could not test.",
+      "domain_objects": [
+        "behaviour_change_bundle",
+        "vendor_change",
+        "dbt_model",
+        "fixed_test_input",
+        "comparison_record",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "test-vendor-changes-before-switch-on",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/test-vendor-changes-before-switch-on/recipe.md",
+      "pitch": "Find out which models a Snowflake behaviour change will alter while you can still switch it off, with the differences raised as issues.",
+      "qualifiers": [
+        "Needs input data that stays the same between builds, readable by the skill's user.",
+        "Needs a Snowflake account administrator to switch a bundle; the skill never does it.",
+        "A switch affects the whole account, production included, unless a separate test account is used.",
+        "Needs unattended GitHub access, as the skill's user, to list, create and, if the repeat rule does, update Issues.",
+        "The skill must be on the default branch before its first scheduled run.",
+        "Tests a bundle as a whole; a pending change outside a bundle is listed as not testable.",
+        "Stops at the raised Issues; changing an affected model is separate work.",
+        "An engine or runtime upgrade that the team chooses belongs to upgrade-engine-keep-files-readable.",
+        "Covers Snowflake only; Databricks release channels are outside it.",
+        "A bundle set by hand keeps that setting until it becomes permanent; putting it back does not restore the default."
+      ],
+      "readiness": "supported",
+      "related": [
+        "upgrade-engine-keep-files-readable",
+        "upgrade-dbt-and-clear-deprecations",
+        "scheduled-runtime-health-review-to-issues",
+        "prove-dbt-change-safe"
+      ],
+      "search_title": "Test Snowflake behavior changes against your models",
+      "sha256": "e3e9355582df26601f92cd75118ef3210d902f8de163f37eeca4116527bbb4c2",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Test Snowflake's pending behaviour changes against your models and raise issues for what differs",
+      "trigger": [
+        "Snowflake switches a behaviour change on by its own schedule, and a model's types or values change without anyone editing the model.",
+        "A behaviour change bundle can still be switched off, and nobody knows which models it affects or what to fix first.",
+        "Someone reads Snowflake's release notes by hand and guesses which of the changes matter to the Domain."
+      ],
+      "works_with": {
+        "platforms": [
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "github"
         ]
       }
     },

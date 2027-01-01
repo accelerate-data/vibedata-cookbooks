@@ -1,0 +1,5 @@
+{
+  "readiness": "planned",
+  "platforms": ["fabric_lakehouse", "databricks", "snowflake", "redshift", "motherduck"],
+  "surfaces": ["doctor"]
+}

@@ -2,8 +2,12 @@
   "id": "cloud-and-platform-upkeep",
   "title": "Cloud and platform upkeep",
   "kind": "curated",
-  "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure and apply approved changes.",
+  "description": "Use Vibedata doctor to keep cloud resources and data platforms healthy: capacity, commitments, storage rules, runtimes, credentials and run identities.",
   "members": [
-    "keep-workloads-inside-capacity-budget"
+    "list-credentials-near-expiry",
+    "set-landing-lifecycle-rules-safely",
+    "keep-workloads-inside-capacity-budget",
+    "run-production-jobs-as-service-identity",
+    "list-runtimes-near-end-of-support"
   ]
 }
