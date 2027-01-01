@@ -81,10 +81,9 @@ Inherit the Intent's context and approved requirements. Read each source before 
 ### Compose
 
 - capturing-requirements
-- discovering-source-schema
 - add-or-update-source
+- generating-dlt-pipeline
 - generating-orchestration
-- ingestion-data-testing
 - verifying
 
 ### Ask first
