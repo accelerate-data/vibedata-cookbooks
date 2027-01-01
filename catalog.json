@@ -152,6 +152,7 @@
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -270,6 +271,7 @@
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -650,6 +652,7 @@
         "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-unused-platform-access",
         "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
@@ -669,6 +672,7 @@
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
         "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "row-security-from-entitlement-table"
       ],
       "search_description": "Recipes for matching and standardising identities and for classifying and masking personal data, with every merge and every masked column traceable.",
@@ -1070,6 +1074,7 @@
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-marketplace-settlement",
@@ -1466,6 +1471,7 @@
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
         "remove-leaver-access-keep-jobs",
+        "remove-unused-platform-access",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
@@ -13082,6 +13088,66 @@
         "Someone is leaving, and their access to the data platform must go.",
         "Someone has left, and nobody knows which jobs, schedules or tables still run under their name.",
         "A nightly job stopped after a person's account was closed, and the rest of what they owned is still at risk."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "Take a dated list of who holds which role and grant, add the tokens, and give each line a last-use date or mark it not recorded. Where a complete record shows no use in the agreed period, ask its owner to keep or remove it, then remove what the owner approves and read it back. Yearly and emergency access never goes by the time rule alone, and a record shorter than the period is never proof.",
+      "domain_objects": [
+        "user",
+        "service_identity",
+        "access_token",
+        "platform_role",
+        "access_grant",
+        "last_use"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "remove-unused-platform-access",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/remove-unused-platform-access/recipe.md",
+      "pitch": "Check who still uses the access on a dated list, ask each owner to keep or remove what nobody used, and take away only what they approve.",
+      "qualifiers": [
+        "Needs a dated list of roles and grants, made separately; accounts and tokens with no grant are not on it or covered.",
+        "Needs an operator whose own sign-in can read use records and remove access on each platform in scope.",
+        "No use found needs a complete use record as long as the period; on Fabric and Redshift, usually kept audit logs.",
+        "No listed platform was found to record a grant's last use; it is judged by its holder's use of what the grant reaches.",
+        "Which rows and columns each audience sees, with sign-off, is access-review-pack.",
+        "Removing one leaver's access, and handing over the jobs they own, is a separate job.",
+        "Vibedata's own users are bulk-update-vibedata-users; a Domain's entitlement table is entitlement-table-refresh.",
+        "Access that code or a deployment grants again goes to an Intent.",
+        "Planned until a release has Snowflake and MotherDuck Doctor commands, longer replies and no Doctor Recipes in Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users",
+        "entitlement-table-refresh"
+      ],
+      "search_title": "Remove unused data platform accounts, tokens and grants",
+      "sha256": "66b0411af843559152bcca5b268482b397ff5950d802c2dc87fb01dc210e7c2f",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Remove platform access that nobody has used, each with its owner's decision",
+      "trigger": [
+        "Access to the data platform only grows, and reviews end with a report but nothing is removed.",
+        "Old accounts and tokens still work, and nobody can say when each one was last used.",
+        "A security review asks for proof that unused accounts, tokens and grants are taken away."
       ],
       "works_with": {
         "platforms": [
