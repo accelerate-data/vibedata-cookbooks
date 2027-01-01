@@ -55,7 +55,6 @@ related:
 evidence:
   features:
     - capturing-requirements
-    - running-dbt-in-sandbox
     - writing-skills
     - verifying
   evals: []
@@ -89,8 +88,7 @@ Inherit the Intent's repository, platform, Domain and approved requirements, and
 ### Compose
 
 - capturing-requirements
-- profiling-source-data
-- running-dbt-in-sandbox
+- generating-dbt-model
 - writing-skills
 - raising-triaged-issue
 - verifying
