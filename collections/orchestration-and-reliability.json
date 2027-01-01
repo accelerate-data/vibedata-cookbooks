@@ -26,6 +26,7 @@
     "motherduck-flight-scheduling",
     "close-check-coverage-gaps-and-prune-stale-checks",
     "source-freshness-sla",
+    "reconcile-source-and-landed-counts-to-issues",
     "recover-failed-incremental-batches",
     "run-restore-drill-for-unrebuildable-tables",
     "make-control-tables-recoverable"
