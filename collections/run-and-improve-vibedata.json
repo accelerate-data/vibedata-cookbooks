@@ -6,6 +6,7 @@
   "members": [
     "bulk-update-vibedata-users",
     "compare-llm-cost-save-model-choice",
+    "consolidate-user-memory",
     "retro-completed-intents-for-project-skills"
   ]
 }

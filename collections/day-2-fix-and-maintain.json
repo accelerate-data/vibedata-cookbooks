@@ -11,6 +11,7 @@
     ]
   },
   "members": [
-    "size-capacity-commitment-from-usage"
+    "size-capacity-commitment-from-usage",
+    "list-runtimes-near-end-of-support"
   ]
 }
