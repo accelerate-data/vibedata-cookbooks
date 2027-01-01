@@ -18,6 +18,7 @@
     "incremental-dbt-model-with-contract",
     "upgrade-dbt-and-clear-deprecations",
     "upgrade-engine-keep-files-readable",
+    "test-vendor-changes-before-switch-on",
     "bounded-partition-backfill",
     "fix-dbt-project-structure-violations",
     "retire-unread-models-sources-exposures"
