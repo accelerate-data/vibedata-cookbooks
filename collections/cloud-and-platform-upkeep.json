@@ -6,6 +6,7 @@
   "members": [
     "list-credentials-near-expiry",
     "set-landing-lifecycle-rules-safely",
+    "size-capacity-commitment-from-usage",
     "keep-workloads-inside-capacity-budget",
     "run-production-jobs-as-service-identity",
     "list-runtimes-near-end-of-support"
