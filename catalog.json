@@ -1,15 +1,17 @@
 {
   "collections": [
     {
-      "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure and apply approved changes.",
+      "description": "Use Vibedata doctor to keep cloud resources and data platforms healthy: capacity, commitments, storage rules, runtimes, credentials and run identities.",
       "id": "cloud-and-platform-upkeep",
       "kind": "curated",
       "members": [
         "set-landing-lifecycle-rules-safely",
-        "keep-workloads-inside-capacity-budget"
+        "keep-workloads-inside-capacity-budget",
+        "list-runtimes-near-end-of-support"
       ],
       "resolved_members": [
         "keep-workloads-inside-capacity-budget",
+        "list-runtimes-near-end-of-support",
         "set-landing-lifecycle-rules-safely"
       ],
       "supported_or_proven_count": 0,
@@ -123,6 +125,7 @@
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
         "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
@@ -230,6 +233,9 @@
       "description": "Recipes for pipelines that already run, and the platform and Vibedata setup under them: find and fix what broke, and keep code, sources, platforms, access, semantic models and data contracts healthy and current.",
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
+      "members": [
+        "list-runtimes-near-end-of-support"
+      ],
       "resolved_members": [
         "access-drift-reconciliation",
         "access-regression-gate",
@@ -262,6 +268,7 @@
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
         "keep-workloads-inside-capacity-budget",
+        "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "move-dlt-load-to-new-api-version-before-retirement",
@@ -1022,6 +1029,7 @@
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
         "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1421,6 +1429,7 @@
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
         "list-platform-roles-and-grants",
+        "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -9289,6 +9298,61 @@
           "snowflake",
           "redshift",
           "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
+      "area": "data-platform",
+      "description": "List each runtime, engine and client version that the platforms in scope are set to use or have used, with the vendor's end-of-support date, the page that states it and the workloads on it. Mark what is past its date, out of support, inside the warning period, without a published date or not checked, and offer to hand an upgrade to an Intent. Nothing on the platform changes.",
+      "domain_objects": [
+        "runtime_version",
+        "end_of_support_date",
+        "workspace",
+        "compute_cluster",
+        "workload"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-runtimes-near-end-of-support",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-runtimes-near-end-of-support/recipe.md",
+      "pitch": "See which runtimes on your data platform are close to losing vendor support, the date for each one, and which jobs and notebooks still depend on it.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read the places in scope; what it cannot read is listed as not checked.",
+        "Run history covers only what the platform keeps, so a job that has not run lately may show only its setting.",
+        "On Fabric, a notebook's Python version or environment needs read and write permission on that notebook.",
+        "MotherDuck client versions need its Business plan and a role that can read the organization's query history.",
+        "Upgrades go to upgrade-engine-keep-files-readable; it does not list Snowflake or Redshift.",
+        "Versions pinned only in a repository, such as dbt or a local DuckDB, are checked in an Intent, not here.",
+        "Fabric Warehouse is not listed, because Microsoft's documentation shows no engine version that a customer manages.",
+        "Planned until a release adds Snowflake and MotherDuck commands and the surface check, and a doctor run passes.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "upgrade-engine-keep-files-readable",
+        "upgrade-dbt-and-clear-deprecations"
+      ],
+      "search_title": "List runtimes close to their end of support",
+      "sha256": "640939ce647e1a5f0f43816ed946713995a9e00a6b4e169d00a97eb27492e952",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List every runtime close to its end of support, with the date and what runs on it",
+      "trigger": [
+        "A vendor announces that a runtime version is ending, and nobody knows which workspaces, clusters or jobs still use it.",
+        "A platform owner wants to plan this year's upgrades before a runtime stops being patched or stops running jobs.",
+        "Someone takes over a data platform and needs to know which versions it runs and how long each one is supported."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "databricks",
+          "snowflake",
+          "redshift",
           "motherduck"
         ]
       }
