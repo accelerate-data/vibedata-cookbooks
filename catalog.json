@@ -151,6 +151,7 @@
         "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -197,7 +198,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 120,
+      "supported_or_proven_count": 121,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -274,6 +275,7 @@
         "move-dlt-load-to-new-api-version-before-retirement",
         "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -303,7 +305,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 46,
+      "supported_or_proven_count": 47,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -499,6 +501,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "quarantine-and-reprocess-bad-delivery",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -557,7 +560,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 174,
+      "supported_or_proven_count": 175,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -711,6 +714,7 @@
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
         "quarantine-and-reprocess-bad-delivery",
+        "reconcile-source-and-landed-counts-to-issues",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
@@ -734,13 +738,14 @@
         "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
         "quarantine-and-reprocess-bad-delivery",
+        "reconcile-source-and-landed-counts-to-issues",
         "restore-source-access-and-backfill-cursor-gap",
         "spark-ingestion-notebook-to-dlt",
         "ssis-package-to-versioned-pipeline",
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 22,
+      "supported_or_proven_count": 23,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1078,6 +1083,7 @@
         "publish-boundary-contracts-on-re-engineered-gold",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -1165,7 +1171,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 180,
+      "supported_or_proven_count": 181,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1476,6 +1482,7 @@
         "quarantine-and-reprocess-bad-delivery",
         "readiness-gated-orchestration",
         "recertify-governed-metrics-after-change",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
@@ -1536,7 +1543,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 178,
+      "supported_or_proven_count": 179,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1568,6 +1575,7 @@
         "motherduck-flight-scheduling",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "source-freshness-sla",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "run-restore-drill-for-unrebuildable-tables",
         "make-control-tables-recoverable"
@@ -1589,6 +1597,7 @@
         "make-fabric-loads-visible-to-sql-and-bi",
         "motherduck-flight-scheduling",
         "readiness-gated-orchestration",
+        "reconcile-source-and-landed-counts-to-issues",
         "recover-failed-incremental-batches",
         "retime-colliding-scheduled-jobs",
         "run-restore-drill-for-unrebuildable-tables",
@@ -1599,7 +1608,7 @@
         "validation-procedure-to-dbt-tests",
         "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 25,
+      "supported_or_proven_count": 26,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -12884,6 +12893,75 @@
         "tools": [
           "dbt",
           "ossie"
+        ]
+      }
+    },
+    {
+      "area": "data-quality",
+      "description": "Set up a skill and an Automation that compare each approved source table with its landed table for every closed period in scope, on row counts and the approved control totals, raise one GitHub Issue for each drift outside the approved tolerance as the approved repeat rule says, and report a table they could not read as not checked, never as a match.",
+      "domain_objects": [
+        "source_table",
+        "bronze_table",
+        "control_total",
+        "reconciliation_difference",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "reconcile-source-and-landed-counts-to-issues",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/reconcile-source-and-landed-counts-to-issues/recipe.md",
+      "pitch": "Compare each source table with its landed copy on a schedule, and get one GitHub Issue for each count or total that drifts, with the figures.",
+      "qualifiers": [
+        "Needs read-only access to each source and its landed table from an unattended run, with secrets in the Domain's store.",
+        "Needs a date or other column on both sides that places rows in the same period.",
+        "Needs GitHub access, as the check's user, to list, read and create Issues, and to update them if the repeat rule does.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Stops at the Issue; finding the cause and fixing it belongs to fix-volume-anomaly-after-successful-load.",
+        "Failed, late or slow runs belong to scheduled-runtime-health-review-to-issues.",
+        "A one-off comparison of two live systems, by key and value, belongs to cross-platform-live-reconciliation.",
+        "Matching counts and totals do not prove that every row or value is right.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "fix-volume-anomaly-after-successful-load",
+        "scheduled-runtime-health-review-to-issues",
+        "database-tables-to-bronze",
+        "cross-platform-live-reconciliation"
+      ],
+      "search_title": "Reconcile source and landed row counts on a schedule",
+      "sha256": "761919c9d34e4f3f422c67474035ccd55ef314f0bc950a273e7e026377943350",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Compare source and landed counts and totals on a schedule and raise one GitHub Issue for each drift",
+      "trigger": [
+        "Loads finish green while rows are missing from a landed table, and nobody knows until a report is wrong.",
+        "Someone compares a source table's count with its landed copy by hand, and only after a complaint.",
+        "A count can match while an amount does not, because one row was lost and another was loaded twice."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "github"
         ]
       }
     },
