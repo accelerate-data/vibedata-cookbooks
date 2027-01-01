@@ -70,6 +70,7 @@
         "column-and-object-security-by-audience",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cross-platform-dbt-macro",
         "cross-platform-live-reconciliation",
         "cross-platform-scheduled-job",
@@ -95,6 +96,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -158,6 +160,7 @@
         "retro-completed-intents-for-project-skills",
         "reverse-engineer-semantic-model-from-dbt-marts",
         "row-security-from-entitlement-table",
+        "run-restore-drill-for-unrebuildable-tables",
         "sas-data-step-to-dbt",
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
@@ -173,6 +176,7 @@
         "stored-procedure-to-dbt",
         "take-over-undocumented-pipeline",
         "telecom-cdr-usage",
+        "test-vendor-changes-before-switch-on",
         "trace-governed-metric-to-sql-and-sources",
         "translate-engine-specific-sql-to-dbt",
         "triage-failing-dbt-test",
@@ -189,7 +193,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 116,
+      "supported_or_proven_count": 120,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -237,6 +241,7 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-user-memory",
         "cut-alert-noise-and-give-every-check-an-owner",
         "cut-compute-cost-of-costliest-models",
         "entitlement-table-refresh",
@@ -247,6 +252,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -274,6 +280,7 @@
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "take-over-undocumented-pipeline",
+        "test-vendor-changes-before-switch-on",
         "triage-failing-dbt-test",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
@@ -287,7 +294,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 43,
+      "supported_or_proven_count": 46,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -310,6 +317,7 @@
         "incremental-dbt-model-with-contract",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable",
+        "test-vendor-changes-before-switch-on",
         "bounded-partition-backfill",
         "fix-dbt-project-structure-violations",
         "retire-unread-models-sources-exposures"
@@ -329,11 +337,12 @@
         "refit-outgrown-incremental-window",
         "retire-unread-models-sources-exposures",
         "take-over-undocumented-pipeline",
+        "test-vendor-changes-before-switch-on",
         "upgrade-dbt-and-clear-deprecations",
         "upgrade-engine-keep-files-readable"
       ],
       "search_description": "Recipes for improving dbt performance and maintainability while preserving required behaviour, each with proof that consumer output has not changed.",
-      "supported_or_proven_count": 16,
+      "supported_or_proven_count": 17,
       "title": "dbt performance and maintainability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -368,6 +377,7 @@
         "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -538,7 +548,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 173,
+      "supported_or_proven_count": 174,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -934,6 +944,7 @@
         "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -977,6 +988,7 @@
         "fix-contract-violation-after-load",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -1073,6 +1085,7 @@
         "revops-pipeline-snapshots",
         "revops-quota-commission",
         "row-security-from-entitlement-table",
+        "run-restore-drill-for-unrebuildable-tables",
         "saas-mrr-waterfall-nrr",
         "sales-commission-payout-ledger",
         "sales-forecast-backtesting",
@@ -1139,7 +1152,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 177,
+      "supported_or_proven_count": 180,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1331,6 +1344,7 @@
         "compare-llm-cost-save-model-choice",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
+        "consolidate-user-memory",
         "cost-attribution-by-model-job",
         "cpg-distributor-secondary-sales",
         "cpg-gross-to-net-revenue",
@@ -1374,6 +1388,7 @@
         "fix-dbt-project-structure-violations",
         "fix-dlt-load-after-source-change",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "fix-volume-anomaly-after-successful-load",
@@ -1506,7 +1521,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 176,
+      "supported_or_proven_count": 178,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1520,6 +1535,7 @@
         "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
         "watch-pipeline-failures-to-inbox",
+        "fix-pipeline-failures-from-inbox",
         "fix-failed-dbt-run",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
@@ -1538,6 +1554,7 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "source-freshness-sla",
         "recover-failed-incremental-batches",
+        "run-restore-drill-for-unrebuildable-tables",
         "make-control-tables-recoverable"
       ],
       "resolved_members": [
@@ -1548,6 +1565,7 @@
         "fabric-data-pipeline-as-code",
         "fix-contract-violation-after-load",
         "fix-failed-dbt-run",
+        "fix-pipeline-failures-from-inbox",
         "fix-runtime-growth-against-baseline",
         "fix-stale-data-at-its-source-stage",
         "forecast-deadline-breach-and-fix-top-contributor",
@@ -1558,6 +1576,7 @@
         "readiness-gated-orchestration",
         "recover-failed-incremental-batches",
         "retime-colliding-scheduled-jobs",
+        "run-restore-drill-for-unrebuildable-tables",
         "scheduled-runtime-health-review-to-issues",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
@@ -1565,7 +1584,7 @@
         "validation-procedure-to-dbt-tests",
         "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 23,
+      "supported_or_proven_count": 25,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1687,14 +1706,16 @@
       "members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
       "resolved_members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
-      "supported_or_proven_count": 1,
+      "supported_or_proven_count": 2,
       "title": "Run and improve Vibedata",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -3769,6 +3790,53 @@
           "postgresql"
         ]
       }
+    },
+    {
+      "area": "governance-cost",
+      "description": "Check the facts the agent keeps for you, those for this Domain and those for every Domain, against later work here, then merge duplicates, retire disproved facts and delete old retired ones, but only the changes you approve.",
+      "domain_objects": [
+        "agent_memory",
+        "conversation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "consolidate-my-memory"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "consolidate-user-memory",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/consolidate-user-memory/recipe.md",
+      "pitch": "Keep what the agent remembers for you short and free of facts that later work proved wrong, and approve every change before it is made.",
+      "qualifiers": [
+        "Needs an Intent in this Domain that you are driving, with memory turned on.",
+        "Needs a Vibedata release that includes the consolidate-my-memory command.",
+        "Reading and proposing puts your private facts in this Intent, where anyone who can open it may read them.",
+        "Later work means conversations in this Domain that you can see. Those of a deleted Intent cannot be read.",
+        "Covers your facts for this Domain and for every Domain. Facts for another Domain need a run in that Domain.",
+        "Covers your own memory only. The memory a Domain shares and other people's memory stay as they are.",
+        "A running session keeps the memory it started with. Changes reach the next session.",
+        "A one-time clean-up. It does not set up a schedule."
+      ],
+      "readiness": "supported",
+      "related": [
+        "retro-completed-intents-for-project-skills"
+      ],
+      "search_title": "Clean up your own agent memory in Vibedata",
+      "sha256": "7de7d2ec0aba6c81236f9ac1b2648b9e08a3d25c45139ad7f562c0483171beb3",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Clean up your own agent memory by merging duplicate facts and retiring disproved ones",
+      "trigger": [
+        "The agent keeps acting on something it remembers for you that later work has shown to be wrong.",
+        "Your memory holds several versions of the same preference or lesson, and the agent follows an old one.",
+        "You have so many saved facts that the ones you rely on no longer reach a new session."
+      ]
     },
     {
       "area": "governance-cost",
@@ -6965,6 +7033,69 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "orchestration",
+      "description": "Set up a skill and an Automation that read the pipeline failure messages in the Inbox on the approved schedule and keep one Intent, within the approved limits, on each failing pipeline, which finds each cause, waits for approval, tests the fix in its sandbox and opens a pull request, or reports the cause with evidence where the repository cannot fix it.",
+      "domain_objects": [
+        "failed_run",
+        "inbox_message",
+        "root_cause",
+        "fix_pull_request",
+        "escalation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "fix-pipeline-failures-from-inbox",
+      "job_category": "fix",
+      "output": "skill",
+      "path": "recipes/fix-pipeline-failures-from-inbox/recipe.md",
+      "pitch": "Turn each failing pipeline in your Inbox into one Intent that finds the cause, waits for your approval, and opens a tested fix or a report.",
+      "qualifiers": [
+        "Needs pipeline failure messages that name the pipeline and its failed runs, as watch-pipeline-failures-to-inbox sends.",
+        "The same user must own the Automation that sends the messages and this one, because a check reads only its user's Inbox.",
+        "Runs unattended, so reading the Inbox and opening and messaging Intents must be allowed without a person.",
+        "Needs that user's read access to production runs, errors and definitions, and a sandbox for each opened Intent.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Each check and each opened Intent has a model cost, even when a check finds nothing new.",
+        "Ships a fix only for a pipeline, notebook or model held in the Domain's repository; every other cause ends in a report.",
+        "Stops at the pull request or the report; merging, deploying and rerunning production are outside it.",
+        "A dbt failure that a person brings with its evidence belongs to fix-failed-dbt-run.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "watch-pipeline-failures-to-inbox",
+        "fix-failed-dbt-run",
+        "triage-failing-dbt-test",
+        "scheduled-runtime-health-review-to-issues"
+      ],
+      "search_title": "Turn pipeline failures into fix pull requests",
+      "sha256": "3075b577f8b144529e389a308dccbde74ea5a1bc5548426a972af3069865c67e",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Turn pipeline failures in the Inbox into one Intent for each pipeline that ends in a fix pull request or a report",
+      "trigger": [
+        "Pipeline failure messages arrive in the Inbox, and someone still opens an Intent by hand and pastes in the error for each one.",
+        "A pipeline keeps failing overnight, and nobody can say whether anyone is already working on it.",
+        "The same failure is picked up twice, or a proposed fix in a message is never tried."
+      ],
+      "works_with": {
+        "platforms": [
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake"
         ]
       }
     },
@@ -14121,6 +14252,70 @@
       }
     },
     {
+      "area": "data-quality",
+      "description": "Mark each table in scope as rebuildable from source, not rebuildable or not shown, check that the state before a mistake stays restorable for the approved time to notice it, and time one restore into a separate copy checked against an agreed state, or name what cannot be restored or shown. A person changes retention and restores live tables.",
+      "domain_objects": [
+        "table_inventory",
+        "table_history",
+        "retention_setting",
+        "restore_procedure",
+        "pull_request"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "designing"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "run-restore-drill-for-unrebuildable-tables",
+      "job_category": "prove",
+      "output": "action",
+      "path": "recipes/run-restore-drill-for-unrebuildable-tables/recipe.md",
+      "pitch": "Find the tables you could not rebuild, see whether each could be put back after a mistake, and time one restore into a separate, checked copy.",
+      "qualifiers": [
+        "Needs read access to the tables, their history and retention settings, and to the code that builds them.",
+        "Needs an approved place for the restored copy, and approval before any real data is copied there.",
+        "A state is restorable only while the platform or an approved saved copy still holds it.",
+        "Tables that steer a pipeline, such as watermarks, belong to make-control-tables-recoverable.",
+        "Building row history from now on belongs to dbt-snapshot-history.",
+        "Stops at a pull request; a person changes retention settings and restores live tables.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "make-control-tables-recoverable",
+        "dbt-snapshot-history",
+        "bounded-partition-backfill",
+        "erase-person-from-every-layer-with-proof",
+        "incident-postmortem-and-recurrence-check"
+      ],
+      "search_description": "Find tables that cannot be rebuilt from source, check how far back each can be restored, and time one restore into a separate, checked copy.",
+      "search_title": "Restore drill for tables you cannot rebuild",
+      "sha256": "aef181519a2582b150c9adc6dad0d51c26c067fb030e813aea1a8d7a9a139793",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Run a restore drill for the tables that cannot be rebuilt from source",
+      "trigger": [
+        "A table is the only copy of its data, and nobody has shown that an earlier state of it can be brought back.",
+        "The source has since deleted or overwritten the records that a table was loaded from.",
+        "A mistake in a table may go unnoticed for weeks, and nobody knows how many days of its history are kept.",
+        "An audit or a recovery plan asks for a timed restore, and the only evidence is a retention setting."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "databricks",
+          "snowflake"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Turn subscription records into monthly recurring revenue per customer under approved rules, a monthly waterfall of new, expansion, contraction, churn and reactivation that foots, and net and gross revenue retention, with every record counted or set aside.",
       "domain_objects": [
@@ -15765,6 +15960,71 @@
         "tools": [
           "dlt",
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "transformation",
+      "description": "Set up a skill that, on the approved schedule, builds the in-scope models away from production from fixed inputs, keeps the results for each Snowflake behaviour change bundle switched on and off, raises one GitHub Issue per approved group of differences, and names every pending change it could not test.",
+      "domain_objects": [
+        "behaviour_change_bundle",
+        "vendor_change",
+        "dbt_model",
+        "fixed_test_input",
+        "comparison_record",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "writing-skills"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "test-vendor-changes-before-switch-on",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/test-vendor-changes-before-switch-on/recipe.md",
+      "pitch": "Find out which models a Snowflake behaviour change will alter while you can still switch it off, with the differences raised as issues.",
+      "qualifiers": [
+        "Needs input data that stays the same between builds, readable by the skill's user.",
+        "Needs a Snowflake account administrator to switch a bundle; the skill never does it.",
+        "A switch affects the whole account, production included, unless a separate test account is used.",
+        "Needs unattended GitHub access, as the skill's user, to list, create and, if the repeat rule does, update Issues.",
+        "The skill must be on the default branch before its first scheduled run.",
+        "Tests a bundle as a whole; a pending change outside a bundle is listed as not testable.",
+        "Stops at the raised Issues; changing an affected model is separate work.",
+        "An engine or runtime upgrade that the team chooses belongs to upgrade-engine-keep-files-readable.",
+        "Covers Snowflake only; Databricks release channels are outside it.",
+        "A bundle set by hand keeps that setting until it becomes permanent; putting it back does not restore the default."
+      ],
+      "readiness": "supported",
+      "related": [
+        "upgrade-engine-keep-files-readable",
+        "upgrade-dbt-and-clear-deprecations",
+        "scheduled-runtime-health-review-to-issues",
+        "prove-dbt-change-safe"
+      ],
+      "search_title": "Test Snowflake behavior changes against your models",
+      "sha256": "e3e9355582df26601f92cd75118ef3210d902f8de163f37eeca4116527bbb4c2",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Test Snowflake's pending behaviour changes against your models and raise issues for what differs",
+      "trigger": [
+        "Snowflake switches a behaviour change on by its own schedule, and a model's types or values change without anyone editing the model.",
+        "A behaviour change bundle can still be switched off, and nobody knows which models it affects or what to fix first.",
+        "Someone reads Snowflake's release notes by hand and guesses which of the changes matter to the Domain."
+      ],
+      "works_with": {
+        "platforms": [
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "github"
         ]
       }
     },
