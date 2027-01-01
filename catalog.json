@@ -70,6 +70,7 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "consolidate-user-memory",
@@ -90,6 +91,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -199,7 +201,7 @@
           "cross-functional"
         ]
       },
-      "supported_or_proven_count": 122,
+      "supported_or_proven_count": 124,
       "title": "Any domain",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -250,12 +252,14 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-user-memory",
         "cut-alert-noise-and-give-every-check-an-owner",
         "cut-compute-cost-of-costliest-models",
         "entitlement-table-refresh",
         "erase-person-from-every-layer-with-proof",
         "explain-and-fix-changed-past-metric-value",
+        "extend-dated-objects-before-new-period",
         "fill-missing-owners-and-fix-stale-descriptions",
         "fix-contract-violation-after-load",
         "fix-dbt-project-structure-violations",
@@ -307,7 +311,7 @@
           "maintain"
         ]
       },
-      "supported_or_proven_count": 48,
+      "supported_or_proven_count": 50,
       "title": "Day 2: fix and maintain",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -388,6 +392,7 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "consolidate-user-memory",
@@ -415,6 +420,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -563,7 +569,7 @@
           "duckdb_local"
         ]
       },
-      "supported_or_proven_count": 176,
+      "supported_or_proven_count": 178,
       "title": "DuckDB",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -701,6 +707,7 @@
       "members": [
         "adf-mapping-data-flow-to-dlt-dbt",
         "api-to-bronze-incremental-contract",
+        "platform-billing-and-query-history-to-bronze",
         "move-dlt-load-to-new-api-version-before-retirement",
         "profile-api-source-from-docs",
         "batch-cdc-current-state",
@@ -741,6 +748,7 @@
         "legacy-reference-table-to-dbt-seed",
         "managed-connector-to-dlt",
         "move-dlt-load-to-new-api-version-before-retirement",
+        "platform-billing-and-query-history-to-bronze",
         "profile-api-source-from-docs",
         "quarantine-and-reprocess-bad-delivery",
         "reconcile-source-and-landed-counts-to-issues",
@@ -750,7 +758,7 @@
         "telecom-cdr-usage",
         "visual-etl-mapping-to-dlt-dbt"
       ],
-      "supported_or_proven_count": 24,
+      "supported_or_proven_count": 25,
       "title": "Ingest and reconcile source data",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -764,7 +772,8 @@
         "cost-attribution-by-model-job",
         "cut-compute-cost-of-costliest-models",
         "finops-cloud-allocation",
-        "finops-saas-license-utilization"
+        "finops-saas-license-utilization",
+        "platform-billing-and-query-history-to-bronze"
       ],
       "search_description": "Recipes for data engineers working with IT FinOps-domain data and controls, such as cloud cost allocation and SaaS licence utilisation.",
       "selector": {
@@ -772,7 +781,7 @@
           "it-finops"
         ]
       },
-      "supported_or_proven_count": 4,
+      "supported_or_proven_count": 5,
       "title": "IT FinOps data engineering",
       "website_publication_threshold": 3,
       "website_visible": true
@@ -963,6 +972,7 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "column-and-object-security-by-audience",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "consolidate-user-memory",
@@ -990,6 +1000,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fabric-direct-lake-semantic-model",
         "file-drop-to-bronze",
@@ -1075,6 +1086,7 @@
         "pii-classification-and-masking",
         "plan-legacy-procedure-package-intents",
         "plan-legacy-warehouse-layers-to-dbt-intents",
+        "platform-billing-and-query-history-to-bronze",
         "point-in-time-training-dataset",
         "power-query-preparation-to-dbt",
         "procurement-open-commitment-rollforward",
@@ -1177,7 +1189,7 @@
           "title": "Warehouse"
         }
       ],
-      "supported_or_proven_count": 182,
+      "supported_or_proven_count": 185,
       "title": "Microsoft Fabric",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1367,6 +1379,7 @@
         "change-table-layout-to-cut-scans",
         "close-check-coverage-gaps-and-prune-stale-checks",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-duplicate-source-extracts",
         "consolidate-legacy-table-writers-to-dbt",
         "consolidate-user-memory",
@@ -1395,6 +1408,7 @@
         "event-resource-attribution",
         "explain-and-fix-changed-past-metric-value",
         "explain-report-number-differences",
+        "extend-dated-objects-before-new-period",
         "file-drop-to-bronze",
         "fill-missing-owners-and-fix-stale-descriptions",
         "finance-ap-aging",
@@ -1474,6 +1488,7 @@
         "people-payroll-gl-tieout",
         "plan-legacy-procedure-package-intents",
         "plan-legacy-warehouse-layers-to-dbt-intents",
+        "platform-billing-and-query-history-to-bronze",
         "point-in-time-training-dataset",
         "power-query-preparation-to-dbt",
         "procurement-open-commitment-rollforward",
@@ -1550,7 +1565,7 @@
           "motherduck"
         ]
       },
-      "supported_or_proven_count": 180,
+      "supported_or_proven_count": 183,
       "title": "MotherDuck",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1563,6 +1578,7 @@
         "readiness-gated-orchestration",
         "forecast-deadline-breach-and-fix-top-contributor",
         "scheduled-runtime-health-review-to-issues",
+        "extend-dated-objects-before-new-period",
         "watch-pipeline-failures-to-inbox",
         "fix-pipeline-failures-from-inbox",
         "fix-failed-dbt-run",
@@ -1592,6 +1608,7 @@
         "close-check-coverage-gaps-and-prune-stale-checks",
         "cross-platform-scheduled-job",
         "cut-alert-noise-and-give-every-check-an-owner",
+        "extend-dated-objects-before-new-period",
         "fabric-data-pipeline-as-code",
         "fix-contract-violation-after-load",
         "fix-failed-dbt-run",
@@ -1615,7 +1632,7 @@
         "validation-procedure-to-dbt-tests",
         "watch-pipeline-failures-to-inbox"
       ],
-      "supported_or_proven_count": 26,
+      "supported_or_proven_count": 27,
       "title": "Orchestration and reliability",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -1731,22 +1748,24 @@
       "website_visible": true
     },
     {
-      "description": "Recipes for running Vibedata itself: manage who has access, choose which LLM models agents use, and learn from finished Intents what to improve.",
+      "description": "Recipes for running Vibedata itself: manage who has access, choose LLM models for agents, keep shared memory current, and learn from finished Intents.",
       "id": "run-and-improve-vibedata",
       "kind": "problem-area",
       "members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
       "resolved_members": [
         "bulk-update-vibedata-users",
         "compare-llm-cost-save-model-choice",
+        "consolidate-domain-memory",
         "consolidate-user-memory",
         "retro-completed-intents-for-project-skills"
       ],
-      "supported_or_proven_count": 2,
+      "supported_or_proven_count": 3,
       "title": "Run and improve Vibedata",
       "website_publication_threshold": 1,
       "website_visible": true
@@ -3668,6 +3687,52 @@
       ]
     },
     {
+      "area": "governance-cost",
+      "description": "Check every active fact in a Domain's memory against later work in that Domain, then merge duplicates, retire disproved facts and delete old retired ones, but only the changes a person approves.",
+      "domain_objects": [
+        "domain_memory",
+        "conversation"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "consolidate-domain-memory"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "consolidate-domain-memory",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/consolidate-domain-memory/recipe.md",
+      "pitch": "Keep the memory your whole Domain shares short, current and free of facts that later work proved wrong.",
+      "qualifiers": [
+        "Needs an Intent in this Domain that you can manage, with memory turned on.",
+        "Later work means conversations in this Domain that you can see. Those of a deleted Intent cannot be read.",
+        "Covers Domain memory only. Your own memory and other Domains' memory stay as they are.",
+        "A running session keeps the memory it started with. Changes reach the next session.",
+        "A one-time clean-up. It does not set up a schedule.",
+        "Needs a Vibedata release that includes the consolidate-domain-memory command."
+      ],
+      "readiness": "supported",
+      "related": [
+        "retro-completed-intents-for-project-skills"
+      ],
+      "search_description": "Merge duplicate facts, retire the ones later work proved wrong and delete old retired ones in a Domain's shared memory, with your approval.",
+      "search_title": "Clean up a Domain's shared memory in Vibedata",
+      "sha256": "b30abfd7b666cc574b3056264b16d4d2c65839f0e03506df2a745903f8f69509",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Clean up a Domain's shared memory by merging duplicate facts and retiring disproved ones",
+      "trigger": [
+        "The agent repeats something as current that later work in the Domain has shown to be wrong.",
+        "The Domain's memory holds several versions of the same decision, and nobody knows which one counts.",
+        "Memory has grown so long that useful facts no longer reach new sessions."
+      ]
+    },
+    {
       "area": "ingestion",
       "description": "Land one shared feed of the source table through one row pass per run, build one explicit projection per team that reproduces that team's approved baseline per key and column, prove replay, measure the source reads before and after, and plan each team's cutover and recovery in writing.",
       "domain_objects": [
@@ -3909,6 +3974,7 @@
       ],
       "readiness": "supported",
       "related": [
+        "platform-billing-and-query-history-to-bronze",
         "finops-cloud-allocation",
         "finops-saas-license-utilization",
         "source-freshness-sla",
@@ -3916,7 +3982,7 @@
         "database-tables-to-bronze"
       ],
       "search_title": "Attribute warehouse spend to models and jobs",
-      "sha256": "7c71b3c5aa7486ddde0c3ec5a30b94d291b6331e74422816f9a3c76867e3f89a",
+      "sha256": "55501263e88c8b9c9c40c8e63502dc00e105ecff727bb18348949f336449c2aa",
       "surfaces": [
         "intent"
       ],
@@ -5619,6 +5685,80 @@
       }
     },
     {
+      "area": "transformation",
+      "description": "Set up a skill that lists, on the approved schedule, every in-scope dated object with the day it runs out, extends those an approved rule covers through one pull request, raises one GitHub Issue with an owner for each that needs a decision, and never invents a value.",
+      "domain_objects": [
+        "calendar_date",
+        "fiscal_period",
+        "holiday_calendar",
+        "table_partition",
+        "business_rule",
+        "quota",
+        "github_issue"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "writing-skills",
+          "verifying"
+        ]
+      },
+      "function": [
+        "cross-functional"
+      ],
+      "id": "extend-dated-objects-before-new-period",
+      "job_category": "maintain",
+      "output": "skill",
+      "path": "recipes/extend-dated-objects-before-new-period/recipe.md",
+      "pitch": "Find what runs out before the new period starts, extend the date tables by an approved rule, and give every missing target or rate an owner.",
+      "qualifiers": [
+        "Needs read access, as the check's user, to every in-scope object, in the repository or the warehouse.",
+        "Needs GitHub access, as the check's user, to read and create branches, pull requests and Issues.",
+        "Runs unattended, so those reads and writes must be allowed without a person.",
+        "The skill must be on the default branch before the first scheduled check.",
+        "Stops at the open pull request and the raised Issues; a person merges, and an owner supplies each missing value.",
+        "Extends only what the repository defines; an object kept only in the warehouse gets an Issue.",
+        "Building the first calendar or changing its fiscal rules belongs to shared-calendar-fiscal-periods.",
+        "Building the model that applies dated rules belongs to effective-dated-business-rules.",
+        "Failed, late or slow runs belong to scheduled-runtime-health-review-to-issues.",
+        "Complete outcome assessed for duckdb_local only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "shared-calendar-fiscal-periods",
+        "effective-dated-business-rules",
+        "scheduled-runtime-health-review-to-issues",
+        "close-check-coverage-gaps-and-prune-stale-checks"
+      ],
+      "search_title": "Extend date tables before the new period starts",
+      "sha256": "c7c0587e917d66d03085b09f27952812839e67dd14b8f855066057bad5c07d00",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Extend date tables before a new period starts and raise an issue for each rule or target that runs out",
+      "trigger": [
+        "Reports go blank or tests fail on the first day of a year, quarter or month because a date table, target or rule ended the day before.",
+        "Someone extends the calendar by hand each year when they remember to, and finds the missing targets and rates only after the period has started.",
+        "Nobody can list which date tables, partitions, targets, rates and caps run out next, or who has to decide each one."
+      ],
+      "works_with": {
+        "platforms": [
+          "duckdb_local",
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
+        ],
+        "tools": [
+          "dbt",
+          "github"
+        ]
+      }
+    },
+    {
       "area": "orchestration",
       "description": "Author a Fabric Data Pipeline and its schedule as committed code that runs the approved loads, the dbt build and a downstream refresh in order under approved failure, retry and overlap rules, prove its order and failure paths against the committed definition, and run it where an ephemeral Fabric run is approved.",
       "domain_objects": [
@@ -6651,6 +6791,7 @@
       ],
       "readiness": "supported",
       "related": [
+        "platform-billing-and-query-history-to-bronze",
         "shift-unit-economics",
         "finance-gl-subledger-tieout",
         "file-drop-to-bronze",
@@ -6659,7 +6800,7 @@
       ],
       "search_description": "Show which team drives the cloud bill, with untagged cost kept visible as untagged, daily spikes flagged and every allocation closing to the invoice.",
       "search_title": "Allocate cloud spend to teams, flag untagged",
-      "sha256": "f3e776d9b0d105171338934c339de87a270a7671795f5a3eaede0e13957165d4",
+      "sha256": "451fdbfc774d319493699118d8d0cc49fd7af4111081b44c5d7574ff00346dac",
       "surfaces": [
         "intent"
       ],
@@ -11910,6 +12051,72 @@
           "sql_server",
           "oracle",
           "postgresql"
+        ]
+      }
+    },
+    {
+      "area": "ingestion",
+      "description": "Load the platform's billing records and query history, with run or object-access history where approved, into tables on an approved cadence, pick up late and restated records, keep them for the approved period, agree each closed period with the platform's own record, and report every period that cannot be shown complete.",
+      "domain_objects": [
+        "billing_line",
+        "query_log_entry",
+        "job_run",
+        "bronze_table",
+        "load_log",
+        "reconciliation_report"
+      ],
+      "evidence": {
+        "evals": [],
+        "features": [
+          "capturing-requirements",
+          "generating-orchestration",
+          "verifying"
+        ]
+      },
+      "function": [
+        "it-finops"
+      ],
+      "id": "platform-billing-and-query-history-to-bronze",
+      "job_category": "build",
+      "output": "action",
+      "path": "recipes/platform-billing-and-query-history-to-bronze/recipe.md",
+      "pitch": "Keep billing and query history as tables for as long as you approve, with each closed period checked against the platform and every gap reported.",
+      "qualifiers": [
+        "Needs an identity that can read the platform's billing records and query history; the two often need separate access.",
+        "Records the platform dropped before the first load cannot be recovered.",
+        "Billing that arrives only as exported files belongs to file-drop-to-bronze.",
+        "Stops at the landed tables; attribution, allocation, budgets and tuning are separate outcomes.",
+        "Complete outcome assessed for fabric_lakehouse only; the other listed platforms remain unassessed."
+      ],
+      "readiness": "supported",
+      "related": [
+        "cost-attribution-by-model-job",
+        "finops-cloud-allocation",
+        "api-to-bronze-incremental-contract",
+        "database-tables-to-bronze",
+        "file-drop-to-bronze",
+        "retire-unread-models-sources-exposures"
+      ],
+      "search_title": "Keep platform billing and query history as tables",
+      "sha256": "3da28a4607db3dab1909202bedc89e987af1929477f8a6befe1d5f5a304a652d",
+      "surfaces": [
+        "intent"
+      ],
+      "title": "Land platform billing and query history as tables, kept for the approved period and checked against the platform",
+      "trigger": [
+        "A cost or usage question reaches back further than the platform still keeps its query history.",
+        "Cost attribution or cloud cost allocation needs billing lines and a query log as tables, and nothing loads them.",
+        "Billing lines are restated and queries are logged late, so a one-time export no longer agrees with the platform.",
+        "Nobody can say whether the usage history already saved has gaps."
+      ],
+      "works_with": {
+        "platforms": [
+          "motherduck",
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "redshift",
+          "databricks",
+          "snowflake"
         ]
       }
     },

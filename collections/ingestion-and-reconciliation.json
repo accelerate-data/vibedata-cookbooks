@@ -6,6 +6,7 @@
   "members": [
     "adf-mapping-data-flow-to-dlt-dbt",
     "api-to-bronze-incremental-contract",
+    "platform-billing-and-query-history-to-bronze",
     "move-dlt-load-to-new-api-version-before-retirement",
     "profile-api-source-from-docs",
     "batch-cdc-current-state",

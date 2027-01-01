@@ -43,6 +43,7 @@ qualifiers:
   - Currency conversion needs an approved rate source; without one, each currency is reported on its own.
   - Allocation is only as good as the tags and drivers supplied; a wrong but valid tag is not detectable.
 related:
+  - platform-billing-and-query-history-to-bronze
   - shift-unit-economics
   - finance-gl-subledger-tieout
   - file-drop-to-bronze
