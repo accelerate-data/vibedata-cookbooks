@@ -11,6 +11,7 @@
     ]
   },
   "members": [
-    "list-credentials-near-expiry"
+    "list-credentials-near-expiry",
+    "list-runtimes-near-end-of-support"
   ]
 }

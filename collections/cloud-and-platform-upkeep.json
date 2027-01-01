@@ -5,6 +5,8 @@
   "description": "Use Vibedata doctor to keep cloud resources and data platforms healthy: capacity, commitments, storage rules, runtimes, credentials and run identities.",
   "members": [
     "list-credentials-near-expiry",
-    "keep-workloads-inside-capacity-budget"
+    "set-landing-lifecycle-rules-safely",
+    "keep-workloads-inside-capacity-budget",
+    "list-runtimes-near-end-of-support"
   ]
 }

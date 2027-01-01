@@ -16,8 +16,10 @@
     "hierarchy-security-bridge",
     "identity-golden-record-crosswalk",
     "identity-standardize-names-addresses",
+    "list-platform-roles-and-grants",
     "one-access-rule-across-consumer-channels",
     "pii-classification-and-masking",
+    "remove-leaver-access-keep-jobs",
     "row-security-from-entitlement-table"
   ]
 }
