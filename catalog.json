@@ -5,10 +5,12 @@
       "id": "cloud-and-platform-upkeep",
       "kind": "curated",
       "members": [
+        "set-landing-lifecycle-rules-safely",
         "keep-workloads-inside-capacity-budget"
       ],
       "resolved_members": [
-        "keep-workloads-inside-capacity-budget"
+        "keep-workloads-inside-capacity-budget",
+        "set-landing-lifecycle-rules-safely"
       ],
       "supported_or_proven_count": 0,
       "title": "Cloud and platform upkeep",
@@ -118,6 +120,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
         "managed-connector-to-dlt",
@@ -146,6 +149,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
@@ -158,6 +162,7 @@
         "scalar-sql-function-to-dbt-macro",
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "source-freshness-sla",
         "spark-ingestion-notebook-to-dlt",
@@ -258,12 +263,14 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retime-colliding-scheduled-jobs",
         "retire-superseded-contract-version",
         "retire-unread-models-sources-exposures",
         "scheduled-runtime-health-review-to-issues",
+        "set-landing-lifecycle-rules-safely",
         "source-freshness-sla",
         "split-build-into-criticality-tiers",
         "take-over-undocumented-pipeline",
@@ -500,6 +507,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -629,8 +637,10 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
       "resolved_members": [
@@ -645,8 +655,10 @@
         "hierarchy-security-bridge",
         "identity-golden-record-crosswalk",
         "identity-standardize-names-addresses",
+        "list-platform-roles-and-grants",
         "one-access-rule-across-consumer-channels",
         "pii-classification-and-masking",
+        "remove-leaver-access-keep-jobs",
         "row-security-from-entitlement-table"
       ],
       "search_description": "Recipes for matching and standardising identities and for classifying and masking personal data, with every merge and every masked column traceable.",
@@ -993,6 +1005,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1044,6 +1057,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-direct-lake-after-directquery-fallback",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-marketplace-settlement",
@@ -1069,6 +1083,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1385,6 +1400,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-platform-roles-and-grants",
         "logistics-fleet-utilization",
         "logistics-lane-on-time-performance",
         "make-control-tables-recoverable",
@@ -1434,6 +1450,7 @@
         "recover-failed-incremental-batches",
         "refit-outgrown-incremental-window",
         "rekey-facts-left-on-unknown-member",
+        "remove-leaver-access-keep-jobs",
         "restore-source-access-and-backfill-cursor-gap",
         "retail-consignment-stock-liability",
         "retail-marketplace-settlement",
@@ -1458,6 +1475,7 @@
         "scd-procedure-to-dbt-snapshot",
         "scheduled-runtime-health-review-to-issues",
         "service-ticket-sla",
+        "set-landing-lifecycle-rules-safely",
         "shared-calendar-fiscal-periods",
         "shared-fx-conversion",
         "shift-unit-economics",
@@ -1944,18 +1962,20 @@
         "Redshift row-security views and some admin and group assignments need a privileged login or a supplied export.",
         "Fabric workspace and OneLake roles are not readable from SQL; without a supplied export they follow the approved rule.",
         "Names the people inside directory groups only where a membership export is supplied.",
-        "DuckDB and MotherDuck have no row security or per-object grants, so they are excluded.",
+        "Takes the list-platform-roles-and-grants files; a layer not checked or partly read, or an identity left out, is a gap.",
+        "DuckDB and MotherDuck are excluded; DuckDB has no grants, and MotherDuck filters rows only in secure views on shares.",
         "Correcting grants, policies or declarations the review finds is outside this Recipe.",
         "Testing access by querying as each user or role is outside this Recipe.",
         "Planned until Vibedata is shown reading a listed platform's grants, row-security policies and owners end to end."
       ],
       "readiness": "planned",
       "related": [
+        "list-platform-roles-and-grants",
         "pii-classification-and-masking"
       ],
       "search_description": "Show reviewers which rows and columns each audience sees, the grant or policy behind it, and who gets past row security, in a pack they can sign.",
       "search_title": "Build a signable access review pack",
-      "sha256": "b4c4f4359047727fe2ac0a449998bc983e3d67e44b5b5765d7cb881e1933cc0a",
+      "sha256": "f69ce820cfcefa8ae4b1e5ddcbec1c866eaf68c5394c7e7d73734957757e1aa5",
       "surfaces": [
         "intent"
       ],
@@ -9079,6 +9099,64 @@
       }
     },
     {
+      "area": "data-platform",
+      "description": "List each person, group and service identity that can reach the data on the platforms in scope, with the role, grant, share or group behind each access. Expand groups to people or name them as not expanded, list apart the administrators and others the platform lets past row security, and say which layers could not be checked. Nothing on the platform changes.",
+      "domain_objects": [
+        "user",
+        "service_identity",
+        "directory_group",
+        "platform_role",
+        "access_path",
+        "row_security_bypass"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-platform-roles-and-grants",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-platform-roles-and-grants/recipe.md",
+      "pitch": "See who can reach your data, through which role, grant or group, whom the platform lets past row security, and which layers nobody could check.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read roles and grants; what it cannot read is listed as not checked.",
+        "Needs directory read access, or a dated export, to name people inside groups and tenant administrators.",
+        "Fabric item shares need a Fabric administrator; Fabric SQL grants need a SQL login or an export.",
+        "Which rows and columns each audience sees, with approved reasons and sign-off, is access-review-pack.",
+        "Comparing live access with declared access is access-drift-reconciliation; removing a leaver is a separate job.",
+        "People let through by a policy's own rule, or who can only change it, are for access-review-pack, on its platforms.",
+        "Whether anyone used their access, and Vibedata's own users and roles, are outside this Recipe.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "access-review-pack",
+        "access-drift-reconciliation",
+        "bulk-update-vibedata-users"
+      ],
+      "search_title": "List who holds which role and grant on your platform",
+      "sha256": "4b86f58cd9905293da12472c29d45c2cd23a6e78ec12ef778d759fe28d7f1701",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List who holds which role and grant on the data platform",
+      "trigger": [
+        "Someone asks who can get to the data, and nobody has one list of the people, groups and service identities that can.",
+        "An access review needs the workspace roles, administrators or group members that a pipeline's own login cannot read.",
+        "A new platform owner takes over and must know who the administrators are and what each service identity can reach."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
       "area": "transformation",
       "description": "Build fleet utilisation with authoritative asset availability, maintenance-adjusted time, separate observation coverage and traceable numerator and denominator components that reconcile across daily and monthly reporting.",
       "domain_objects": [
@@ -12830,6 +12908,62 @@
       }
     },
     {
+      "area": "data-platform",
+      "description": "List the roles, grants, group memberships and tokens a leaver holds and the jobs, schedules and objects they own. Give each item an approved new owner or retire it, prove that what stays still runs, then remove the access, in that order unless an earlier cut-off is approved. Read it back and name anything that could not be checked.",
+      "domain_objects": [
+        "user",
+        "platform_role",
+        "access_token",
+        "job",
+        "schedule"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "remove-leaver-access-keep-jobs",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/remove-leaver-access-keep-jobs/recipe.md",
+      "pitch": "Find everything a leaver owns and can reach on the data platform, hand over their jobs first, then remove the access and check it is gone.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read and change access and ownership on each platform in scope.",
+        "Needs each new owner to be available, because some platforms let only that person take an item over.",
+        "Blocking the person's sign-in belongs to the team that runs the identity provider, not to this Recipe.",
+        "Vibedata access is bulk-update-vibedata-users; a Domain's entitlement table is entitlement-table-refresh.",
+        "A change to pipeline code, or to a deployment that sets the owner, goes to an Intent.",
+        "Planned until a Vibedata release has Doctor commands for all listed platforms and keeps Doctor Recipes out of Intents.",
+        "No run on any listed platform has yet handed over a job and removed the access end to end."
+      ],
+      "readiness": "planned",
+      "related": [
+        "bulk-update-vibedata-users",
+        "entitlement-table-refresh",
+        "access-review-pack",
+        "access-drift-reconciliation"
+      ],
+      "search_title": "Remove a leaver's access without stopping their jobs",
+      "sha256": "3a52f2425c5b3103b9a51105fed855b56809ef779a257295787480cee33a6db5",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Remove a leaver's platform access without stopping the jobs they own",
+      "trigger": [
+        "Someone is leaving, and their access to the data platform must go.",
+        "Someone has left, and nobody knows which jobs, schedules or tables still run under their name.",
+        "A nightly job stopped after a person's account was closed, and the rest of what they owned is still at risk."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "snowflake",
+          "redshift",
+          "databricks",
+          "motherduck"
+        ]
+      }
+    },
+    {
       "area": "semantic-layer",
       "description": "Find why a Direct Lake semantic model fell back to DirectQuery or failed to refresh, name the cause for each table, ship the fix where it is safe, escalate with evidence where it is not, and show the model's queries running in Direct Lake again with independently checked values.",
       "domain_objects": [
@@ -14706,6 +14840,59 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "cloud-resources",
+      "description": "Show each landing path with its size, the tables and loads that read it and a proposed rule to move or delete old files. After approval, set the rules on the storage account or bucket, then check that the active rules match, the stored data changed as expected and every live table still has all its files.",
+      "domain_objects": [
+        "storage_account",
+        "landing_path",
+        "lifecycle_rule",
+        "table"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "set-landing-lifecycle-rules-safely",
+      "job_category": "maintain",
+      "output": "action",
+      "path": "recipes/set-landing-lifecycle-rules-safely/recipe.md",
+      "pitch": "Cut the cost of old landing files without archiving or deleting a file that a live table still needs.",
+      "qualifiers": [
+        "Needs a sign-in that can list the files and change lifecycle rules on the storage account or bucket.",
+        "Needs read access to the platforms that read the storage; a path with unchecked readers gets no rule.",
+        "Covers Azure Blob Storage, Data Lake Storage Gen2 and Amazon S3. Fabric OneLake counts only as a reader.",
+        "Archiving or cleaning up a live table's own old files is a different job and is not covered.",
+        "Both clouds apply rules with a delay, on S3 sometimes days or weeks, so the final check needs a later visit.",
+        "Planned until a release has the Doctor's Snowflake and MotherDuck commands and keeps Doctor Recipes out of Intents.",
+        "The handoff from the Doctor to an Intent still needs testing on a real installation.",
+        "Complete outcome assessed on neither listed cloud yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "file-drop-to-bronze",
+        "catch-up-missing-or-late-file-drop",
+        "upgrade-engine-keep-files-readable",
+        "keep-workloads-inside-capacity-budget"
+      ],
+      "search_description": "Review a planned Vibedata doctor Recipe: see which tables read each landing path, then approve rules that archive or delete only files nothing needs.",
+      "search_title": "Set safe lifecycle rules on landing storage",
+      "sha256": "6455ea6227b7fc28d9bc87bedee12fce876e452075c73f42fae6b18f4d0968f0",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "Set storage lifecycle rules on landing data with proof that no live table loses a file",
+      "trigger": [
+        "Landing storage keeps growing because every delivered file stays in the most expensive tier forever.",
+        "Someone wants to archive or delete old landing files, but nobody knows which tables still read them.",
+        "A lifecycle rule based on file age is already active, and a table that reads the same storage has started to fail."
+      ],
+      "works_with": {
+        "clouds": [
+          "azure",
+          "aws"
         ]
       }
     },

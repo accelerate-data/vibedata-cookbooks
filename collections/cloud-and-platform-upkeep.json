@@ -5,6 +5,7 @@
   "description": "Use Vibedata doctor to find what puts shared cloud resources and data platforms under pressure, apply approved changes and size capacity commitments.",
   "members": [
     "size-capacity-commitment-from-usage",
+    "set-landing-lifecycle-rules-safely",
     "keep-workloads-inside-capacity-budget"
   ]
 }
