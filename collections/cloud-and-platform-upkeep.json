@@ -7,6 +7,7 @@
     "list-credentials-near-expiry",
     "set-landing-lifecycle-rules-safely",
     "keep-workloads-inside-capacity-budget",
+    "run-production-jobs-as-service-identity",
     "list-runtimes-near-end-of-support"
   ]
 }
