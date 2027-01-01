@@ -29,11 +29,15 @@ qualifiers:
   - Needs a Vibedata release that includes the consolidate-domain-memory command.
 related:
   - retro-completed-intents-for-project-skills
+evidence:
+  features:
+    - consolidate-domain-memory
+  evals: []
 ---
 
 ## Prompt
 
-Consolidate this Domain's memory, the facts it shares with everyone who works here. Read every active fact in full and check each one against later work in this Domain. Then show me one proposal before you change anything. For each fact, give its record id, the exact words you searched for, what you found, whether later work contradicts it, supports it, leaves it unclear or says nothing about it, and how sure you are. List the facts to retire because later work disproved them, the duplicate or replaced facts to merge with the exact text of each merged fact and anything it leaves out, and the retired facts old enough to delete for good. Leave unclear facts active and tell me why, so I can decide. Say which facts you could not check properly. Change nothing until I approve that proposal, then make only the approved changes. Do not save a new claim in place of a disproved fact unless I give you the wording, and never touch my own memory. Finish by reading the memory again and telling me what was merged, retired, deleted and left alone.
+Consolidate this Domain's memory, the facts it shares with everyone who works here. Read every active fact in full and check each one against later work in this Domain. Then show me one proposal before you change anything. For each fact, give its record id, the exact words you searched for, what you found, whether later work contradicts it, supports it, leaves it unclear or says nothing about it, and how sure you are. Where only part of a fact is wrong, show me both parts and what happens to each. List the facts to retire because later work disproved them, the duplicate or replaced facts to merge with the exact text of each merged fact and anything it leaves out, and the retired facts old enough to delete for good. Leave unclear facts active and tell me why, so I can decide. Say which facts you could not check properly. Change nothing until I approve that proposal, then make only the approved changes. Do not save a new claim in place of a disproved fact unless I give you the wording, and never touch my own memory. Finish by reading the memory again and telling me what was merged, retired, deleted and left alone.
 
 ## Verified by
 
@@ -42,10 +46,10 @@ Consolidate this Domain's memory, the facts it shares with everyone who works he
 - A search for the exact names in a kept fact turns up no work from before the run started, and visible to it, that plainly disproves the fact, unless the fact is reported as not proven because the record was incomplete, or the proposal shows that work and the person chose to keep the fact.
 - The event that saved a fact, and this run's own reading, searching and proposing, are never counted as evidence for or against it.
 - No fact is retired as contradicted because a search found nothing or while the record of conversations was incomplete. Such facts are reported as not proven. The record counts as complete only if it was last updated after the run started.
+- For a fact that is only partly wrong, the proposal names the part that still holds and shows whether it stays in that fact, lives on in another fact or in wording the person gave, or is given up.
 - Each merged fact keeps every rule, number, date, name and exception of the facts it replaces, or the proposal names what it drops and why. Where they disagree, the approved version is used and the difference was shown.
 - Every merged fact approved for pinning is pinned. The pinned facts the run can see fit the number and size that one session loads, or the proposal named the ones that would not load.
-- Nothing was saved, retired or deleted before the person approved the proposal, and every change made is in the approved proposal.
-- Every fact approved for merging or retirement is retired, and no new claim was saved in place of a disproved fact unless the person gave its wording.
+- Nothing was saved, retired or deleted before the person approved the proposal, and every change made is in the approved proposal. Every fact approved for merging or retirement is retired, and no new claim was saved in place of a disproved fact unless the person gave its wording.
 - Only retired facts older than the approved age were deleted. Facts retired in this run keep their full text, so they can be saved again.
 - Memory read back after the run matches the approved proposal. No two checked facts left active say the same thing or disagree, unless the proposal shows them together and the person chose to keep both. The run changed no other fact, including any saved while it was going on, and nobody's own memory.
 - The closing report counts the active facts before and after, lists what was merged, retired and deleted by record id, and names the unclear and unproven facts that remain.
@@ -62,7 +66,7 @@ Follow the memory guidance behind the consolidate-domain-memory command, and whe
 
 ### Ask first
 
-- For each unclear fact, should it stay, be retired, or be checked further by someone who knows?
+- For each unclear or partly wrong fact, should it stay, be retired, be reworded, or be checked further by someone who knows?
 - Does the current state of the repository count as evidence, or only later conversations?
 - Which facts are the same decision and may be merged, which must stay apart, and which wording counts where they differ?
 - Which merged facts must be pinned to reach every session, given that pinned facts leave less room for the others, and are any facts off limits?
