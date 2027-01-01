@@ -5,12 +5,14 @@
       "id": "cloud-and-platform-upkeep",
       "kind": "curated",
       "members": [
+        "list-credentials-near-expiry",
         "set-landing-lifecycle-rules-safely",
         "keep-workloads-inside-capacity-budget",
         "list-runtimes-near-end-of-support"
       ],
       "resolved_members": [
         "keep-workloads-inside-capacity-budget",
+        "list-credentials-near-expiry",
         "list-runtimes-near-end-of-support",
         "set-landing-lifecycle-rules-safely"
       ],
@@ -127,6 +129,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
         "list-platform-roles-and-grants",
         "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
@@ -238,6 +241,7 @@
       "id": "day-2-fix-and-maintain",
       "kind": "problem-area",
       "members": [
+        "list-credentials-near-expiry",
         "list-runtimes-near-end-of-support"
       ],
       "resolved_members": [
@@ -275,6 +279,7 @@
         "incident-postmortem-and-recurrence-check",
         "keep-semantic-model-in-step-with-mart",
         "keep-workloads-inside-capacity-budget",
+        "list-credentials-near-expiry",
         "list-runtimes-near-end-of-support",
         "make-control-tables-recoverable",
         "make-fabric-loads-visible-to-sql-and-bi",
@@ -1050,6 +1055,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
         "list-platform-roles-and-grants",
         "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
@@ -1455,6 +1461,7 @@
         "legacy-sql-repository-migration-index",
         "legacy-sql-to-dbt",
         "life-sciences-enrollment",
+        "list-credentials-near-expiry",
         "list-platform-roles-and-grants",
         "list-runtimes-near-end-of-support",
         "logistics-fleet-utilization",
@@ -9471,6 +9478,63 @@
         ],
         "tools": [
           "dbt"
+        ]
+      }
+    },
+    {
+      "area": "cloud-resources",
+      "description": "Map each pipeline and connection in scope to the credential it signs in with, and give that credential's expiry date, last rotation and owner, each with the record it came from. Mark what has expired, falls inside the warning period, has no expiry or was not checked, and give a next step for each one due, with its owner where one is found. No secret value is read or shown, and nothing changes.",
+      "domain_objects": [
+        "credential",
+        "certificate",
+        "access_key",
+        "expiry_date",
+        "source_connection",
+        "pipeline",
+        "secret_store"
+      ],
+      "function": [
+        "cross-functional"
+      ],
+      "id": "list-credentials-near-expiry",
+      "job_category": "explain",
+      "output": "action",
+      "path": "recipes/list-credentials-near-expiry/recipe.md",
+      "pitch": "See which passwords, keys and certificates your data pipelines depend on, when each one expires and who has to renew it.",
+      "qualifiers": [
+        "Needs an operator whose own sign-in can read the places in scope; what it cannot read is listed as not checked.",
+        "On Fabric, a pipeline's definition and connections need read and write permission on that pipeline.",
+        "Microsoft Entra expiry dates need a directory read permission an administrator may have to grant, or stay not checked.",
+        "A credential issued outside the platform, such as a vendor's API key, may have no readable expiry date.",
+        "Renewing a credential is done by its owner; this Recipe names the owner and the next step.",
+        "Recovering a load whose access already broke is restore-source-access-and-backfill-cursor-gap.",
+        "Planned until a release has Snowflake and MotherDuck Doctor commands, longer replies and no Doctor Recipes in Intents.",
+        "Complete outcome assessed on no listed platform yet."
+      ],
+      "readiness": "planned",
+      "related": [
+        "restore-source-access-and-backfill-cursor-gap",
+        "access-review-pack"
+      ],
+      "search_title": "List pipeline credentials close to expiry",
+      "sha256": "5bf022be395638b8d6adabac98602fc5de46ee6153ac8ca1283864a076a58b01",
+      "surfaces": [
+        "doctor"
+      ],
+      "title": "List every credential, certificate and key your pipelines depend on, with its expiry date and owner",
+      "trigger": [
+        "A secret expired, a load failed, and nobody can say which credential is the next one to go.",
+        "A platform owner wants every credential behind the pipelines renewed before it expires, with a named owner for each.",
+        "Someone takes over a data platform and needs to know which stored passwords, keys and tokens its loads rely on."
+      ],
+      "works_with": {
+        "platforms": [
+          "fabric_lakehouse",
+          "fabric_warehouse",
+          "databricks",
+          "snowflake",
+          "redshift",
+          "motherduck"
         ]
       }
     },
