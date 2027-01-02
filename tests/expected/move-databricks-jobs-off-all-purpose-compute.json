@@ -1,0 +1,5 @@
+{
+  "readiness": "planned",
+  "surfaces": ["doctor"],
+  "platforms": ["databricks"]
+}

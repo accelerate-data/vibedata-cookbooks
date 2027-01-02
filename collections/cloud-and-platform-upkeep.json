@@ -4,6 +4,7 @@
   "kind": "curated",
   "description": "Use Vibedata doctor to keep cloud resources and data platforms healthy: capacity, commitments, storage rules, runtimes, credentials and run identities.",
   "members": [
+    "move-databricks-jobs-off-all-purpose-compute",
     "list-credentials-near-expiry",
     "set-landing-lifecycle-rules-safely",
     "keep-workloads-inside-capacity-budget",
