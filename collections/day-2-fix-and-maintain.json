@@ -12,6 +12,7 @@
   },
   "members": [
     "list-credentials-near-expiry",
+    "lock-closed-periods-show-late-changes",
     "list-runtimes-near-end-of-support"
   ]
 }
