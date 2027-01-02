@@ -5,8 +5,8 @@ trigger:
   - A month that was already reported shows a different figure today, because every load or full rebuild counts it again.
   - Late, corrected or deleted source rows keep moving past periods, and nobody can say which figure was reported.
   - Anyone can change a closed period by rerunning a model, and no record shows who closed or reopened it.
-description: Keep the reported figure of each closed period in an existing report fixed through later loads and full rebuilds, show each later change as an adjustment with its amount and reason, and let only approved people close or reopen a period, with every close, reopening and earlier figure kept on record.
-pitch: Keep reported figures fixed once a period closes, and show every later change as an adjustment with its amount and reason.
+description: Keep the reported figure of each closed period in an existing report fixed through later loads and full rebuilds, show later changes as adjustments with amount and reason at the approved detail, and let only approved people close or reopen a period, with every close, reopening and earlier figure kept on record.
+pitch: Keep reported figures fixed once a period closes, and show later changes as adjustments, with amount and reason, at the approved detail.
 search_title: Lock closed periods and show late changes
 job_category: build
 area: transformation
@@ -37,7 +37,7 @@ works_with:
 qualifiers:
   - Needs a published report by period, built by dbt from landed rows; landing them belongs to an ingestion Recipe.
   - Needs storage that later builds and full refreshes do not rewrite, and a place to keep a copy of the close record.
-  - Giving each change its reason needs a stable record key; without one, only an unexplained total can be shown.
+  - Giving each change its reason needs a stable record key and kept detail; else only an unexplained total shows.
   - A change made and undone between two runs is seen only where the source keeps its history.
   - A trial balance and close pack with ledger checks belong to finance-trial-balance-close.
   - Finding why one past figure moved belongs to explain-and-fix-changed-past-metric-value.
@@ -56,7 +56,6 @@ evidence:
   features:
     - capturing-requirements
     - generating-dbt-model
-    - dbt-unit-testing
     - running-dbt-in-sandbox
     - verifying
     - shipping
@@ -71,12 +70,12 @@ Make <period_report> keep the reported figure of every closed period, and show w
 
 - After a later load that changes a closed period, a rerun and a full rebuild, the period's reported figure equals the approved figure locked at its close, at the approved grain; only an approved reopening can lead to another reported figure.
 - At the approved grain, each closed period's reported figure plus all its adjustments equals an independent count from today's source rows and approved rules, rows removed by retention treated as approved; a measure that does not add up is recounted, not summed; an unexplained part shows its amount.
-- Each later change to a closed period that the source shows is recorded with its signed amount, reason and date noticed, and shown at the approved detail; what a total or a threshold holds back is stated with its count and amounts up and down, so changes that cancel out stay visible.
+- Each later change to a closed period that the source and the kept detail show is recorded with its signed amount, reason and date noticed, and shown at the approved detail; what a total or a threshold holds back is stated with its count and amounts up and down, so cancelling changes stay visible.
 - An adjustment already shown keeps its amount, reason and date in later runs and full rebuilds; a later reversal is a new adjustment, and a rerun on unchanged data adds none.
 - A record that moves from one period to another changes each closed period it touches once, and the open period follows its new place.
 - A change in the report's own rules or models leaves every reported figure as locked and is shown apart from a change in the source, also when both arrive in one run.
 - A close or reopening by someone not approved, or one that breaks an approved condition, has no effect, is reported with its reason when refused, and does not take effect later by itself; where the approved route cannot prove who made a request, the outcome says so.
-- The record shows for each close who closed the period, when and at which figure, and for each reopening who, when and the approved reason; after a reopening and a new close, the earlier figure and its adjustments can still be read.
+- The record shows for each close who closed it, when and at which figure, and for each reopening who, when and the approved reason; after a new close, the earlier figure and its adjustments can still be read, and each change made while it was reopened is shown at the approved detail.
 - Each period in the approved starting scope is locked at its approved figure, including one that moved before the lock existed; its changes since then are shown as adjustments, and a figure the data cannot reproduce is labelled as stated, not as rebuilt.
 - Open periods keep their figures; an adjustment approved to show there stays apart, labelled with its own period and counted once, also after that open period closes; a reopened one shows what was approved; each known reader of a column whose meaning changes is named, with any not checked listed.
 - When the close record is missing, incomplete or changed outside the approved route, the next run says so and acts as approved, never taking today's figures as reported; a restore gives back what its copy held, and entries made since that copy are named as lost or not provable.
@@ -103,11 +102,11 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - If unresolved, which report, measures, grain and kind of period are locked, does each entity close on its own, how is a measure that does not add up (ratio, distinct count, balance) adjusted, do existing columns keep the reported figure or today's, and which readers must be told?
 - If unresolved, which figure is locked at a close (the one stated by the person who closes, or the one the report shows then), and how is a gap between the two shown?
 - If unresolved, which past periods are locked at the start and at which figure, above all where a reported figure has already moved, and who confirms those figures?
-- If unresolved, who may close and who may reopen, where do they record it and what proves it was them, when may a period close at the earliest, which reasons are required, and who hears about a refused request?
+- If unresolved, who may close, who may reopen and who may change that list, where are requests recorded and what proves who made them, when may a period close at the earliest, which reasons are required, and who hears about a refused request?
 - If unresolved, where do adjustments show (beside their own period, in the open period, or apart), by record or in total, above which amount, and who may see the record detail?
 - If unresolved, which reasons can an adjustment carry, is a changed rate or mapping a source or a rule change, are rule changes shown to the same readers, what is done with an amount no record explains, and how are rows our own retention or archiving removed treated in a closed period?
-- If unresolved, what does a reopened period show, which figure counts after it is closed again, and how are the earlier figure and its adjustments shown?
-- If unresolved, what does a run do when the close record is missing or changed (stop and keep the last report, or publish with a warning), where are it and its copy kept, for how long, who decides on a restore, and how is an erasure request met in the record detail kept?
+- If unresolved, what does a reopened period show, which figure counts after it is closed again, and how are the earlier figure, its adjustments and the changes made while it was open shown?
+- If unresolved, what does a run do when the close record is missing or changed (stop and keep the last report, or publish with a warning), where are it and its copy kept, how long are old copies and record detail kept, who decides on a restore, and how is an erasure request met?
 
 ### Guardrails
 
@@ -118,5 +117,6 @@ Inherit the Intent's repository, platform, Domain, sources and approved requirem
 - Do not accept a refused close or reopening later because conditions have changed since; it needs a new request.
 - Never let a full rebuild, a first-run setting or an empty close record lock periods again by itself.
 - Do not change, restore or remove source rows to keep a closed period still.
-- Do not fill in names of approvers or reported figures the user has not given; mark them as placeholders.
+- Do not fill in names of approvers or reported figures the user has not given or approved; mark them as placeholders.
 - Do not run the first production lock or a restore without the approved person's go-ahead.
+- Do not commit the close record's record-level detail, or a copy of it, to the repository unless approved.
